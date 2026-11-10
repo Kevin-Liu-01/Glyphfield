@@ -1,7 +1,15 @@
 import type { CompositionEffectSettings } from './compositionEffects';
 
-type EffectPresentation = { opacity: number; settings: CompositionEffectSettings };
-type EffectPreview = { opacity?: number; settings?: Partial<CompositionEffectSettings> };
+/** A converter's settings, plus the settings object of a Shaders.com image effect when the layer uses one. */
+type EffectSettings = CompositionEffectSettings & { effectProps?: unknown };
+type EffectPresentation = { opacity: number; settings: EffectSettings };
+type EffectPreview = { opacity?: number; settings?: Partial<EffectSettings> };
+
+/** An image effect's settings are an object and a preview holds its own copy, so those compare by content. */
+function sameSetting(preview: unknown, committed: unknown): boolean {
+  if (preview === committed) return true;
+  return typeof preview === 'object' && preview !== null && JSON.stringify(preview) === JSON.stringify(committed);
+}
 
 /** A checkpoint must not attach transient converter pixels to a committed recipe. */
 export function assertCompositionEffectCaptureReady(
@@ -15,7 +23,7 @@ export function assertCompositionEffectCaptureReady(
     if (!preview) return false;
     return (preview.opacity !== undefined && preview.opacity !== layer.opacity)
       || Object.entries(preview.settings ?? {}).some(([key, value]) => (
-        value !== layer.settings[key as keyof CompositionEffectSettings]
+        !sameSetting(value, layer.settings[key as keyof EffectSettings])
       ));
   });
   if (editing) throw new Error('Finish editing the converter control before capturing its updated appearance.');

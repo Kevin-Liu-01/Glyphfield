@@ -176,7 +176,6 @@ import {
   defaultCompositionEffectSettings,
   type CompositionEffectScratch,
   type CompositionEffectKind,
-  type CompositionEffectSettings,
 } from '@/lib/compositionEffects';
 import {
   DEFAULT_LIVE_MATERIAL_SETTINGS,
@@ -360,6 +359,7 @@ import {
   designLabImageEffectPalette,
   planImageEffectPasses,
   resolveImageEffectOutputs,
+  type DesignLabEffectSettings,
   type DesignLabImageEffectId,
   type DesignLabImageEffectStatus,
 } from '@/lib/designLabImageEffects';
@@ -2893,7 +2893,7 @@ export default function ShaderLabStudio({
   const effectPreviewBufferRef = useRef<HTMLCanvasElement | null>(null);
   const effectPreviewOverridesRef = useRef<Map<EffectLayerId, {
     opacity?: number;
-    settings?: Partial<CompositionEffectSettings>;
+    settings?: Partial<DesignLabEffectSettings>;
   }>>(new Map());
   const shaderApplicationPreviewOverridesRef = useRef<Map<ShaderLayerId | ContentLayerId, ShaderApplication>>(new Map());
   const textLayerPreviewOverridesRef = useRef<Map<TextLayerId, CompositionTextLayer>>(new Map());
@@ -4881,7 +4881,7 @@ export default function ShaderLabStudio({
 
   function previewEffectLayer(
     id: EffectLayerId,
-    update: { opacity?: number; settings?: Partial<CompositionEffectSettings> }
+    update: { opacity?: number; settings?: Partial<DesignLabEffectSettings> }
   ) {
     if (frameCapturePendingRef.current) return;
     const current = effectPreviewOverridesRef.current.get(id);
@@ -6603,6 +6603,12 @@ export default function ShaderLabStudio({
     return layer?.settings.effectId ? layer as CompositionEffectLayer & { settings: { effectId: DesignLabImageEffectId } } : null;
   }
 
+  /** The settings an image effect previews with: a drag in the inspector wins until it commits. */
+  function previewedImageEffectProps(layer: CompositionEffectLayer): ShaderEffectProps {
+    const preview = effectPreviewOverridesRef.current.get(layer.id)?.settings?.effectProps;
+    return preview ?? layer.settings.effectProps ?? {};
+  }
+
   function imageEffectPassesFor(layerIds: readonly CompositionLayerId[]) {
     return planImageEffectPasses(layerIds, (layerId): layerId is EffectLayerId => imageEffectLayer(layerId) !== null);
   }
@@ -6655,7 +6661,7 @@ export default function ShaderLabStudio({
         if (!layer) return null;
         if (imageEffectStatusStore.get().get(layer.id) !== 'ready') setImageEffectStatus(layer.id, 'loading');
         try {
-          const output = await pool.process(layer.id, layer.settings.effectId, pixels, layer.settings.effectProps ?? {}, timeSeconds, imageEffectPalette);
+          const output = await pool.process(layer.id, layer.settings.effectId, pixels, previewedImageEffectProps(layer), timeSeconds, imageEffectPalette);
           setImageEffectStatus(layer.id, 'ready');
           return output;
         } catch (error) {

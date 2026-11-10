@@ -5,7 +5,7 @@
 // commit that does not touch the selected layer skips the inspector.
 import ShaderEffectsControls from './ShaderEffectsControls';
 import { DesignLabEffectPicker, DesignLabImageEffectNotice, type DesignLabImageEffectStatusStore } from './DesignLabEffectPicker';
-import { designLabImageEffect, designLabImageEffectPalette, type DesignLabImageEffectId } from '@/lib/designLabImageEffects';
+import { designLabImageEffect, designLabImageEffectPalette, type DesignLabEffectSettings, type DesignLabImageEffectId } from '@/lib/designLabImageEffects';
 import { getShaderEffect } from '@/lib/shaderEffects';
 import {
   AlignCenter,
@@ -82,7 +82,7 @@ import {
   type BrandIdentity,
   type BrandTypography,
 } from '@/lib/brandIdentity';
-import { COMPOSITION_EFFECT_PRESETS, type CompositionEffectKind, type CompositionEffectSettings } from '@/lib/compositionEffects';
+import { COMPOSITION_EFFECT_PRESETS, type CompositionEffectKind } from '@/lib/compositionEffects';
 import {
   LIVE_MATERIAL_PALETTES,
   brandMaterialPalette,
@@ -436,7 +436,7 @@ export function ShaderZoomControl({
   );
 }
 
-type EffectPreviewUpdate = { opacity?: number; settings?: Partial<CompositionEffectSettings> };
+type EffectPreviewUpdate = { opacity?: number; settings?: Partial<DesignLabEffectSettings> };
 type EffectLayerUpdate = Partial<Omit<CompositionEffectLayer, 'id'>>;
 
 /** Controls of the built-in converters; an image effect has its own. */
@@ -595,6 +595,7 @@ export const DesignLabEffectInspector = memo(function DesignLabEffectInspector({
         onChange={(effectProps) => updateEffectLayer(selectedEffectLayer.id, {
           settings: { ...selectedEffectLayer.settings, effectProps },
         })}
+        onPreview={(effectProps) => previewEffectLayer(selectedEffectLayer.id, { settings: { effectProps } })}
         palette={designLabImageEffectPalette(brandColors)}
         value={selectedEffectLayer.settings.effectProps}
       />
@@ -1268,7 +1269,7 @@ export const DesignLabShaderInspector = memo(function DesignLabShaderInspector({
       </div>
     </LabInspectorSection>
 
-    {getShaderEffect(editingShader.materialId) ? <LabInspectorSection className='shader-lab-v2-control-section' meta={material.name} title='Effect settings'><ShaderEffectsControls materialId={editingShader.materialId} palette={settings} value={settings.effectProps} onChange={(effectProps) => updateSetting('effectProps', effectProps)} /></LabInspectorSection> : null}
+    {getShaderEffect(editingShader.materialId) ? <LabInspectorSection className='shader-lab-v2-control-section' meta={material.name} title='Effect settings'><ShaderEffectsControls materialId={editingShader.materialId} palette={settings} value={settings.effectProps} onChange={(effectProps) => updateSetting('effectProps', effectProps)} onPreview={(effectProps) => previewSelectedShaderSetting('effectProps', effectProps)} /></LabInspectorSection> : null}
 
     <LabInspectorSection className='shader-lab-v2-control-section' meta='Essentials' title='Shader settings'>
       <div className='shader-lab-v2-ranges'>
@@ -1473,7 +1474,7 @@ export type DesignLabInspectorActions = {
   copySetup: () => void;
   openImageImport: (placementMode: 'image' | 'sticker') => void;
   previewCanvasBackground: (color: string) => void;
-  previewEffectLayer: (id: EffectLayerId, update: { opacity?: number; settings?: Partial<CompositionEffectSettings> }) => void;
+  previewEffectLayer: (id: EffectLayerId, update: EffectPreviewUpdate) => void;
   previewSelectedContentOpacity: (value: number) => void;
   previewSelectedImageCrop: (patch: Partial<ImageCropSettings>) => void;
   previewSelectedLogoAppearance: (patch: Partial<LogoAppearanceSettings>, logoColor?: string) => void;

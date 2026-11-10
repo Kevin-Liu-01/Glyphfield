@@ -29,6 +29,15 @@ describe('converter capture preview isolation', () => {
     }
   });
 
+  it('compares image effect settings by content, because a preview holds its own copy', () => {
+    const effectLayer = { ...layer, settings: { ...layer.settings, effectProps: { center: { x: 0.5, y: 0.5 }, intensity: 20 } } };
+    const same = new Map([[layer.id, { settings: { effectProps: { center: { x: 0.5, y: 0.5 }, intensity: 20 } } }]]);
+    expect(() => assertCompositionEffectCaptureReady([effectLayer], visibleIds, same)).not.toThrow();
+    const different = new Map([[layer.id, { settings: { effectProps: { center: { x: 0.5, y: 0.5 }, intensity: 45 } } }]]);
+    expect(() => assertCompositionEffectCaptureReady([effectLayer], visibleIds, different))
+      .toThrow('Finish editing the converter control');
+  });
+
   it('does not block on a hidden or removed converter', () => {
     const previews = new Map([[layer.id, { opacity: 0 }], ['removed', { opacity: 0 }]]);
     expect(() => assertCompositionEffectCaptureReady([layer], new Set(), previews)).not.toThrow();
@@ -56,5 +65,23 @@ describe('converter capture preview isolation', () => {
     const paint = source.slice(source.indexOf('  function paintCompositionEffect('), source.indexOf('  function paintCompositionImage('));
     expect(paint).toContain('resolveCompositionEffectPreview(');
     expect(paint).toContain('Boolean(effectCaptureShaderImagesRef.current)');
+  });
+
+  it('previews image effect settings from the inspector and exports only committed ones', () => {
+    const source = readDesignLabSource();
+    const preview = source.slice(
+      source.indexOf('function resolvePreviewImageEffects('),
+      source.indexOf('async function resolveExportImageEffects(')
+    );
+    const exported = source.slice(
+      source.indexOf('async function resolveExportImageEffects('),
+      source.indexOf('async function captureCompositionEffectFrames(')
+    );
+
+    expect(preview).toContain('previewedImageEffectProps(layer)');
+    expect(exported).toContain('layer.settings.effectProps ?? {}');
+    expect(exported).not.toContain('previewedImageEffectProps');
+    expect(source).toContain('onPreview={(effectProps) => previewEffectLayer(selectedEffectLayer.id, { settings: { effectProps } })}');
+    expect(source).toContain("onPreview={(effectProps) => previewSelectedShaderSetting('effectProps', effectProps)}");
   });
 });

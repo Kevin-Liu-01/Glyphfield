@@ -7,6 +7,7 @@ import StudioRangeLabel from '@/components/StudioRangeLabel';
 import { useCommittedRef } from '@/hooks/useCommittedRef';
 
 export default function DesignLabRangeControl({
+  ariaLabel,
   formatValue,
   label,
   max,
@@ -16,6 +17,8 @@ export default function DesignLabRangeControl({
   step,
   value,
 }: {
+  /** The input's accessible name when it must differ from the visible label. */
+  ariaLabel?: string;
   formatValue?: (value: number) => string;
   label: string;
   max: number;
@@ -143,7 +146,7 @@ export default function DesignLabRangeControl({
         value={<output ref={outputRef}>{formatDisplayValue(value)}</output>}
       />
       <StudioRange
-        aria-label={label}
+        aria-label={ariaLabel ?? label}
         defaultValue={value}
         max={max}
         min={min}
