@@ -235,7 +235,7 @@ ships the full license text.
 
 ## Katagami
 
-Glyphfield ships Katagami 1.4 by Kevin Liu, from https://github.com/Kevin-Liu-01/Katagami
+Glyphfield ships Katagami 1.5 by Kevin Liu, from https://github.com/Kevin-Liu-01/Katagami
 (https://katagami.kevinliu.studio): Katagami Sans, Round, Text, Serif and Mono with their
 italics, and Katagami CJK SC, TC, JP and KR, as lossless WOFF2 conversions of the released
 variable fonts in `public/fonts/katagami`. Katagami is licensed under the SIL Open Font License
