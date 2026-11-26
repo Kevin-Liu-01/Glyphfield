@@ -1,12 +1,9 @@
-Copyright 2026 The Katagami Project Authors (https://github.com/Kevin-Liu-01/Katagami)
-Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-Copyright 2022 The Noto Project Authors (https://github.com/notofonts), for the
-scripts merged into Katagami Sans, Katagami Round and Katagami Text from Noto Sans
-Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name
-'Source', for Katagami CJK SC, TC, JP and KR, from Noto Sans CJK
+Copyright 2026 The Katagami Project Authors (https://github.com/Kevin-Liu-01/Katagami). Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter). Copyright 2022 The Noto Project Authors (https://github.com/notofonts), for the scripts merged into Katagami Sans, Katagami Round, Katagami Text and Katagami Serif from Noto Sans and Noto Serif Tibetan. Copyright 2017 IBM Corp. with Reserved Font Name "Plex", for Katagami CJK SC, TC, JP and KR, from IBM Plex Sans TC, JP and KR and from Frex Sans GB, a modified version of IBM Plex Sans SC. Copyright 2025 The Frex Sans Project Authors (https://gitee.com/NightFurySL2001/flex-sc), for Katagami CJK SC, from Frex Sans GB.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
+
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -47,7 +44,7 @@ new environment.
 "Author" refers to any designer, engineer, programmer, technical
 writer or other person who contributed to the Font Software.
 
-PERMISSION AND CONDITIONS
+PERMISSION & CONDITIONS
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of the Font Software, to use, study, copy, merge, embed, modify,
 redistribute, and sell modified and unmodified copies of the Font
