@@ -87,7 +87,7 @@ function katagamiFont(member: string, style: BrandFontAsset['style'], weightMax:
 }
 
 /**
- * Katagami 1.7 (katagami.kevinliu.studio): five variable members, each with an
+ * Katagami 1.8 (katagami.kevinliu.studio): five variable members, each with an
  * italic, and the CJK companions for Simplified and Traditional Chinese,
  * Japanese and Korean.
  */
