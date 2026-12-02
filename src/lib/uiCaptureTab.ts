@@ -175,7 +175,7 @@ export async function captureBrowserTab({
   const options = {
     audio: false,
     // Keep the Studio in front; the picked tab still renders while it is captured.
-    ...(typeof CaptureController === 'function' ? { controller: tabCaptureController() } : {}),
+    ...tabCaptureController(),
     preferCurrentTab: false,
     selfBrowserSurface: 'exclude',
     surfaceSwitching: 'exclude',
@@ -225,15 +225,21 @@ export async function captureBrowserTab({
   }
 }
 
-function tabCaptureController() {
+/** Chrome's CaptureController, which TypeScript's DOM library does not declare yet. */
+type FocusController = { setFocusBehavior?: (behavior: 'focus-captured-surface' | 'no-focus-change') => void };
+
+/** `{ controller }` asking Chrome to keep the Studio in front, or nothing where the browser lacks it. */
+function tabCaptureController(): { controller?: FocusController } {
+  const CaptureController = (globalThis as { CaptureController?: new () => FocusController }).CaptureController;
+  if (typeof CaptureController !== 'function') return {};
   const controller = new CaptureController();
-  // Chrome only lets this be set before the picker resolves; other browsers ignore it.
+  // Chrome only lets this be set before the picker resolves.
   try {
     controller.setFocusBehavior?.('no-focus-change');
   } catch {
     // An older browser without focus control switches to the shared tab, which is fine.
   }
-  return controller;
+  return { controller };
 }
 
 function cropCanvas(environment: TabCaptureEnvironment, source: HTMLCanvasElement, crop: FrameRect) {
