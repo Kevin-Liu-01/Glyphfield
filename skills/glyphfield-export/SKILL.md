@@ -77,7 +77,7 @@ Input fields, all optional except `image`:
 
 Unknown fields, a `height`, an unknown preset or material, and malformed colors throw before anything changes. The action resolves once the new artboard is shown.
 
-Design Lab cannot open a URL. Capture the page with your own browser first, then pass its bytes as `image`.
+Design Lab cannot open a URL. Capture the page with your own browser first, then pass its bytes as `image`. The **Capture → Browser tab…** menu item in the artboard bar is for people: it asks the browser to share a tab, takes one still at the screen's pixel ratio (banners, overlays and all), stops sharing, and frames it like a file. It needs a person to pick the tab in the browser's dialog, so it is not a Browser API action.
 
 From a script outside the page, pass a base64 data URL. A PNG export returns a Blob; read it back in chunks through `FileReader`. Verify the PNG's width and height match the capture's `width` and `height` at export width, and that the ground is not black (a shader that failed to render).
 
