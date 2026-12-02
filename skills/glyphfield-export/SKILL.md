@@ -52,8 +52,9 @@ Call `window.glyphfield.studio.download(artifact)` only after verification when 
 To set a product screenshot at 16:9 on a shader ground, run two Design Lab actions: `design.capture` builds the artboard and makes it active, then `design.export` renders it.
 
 ```js
+// On /studio?tool=material
 const studio = window.glyphfield.studio;
-await studio.selectTool('material');
+if (studio.activeTool() !== 'material') throw new Error('Open Design Lab at /studio?tool=material first.');
 const { presets } = await studio.invoke('design.capture.presets');
 const capture = await studio.invoke('design.capture', {
   image: 'data:image/png;base64,...', // or a PNG, JPEG or WebP Blob; under 24 MB

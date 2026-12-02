@@ -46,8 +46,9 @@ Any material from [`/api/materials`](/api/materials) can be a ground through the
 `design.capture` builds the artboard and makes it active, so `design.export` renders it next. `design.capture.presets` lists the presets, defaults and limits.
 
 ```js
+// On /studio?tool=material
 const studio = window.glyphfield.studio;
-await studio.selectTool('material');
+if (studio.activeTool() !== 'material') throw new Error('Open Design Lab at /studio?tool=material first.');
 const { artboardId, width, height } = await studio.invoke('design.capture', {
   image: screenshotBlob, // or 'data:image/png;base64,...'
   preset: 'purple-grain',
