@@ -52,8 +52,9 @@ Call `window.glyphfield.studio.download(artifact)` only after verification when 
 To set a product screenshot at 16:9 on a shader ground, run two Design Lab actions: `design.capture` builds the artboard and makes it active, then `design.export` renders it.
 
 ```js
+// On /studio?tool=material
 const studio = window.glyphfield.studio;
-await studio.selectTool('material');
+if (studio.activeTool() !== 'material') throw new Error('Open Design Lab at /studio?tool=material first.');
 const { presets } = await studio.invoke('design.capture.presets');
 const capture = await studio.invoke('design.capture', {
   image: 'data:image/png;base64,...', // or a PNG, JPEG or WebP Blob; under 24 MB
@@ -77,7 +78,7 @@ Input fields, all optional except `image`:
 
 Unknown fields, a `height`, an unknown preset or material, and malformed colors throw before anything changes. The action resolves once the new artboard is shown.
 
-Design Lab cannot open a URL. Capture the page with your own browser first, then pass its bytes as `image`.
+Design Lab cannot open a URL. Capture the page with your own browser first, then pass its bytes as `image`. The **Capture → Browser tab…** menu item in the artboard bar is for people: it asks the browser to share a tab, takes one still at the screen's pixel ratio (banners, overlays and all), stops sharing, and frames it like a file. It needs a person to pick the tab in the browser's dialog, so it is not a Browser API action.
 
 From a script outside the page, pass a base64 data URL. A PNG export returns a Blob; read it back in chunks through `FileReader`. Verify the PNG's width and height match the capture's `width` and `height` at export width, and that the ground is not black (a shader that failed to render).
 

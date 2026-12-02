@@ -1,6 +1,6 @@
 ---
 title: UI captures
-description: Set a product screenshot at 16:9 on a shader ground as a new artboard, from a preset or any material, then export it like any other artboard.
+description: Set a product screenshot or a browser tab at 16:9 on a shader ground as a new artboard, from a preset or any material, then export it like any other artboard.
 icon: MonitorCog
 ---
 
@@ -8,7 +8,22 @@ A UI capture is a Design Lab artboard with two layers: a full-bleed shader groun
 
 ## Add a capture
 
-Click **Capture** in the artboard bar and choose a PNG, JPEG or WebP screenshot. Design Lab adds a 1600 × 900 artboard named after the file, with the **Brand grain** ground, an inset of 10% of the height on every side, a 20 px corner radius and a soft shadow. On a dark ground the capture also gets a faint light edge, because a shadow cannot separate it there. The capture fits inside the inset at its own aspect ratio, and the artboard keeps at most twice the pixels it shows, so a 2x export stays sharp.
+Click **Capture** in the artboard bar, choose **Screenshot file…** and pick a PNG, JPEG or WebP screenshot. Design Lab adds a 1600 × 900 artboard named after the file, with the **Brand grain** ground, an inset of 10% of the height on every side, a 20 px corner radius and a soft shadow. On a dark ground the capture also gets a faint light edge, because a shadow cannot separate it there. The capture fits inside the inset at its own aspect ratio, and the artboard keeps at most twice the pixels it shows, so a 2x export stays sharp.
+
+## Capture a browser tab
+
+To frame a live page without taking a screenshot first, open it in another tab, then click **Capture** and choose **Browser tab…**. The browser asks which tab to share. Pick it, and Design Lab takes one still of it, stops sharing at once and frames the still exactly as it frames a file, named "Tab capture". The browser's sharing indicator goes away as soon as the still is taken, and Glyphfield stays in front where the browser allows it. Closing the picker does nothing.
+
+The still is the tab as the screen shows it:
+
+- It has the tab's size in screen pixels: a 1440 × 900 tab on a 2x display gives a 2880 × 1800 still. Make the tab the size you want framed before you capture.
+- It includes whatever the page shows: cookie banners, chat bubbles, hover states and half-run animations. Close them first.
+- It shows the visible part of the page only, not the whole scrolling page.
+- Black bars that the browser adds around a tab of another shape are cropped. A page's own black margins are kept.
+
+Tab capture uses the browser's Screen Capture API and runs entirely in the page; nothing is uploaded. It works in desktop Chrome and Edge. Firefox and Safari share a window or a screen rather than a single tab, and phones cannot share at all, so the menu item is disabled with the reason where the browser lacks it. If macOS blocks the share, allow screen recording for the browser in System Settings → Privacy & Security.
+
+For a sharper still than the display gives, such as a 3x capture for a blog post, take the screenshot with a browser you control and use **Screenshot file…**.
 
 Export it from the tool header like any artboard. [Export, saving, and source](/docs/studio/design-lab/export) covers formats and sizes.
 
@@ -31,8 +46,9 @@ Any material from [`/api/materials`](/api/materials) can be a ground through the
 `design.capture` builds the artboard and makes it active, so `design.export` renders it next. `design.capture.presets` lists the presets, defaults and limits.
 
 ```js
+// On /studio?tool=material
 const studio = window.glyphfield.studio;
-await studio.selectTool('material');
+if (studio.activeTool() !== 'material') throw new Error('Open Design Lab at /studio?tool=material first.');
 const { artboardId, width, height } = await studio.invoke('design.capture', {
   image: screenshotBlob, // or 'data:image/png;base64,...'
   preset: 'purple-grain',
@@ -56,4 +72,4 @@ const artifact = await studio.invoke('design.export', { format: 'png', download:
 
 The action rejects unknown fields, a `height`, an unknown preset or material, and malformed colors. It resolves `{ artboardId, width, height, materialId, preset }` once the artboard is shown. The ground renders live, so wait for the shader to be ready before a final export, as with any shader artboard.
 
-Design Lab cannot open a URL itself. To frame a live page, capture it with a browser you control (for example Playwright's `page.screenshot()`), then pass the bytes as `image`.
+Design Lab cannot load a URL itself, and the Browser API has no tab capture: sharing a tab needs a person to pick it in the browser's own dialog. To frame a live page from a script, capture it with a browser you control (for example Playwright's `page.screenshot()`), then pass the bytes as `image`.

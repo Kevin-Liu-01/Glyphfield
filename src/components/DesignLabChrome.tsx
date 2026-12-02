@@ -23,16 +23,18 @@ import {
   Repeat2,
   Ruler,
   Sparkles,
+  Tabs,
   X,
   Zap,
 } from '@/components/ui/SolidIcons';
-import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
+import { memo, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import ShaderTimeExplorer from '@/components/ShaderTimeExplorer';
 import { DesignVersionHeaderControls } from '@/components/DesignVersionControls';
 import StudioArtboardBar from '@/components/StudioArtboardBar';
 import ExportPreview, { type ExportPreviewAsset } from '@/components/ExportPreview';
 import StudioFileMenu from '@/components/StudioFileMenu';
 import StudioToolHeader, { StudioToolbarGroup } from '@/components/StudioToolHeader';
+import StudioContextMenu, { type StudioContextMenuPosition } from '@/components/ui/StudioContextMenu';
 import StudioErrorNotice from '@/components/ui/StudioErrorNotice';
 import { Button } from '@/components/ui/Button';
 import StudioPreviewTooltip from '@/components/ui/StudioPreviewTooltip';
@@ -55,6 +57,7 @@ import {
 } from '@/lib/designLabModel';
 import type { StudioToolId } from '@/lib/studioCatalog';
 import { DESIGN_LAB_SHORTCUTS } from '@/lib/designLabShortcuts';
+import { tabCaptureUnavailableReason } from '@/lib/uiCaptureTab';
 import styles from './DesignLabChrome.module.css';
 import type { ProjectFileControlsProps } from '@/components/ProjectFileControls';
 import type { ShaderMotionCapabilities } from '@/lib/shaderMotionCapabilities';
@@ -488,6 +491,7 @@ export const DesignLabHeader = memo(function DesignLabHeader({
 export type DesignLabArtboardToolbarActions = {
   addArtboard: (duplicate: boolean) => void;
   addUiCapture: (file: File) => void;
+  addUiCaptureFromTab: () => void;
   editLooseCanvas: () => void;
   frameCanvasSelection: () => void;
   removeActiveArtboard: () => void;
@@ -496,6 +500,67 @@ export type DesignLabArtboardToolbarActions = {
   toggleWorkspaceTour: () => void;
   updateActiveArtboardDimensions: (dimensions: StudioArtboardDimensions) => void;
 };
+
+/** Capture: frame a screenshot file or one still of a browser tab at 16:9 on a shader ground. */
+function DesignLabCaptureMenu({ onFile, onTab }: { onFile: (file: File) => void; onTab: () => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [position, setPosition] = useState<StudioContextMenuPosition | null>(null);
+  // Read when the menu opens, so the server render and the first client render agree.
+  const [tabUnavailable, setTabUnavailable] = useState<string | null>(null);
+  const menuId = useId();
+  return <>
+    <Button
+      aria-controls={position ? menuId : undefined}
+      aria-expanded={Boolean(position)}
+      aria-haspopup='menu'
+      aria-label='Frame a UI capture'
+      onClick={(event) => {
+        if (position) return setPosition(null);
+        setTabUnavailable(tabCaptureUnavailableReason());
+        const bounds = event.currentTarget.getBoundingClientRect();
+        setPosition({ anchor: event.currentTarget, x: bounds.left, y: bounds.bottom + 6 });
+      }}
+      size='sm'
+      title='Set a screenshot or a browser tab at 16:9 on a shader ground'
+      type='button'
+      variant='ghost'
+    >
+      <MonitorUp aria-hidden='true' /><span>Capture</span>
+    </Button>
+    <StudioContextMenu
+      id={menuId}
+      label='Frame a UI capture'
+      onClose={() => setPosition(null)}
+      position={position}
+      sections={[{
+        items: [
+          { description: 'PNG, JPEG or WebP', icon: <FileImage aria-hidden='true' />, id: 'file', label: 'Screenshot file…', onSelect: () => inputRef.current?.click() },
+          {
+            description: tabUnavailable ?? 'One still of a tab, as the screen shows it',
+            disabled: Boolean(tabUnavailable),
+            icon: <Tabs aria-hidden='true' />,
+            id: 'tab',
+            label: 'Browser tab…',
+            onSelect: onTab,
+          },
+        ],
+      }]}
+    />
+    <input
+      accept='image/png,image/jpeg,image/webp'
+      aria-hidden='true'
+      className='hidden'
+      onChange={(event) => {
+        const file = event.currentTarget.files?.[0];
+        event.currentTarget.value = '';
+        if (file) onFile(file);
+      }}
+      ref={inputRef}
+      tabIndex={-1}
+      type='file'
+    />
+  </>;
+}
 
 /** Artboard picker, size, add, duplicate and delete above the canvas. */
 export const DesignLabArtboardToolbar = memo(function DesignLabArtboardToolbar({
@@ -522,7 +587,6 @@ export const DesignLabArtboardToolbar = memo(function DesignLabArtboardToolbar({
   const { selectArtboardFromPicker, updateActiveArtboardDimensions } = actions;
   // Copy, paste and move announcements replace the summary for a moment.
   const canvasClipboardStatus = useValueStore(statusStore);
-  const captureInputRef = useRef<HTMLInputElement>(null);
   return (
     <StudioArtboardBar
       activeArtboardId={activeArtboardId}
@@ -536,20 +600,7 @@ export const DesignLabArtboardToolbar = memo(function DesignLabArtboardToolbar({
       extraActions={(
         <>
           {canFrameSelection ? <Button aria-label='Create artboard from selection' onClick={actions.frameCanvasSelection} size='sm' type='button' variant='outline'><Frame aria-hidden='true' /><span>Frame selection</span></Button> : null}
-          <Button aria-label='Frame a UI capture' onClick={() => captureInputRef.current?.click()} size='sm' title='Set a screenshot at 16:9 on a shader ground' type='button' variant='ghost'><MonitorUp aria-hidden='true' /><span>Capture</span></Button>
-          <input
-            accept='image/png,image/jpeg,image/webp'
-            aria-hidden='true'
-            className='hidden'
-            onChange={(event) => {
-              const file = event.currentTarget.files?.[0];
-              event.currentTarget.value = '';
-              if (file) actions.addUiCapture(file);
-            }}
-            ref={captureInputRef}
-            tabIndex={-1}
-            type='file'
-          />
+          <DesignLabCaptureMenu onFile={actions.addUiCapture} onTab={actions.addUiCaptureFromTab} />
           <Button aria-label='Edit loose canvas layers' aria-pressed={editingCanvas} onClick={actions.editLooseCanvas} size='sm' title='Add ideas anywhere outside your artboards' type='button' variant='ghost'><Move aria-hidden='true' /><span>Canvas</span></Button>
           <Button aria-label='Artboard tutorial' aria-pressed={workspaceTourOpen} onClick={actions.toggleWorkspaceTour} size='icon-sm' title='Artboard tutorial' type='button' variant='ghost'><Info aria-hidden='true' /></Button>
         </>

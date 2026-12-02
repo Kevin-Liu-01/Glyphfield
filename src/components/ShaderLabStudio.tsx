@@ -269,6 +269,7 @@ import {
 import { DESIGN_CANVAS_ID, DESIGN_CANVAS_DIMENSIONS, designSurfaceSize, designLayerWorldBounds, reparentDesignLayer, packDesignWorkspace, unpackDesignWorkspace } from '@/lib/designWorkspace';
 import { describeUiCapturePresets, resolveUiCaptureRequest, uiCaptureArtboardSnapshot, type UiCaptureRequest } from '@/lib/uiCapture';
 import { prepareUiCaptureImage } from '@/lib/uiCaptureImage';
+import { captureBrowserTab } from '@/lib/uiCaptureTab';
 import CanvasRenderBoundary from '@/components/CanvasRenderBoundary';
 import {
   colorWithOpacity,
@@ -4182,6 +4183,16 @@ export default function ShaderLabStudio({
     }
   }
 
+  /** Asks for a browser tab, takes one still of it and frames it like a file. A closed picker does nothing. */
+  async function addUiCaptureFromTab() {
+    try {
+      const frame = await captureBrowserTab();
+      if (frame) await addUiCaptureArtboard(frame.blob, resolveUiCaptureRequest({ name: 'Tab capture' }));
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : 'The tab could not be captured.');
+    }
+  }
+
   function removeActiveArtboard() {
     if (activeArtboardIdRef.current === DESIGN_CANVAS_ID) return;
     const currentArtboards = workspaceArtboardsRef.current;
@@ -7867,6 +7878,7 @@ export default function ShaderLabStudio({
   const artboardToolbarActions = useStableHandlers<DesignLabArtboardToolbarActions>({
     addArtboard: (duplicate) => void addArtboard(duplicate),
     addUiCapture: (file) => void addUiCaptureFromFile(file),
+    addUiCaptureFromTab: () => void addUiCaptureFromTab(),
     editLooseCanvas: () => {
       deselectCanvasLayers();
       void activateArtboard(DESIGN_CANVAS_ID);
