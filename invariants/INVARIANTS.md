@@ -39,15 +39,20 @@ the code does not keep).
 
 ## Summary
 
-Phase 1 found **172 invariants** in fourteen areas.
+172 invariants in fourteen areas. Phase 1 found and confirmed them; phase 2
+(2026-12-03) fixed the small ones and turned the rest into tests.
 
 | Result | Count |
 |---|---|
-| Counterexample, confirmed by running the code in `invariants/scratch/` | 60 |
-| Counterexample suspected from reading only (XP-10, HI-07, HI-12, HI-14, HI-23) | 5 |
-| Proved over a finite domain by exhaustion (CO-02, CO-03, CO-06, SL-02, EX-18, EX-21, XP-11, SZ-10, SZ-25) | 9 |
-| Proved by argument or by the type system (CD-09, WS-01, WS-02, GI-01, GI-04, CO-05, SL-07, EX-24, XP-15) | 9 |
-| Holds under a property search, or still to be checked in phase 2 | 89 |
+| Counterexamples confirmed by running the code | 61 |
+| · fixed, each with a test that fails on the old code | 17 |
+| · open, tracked by an `it.fails` test | 41 |
+| · open, needs a browser to test (XP-01, XP-02, XP-05) | 3 |
+| Counterexamples suspected from reading only (XP-10, HI-07, HI-12, HI-14, HI-23) | 5 |
+| Proved by exhausting a finite domain (CO-02, CO-03, CO-06, CO-08, SL-01, SL-02, SL-04, SL-05, EX-18, EX-21, XP-11, SZ-10, SZ-25) | 13 |
+| Proved by argument or by the type system (CD-09, DL-10, WS-01, WS-02, GI-01, GI-04, CO-05, SL-07, EX-24, XP-15) | 10 |
+| Holds under a property search in the suite | 35 |
+| Holds by the phase 1 probes or by reading, not in the suite; or a documented precondition | 48 |
 
 WS-01, WS-02 and GI-04 are proved over the real numbers; their phase 2
 property searches check the floating-point code within a tolerance. A few
@@ -79,8 +84,8 @@ Four bug classes recur, and each is better fixed once than per site:
 
 | ID | Violated statement | Shrunk input | Observed | User-visible effect | Reachable from |
 |---|---|---|---|---|---|
-| EX-01 | Every value written into expression SVG markup is escaped | page `background: '#fff"/><image href="x" onerror="alert(4)"/><rect fill="#fff'`; likewise a text layer's `textStyle.color` or a logo's `data.appearance.shadowOffsetX` | `<image onerror>` in the markup that `ExpressionCanvas.tsx:159` and `ExpressionLayersPanel.tsx:74` insert with `dangerouslySetInnerHTML` | **Stored XSS** on the Studio origin: a crafted design file or pasted source runs script that can read every project in local storage. A code-language label of `<b>` makes the SVG malformed, so export fails. **Fixed on this branch** (not yet on main) | Browser API, import, source panel, autosave restore |
-| SZ-02 | An identity the brand validator accepts can be loaded | brand source without `shortName`, applied in replace mode | apply succeeds; `hydrateBrandIdentities` then throws `…reading 'replace'` | On reload the launch catch (`StudioApp.tsx:1481`) shows only the built-in identities, and the next `commitIdentities` writes that list over `glyphfield-projects-v1`: **every custom project is lost** (traced by reading). Unmerged `advisor/007` ("an unreadable list is kept") likely blocks the overwrite; the validator gap remains | UI (brand source drawer), Browser API, HTTP 500 on `/api/generate` |
+| EX-01 | Every value written into expression SVG markup is escaped | page `background: '#fff"/><image href="x" onerror="alert(4)"/><rect fill="#fff'`; likewise a text layer's `textStyle.color` or a logo's `data.appearance.shadowOffsetX` | `<image onerror>` in the markup that `ExpressionCanvas.tsx:159` and `ExpressionLayersPanel.tsx:74` insert with `dangerouslySetInnerHTML` | **Stored XSS** on the Studio origin: a crafted design file or pasted source runs script that can read every project in local storage. A code-language label of `<b>` makes the SVG malformed, so export fails. **Fixed**, on main as `002b761` | Browser API, import, source panel, autosave restore |
+| SZ-02 | An identity the brand validator accepts can be loaded | brand source without `shortName`, applied in replace mode | apply succeeds; `hydrateBrandIdentities` then throws `…reading 'replace'` | On reload the launch catch (`StudioApp.tsx:1481`) shows only the built-in identities, and the next `commitIdentities` writes that list over `glyphfield-projects-v1`: **every custom project is lost** (traced by reading). Unmerged `advisor/007` ("an unreadable list is kept") likely blocks the overwrite; the validator gap remains. **Fixed in phase 2** | UI (brand source drawer), Browser API, HTTP 500 on `/api/generate` |
 | HI-02 | A draft that fails to apply does not stop autosave | stored draft whose `applySource` throws | 11 apply attempts in 10 s, 0 saves, 0 recovery writes | Every edit in that session is lost | any draft the current parser rejects, in every canvas editor |
 | HI-01 | When autosave reports "saved", storage holds the current state | save S0; edit to S1; undo to S0 while the S1 write is in flight | storage holds S1, status `saved` | A crash, or the project open in another tab, shows the undone edit | UI, every canvas editor |
 | EX-02 | Re-flowing a page keeps layers no layout owns | Blog or Slides: upload a background image, then pick any Surface option | image layer and asset removed (`expressionTemplates.ts:1806`) | Background images and textures vanish on a surface, format or color change; HTTP drops `backgroundImageDataUrl` when `background` is also sent | UI, HTTP |
@@ -91,8 +96,8 @@ Four bug classes recur, and each is better fixed once than per site:
 | XP-02 | An MP4 export is H.264 or fails with a reason | Animation custom size 1001×1001 | mediabunny refuses avc for odd sizes, so `encodeCanvasMp4` picks VP9 | A `.mp4` with a VP9 track that QuickTime and many editors won't play, with no warning | UI, Browser API |
 | XP-03 | A GIF lasts as long as its settings say | Design Lab or Lottie GIF, 1600 ms at 30 fps | 48 frames × 30 ms = 1440 ms (60 fps: 1920 ms) | GIFs play 10 to 20% fast or slow, and differ in length from the MP4 of the same design | UI |
 | SZ-08 | HTTP generation rejects remote asset URLs (AGENTS.md) | full identity in `/api/generate` with a logo at `https://remote.invalid/logo.svg` | 200; the SVG embeds the remote URL. A data-URL logo gets 400; a `//host` path gets 500 | The stated HTTP contract does not hold for full identities | HTTP |
-| SZ-01 | Unknown brand fields get a warning, not a crash | `{"constructor":{"a":1}}` | `TypeError: Cannot read properties of undefined (reading 'a')` | `POST /api/brand/validate` returns 500; `identity.apply` and the source drawer throw | HTTP, Browser API, UI |
-| EX-06 | Expression lookups only find real entries | custom identity named "Constructor" | `RECIPES['constructor']` is `Object`; all five templates throw | `/api/generate` returns 500 for that brand name; `data.fill: 'toString'` renders `fill="function toString()…"` | HTTP, Browser API |
+| SZ-01 | Unknown brand fields get a warning, not a crash | `{"constructor":{"a":1}}` | `TypeError: Cannot read properties of undefined (reading 'a')` | `POST /api/brand/validate` returns 500; `identity.apply` and the source drawer throw. **Fixed in phase 2** | HTTP, Browser API, UI |
+| EX-06 | Expression lookups only find real entries | custom identity named "Constructor" | `RECIPES['constructor']` is `Object`; all five templates throw | `/api/generate` returns 500 for that brand name; `data.fill: 'toString'` renders `fill="function toString()…"`. **Fixed in phase 2** | HTTP, Browser API |
 | SZ-03 | The color tokens source and the brand validator accept the same identities | color name `''`, 61-character name, 33 colors, or a ref with a leading space | accepted by the color source, rejected by the brand validator | Every later `identity.apply`, even `{tagline}`, fails and names a field the caller never sent | UI (color source drawer), Browser API |
 | SZ-05 | A board source accepts its own default copy | identity whose `strategy.challenge` is 700 characters (valid) | moodboard source rejects its own default tile copy (> 600) | Board edits fail, and saved board overrides are silently dropped on every render | UI |
 | SZ-06 | The Lottie normalizer accepts every edit the Lottie UI makes, and is idempotent | rename a marker to three spaces; or an authored marker at frame −5 | later `lottie.edit` and source re-apply throw; `'x'×63+' y'` normalizes twice to different values | Lottie edits fail until the marker is renamed | UI |
@@ -101,45 +106,132 @@ Four bug classes recur, and each is better fixed once than per site:
 | SZ-07 | The effect frame key is the same in every browser | same snapshot under `en-US` and `et-EE` | different keys (`localeCompare` sorts `rotationZ` first in Estonian) | A design opened in such a browser shows its converter as "unavailable" | UI |
 | EX-07 | Removing a page leaves no dangling ids | source where two pages share an element, then delete slide 1 | serialize throws "Slide 2 references a missing element" | Autosave and `readSource` stop working | Browser API, import |
 | EX-10 | Switching layout A → B → A keeps content | OpenGraph `split` → `statement` → `split` with an upload | upload replaced by the brand device; asset pruned | Uploaded media lost on a layout round trip | UI |
-| SZ-09 | `shader.settings` rejects unknown keys (`additionalProperties: false`) | `{"toString":"#112233"}` | copied into the 200 response | Schema contract broken | HTTP |
-| DL-07 | A Design Lab document's elements carry a known `data.layerType` | Design Lab document with an element whose `data` has no `layerType` | `Cannot read properties of undefined (reading 'push')` | `applySource` or import fails with a message that names nothing | Browser API, import |
-| CD-02 | A valid document's ids name own records | `pageIds: ["constructor"]`, or a page's `elementIds: ["toString"]` | parser accepts; serialize throws `page.elementIds is not iterable` | A bad source passes validation and fails later with a TypeError that names nothing | Browser API, import |
-| SL-03 | An unknown material id falls back to the default material | `normalizeLiveMaterialId('unknown')` | `holo-cloth-silk`, not `shadergradient-prismatic-sphere` | A one-word unknown id in a Lottie background loads as Holo Cloth | Browser API, import |
+| SZ-09 | `shader.settings` rejects unknown keys (`additionalProperties: false`) | `{"toString":"#112233"}` | copied into the 200 response | Schema contract broken. **Fixed in phase 2** | HTTP |
+| DL-07 | A Design Lab document's elements carry a known `data.layerType` | Design Lab document with an element whose `data` has no `layerType` | `Cannot read properties of undefined (reading 'push')` | `applySource` or import fails with a message that names nothing. **Fixed in phase 2** | Browser API, import |
+| CD-02 | A valid document's ids name own records | `pageIds: ["constructor"]`, or a page's `elementIds: ["toString"]` | parser accepts; serialize throws `page.elementIds is not iterable` | A bad source passes validation and fails later with a TypeError that names nothing. **Fixed in phase 2** | Browser API, import |
+| SL-03 | An unknown material id falls back to the default material | `normalizeLiveMaterialId('unknown')` | `holo-cloth-silk`, not `shadergradient-prismatic-sphere` | A one-word unknown id in a Lottie background loads as Holo Cloth. **Fixed in phase 2** | Browser API, import |
 | CO-04 | The OKLCH text the editor shows maps back to the same hex | `#0000E0` | `oklch(41% 0.284 264.1)` → `#0100E0`; 22.1% of all colors | CSS from the color tool (`colorToolSource.ts:206` writes the OKLCH value, the hex only in a comment) is one code off for a fifth of colors | UI |
 | HI-05, HI-06 | Content equality is decided by content | two documents titled `Poster toqqquxg` / `Poster sazwujlp` | same 32-bit `canvasSourceContentRevision` | A false "Saved" in version controls; a typography-only change that freezes the Design Lab document | chance (1 in 2^32) |
-| UC-01 | A UI capture's height is a whole, even number (comment at `uiCapture.ts:177`) | `width: 976` | height 549 (90 of the 181 allowed widths are odd) | Export rounds to 976×550 and stretches the capture by one pixel | Browser API (`design.capture` with `width`) |
+| UC-01 | A UI capture's height is a whole, even number (comment at `uiCapture.ts:177`) | `width: 976` | height 549 (90 of the 181 allowed widths are odd) | Export rounds to 976×550 and stretches the capture by one pixel. **Fixed in phase 2** | Browser API (`design.capture` with `width`) |
 | DL-05 | Design Lab source round trips | asset layer `imageCrop.zoom: 1.41794` | restored as `1.4179400000000002` | Source text and revision change on every load/save cycle | UI |
 | GI-05 | A zero-delta resize changes nothing | transform `{ scale: 0.01 }`, `resize-right`, delta `{0,0}` | `widthScale 0.02` | The first pointer move on a resize handle doubles a layer narrower than 0.02 | Browser API, then UI |
 | IP-03 | Floating-point noise is not crop overflow | image 3.3×11 in a 3×10 box, crop on, zoom 1, drag 1 px | `focalPointX` 0.5 → 0 | The next zoom-in pins the image to its left edge | UI |
-| CD-07 | Reading a data URL's size never throws | asset `source: 'data:image/svg+xml,<svg width="100%"/>'` | `URIError: URI malformed` | Saves and exports fail. Already fixed on unmerged `advisor/009` | Browser API, import |
+| CD-07 | Reading a data URL's size never throws | asset `source: 'data:image/svg+xml,<svg width="100%"/>'` | `URIError: URI malformed` | Saves and exports fail. **Fixed in phase 2** with `advisor/009`'s exact hunk | Browser API, import |
 | CD-10, CD-11 | Canvas mutations keep a document valid; no-ops return the same object | `update-element` with `patch: { id: 'f' }`; `delete-elements` with `[]` | key/id mismatch; revision 2 → 3 | None today: these helpers have no production caller (`content/docs/studio/editor-systems.mdx:109`) | none known |
 
 The remaining counterexamples (EX-08, EX-09, EX-11 to EX-17, XP-04 to
 XP-09, HI-03, SZ-12 to SZ-17, SZ-23, SZ-24) are in their sections below.
 
-## Phase 2 plan
+## Phase 2 results (2026-12-03)
 
-Phase 2 starts once lane A's deletions are on `origin/main`, and lane C has
-added `fast-check` (`src/lib/__tests__/property.ts`: fixed seed 20261203,
-overridable with `FC_SEED` and `FC_NUM_RUNS`).
+Branch `claude/adoring-jones-691a55`, rebased on `origin/main` at `e7c5f85`.
+That commit already carries the EX-01 fix (`002b761`) and fast-check
+(`30469ba`, `e7c5f85`). Nothing else from this lane is on main. Lane A's
+deletions were not on main when this ran, so no invariant has been dropped;
+the candidates are under "Overlap with other work in flight".
 
-1. Rebase, then drop every invariant whose code lane A deleted (likely CD-10
-   to CD-13, GI-07's `alignCanvasLayer`, `usePersistentLiveStore`).
-2. Write `src/lib/__tests__/<module>.property.test.ts`, one `describe` per
-   invariant ID. Finite-domain proofs run in full when cheap; the 2^24 color
-   proofs run a stride sample unless `INVARIANT_EXHAUSTIVE=1`. A counterexample
-   that stays unfixed becomes an `it.fails` test that prints the shrunk input,
-   so it flips to a failure the day it is fixed.
-3. Fix the counterexamples whose fix is small and clearly right (EX-01 is
-   already fixed): CD-02, SZ-01, SZ-09 and EX-06 (own-key lookups),
-   DL-07 (name the element), SL-03 (empty suffix), UC-01 (round to 32),
-   SZ-02 (default `shortName`), SZ-06 (trim, then slice, then trim),
-   EX-03 (unique texture id), EX-11 (finite aspect), XP-06 (`max(1, …)`),
-   CD-07 only with `advisor/009`'s exact hunk, and the stale DL-03 comment.
-4. List the rest for Kevin: the ones that are product choices (GI-05, IP-03,
-   CO-04's display format, XP-02's codec fallback), and the ones that need a
-   design rather than a patch (HI-01, HI-02, HI-04, EX-02, EX-04, EX-05,
-   EX-10, SZ-03, SZ-08, XP-01, XP-03).
+Every property test imports `fc` from `src/lib/__tests__/property.ts`: a
+fixed seed (20261203, `FC_SEED` overrides it), 100 runs unless a test lowers
+it (`FC_NUM_RUNS` overrides it), and shrinking, so a failure prints a small
+counterexample with its seed and path.
+
+### Fixed
+
+Each fix comes with a test that fails on the old code. That was checked by
+reverting the fix and rerunning the test.
+
+| ID | Fix | Test |
+|---|---|---|
+| EX-01 | Escape the text fill, page background and badge label; read logo appearance through one typed reader | `expressionSvgEscaping.test.ts` (on main as `002b761`) |
+| CD-02, SZ-01, SZ-09, EX-06, SZ-15, SZ-16 | `ownEntry(record, key)` (`src/lib/ownEntry.ts`) at every lookup site in twelve modules whose key comes from input | `ownEntry.property.test.ts` |
+| DL-07 | The adapter names the element whose `data.layerType` is missing or unknown | `designLabDocument.property.test.ts` |
+| SL-03 | An empty legacy suffix maps to the default material | `liveMaterials.property.test.ts` |
+| UC-01 | Capture widths round to a multiple of 32; the docs, the capability text and the export skill say so | `uiCapture.property.test.ts` (every integer width) |
+| SZ-02 | `cloneBrandIdentity` derives a missing `shortName` from the name | `brandSource.property.test.ts` |
+| SZ-06 | Marker names are trimmed after truncation, in the normalizer and in the Lottie rename; authored markers at negative frames are dropped | `lottieEditing.property.test.ts` |
+| EX-03 | The texture surface gets a unique layer id | `expressionToolOperations.property.test.ts` |
+| EX-11 | A partner logo aspect must be finite and positive | `expressionGeneration.property.test.ts` |
+| XP-06 | The seamless-loop overlap uses `max(1, …)` | `canvasExport.property.test.ts` |
+| CD-07 | `advisor/009`'s exact hunk, so a later cherry-pick of 009 applies cleanly | `canvasDocument.property.test.ts` |
+| RT-03 | **Found in phase 2** by the property search: a selection that reaches past the old text gave runs past the new one (shrunk: previous `"Y"` styled 0–1, next `" Y"`, selection `{start: 0, end: 2}`). `editTextRuns` now clamps the selection to the text it came from | `richText.property.test.ts` |
+| DL-03 | The stale "shaders always stay behind" comment is corrected | none |
+
+### Holds under a property search
+
+CD-01, CD-04, CD-05, CD-06, CD-08, CD-09, CD-12; DL-02, DL-03, DL-04, DL-05
+(apart from the crop zoom), DL-06; WS-01, WS-02, WS-03; GI-01, GI-02, GI-03,
+GI-04, GI-08, GI-09, AR-01; IP-01, IP-02, IP-04, IP-05; UC-02, UC-03, UC-04;
+RT-01, RT-02, RT-04, RT-05; CO-01, CO-05, CO-07; SL-07; HI-08 (model-based,
+300 command sequences), HI-09; XP-11, XP-12, XP-18; SZ-11; EX-19 (random
+editor operation sequences, 60 runs).
+
+WS-01, WS-02 and GI-04 are also proved over the reals (see their entries); the
+searches check the floating-point code to a relative 1e-9.
+
+### Proved in the suite by exhaustion
+
+UC-01 after the fix (every integer width from 960 to 3840), SL-01 (the 334
+material ids loadable today are pinned in
+`src/lib/__tests__/fixtures/loadableMaterialIds.json`), SL-02, SL-03's
+identity on all 342 ids, SL-04, SL-05 (every category × source × kind),
+CO-08 (all 65,536 channel pairs), SZ-10 (every built-in identity) and SZ-25
+(2 to 14 cuts at both paces). CO-02 and CO-03 check every 257th color in the
+suite and CO-06 every 1,028th; `INVARIANT_EXHAUSTIVE=1` checks all 2^24,
+which is the phase 1 run recorded under each.
+
+### Open, tracked by `it.fails`
+
+An `it.fails` test asserts the correct behavior on the shrunk input, so it
+passes while the bug exists and fails the day it is fixed, prompting
+whoever fixes it to turn it into a plain test. In the module files: GI-05,
+IP-03, DL-05 (crop zoom), CO-04, CD-10, CD-11, CD-14.
+In `src/lib/__tests__/invariantCounterexamples.test.ts`: EX-02, EX-04, EX-05,
+EX-07, EX-08, EX-09, EX-10, EX-12, EX-13, EX-14, EX-15, EX-16, EX-17,
+XP-03, XP-04, XP-07, XP-09, HI-05, HI-06, SZ-03, SZ-04, SZ-05, SZ-07, SZ-08,
+SZ-12, SZ-13, SZ-14, SZ-17, SZ-23, SZ-24. In
+`src/hooks/__tests__/invariantCounterexamples.test.tsx`: HI-01, HI-02, HI-03,
+HI-04. Each body was checked to fail on an assertion that names the wrong
+value, not on setup.
+
+Caveats, so a fix flips the right test:
+- XP-07 has no single right answer; the test asks for an export aspect within
+  1% of the artboard's (today it is 9.1% off).
+- XP-09 tests `validateAnimationProjectDocument`; a fix made only in
+  AnimationStudio's state handling won't flip it.
+- HI-06 calls the same helpers ShaderLabStudio composes; a fix made only
+  inside ShaderLabStudio won't flip it.
+- SZ-23 may be resolved by rewording the comment instead; then delete the test.
+- Where rejecting the bad input is a reasonable fix, the test accepts a throw.
+- EX-19's random operation mix rarely builds the EX-03 sequence (it passed
+  with EX-03 reverted at 60 runs); the dedicated EX-03 test covers that bug.
+
+### Not made into tests
+
+- Read, not run: XP-10, HI-07, HI-12, HI-14, HI-23. Each needs a browser or
+  the whole editor component.
+- XP-01 and XP-02 live in the Design Lab and Animation export paths and need
+  WebCodecs, so they need a browser.
+- SL-06 concerns the ordering inside a private helper.
+- Preconditions every current caller meets, documented here only: CD-03,
+  CD-13, CD-15, DL-01, DL-08, DL-09, GI-06, GI-07.
+- The remaining holding invariants (EX-18 to EX-28, XP-13 to XP-24, HI-10 to
+  HI-23, SZ-18 to SZ-30) were checked by the phase 1 probes in
+  `invariants/scratch/` and are not in the suite yet.
+
+### Gates
+
+Run on the final branch: nine commits on `e7c5f85`, plus this document.
+
+| Gate | Result |
+|---|---|
+| `pnpm typecheck` | exit 0 |
+| `pnpm lint` | exit 0 (one oxlint warning in `domRaster.ts`, already on main) |
+| Unit suite | 2,716 of 2,718 tests in 292 files pass. The two failures, in `brandTokens.test.ts` and `moodboardBoard.test.ts`, fail on main too, including with main's `brandIdentity.ts` |
+| `pnpm build` | exit 0, 225 pages |
+
+The new tests add about 5 seconds to the suite. The slowest are the color
+proofs (CO-06 about 0.4 s, CO-02 and CO-03 about 0.3 s) and the Design Lab
+round trip (about 0.4 s).
 
 ## Canvas document (`src/lib/canvasDocument.ts`)
 
@@ -1070,9 +1162,12 @@ through `Map`s. Holds.
 - Speed lane: HI-05 and HI-06 suggest comparing canonical strings instead of
   32-bit hashes, which touches the same memo keys a speed change might.
 - Lane C (bug-fix property tests): shares the fast-check setup
-  (`src/lib/__tests__/property.ts`) and arbitraries. Lane D owns the
-  `canvasDocument`, `designLab`, `geometry`, `richText` and `color`
-  arbitraries.
+  (`src/lib/__tests__/property.ts`, on main) and the arbitraries in
+  `src/lib/__tests__/arbitraries/`. Lane D owns `canvasDocument`,
+  `designLab`, `geometry`, `richText` and `color`. Both lanes add
+  `liveMaterials`, `canvasExport`, `imagePlacement`, `canvasInteraction`,
+  `lottieEditing` and `designLabDocument` property files; the lane that lands
+  second merges each pair into one file and keeps every describe block.
 - Unmerged improve-audit branches: `advisor/009-contain-editor-errors`
   (and every later branch built on it) already fixes CD-07 with a `try`
   around `decodeURIComponent` that measures the raw text. A phase 2 fix on
