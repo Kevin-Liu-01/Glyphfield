@@ -27,8 +27,9 @@ if (slots.length === 0) {
 // Helper files a parent commit lacks but the test needs to compute its expectation.
 const SUPPORT = {
   '08be2d3-e': 'src/lib/__tests__/docsSourceFixture.ts',
-  'ef1e719-a': 'src/lib/gifPalette.ts',
-  'ef1e719-c': 'src/lib/gifPalette.ts',
+  // canvasExport.property.test.ts also holds lane D's blocks, which import artboardSizes.
+  'ef1e719-a': 'src/lib/gifPalette.ts src/lib/artboardSizes.ts',
+  'ef1e719-c': 'src/lib/gifPalette.ts src/lib/artboardSizes.ts',
 };
 // Proofs that prove.sh cannot replay; their patch header says how to run them.
 const MANUAL = new Set(['3fe722c-r']);
