@@ -1,85 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
-  <!-- Default source for Shaders.com filters. Luminance only: Studio maps it
-       through the active palette (dark = Base, mid = Mid, light = Light). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <!-- Source picture for Shaders.com image effects: the picker thumbnails, and older
+       documents that apply an image effect as a shader layer. It shows what an effect
+       does to colour (hue band, sphere), a full light-to-dark range (sphere shading,
+       grey steps from black to white), fine detail (grid), hard edges and type.
+       Type: "Aa" in Katagami Serif (SIL Open Font License 1.1), outlined so it renders
+       the same everywhere. Made for Glyphfield; no photographs. -->
   <defs>
-    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#050505"/>
-      <stop offset=".55" stop-color="#262626"/>
-      <stop offset="1" stop-color="#5c5c5c"/>
-    </linearGradient>
-    <radialGradient id="bloom" cx="1260" cy="290" r="560" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
-      <stop offset=".35" stop-color="#bdbdbd" stop-opacity=".45"/>
-      <stop offset="1" stop-color="#808080" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orb" cx="1300" cy="300" r="150" fx="1255" fy="250" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".25" stop-color="#e6e6e6"/>
-      <stop offset=".8" stop-color="#5a5a5a"/>
-      <stop offset="1" stop-color="#1a1a1a"/>
-    </radialGradient>
-    <linearGradient id="ramp" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#000000"/>
-      <stop offset="1" stop-color="#ffffff"/>
-    </linearGradient>
-    <pattern id="hairline" width="14" height="14" patternUnits="userSpaceOnUse">
-      <path d="M0 .5H14M.5 0V14" stroke="#9a9a9a" stroke-width="1"/>
-    </pattern>
-    <pattern id="stripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-      <rect width="14" height="28" fill="#d0d0d0"/>
-    </pattern>
+  <linearGradient id="hue" x1="0" y1="0" x2="1" y2="0"><stop offset="0.000" stop-color="#F2373B"/><stop offset="0.143" stop-color="#FF8A1F"/><stop offset="0.286" stop-color="#FFD93A"/><stop offset="0.429" stop-color="#35C25E"/><stop offset="0.571" stop-color="#1FB8D8"/><stop offset="0.714" stop-color="#2B57E8"/><stop offset="0.857" stop-color="#8A3CE0"/><stop offset="1.000" stop-color="#E6378F"/></linearGradient>
+  <linearGradient id="hueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3AA8"/><stop offset="1" stop-color="#090D2E"/></linearGradient>
+  <radialGradient id="sphere" cx="0.5" cy="0.5" r="0.5" fx="0.34" fy="0.3"><stop offset="0" stop-color="#FFF7DC"/><stop offset=".16" stop-color="#FFC94F"/><stop offset=".52" stop-color="#F0602C"/><stop offset=".84" stop-color="#9C1631"/><stop offset="1" stop-color="#3B0618"/></radialGradient>
+  <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" x="800" y="180"><path d="M0 .5H48M.5 0V48" fill="none" stroke="#5363E8" stroke-opacity=".55" stroke-width="3"/></pattern>
   </defs>
-
-  <rect width="1600" height="1000" fill="url(#ground)"/>
-  <rect width="1600" height="1000" fill="url(#bloom)"/>
-
-  <!-- Fine detail: hairline grid and diagonal stripes for blur, sharpen, pixelate, and moire. -->
-  <rect x="96" y="84" width="336" height="196" fill="url(#hairline)"/>
-  <rect x="1420" y="500" width="150" height="150" fill="url(#stripes)" opacity=".8"/>
-
-  <!-- Concentric rings make twirl, bulge, and polar distortions legible. -->
-  <g fill="none" stroke-width="12">
-    <circle cx="1200" cy="810" r="40" stroke="#f2f2f2"/>
-    <circle cx="1200" cy="810" r="80" stroke="#7a7a7a"/>
-    <circle cx="1200" cy="810" r="120" stroke="#f2f2f2"/>
-    <circle cx="1200" cy="810" r="160" stroke="#7a7a7a"/>
-    <circle cx="1200" cy="810" r="200" stroke="#d9d9d9"/>
-  </g>
-
-  <!-- Glossy orb and specular points for glow, bloom, bokeh, and sparkle. -->
-  <circle cx="1300" cy="300" r="150" fill="url(#orb)"/>
-  <g fill="#ffffff">
-    <circle cx="980" cy="150" r="9"/>
-    <circle cx="1500" cy="160" r="7"/>
-    <circle cx="1480" cy="430" r="11"/>
-    <circle cx="1030" cy="470" r="6"/>
-    <circle cx="1550" cy="330" r="5"/>
-  </g>
-
-  <!-- Display type: bold strokes with hard edges. -->
-  <g fill="none" stroke="#f7f7f7" stroke-width="96" stroke-linecap="butt" stroke-linejoin="miter">
-    <path d="M748 395A250 250 0 1 0 770 610V520H600"/>
-    <path d="M930 800V390Q930 270 1050 270H1105"/>
-    <path d="M850 470H1060"/>
-  </g>
-
-  <!-- Text-like lines for small detail and edge contrast. -->
-  <g stroke="#c8c8c8" stroke-width="10" stroke-linecap="round">
-    <path d="M110 828H560"/>
-    <path d="M110 852H520"/>
-    <path d="M110 876H590"/>
-    <path d="M110 900H430"/>
-    <path d="M110 924H545"/>
-  </g>
-  <path d="M110 780H330" stroke="#ffffff" stroke-width="22"/>
-
-  <!-- A full-range luminance ramp so tone adjustments read immediately. -->
-  <rect x="620" y="880" width="360" height="44" fill="url(#ramp)"/>
-  <g fill="#ffffff">
-    <rect x="620" y="934" width="22" height="22"/>
-    <rect x="664" y="934" width="22" height="22"/>
-    <rect x="708" y="934" width="22" height="22"/>
-    <rect x="752" y="934" width="22" height="22"/>
-    <rect x="796" y="934" width="22" height="22"/>
-  </g>
+  <rect width="1600" height="180" fill="url(#hue)"/>
+  <rect width="1600" height="180" fill="url(#hueShade)"/>
+  <rect y="180" width="800" height="820" fill="#F3EEE3"/>
+  <g fill="#141414"><path transform="translate(44.0 790.0) scale(0.26846 -0.26846)" d="M215.7440185546875 0 647.78466796875 1490H870.0360107421875L1309.3804931640625 0H1047.6171875L820.775146484375 992.0308837890625Q791.3995361328125 1087.3897705078125 758.095703125 1197.3443603515625Q724.7918701171875 1307.2989501953125 678.3277587890625 1437.8253173828125H777.9019775390625Q748.181884765625 1350.4664306640625 710.8660888671875 1274.7833862304688Q673.55029296875 1199.100341796875 640.5706176757812 1132.0811767578125Q607.5909423828125 1065.06201171875 590.0072021484375 1002.0787353515625L367.6531982421875 0ZM399.3995361328125 442.4664306640625V560.4473876953125H1068.181884765625V442.4664306640625ZM277.751220703125 216.7728271484375H414.564697265625Q406.02880859375 176.83740234375 412.5048828125 155.35772705078125Q418.98095703125 133.8780517578125 434.468994140625 120.3182373046875L555.6531982421875 14.8157958984375V0H27V14.8157958984375L194.607666015625 120.3182373046875Q215.11962890625 133.8780517578125 240.53948974609375 155.35772705078125Q265.9593505859375 176.83740234375 277.751220703125 216.7728271484375ZM999.1937255859375 216.7728271484375H1246.6053466796875Q1257.9091796875 176.83740234375 1283.45703125 155.35772705078125Q1309.0048828125 133.8780517578125 1330.516845703125 120.3182373046875L1497.3804931640625 14.8157958984375V0H859.6171875V14.8157958984375L980.54541015625 120.3182373046875Q996.033447265625 133.8780517578125 1002.2535400390625 155.35772705078125Q1008.4736328125 176.83740234375 999.1937255859375 216.7728271484375Z"/><path transform="translate(445.4 790.0) scale(0.26846 -0.26846)" d="M432.68896484375 -23.488037109375Q331.177001953125 -23.488037109375 247.9449462890625 13.38397216796875Q164.712890625 50.2559814453125 115.23681640625 120.88397216796875Q65.7607421875 191.511962890625 65.7607421875 292.535888671875Q65.7607421875 385.4952392578125 127.200927734375 448.15911865234375Q188.64111328125 510.822998046875 284.105224609375 547.1591186523438Q379.5693359375 583.4952392578125 482.64111328125 599.4473876953125Q576.105224609375 608.19140625 634.6853637695312 617.8074340820312Q693.2655029296875 627.4234619140625 720.3576049804688 647.155517578125Q747.44970703125 666.8875732421875 747.44970703125 706.095703125V743.83251953125Q747.44970703125 847.033447265625 697.9772338867188 908.7140502929688Q648.5047607421875 970.3946533203125 553.095703125 970.3946533203125Q482.5670166015625 970.3946533203125 429.15435791015625 950.0585327148438Q375.74169921875 929.722412109375 346.1292724609375 882.9341430664062Q316.516845703125 836.1458740234375 316.516845703125 756.2894287109375H68.440185546875Q68.440185546875 838.4808349609375 110.72845458984375 899.0765380859375Q153.0167236328125 959.6722412109375 223.08489990234375 999.0801391601562Q293.153076171875 1038.488037109375 378.73681640625 1057.988037109375Q464.320556640625 1077.488037109375 550.9114990234375 1077.488037109375Q620.7823486328125 1077.488037109375 696.4259033203125 1056.6160278320312Q772.0694580078125 1035.7440185546875 837.33740234375 993.488037109375Q902.6053466796875 951.2320556640625 943.4414672851562 887.5681762695312Q984.277587890625 823.904296875 984.277587890625 738.0645751953125V0H765.129150390625V213.7774658203125H768.153076171875Q742.129150390625 126.54541015625 695.4652709960938 74.29302978515625Q648.8013916015625 22.0406494140625 583.057373046875 -0.72369384765625Q517.3133544921875 -23.488037109375 432.68896484375 -23.488037109375ZM487.0072021484375 81.0455322265625Q567.6961669921875 81.0455322265625 626.4006958007812 125.9019775390625Q685.105224609375 170.7584228515625 716.7894287109375 247.87921142578125Q748.4736328125 325 748.4736328125 422.4090576171875V567.6578369140625Q738.7056884765625 554.937744140625 708.6973266601562 544.8336791992188Q678.68896484375 534.7296142578125 639.9724731445312 527.2415771484375Q601.2559814453125 519.7535400390625 564.2595825195312 513.7655029296875Q527.26318359375 507.7774658203125 502.775146484375 504.033447265625Q416.1986083984375 484.59326171875 356.82183837890625 433.36480712890625Q297.445068359375 382.1363525390625 297.445068359375 293.3516845703125Q297.445068359375 195.6387939453125 350.86968994140625 138.3421630859375Q404.2943115234375 81.0455322265625 487.0072021484375 81.0455322265625ZM765.129150390625 120.3182373046875 984.277587890625 216.7728271484375Q984.277587890625 176.83740234375 996.777587890625 155.35772705078125Q1009.277587890625 133.8780517578125 1024.277587890625 120.3182373046875L1145.277587890625 14.8157958984375V0H765.129150390625Z"/></g>
+  <rect x="800" y="180" width="800" height="820" fill="url(#panel)"/>
+  <rect x="800" y="180" width="800" height="820" fill="url(#grid)"/>
+  <ellipse cx="1215" cy="905" rx="300" ry="56" fill="url(#shadow)"/>
+  <circle cx="1200" cy="590" r="290" fill="url(#sphere)"/>
+  <rect x="0" y="1000" width="200" height="200" fill="#000000"/>
+  <rect x="200" y="1000" width="200" height="200" fill="#242424"/>
+  <rect x="400" y="1000" width="200" height="200" fill="#494949"/>
+  <rect x="600" y="1000" width="200" height="200" fill="#6d6d6d"/>
+  <rect x="800" y="1000" width="200" height="200" fill="#929292"/>
+  <rect x="1000" y="1000" width="200" height="200" fill="#b6b6b6"/>
+  <rect x="1200" y="1000" width="200" height="200" fill="#dbdbdb"/>
+  <rect x="1400" y="1000" width="200" height="200" fill="#ffffff"/>
 </svg>

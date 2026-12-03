@@ -143,11 +143,21 @@ describe('Shaders.com native library', () => {
     expect(shaderEffectDefaults('shader-effects-corner-pin').topLeft).not.toEqual({ x: 0, y: 0 });
     expect(shaderEffectDefaults('shader-effects-dither').colorA).toBe('#000000');
   });
-  it('ships a luminance-only filter sample so the palette decides its colours', () => {
+  it('ships a self-contained source picture with colour, a full grey range, fine detail and type', () => {
     const svg = readFileSync(resolve(process.cwd(), 'public/shader-effects-source.svg'), 'utf8');
+    // The picker thumbnails are 4:3.
+    expect(svg).toMatch(/viewBox="0 0 1600 1200"/);
     const colors = [...svg.matchAll(/#([\da-f]{6})\b/gi)].map(([, hex]) => hex.toLowerCase());
-    expect(colors.length).toBeGreaterThan(5);
-    colors.forEach((hex) => expect(hex.slice(0, 2) === hex.slice(2, 4) && hex.slice(2, 4) === hex.slice(4, 6), hex).toBe(true));
+    const spread = (hex: string) => {
+      const channels = [0, 2, 4].map((index) => parseInt(hex.slice(index, index + 2), 16));
+      return Math.max(...channels) - Math.min(...channels);
+    };
+    expect(colors.filter((hex) => spread(hex) > 160).length).toBeGreaterThanOrEqual(6);
+    expect(colors).toEqual(expect.arrayContaining(['000000', 'ffffff']));
+    expect(svg).toMatch(/<pattern\b/);
+    // Type is outlined, and nothing loads from elsewhere, so it renders the same everywhere.
+    expect(svg).not.toMatch(/<text\b|font-family|href=|url\((?!#)/);
+    expect(svg.match(/<path\b/g)?.length).toBeGreaterThanOrEqual(3);
   });
   it('redraws a surface only when a render input changes by value', () => {
     const inputs: ShaderEffectRenderInputs = { active: true, paused: false, captureTimeMs: null, frameRate: 30, patternScale: 1, settings: { ...DEFAULT_LIVE_MATERIAL_SETTINGS, effectProps: { intensity: 20, center: { x: 0.5, y: 0.5 } } } };
