@@ -1,0 +1,20 @@
+diff --git a/src/components/StudioApp.tsx b/src/components/StudioApp.tsx
+index fdb7107..65f62b7 100644
+--- a/src/components/StudioApp.tsx
++++ b/src/components/StudioApp.tsx
+@@ -841,8 +841,13 @@ export function retainedProjectWorkspaceIdentities(
+   const openIds = new Set(openIdentityIds);
+   const retainedIds = new Set(warmIdentityIds);
+   if (activeIdentityId) retainedIds.add(activeIdentityId);
+-  // Tab order must not move mounted editors or their global @font-face styles.
+-  return identities.filter(({ id }) => openIds.has(id) && retainedIds.has(id));
++  // Pre-fix (7f99591^, StudioWorkspacePanels): retained workspaces followed tab order.
++  const identityById = new Map(identities.map((identity) => [identity.id, identity]));
++  void openIds;
++  return openIdentityIds
++    .filter((identityId) => retainedIds.has(identityId))
++    .map((identityId) => identityById.get(identityId))
++    .filter((identity): identity is BrandIdentity => identity !== undefined);
+ }
+ 
+ /**

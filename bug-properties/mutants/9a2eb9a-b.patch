@@ -1,0 +1,41 @@
+diff --git a/src/components/DesignLabRangeControl.tsx b/src/components/DesignLabRangeControl.tsx
+index d06a779..4febdd1 100644
+--- a/src/components/DesignLabRangeControl.tsx
++++ b/src/components/DesignLabRangeControl.tsx
+@@ -96,34 +96,15 @@ export default function DesignLabRangeControl({
+ 
+   function beginGesture(event: ReactPointerEvent<HTMLInputElement>) {
+     if (event.button !== 0 || pointerIdRef.current !== null) return;
++    // Pre-fix (9a2eb9a^, ShaderLabStudio RangeControl): only events on the input finish a drag.
+     pointerIdRef.current = event.pointerId;
+-    // Let the native thumb own capture. Capturing its input prevents WebKit
+-    // from updating the range value at all. Window listeners cover releases
+-    // outside the input without replacing the browser's drag implementation.
+-    const finishPointer = (event: PointerEvent) => {
+-      if (event.pointerId === pointerIdRef.current) finishGestureRef.current();
+-    };
+-    const finishBlur = () => finishGestureRef.current();
+-    window.addEventListener('pointerup', finishPointer);
+-    window.addEventListener('pointercancel', finishPointer);
+-    window.addEventListener('blur', finishBlur);
+-    detachGestureListenersRef.current = () => {
+-      window.removeEventListener('pointerup', finishPointer);
+-      window.removeEventListener('pointercancel', finishPointer);
+-      window.removeEventListener('blur', finishBlur);
+-    };
+   }
+ 
+   function scheduleValue(nextValue: number) {
+     syncDisplayValue(nextValue);
+     pendingValueRef.current = nextValue;
+     latestValueRef.current = nextValue;
+-    if (pointerIdRef.current === null) {
+-      // Keyboard/assistive input has no pointerup. It must update source now,
+-      // not leave a DOM-only value waiting for blur or a later export click.
+-      flushValue();
+-      return;
+-    }
++    // Pre-fix (9a2eb9a^): keyboard input waited on the same 16 ms preview timer as a drag.
+     inputRef.current?.setAttribute('data-canvas-preview-pending', 'true');
+     if (previewTimerRef.current) return;
+     previewTimerRef.current = window.setTimeout(() => {

@@ -1,0 +1,36 @@
+diff --git a/src/lib/canvasInteraction.ts b/src/lib/canvasInteraction.ts
+index 4905e38..c085d51 100644
+--- a/src/lib/canvasInteraction.ts
++++ b/src/lib/canvasInteraction.ts
+@@ -341,6 +341,7 @@ export function resizeCanvasLayerBox(
+   delta: { x: number; y: number },
+   rotation = 0
+ ): CanvasLayerTransform {
++  // Pre-fix (be8d1d4^, EditableCanvasLayer): every edge clamped to [0.2, 3].
+   const local = rotateCanvasVector(delta, -rotation);
+   const startWidthScale = start.widthScale ?? start.scale;
+   const startHeightScale = start.heightScale ?? start.scale;
+@@ -348,19 +349,19 @@ export function resizeCanvasLayerBox(
+   let heightScale = startHeightScale;
+   const shift = { x: 0, y: 0 };
+   if (RESIZES_RIGHT.has(mode)) {
+-    widthScale = Math.max(startWidthScale + local.x / geometry.baseWidth, MIN_CANVAS_LAYER_SCALE);
++    widthScale = Math.min(3, Math.max(startWidthScale + local.x / geometry.baseWidth, 0.2));
+     shift.x += geometry.baseWidth * (widthScale - startWidthScale) / 2;
+   }
+   if (RESIZES_LEFT.has(mode)) {
+-    widthScale = Math.max(startWidthScale - local.x / geometry.baseWidth, MIN_CANVAS_LAYER_SCALE);
++    widthScale = Math.min(3, Math.max(startWidthScale - local.x / geometry.baseWidth, 0.2));
+     shift.x -= geometry.baseWidth * (widthScale - startWidthScale) / 2;
+   }
+   if (RESIZES_BOTTOM.has(mode)) {
+-    heightScale = Math.max(startHeightScale + local.y / geometry.baseHeight, MIN_CANVAS_LAYER_SCALE);
++    heightScale = Math.min(3, Math.max(startHeightScale + local.y / geometry.baseHeight, 0.2));
+     shift.y += geometry.baseHeight * (heightScale - startHeightScale) / 2;
+   }
+   if (RESIZES_TOP.has(mode)) {
+-    heightScale = Math.max(startHeightScale - local.y / geometry.baseHeight, MIN_CANVAS_LAYER_SCALE);
++    heightScale = Math.min(3, Math.max(startHeightScale - local.y / geometry.baseHeight, 0.2));
+     shift.y -= geometry.baseHeight * (heightScale - startHeightScale) / 2;
+   }
+   const move = rotateCanvasVector(shift, rotation);

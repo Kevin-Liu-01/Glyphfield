@@ -1,0 +1,22 @@
+diff --git a/src/lib/studioAutomation.ts b/src/lib/studioAutomation.ts
+index b182bc7..801ddc5 100644
+--- a/src/lib/studioAutomation.ts
++++ b/src/lib/studioAutomation.ts
+@@ -165,11 +165,13 @@ function automationWorkspace(owner: HTMLElement) {
+ 
+ /** Resolve drawer delegation within its own editor, including a retained one. */
+ export function studioAutomationForOwner(owner: HTMLElement | null): GlyphfieldStudioAutomation | undefined {
++  // Pre-fix (07c79dc^, SourceCodeDrawer): delegate to the global handle, whoever owns it.
+   if (!owner || typeof window === 'undefined') return undefined;
+-  const scope = automationWorkspace(owner);
+-  return studioAutomationRegistries.get(window)?.entries.findLast((entry) => (
+-    entry.owner?.isConnected && automationWorkspace(entry.owner) === scope
+-  ))?.studio;
++  try {
++    return window.glyphfield?.studio;
++  } catch {
++    return undefined;
++  }
+ }
+ 
+ function matchingControl(label: string, owner?: HTMLElement | null): HTMLElement {

@@ -1,11 +1,17 @@
-import { describe, expect, it } from 'vitest';
+// @vitest-environment happy-dom
+import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   alignCanvasSelection,
+  type CanvasLayerAlignment,
   canvasLayerBounds,
   canvasLayerDimensions,
+  type CanvasLayerGeometry,
   canvasLayerHullBounds,
+  type CanvasLayerTransform,
+  type CanvasPointerMode,
   canvasSelectionBounds,
+  isCanvasTextEditingTarget,
   MIN_CANVAS_LAYER_SCALE,
   nextCanvasLayerSelection,
   normalizeCanvasRotation,
@@ -14,13 +20,16 @@ import {
   rotateCanvasVector,
   rotatedCanvasExtent,
   sameCanvasLayerBox,
-  type CanvasLayerAlignment,
-  type CanvasLayerGeometry,
-  type CanvasLayerTransform,
-  type CanvasPointerMode,
 } from '../canvasInteraction';
 import { arrangeCanvasUnits } from '../designLabArrange';
-import { finiteCoord, layerGeometryArb, layerTransformArb, near, positiveScale, rotationArb } from './arbitraries/geometry';
+import {
+  finiteCoord,
+  layerGeometryArb,
+  layerTransformArb,
+  near,
+  positiveScale,
+  rotationArb,
+} from './arbitraries/geometry';
 import { fc } from './property';
 
 // Invariants GI-01 to GI-09 and AR-01 in invariants/INVARIANTS.md.
@@ -200,6 +209,199 @@ describe('canvasLayerBounds', () => {
       const bounds = canvasLayerBounds(transform, geometry);
       expect(near((bounds.left + bounds.right) / 2, bounds.centerX, 50_000)).toBe(true);
       expect(near(bounds.right - bounds.left, bounds.width, 50_000)).toBe(true);
+    }));
+  });
+});
+
+// Lane C: fixed bugs as properties (bug-properties/RESULTS.md).
+
+afterEach(() => document.body.replaceChildren());
+
+// ---------------------------------------------------------------------------
+// 07c79dc-f: native text editing targets
+// ---------------------------------------------------------------------------
+
+const FORM_CONTROL_TAGS = new Set(['input', 'textarea', 'select']);
+// Valid keywords are ASCII case-insensitive; anything else is invalid and inherits.
+// happy-dom 20.11.6 ignores the selector `i` flag, so `[contenteditable="false" i]`
+// misses 'FALSE' there (browsers match it). Upper-case keywords therefore appear
+// only where happy-dom's own isContentEditable, which lower-cases, decides: no
+// upper-case 'false', and none at all above a non-HTML (SVG) target.
+const CONTENTEDITABLE_VALUES = [undefined, '', 'true', 'TRUE', 'True', 'plaintext-only', 'PLAINTEXT-ONLY', 'false', 'inherit', 'bogus'] as const;
+
+type ChainNode = { contenteditable: (typeof CONTENTEDITABLE_VALUES)[number]; tag: string };
+
+const chainNodeArb: fc.Arbitrary<ChainNode> = fc.record({
+  contenteditable: fc.constantFrom(...CONTENTEDITABLE_VALUES),
+  tag: fc.oneof(
+    { arbitrary: fc.constantFrom('div', 'span', 'p', 'section', 'button'), weight: 6 },
+    { arbitrary: fc.constantFrom('input', 'textarea', 'select'), weight: 1 },
+  ),
+});
+
+type Target = { kind: 'element'; svgLeaf: boolean } | { kind: 'text' } | { kind: 'document' } | { kind: 'window' } | { kind: 'null' };
+
+const targetArb: fc.Arbitrary<Target> = fc.oneof(
+  { arbitrary: fc.boolean().map((svgLeaf) => ({ kind: 'element' as const, svgLeaf })), weight: 8 },
+  { arbitrary: fc.constantFrom<Target>({ kind: 'text' }, { kind: 'document' }, { kind: 'window' }, { kind: 'null' }), weight: 1 },
+);
+
+/** Spec model: a form control ancestor-or-self, else the nearest valid contenteditable value decides. */
+function expectedEditing(chain: readonly ChainNode[]): boolean {
+  if (chain.some(({ tag }) => FORM_CONTROL_TAGS.has(tag))) return true;
+  for (let index = chain.length - 1; index >= 0; index -= 1) {
+    const value = chain[index]!.contenteditable?.toLowerCase();
+    if (value === '' || value === 'true' || value === 'plaintext-only') return true;
+    if (value === 'false') return false;
+  }
+  return false;
+}
+
+function buildChain(chain: readonly ChainNode[], svgLeaf: boolean): Element {
+  const host = document.createElement('div');
+  document.body.append(host);
+  let parent: Element = host;
+  chain.forEach(({ contenteditable, tag }, index) => {
+    const element = svgLeaf && index === chain.length - 1
+      ? document.createElementNS('http://www.w3.org/2000/svg', 'text')
+      : document.createElement(tag);
+    if (contenteditable !== undefined) element.setAttribute('contenteditable', contenteditable);
+    parent.append(element);
+    parent = element;
+  });
+  return parent;
+}
+
+describe('bug 07c79dc-f: every native editing host blocks canvas shortcuts', () => {
+  it('treats an element as editing exactly when a form control or the nearest valid contenteditable host says so', () => {
+    fc.assert(fc.property(fc.array(chainNodeArb, { maxLength: 6, minLength: 1 }), targetArb, (generated, target) => {
+      document.body.replaceChildren();
+      const svgLeaf = target.kind === 'element' && target.svgLeaf && !FORM_CONTROL_TAGS.has(generated.at(-1)!.tag);
+      const chain = svgLeaf
+        ? generated.map((node) => ({ ...node, contenteditable: node.contenteditable?.toLowerCase() as ChainNode['contenteditable'] }))
+        : generated;
+      const leaf = buildChain(chain, svgLeaf);
+      switch (target.kind) {
+        case 'element':
+          expect(isCanvasTextEditingTarget(leaf)).toBe(expectedEditing(chain));
+          break;
+        case 'text': {
+          const text = document.createTextNode('typed');
+          leaf.append(text);
+          expect(isCanvasTextEditingTarget(text)).toBe(false);
+          break;
+        }
+        case 'document':
+          expect(isCanvasTextEditingTarget(document)).toBe(false);
+          break;
+        case 'window':
+          expect(isCanvasTextEditingTarget(window)).toBe(false);
+          break;
+        case 'null':
+          expect(isCanvasTextEditingTarget(null)).toBe(false);
+          break;
+      }
+    }));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// be8d1d4-a / be8d1d4-b: uncapped resizing
+// ---------------------------------------------------------------------------
+
+const MIN_SCALE = 0.02;
+
+// Start scales stay at or above the 0.02 resize floor. Lane D's GI-05 owns
+// layers below it (normalizeCanvasLayerTransform's 0.01 floor).
+const scaleArb = fc.double({ max: 12, min: MIN_SCALE, noNaN: true });
+const coordinateArb = fc.double({ max: 2_000, min: -2_000, noNaN: true });
+const geometryArb = fc.record({
+  baseHeight: fc.double({ max: 2_000, min: 1, noNaN: true }),
+  baseWidth: fc.double({ max: 2_000, min: 1, noNaN: true }),
+});
+
+const transformArb: fc.Arbitrary<CanvasLayerTransform> = fc.record({
+  heightScale: scaleArb,
+  rotation: fc.double({ max: 180, min: -179.999, noNaN: true }),
+  scale: scaleArb,
+  widthScale: scaleArb,
+  x: coordinateArb,
+  y: coordinateArb,
+}, { requiredKeys: ['scale', 'x', 'y'] });
+
+function closeTo(actual: number, expected: number, relative = 1e-9) {
+  expect(Math.abs(actual - expected)).toBeLessThanOrEqual(relative * Math.max(1, Math.abs(expected)));
+}
+
+describe('bug be8d1d4-a: corner resize keeps fitted layers proportional and uncapped', () => {
+  it('sets scale to max(scale + delta, 0.02) and keeps the rendered width:height ratio', () => {
+    fc.assert(fc.property(transformArb, geometryArb, fc.double({ max: 20, min: -20, noNaN: true }), (transform, geometry, delta) => {
+      const resized = resizeCanvasLayerScale(transform, delta);
+      const nextScale = Math.max(transform.scale + delta, MIN_SCALE);
+      expect(resized.scale).toBe(nextScale);
+      expect([resized.x, resized.y, resized.rotation]).toEqual([transform.x, transform.y, transform.rotation]);
+
+      if (transform.widthScale === undefined && transform.heightScale === undefined) {
+        expect(resized).toEqual({ ...transform, scale: nextScale });
+        return;
+      }
+      const before = canvasLayerDimensions(transform, geometry);
+      const after = canvasLayerDimensions(resized, geometry);
+      closeTo(after.width / after.height, before.width / before.height);
+      // Both sides grow or shrink by the same factor as the scale.
+      closeTo(after.width / before.width, nextScale / transform.scale);
+    }));
+  });
+});
+
+const RESIZE_MODES = ['resize', 'resize-bottom', 'resize-bottom-left', 'resize-left', 'resize-right', 'resize-top', 'resize-top-left', 'resize-top-right'] as const satisfies readonly CanvasPointerMode[];
+const MOVES_RIGHT: ReadonlySet<CanvasPointerMode> = new Set(['resize', 'resize-right', 'resize-top-right']);
+const MOVES_LEFT: ReadonlySet<CanvasPointerMode> = new Set(['resize-left', 'resize-top-left', 'resize-bottom-left']);
+const MOVES_BOTTOM: ReadonlySet<CanvasPointerMode> = new Set(['resize', 'resize-bottom', 'resize-bottom-left']);
+const MOVES_TOP: ReadonlySet<CanvasPointerMode> = new Set(['resize-top', 'resize-top-left', 'resize-top-right']);
+
+// Pointer deltas reach well past the old [0.2, 3] clamp in both directions.
+const deltaArb = fc.record({ x: fc.double({ max: 20_000, min: -20_000, noNaN: true }), y: fc.double({ max: 20_000, min: -20_000, noNaN: true }) });
+const boxRotationArb = fc.oneof(fc.constant(0), fc.double({ max: 180, min: -179.999, noNaN: true }));
+
+function rotate(vector: { x: number; y: number }, degrees: number) {
+  const radians = degrees * Math.PI / 180;
+  return { x: vector.x * Math.cos(radians) - vector.y * Math.sin(radians), y: vector.x * Math.sin(radians) + vector.y * Math.cos(radians) };
+}
+
+/** The world point of the edge or corner opposite the dragged one. */
+function fixedAnchor(transform: CanvasLayerTransform, geometry: { baseHeight: number; baseWidth: number }, mode: CanvasPointerMode, rotation: number) {
+  const { height, width } = canvasLayerDimensions(transform, geometry);
+  const side = { x: MOVES_RIGHT.has(mode) ? -1 : MOVES_LEFT.has(mode) ? 1 : 0, y: MOVES_BOTTOM.has(mode) ? -1 : MOVES_TOP.has(mode) ? 1 : 0 };
+  const offset = rotation ? rotate({ x: side.x * width / 2, y: side.y * height / 2 }, rotation) : { x: side.x * width / 2, y: side.y * height / 2 };
+  return { x: transform.x + offset.x, y: transform.y + offset.y };
+}
+
+describe('bug be8d1d4-b: edge and corner resizes have only the 0.02 floor', () => {
+  it('sets each dragged axis to max(start ± delta / base, 0.02) and keeps the opposite edge fixed', () => {
+    fc.assert(fc.property(transformArb, geometryArb, fc.constantFrom(...RESIZE_MODES), deltaArb, boxRotationArb, (start, geometry, mode, delta, rotation) => {
+      const resized = resizeCanvasLayerBox(start, geometry, mode, delta, rotation);
+      const local = rotation ? rotate(delta, -rotation) : delta;
+      const startWidth = start.widthScale ?? start.scale;
+      const startHeight = start.heightScale ?? start.scale;
+      const expectedWidth = MOVES_RIGHT.has(mode) ? Math.max(startWidth + local.x / geometry.baseWidth, MIN_SCALE)
+        : MOVES_LEFT.has(mode) ? Math.max(startWidth - local.x / geometry.baseWidth, MIN_SCALE) : startWidth;
+      const expectedHeight = MOVES_BOTTOM.has(mode) ? Math.max(startHeight + local.y / geometry.baseHeight, MIN_SCALE)
+        : MOVES_TOP.has(mode) ? Math.max(startHeight - local.y / geometry.baseHeight, MIN_SCALE) : startHeight;
+
+      if (rotation === 0) {
+        expect(resized.widthScale).toBe(expectedWidth);
+        expect(resized.heightScale).toBe(expectedHeight);
+      } else {
+        closeTo(resized.widthScale!, expectedWidth);
+        closeTo(resized.heightScale!, expectedHeight);
+      }
+      expect(resized.scale).toBe(start.scale);
+
+      const before = fixedAnchor(start, geometry, mode, rotation);
+      const after = fixedAnchor(resized, geometry, mode, rotation);
+      closeTo(after.x, before.x, 1e-7);
+      closeTo(after.y, before.y, 1e-7);
     }));
   });
 });

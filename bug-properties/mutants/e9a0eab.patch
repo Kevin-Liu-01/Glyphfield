@@ -1,0 +1,28 @@
+diff --git a/src/components/ResizableSidebar.tsx b/src/components/ResizableSidebar.tsx
+index fb8f721..6d97dce 100644
+--- a/src/components/ResizableSidebar.tsx
++++ b/src/components/ResizableSidebar.tsx
+@@ -30,20 +30,13 @@ const COLLAPSED_WIDTH = 40;
+ 
+ // Storage can be blocked (privacy settings, sandboxed frames), where any access
+ // throws. The sidebar then keeps its width and collapsed state in memory only.
++// Pre-fix (e9a0eab^): storage was read and written directly.
+ function readStoredValue(key: string): string | null {
+-  try {
+-    return window.localStorage.getItem(key);
+-  } catch {
+-    return null;
+-  }
++  return window.localStorage.getItem(key);
+ }
+ 
+ function storeValue(key: string, value: string) {
+-  try {
+-    window.localStorage.setItem(key, value);
+-  } catch {
+-    // Blocked or full storage; the in-memory state stays authoritative.
+-  }
++  window.localStorage.setItem(key, value);
+ }
+ 
+ function readStoredNumber(key: string, fallback: number) {

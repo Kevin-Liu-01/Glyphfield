@@ -1,0 +1,21 @@
+diff --git a/src/lib/imageAssets.ts b/src/lib/imageAssets.ts
+index c2268bb..a482794 100644
+--- a/src/lib/imageAssets.ts
++++ b/src/lib/imageAssets.ts
+@@ -14,15 +14,8 @@ export type EmbeddedImageFile = {
+ const IMAGE_LIBRARY_QUOTA_MESSAGE = 'Browser storage is full. Delete unused assets from the library below, then retry.';
+ 
+ export function imageLibraryErrorMessage(error: unknown): string {
+-  const name = error instanceof DOMException ? error.name : '';
++  // Pre-fix (d382fe8^, ShaderLabStudio import handler): the raw error text, quota or not.
+   const message = error instanceof Error ? error.message : '';
+-  if (
+-    name === 'QuotaExceededError'
+-    || name === 'NS_ERROR_DOM_QUOTA_REACHED'
+-    || /quota (?:has been )?exceeded|exceeded.*quota/i.test(message)
+-  ) {
+-    return IMAGE_LIBRARY_QUOTA_MESSAGE;
+-  }
+   return message || 'The image library could not be updated.';
+ }
+ 

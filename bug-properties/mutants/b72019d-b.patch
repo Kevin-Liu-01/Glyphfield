@@ -1,0 +1,24 @@
+diff --git a/src/lib/appTheme.ts b/src/lib/appTheme.ts
+index 2e89e84..1a1ee4d 100644
+--- a/src/lib/appTheme.ts
++++ b/src/lib/appTheme.ts
+@@ -50,16 +50,10 @@ export function initializeAppTheme(
+     const current = read(config.storageKey);
+     // Invalid new data must not resurrect an obsolete, route-specific choice.
+     if (current !== null) return isPreference(current) ? current : 'system';
++    // Pre-fix (b72019d^): each route read only its own key; the shared theme was
++    // next-themes' 'theme' key, so Studio and marketing choices never carried over.
+     const previousGlobal = read(config.legacyGlobalKey);
+-    // Old Studio wrote 'system' even without a user action. Do not let that
+-    // automatic default hide an explicit legacy light/dark selection.
+-    if (previousGlobal === 'light' || previousGlobal === 'dark') return previousGlobal;
+-    try {
+-      const appearance = JSON.parse(read(config.legacyAppearanceKey) ?? 'null');
+-      if (appearance?.theme === 'light' || appearance?.theme === 'dark') return appearance.theme;
+-    } catch { /* Malformed legacy appearance does not prevent native theming. */ }
+-    const marketing = read(config.legacyMarketingKey);
+-    return marketing === 'light' || marketing === 'dark' ? marketing : 'system';
++    return isPreference(previousGlobal) ? previousGlobal : 'system';
+   }
+ 
+   let preference = readInitialPreference();

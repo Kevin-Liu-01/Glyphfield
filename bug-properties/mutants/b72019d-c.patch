@@ -1,0 +1,14 @@
+diff --git a/src/lib/appTheme.ts b/src/lib/appTheme.ts
+index 2e89e84..fd4bb58 100644
+--- a/src/lib/appTheme.ts
++++ b/src/lib/appTheme.ts
+@@ -96,7 +96,8 @@ export function initializeAppTheme(
+ 
+   function apply() {
+     const nextResolved = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
+-    if (snapshot && nextResolved !== resolved) suppressThemeTransitions();
++    // Pre-fix (b72019d^): no transition freeze; text and panels transitioned independently.
++    void suppressThemeTransitions;
+     resolved = nextResolved;
+     root.classList.remove(resolved === 'dark' ? 'light' : 'dark');
+     root.classList.add(resolved);

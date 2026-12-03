@@ -1,0 +1,18 @@
+diff --git a/src/lib/designLabCanvasPreview.ts b/src/lib/designLabCanvasPreview.ts
+index 2004bd4..512f617 100644
+--- a/src/lib/designLabCanvasPreview.ts
++++ b/src/lib/designLabCanvasPreview.ts
+@@ -3,9 +3,10 @@ export function selectedCanvasLayerElement(
+   stage: HTMLElement | null,
+   selectedLayerCount: number
+ ): HTMLElement | null {
+-  if (selectedLayerCount !== 1 || !stage?.isConnected) return null;
+-  if (stage.closest('[inert], [hidden], .studio-project-workspace-layer[data-active="false"]')) return null;
+-  return stage.querySelector<HTMLElement>('.editable-canvas-layer[aria-pressed="true"]');
++  // Pre-fix (07c79dc^, ShaderLabStudio): the first pressed layer anywhere in the document.
++  void stage;
++  if (selectedLayerCount !== 1) return null;
++  return document.querySelector<HTMLElement>('.editable-canvas-layer[aria-pressed="true"]');
+ }
+ 
+ export function previewSelectedTextStyle(

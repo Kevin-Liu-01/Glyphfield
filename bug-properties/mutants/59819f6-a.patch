@@ -1,0 +1,18 @@
+diff --git a/src/lib/canvasTextLayout.ts b/src/lib/canvasTextLayout.ts
+index be104aa..8dc0ce5 100644
+--- a/src/lib/canvasTextLayout.ts
++++ b/src/lib/canvasTextLayout.ts
+@@ -47,12 +47,7 @@ let observedFonts: FontFaceSet | undefined;
+ 
+ /** Select the painted fragment, not Safari's extra caret at the previous line. */
+ export function canvasTextRangeRect(range: Pick<Range, 'getClientRects' | 'getBoundingClientRect'>): DOMRect {
+-  const rects = range.getClientRects();
+-  for (let index = 0; index < rects.length; index += 1) {
+-    const rect = rects[index]!;
+-    if (rect.width > 0 && rect.height > 0) return rect;
+-  }
+-  // Preserve zero-width whitespace/newline geometry when there is no ink.
++  // Pre-fix (59819f6^, textLines): the union of every client rect.
+   return range.getBoundingClientRect();
+ }
+ 

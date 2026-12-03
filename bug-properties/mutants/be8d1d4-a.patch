@@ -1,0 +1,24 @@
+diff --git a/src/lib/canvasInteraction.ts b/src/lib/canvasInteraction.ts
+index 4905e38..1f33e9a 100644
+--- a/src/lib/canvasInteraction.ts
++++ b/src/lib/canvasInteraction.ts
+@@ -155,17 +155,8 @@ export function resizeCanvasLayerScale(
+   transform: CanvasLayerTransform,
+   scaleDelta: number
+ ): CanvasLayerTransform {
+-  const nextScale = Math.max(transform.scale + scaleDelta, MIN_CANVAS_LAYER_SCALE);
+-  if (transform.heightScale === undefined && transform.widthScale === undefined) {
+-    return { ...transform, scale: nextScale };
+-  }
+-  const scaleFactor = nextScale / Math.max(transform.scale, 0.001);
+-  return {
+-    ...transform,
+-    heightScale: transform.heightScale === undefined ? undefined : transform.heightScale * scaleFactor,
+-    scale: nextScale,
+-    widthScale: transform.widthScale === undefined ? undefined : transform.widthScale * scaleFactor,
+-  };
++  // Pre-fix (be8d1d4^, EditableCanvasLayer): only `scale` changed, clamped to [0.2, 3].
++  return { ...transform, scale: Math.min(3, Math.max(0.2, transform.scale + scaleDelta)) };
+ }
+ 
+ export function canvasLayerBounds(
