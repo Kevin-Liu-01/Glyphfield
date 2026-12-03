@@ -79,6 +79,7 @@
     "eslint": "^10.9.1",
     "eslint-plugin-sonarjs": "^4.2.0",
     "fake-indexeddb": "^6.2.5",
+    "fast-check": "4.11.0",
     "happy-dom": "^20.11.6",
     "jscpd": "^5.0.16",
     "knip": "^6.34.0",
