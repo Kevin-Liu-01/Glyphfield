@@ -1,0 +1,16 @@
+diff --git a/src/lib/animationMotion.ts b/src/lib/animationMotion.ts
+index dd6a8ed..f5de52a 100644
+--- a/src/lib/animationMotion.ts
++++ b/src/lib/animationMotion.ts
+@@ -452,7 +452,8 @@ export function sceneSettledTime(
+   frame: { keyframes?: readonly AnimationKeyframe[]; textAnimation?: TextAnimationSettings },
+   holdMs: number
+ ): number {
+-  const entrance = textAnimationIsActive(frame.textAnimation) ? frame.textAnimation!.durationMs : 0;
+-  const keyed = frame.keyframes?.length ? frame.keyframes[frame.keyframes.length - 1]!.atMs : 0;
+-  return Math.max(0, Math.min(Math.max(0, holdMs - 1), Math.max(entrance, keyed)));
++  // Mutant dc08f3c-a: before the fix, selecting a scene seeked to its start, before the entrance and keyframes.
++  void frame;
++  void holdMs;
++  return 0;
+ }

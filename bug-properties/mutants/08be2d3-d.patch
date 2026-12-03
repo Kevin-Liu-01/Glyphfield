@@ -1,0 +1,14 @@
+diff --git a/src/lib/gitLastModified.ts b/src/lib/gitLastModified.ts
+index 66e57a2..2fadaa5 100644
+--- a/src/lib/gitLastModified.ts
++++ b/src/lib/gitLastModified.ts
+@@ -38,8 +38,7 @@ export function parseGitLogDates(output: string): Map<string, Date> {
+ export const GIT_LOG_ARGUMENTS = [
+   '-c',
+   'core.quotepath=off',
+-  '-c',
+-  'log.showRoot=false',
++  // Mutant 08be2d3-d: before the fix, docs dates came from a git log that shows the shallow boundary as a root commit.
+   'log',
+   '--relative',
+   `--format=${COMMIT_PREFIX}%cI`,

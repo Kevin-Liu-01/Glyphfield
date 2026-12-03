@@ -1,0 +1,14 @@
+diff --git a/src/lib/lottieEditing.ts b/src/lib/lottieEditing.ts
+index f6f7df6..84243d4 100644
+--- a/src/lib/lottieEditing.ts
++++ b/src/lib/lottieEditing.ts
+@@ -206,7 +206,8 @@ function editText(layer: LottieRecord, text: string): LottieRecord {
+ 
+ /** Adds a marker unless the list is already at the limit. */
+ export function appendLottieMarker(markers: readonly LottieMarker[], marker: LottieMarker): readonly LottieMarker[] {
+-  return markers.length >= MAX_LOTTIE_MARKERS ? markers : [...markers, marker];
++  // Mutant 110be86-c: before the fix, Add marker appended with no limit.
++  return [...markers, marker];
+ }
+ 
+ export function lottieEditsAreEmpty(edits: LottieEdits): boolean {

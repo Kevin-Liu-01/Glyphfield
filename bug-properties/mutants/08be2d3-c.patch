@@ -1,0 +1,18 @@
+diff --git a/src/app/sitemap.ts b/src/app/sitemap.ts
+index a1b702d..a8d8421 100644
+--- a/src/app/sitemap.ts
++++ b/src/app/sitemap.ts
+@@ -7,10 +7,9 @@ import { SITE_URL, STUDIO_SCREENSHOT, absoluteUrl } from '@/lib/seo';
+ // Docs pages are listed in sidebar order. Pages hidden from the sidebar (redirect stubs) are left out.
+ // lastModified comes from git history and is omitted when the build's history cannot prove it.
+ export default function sitemap(): MetadataRoute.Sitemap {
+-  const pages = new Map(docsSource.getPages().map((page) => [page.url, page]));
+-  const documentation = docsNavigationEntries().flatMap(({ url }): MetadataRoute.Sitemap => {
+-    const page = pages.get(url);
+-    if (!page) return [];
++  // Mutant 08be2d3-c: before the fix, the sitemap listed every docs page in docsSource.getPages() order.
++  void docsNavigationEntries;
++  const documentation = docsSource.getPages().flatMap((page): MetadataRoute.Sitemap => {
+     const lastModified = docsPageLastModified(page);
+ 
+     return [{

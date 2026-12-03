@@ -1,0 +1,36 @@
+Mutant 3fe722c-r. It targets the installed @generaltranslation/format package, not src/,
+so `prove.sh mutant` cannot replay it. The patch removes the exact-match shortcut that
+patches/@generaltranslation__format@0.1.2-odysseus.1.patch adds to _determineLocale.
+Never apply it to node_modules, which every worktree shares. To replay:
+
+  PKG=$(node -e "const {createRequire}=require('module');const r=createRequire(createRequire(process.cwd()+'/x.js').resolve('gt-next'));console.log(require('path').dirname(require('path').dirname(r.resolve('@generaltranslation/format'))))")
+  M=<scratch dir>; mkdir -p "$M/node_modules/@generaltranslation"
+  cp -RL "$PKG" "$M/node_modules/@generaltranslation/format"
+  ln -s "$(cd "$PKG/../../intl-messageformat" && pwd -P)" "$M/node_modules/intl-messageformat"
+  patch -p1 -d "$M/node_modules/@generaltranslation/format" < bug-properties/mutants/3fe722c-r.patch
+  bug-properties/prove.sh <slot> sync
+  GLYPHFIELD_GT_FORMAT_ENTRY="$M/node_modules/@generaltranslation/format/dist/index.cjs" \
+    bug-properties/prove.sh <slot> run src/lib/__tests__/gtLocaleResolution.property.test.ts 'bug 3fe722c-r:'
+
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -833,8 +833,6 @@
+ 	approvedLocales = standardizeValidLocales(approvedLocales, customMapping);
+ 	for (const locale of locales) {
+ 		const candidates = new Set(approvedLocales.filter((approvedLocale) => _isSameLanguage(locale, approvedLocale)));
+-		// Exact normalized matches do not need display-name or dialect metadata.
+-		if (candidates.has(locale)) return locale;
+ 		const properties = _getLocaleProperties(locale);
+ 		const matchingCode = getMatchingCode(locale, properties, candidates) || getMatchingCode(properties.languageCode, _getLocaleProperties(properties.languageCode), candidates);
+ 		if (matchingCode) return matchingCode;
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -832,8 +832,6 @@
+ 	approvedLocales = standardizeValidLocales(approvedLocales, customMapping);
+ 	for (const locale of locales) {
+ 		const candidates = new Set(approvedLocales.filter((approvedLocale) => _isSameLanguage(locale, approvedLocale)));
+-		// Exact normalized matches do not need display-name or dialect metadata.
+-		if (candidates.has(locale)) return locale;
+ 		const properties = _getLocaleProperties(locale);
+ 		const matchingCode = getMatchingCode(locale, properties, candidates) || getMatchingCode(properties.languageCode, _getLocaleProperties(properties.languageCode), candidates);
+ 		if (matchingCode) return matchingCode;

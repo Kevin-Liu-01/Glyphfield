@@ -1,0 +1,15 @@
+diff --git a/src/lib/layerOrderShortcut.ts b/src/lib/layerOrderShortcut.ts
+index 37ff98a..a35beb8 100644
+--- a/src/lib/layerOrderShortcut.ts
++++ b/src/lib/layerOrderShortcut.ts
+@@ -6,7 +6,8 @@ import type { StackTarget } from '@/lib/expressionModel';
+  * and also the bracket characters that some layouts type from other keys.
+  */
+ export function layerOrderShortcut(event: { code: string; key: string; shiftKey: boolean }): Exclude<StackTarget, number> | null {
+-  if (event.code === 'BracketRight' || event.key === ']') return event.shiftKey ? 'front' : 'forward';
+-  if (event.code === 'BracketLeft' || event.key === '[') return event.shiftKey ? 'back' : 'backward';
++  // Mutant 8407294-a: the pre-fix arrangeShortcut matched only the typed ] or [, which Shift turns into braces.
++  if (event.key === ']') return event.shiftKey ? 'front' : 'forward';
++  if (event.key === '[') return event.shiftKey ? 'back' : 'backward';
+   return null;
+ }
