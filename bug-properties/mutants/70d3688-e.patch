@@ -1,0 +1,21 @@
+--- a/src/lib/paperShaderControls.ts
++++ b/src/lib/paperShaderControls.ts
+@@ -167,12 +167,12 @@
+   const nativeScale = typeof presetScale === 'number' && Number.isFinite(presetScale) && presetScale > 0
+     ? presetScale
+     : 1;
++  // Pre-70d3688: zoom multiplied a numeric preset scale, then presentation sizing overwrote it.
++  const baseScale = typeof presetScale === 'number' ? nativeScale * clampShaderZoom(patternScale) : nativeScale;
+   const rotationCoverBoost = 1 + Math.abs(Math.sin(rotation * Math.PI / 180)) * 1.15;
+-  const presentationScale = gemSmoke
+-    ? Math.min(1.45, Math.max(1.12, nativeScale * 1.45))
++  return gemSmoke
++    ? Math.min(1.45, Math.max(1.12, baseScale * 1.45))
+     : rendersBackdrop
+-      ? Math.min(4, Math.max(1, nativeScale) * rotationCoverBoost)
+-      : nativeScale;
+-
+-  return presentationScale * clampShaderZoom(patternScale);
++      ? Math.min(4, Math.max(1, baseScale) * rotationCoverBoost)
++      : baseScale;
+ }

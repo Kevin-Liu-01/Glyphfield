@@ -1,0 +1,41 @@
+--- a/src/lib/agentCatalog.ts
++++ b/src/lib/agentCatalog.ts
+@@ -86,7 +86,6 @@
+       ...material,
+       category: shaderLabCategory(material),
+       kind: shaderLabKind(material),
+-      motion: getShaderMotionCapabilities(material.id),
+       ...(nativeControls ? { nativeControls, settingsKey: 'effectProps', requiresWebGPU: true } : {}),
+     };
+   }),
+--- a/src/lib/shaderMotionCapabilities.ts
++++ b/src/lib/shaderMotionCapabilities.ts
+@@ -115,7 +115,7 @@
+   const effect = getShaderEffect(id);
+   if (effect) return {
+     materialId: id, provider: 'webgpu', motionModel: effect.stateful ? 'stateful' : 'procedural',
+-    supportsPngSnapshot: true, supportsEditableSeek: !effect.stateful, loop: CONTINUOUS_LOOP,
++    supportsPngSnapshot: true, supportsEditableSeek: true, loop: CONTINUOUS_LOOP,
+   };
+ 
+   if (isPaperLiveMaterialId(id)) {
+@@ -126,8 +126,8 @@
+       provider: 'paper',
+       motionModel,
+       supportsPngSnapshot: true,
+-      supportsEditableSeek: motionModel !== 'static',
+-      loop: motionModel === 'static' ? STATIC_LOOP : PAPER_LOOP_CANDIDATES[id] ?? CONTINUOUS_LOOP,
++      supportsEditableSeek: true,
++      loop: PAPER_LOOP_CANDIDATES[id] ?? CONTINUOUS_LOOP,
+     };
+   }
+ 
+@@ -137,7 +137,7 @@
+       provider: 'fluid',
+       motionModel: 'stateful',
+       supportsPngSnapshot: true,
+-      supportsEditableSeek: false,
++      supportsEditableSeek: true,
+       loop: CONTINUOUS_LOOP,
+     };
+   }

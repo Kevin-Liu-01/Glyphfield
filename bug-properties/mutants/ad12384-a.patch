@@ -1,0 +1,11 @@
+--- a/src/lib/shaderEffects.ts
++++ b/src/lib/shaderEffects.ts
+@@ -60,6 +60,8 @@
+ 
+ /** Whether a native surface must redraw, compared by value rather than object identity. */
+ export function shaderEffectInputsChanged(previous: ShaderEffectRenderInputs, next: ShaderEffectRenderInputs): boolean {
++  // Pre-ad12384: useEffect(() => invalidate(), [props]) redrew on every new props object.
++  return previous !== next || previous.settings !== next.settings;
+   return previous.active !== next.active || previous.paused !== next.paused || previous.captureTimeMs !== next.captureTimeMs
+     || previous.frameState !== next.frameState || previous.frameRate !== next.frameRate || previous.patternScale !== next.patternScale
+     || (['colorA', 'colorB', 'colorC', 'speed'] as const).some((key) => previous.settings[key] !== next.settings[key])

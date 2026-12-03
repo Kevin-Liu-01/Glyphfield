@@ -1,0 +1,22 @@
+--- a/src/lib/compositionEffectPreview.ts
++++ b/src/lib/compositionEffectPreview.ts
+@@ -18,7 +18,8 @@
+         value !== layer.settings[key as keyof CompositionEffectSettings]
+       ));
+   });
+-  if (editing) throw new Error('Finish editing the converter control before capturing its updated appearance.');
++  // Pre-eb50fc0: captures did not check for uncommitted converter previews.
++  void editing;
+ }
+ 
+ /** Live previews may be transient; capture always resolves the saved recipe. */
+@@ -27,7 +28,8 @@
+   preview: EffectPreview | undefined,
+   capturing = false
+ ): EffectPresentation {
+-  if (capturing || !preview) return layer;
++  // Pre-eb50fc0: the transient preview was painted whether or not a capture was running.
++  if (!preview) return layer;
+   return {
+     opacity: preview.opacity ?? layer.opacity,
+     settings: preview.settings ? { ...layer.settings, ...preview.settings } : layer.settings,
