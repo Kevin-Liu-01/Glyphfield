@@ -190,6 +190,33 @@ Property rows that need lane D's arbitraries:
 - **richText**: `59819f6-a`.
 - **color**: `bf6ffb9-a`, `28c40f7`.
 
+Lane D's planned arbitrary exports: `canvasDocumentArb`, `canvasMutationArb`,
+`designLabInputArb`, `designLabLayerArb(type)`, `layerTransformArb`,
+`layerGeometryArb`, `surfaceArb`, `rotationArb`, `textWithRunsArb`,
+`hexColorArb`, `oklchArb`, `finiteCoord` and `idArb`.
+`idArb({ prototypeNames: true })` can also draw `Object.prototype` names.
+
+Rows where lane D tests a neighbouring invariant. These rows stay scoped to
+the bug each fix repaired, so the two lanes do not test the same thing:
+
+- `eb50fc0-q` (`effectFrameCompositionKey`): lane D owns `SZ-07`. `sorted()`
+  in `effectFrameDocument.ts:21` uses `localeCompare`, so the key depends on
+  the browser's collation; under `et-EE`, `rotationZ` sorts before
+  `rotationX`. The `eb50fc0-q` property keeps the fix's invariance rules and
+  runs under the default locale.
+- `07c79dc-c` and `07c79dc-d` (`canvasCheckpointHistory`): lane D's
+  3000-run random-command model check found no violation. Lane C's rows pin
+  the specific undo and redo fixes.
+- `eb50fc0-s`, `eb50fc0-t` and `eb50fc0-u` (`designLabClipboard`): lane D owns
+  the duplicate-id case. Crafted clipboard text with one id in two layer
+  collections drops `text-1` from `layerOrder` (`designLabClipboard.ts:294`).
+  Lane C's rows cover the serialize, reanchor and write fixes.
+- `be8d1d4-a` and `be8d1d4-b` (resize): lane D owns `GI-05`.
+  `normalizeCanvasLayerTransform` clamps scales to 0.01, but both resize
+  functions clamp to 0.02. A zero-delta `resizeCanvasLayerBox` on a
+  0.01-scale layer therefore returns `widthScale` 0.02. The resize tests
+  share one file, with a separate describe block per lane.
+
 ## Overlap with the improve-audit branches
 
 The unmerged `advisor/002` to `advisor/018` branches add tests to these modules:
