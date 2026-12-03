@@ -53,16 +53,19 @@ Each property must fail on the fix's parent commit and pass on main.
 
 ## Counts
 
-118 commits, 353 rows (one row per distinct bug).
+119 commits, 354 rows (one row per distinct bug). Phase 2 added `002b761`,
+the SVG escaping fix that landed on main after this inventory was taken.
+Phase 2's outcome per row is in [RESULTS.md](RESULTS.md).
 
 | Verdict | Rows | Commits (best verdict among their rows) |
 |---|---:|---:|
-| property-testable | 156 | 59 |
+| property-testable | 157 | 60 |
 | e2e-only | 147 | 33 |
 | not testable | 50 | 26 |
-| total | 353 | 118 |
+| total | 354 | 119 |
 
-Property-testable rows by parent proof: 84 `parent`, 72 `hunk-revert`.
+Property-testable rows by parent proof: 85 `parent`, 72 `hunk-revert`.
+The area table below counts the 353 rows from the original inventory.
 
 | Area | Rows | property-testable | e2e-only | not testable |
 |---|---:|---:|---:|---:|
@@ -244,6 +247,7 @@ Newest first. Suffixes a, b, c… split one commit into its distinct bugs.
 
 | ID | Date | Area | Bug | Invariant | Module · function (HEAD) | Verdict | Reason | Parent proof | Existing test |
 |---|---|---|---|---|---|---|---|---|---|
+| 002b761 | 2026-12-03 | expressions | A text colour, a page background and a code language label went into expression SVG unescaped, and logo appearance values were spread in without type checks; the editor inserts that markup with dangerouslySetInnerHTML, so a crafted design file or pasted source could add elements with event handlers. | For every string s from a source (background, text colour, code language) and every appearance record with fields of any type, the markup's parsed element structure and attribute names equal those of a harmless value, and no element has an `on*` attribute. | `src/lib/expressionSvg.ts` · `buildExpressionPageSvg`, `renderExpressionElement`; `src/lib/logoAppearance.ts` · `readLogoAppearance` | **property-testable** | Pure string builders, parsed with happy-dom as the editor does. | parent | `src/lib/__tests__/expressionSvgEscaping.test.ts` |
 | cd353b7 | 2026-12-02 | design-lab | The production type check failed because the DOM lib does not declare `CaptureController`. | n/a | `src/lib/uiCaptureTab.ts` · `tabCaptureController` (internal) | **not testable** | Type-only change. | — | none |
 | d428ad1 | 2026-11-28 | fonts | Katagami Serif's default g had two bowls. | n/a | `public/fonts/katagami/*.woff2` | **not testable** | Font binaries. | — | none |
 | 2c3310d | 2026-11-28 | fonts | Katagami Text and Serif were scaled to 0.96. | n/a | `public/fonts/katagami/*.woff2` | **not testable** | Font binaries. | — | none |
