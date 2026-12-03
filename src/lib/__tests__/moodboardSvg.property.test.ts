@@ -242,3 +242,24 @@ describe('bug 3454fe7-b: proof statements are never headed "Trusted by"', () => 
     );
   });
 });
+
+// Found while checking 0028a44-b tile by tile; no past fix covers it.
+describe('card tile: edit slots only for copy the tile draws', () => {
+  // Bug on main: the card `front` variant builds the back of the card (and so
+  // records headline, body and caption slots) and then drops that markup, so
+  // the editor shows edit buttons below the tile for text that is never drawn.
+  // Repro: General Translation, card/front 496×302: slots at y 305, 345 and 464.
+  // Cause: src/lib/moodboardSvg.ts:521-522.
+  it.fails('every slot of a front-only card draws its copy inside the tile', () => {
+    fc.assert(fc.property(brandIdentityArb(), brandLineArb(4), brandLineArb(10), brandLineArb(3), (identity, headline, body, caption) => {
+      const width = 496;
+      const height = 302;
+      const tile = tileOf('card', 'front', { body, caption, headline });
+      const render = renderMoodboardTile({ assets: ASSETS, height, identity, scope: 'p', tile, width });
+      for (const slot of render.slots) {
+        expect(slot.y + slot.height).toBeLessThanOrEqual(height);
+        expect(render.markup).toContain(`data-field="${slot.field}"`);
+      }
+    }), { numRuns: 25 });
+  });
+});
