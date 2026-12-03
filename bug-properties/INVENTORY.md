@@ -174,8 +174,9 @@ on 2026-12-03.
 - **Import path.** Every property file imports `fc` from
   `src/lib/__tests__/property.ts`. That module calls `fc.configureGlobal` once:
   default seed `20261203`, overridden by `FC_SEED`; `numRuns` set by
-  `FC_NUM_RUNS` (default 100); `endOnFailure: true`. There is no vitest
-  `setupFiles`, so the other test files do not load fast-check.
+  `FC_NUM_RUNS` (default 100). Failures shrink to a minimal counterexample
+  (an early `endOnFailure: true` skipped shrinking and was dropped). There is
+  no vitest `setupFiles`, so the other test files do not load fast-check.
 - **File names.** Properties go in `<dir>/__tests__/<module>.property.test.ts`.
   Lane C's describe blocks are titled `bug <id>: …`; lane D's are titled
   `INV-…: …`.
