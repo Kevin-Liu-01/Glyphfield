@@ -26,7 +26,7 @@ import {
   resolveExpressionColor,
   type CodeTab,
 } from './expressionModel';
-import { buildLogoSvgFilter, DEFAULT_LOGO_APPEARANCE, type LogoAppearanceSettings } from './logoAppearance';
+import { buildLogoSvgFilter, readLogoAppearance, type LogoAppearanceSettings } from './logoAppearance';
 import { terminalLanguageIcon } from './terminalLanguageIcon';
 
 /**
@@ -202,7 +202,7 @@ function renderText(element: CanvasElement, context: ExpressionRenderContext): s
     const content = parts.length === 3 && parts[2]
       ? `<tspan>${escapeXml(parts[0]!)}</tspan><tspan opacity="0.42">${escapeXml(parts[1]!)}</tspan><tspan data-partner-run="true" font-family="${attributeFamily(context.fontFamily(partnerFontId, partnerFamily))}" font-weight="${partnerWeight}">${escapeXml(parts[2])}</tspan>`
       : escapeXml(line);
-    return `<text x="${round(x)}" y="${baseline}" fill="${fill}" font-family="${family}" font-size="${layout.fontSize}" font-weight="${style.fontWeight}" letter-spacing="${tracking}" text-anchor="${anchor}" xml:space="preserve"${tabular}>${content}</text>`;
+    return `<text x="${round(x)}" y="${baseline}" fill="${escapeXml(fill)}" font-family="${family}" font-size="${layout.fontSize}" font-weight="${style.fontWeight}" letter-spacing="${tracking}" text-anchor="${anchor}" xml:space="preserve"${tabular}>${content}</text>`;
   }).join('');
 }
 
@@ -257,7 +257,7 @@ function renderImage(element: CanvasElement, context: ExpressionRenderContext, s
 function readAppearance(element: CanvasElement): LogoAppearanceSettings | null {
   const value = element.data.appearance;
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  return { ...DEFAULT_LOGO_APPEARANCE, ...(value as Partial<LogoAppearanceSettings>) };
+  return readLogoAppearance(value);
 }
 
 function toneFilter(id: string, color: string): string {
@@ -501,7 +501,7 @@ function languageBadge(tab: CodeTab, x: number, y: number, size: number, theme: 
     return terminalLanguageIcon(icon, round(x), round(y), round(size));
   }
   const label = tab.language.slice(0, 2).toUpperCase();
-  return `<rect x="${round(x)}" y="${round(y)}" width="${round(size)}" height="${round(size)}" rx="${round(size * 0.18)}" fill="${theme.border}"/><text x="${round(x + size / 2)}" y="${round(y + size * 0.68)}" text-anchor="middle" fill="${theme.foreground}" font-family="${family}" font-size="${round(size * 0.46)}" font-weight="600">${label}</text>`;
+  return `<rect x="${round(x)}" y="${round(y)}" width="${round(size)}" height="${round(size)}" rx="${round(size * 0.18)}" fill="${theme.border}"/><text x="${round(x + size / 2)}" y="${round(y + size * 0.68)}" text-anchor="middle" fill="${theme.foreground}" font-family="${family}" font-size="${round(size * 0.46)}" font-weight="600">${escapeXml(label)}</text>`;
 }
 
 type CodeRow = { continuation: boolean; line: number; tokens: CodeToken[] };
@@ -805,5 +805,5 @@ export function buildExpressionPageSvg(
   if (!page) throw new RangeError(`Unknown page ${pageId}.`);
   const body = pageElements(document, pageId).map((element) => renderExpressionElement(element, context)).join('');
   const style = fonts.length > 0 ? `<defs><style><![CDATA[${expressionFontFaceCss(fonts)}]]></style></defs>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${page.width}" height="${page.height}" viewBox="0 0 ${page.width} ${page.height}">${style}<rect width="${page.width}" height="${page.height}" fill="${page.background}"/>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${page.width}" height="${page.height}" viewBox="0 0 ${page.width} ${page.height}">${style}<rect width="${page.width}" height="${page.height}" fill="${escapeXml(page.background)}"/>${body}</svg>`;
 }
