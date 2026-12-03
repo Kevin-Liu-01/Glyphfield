@@ -6,8 +6,8 @@
  *   `FC_SEED=<n>` replays another seed.
  * - `FC_NUM_RUNS=<n>` changes the default 100 runs per property. Expensive
  *   properties pass their own lower `numRuns`.
- * - A failure prints the seed, the shrink path and the counterexample, so it
- *   reproduces with `fc.assert(property, { seed, path })`.
+ * - A failure is shrunk to a small counterexample and printed with its seed
+ *   and path, so it reproduces with `fc.assert(property, { seed, path })`.
  *
  * Only property test files load this module; there is no vitest setup file.
  */
@@ -22,7 +22,6 @@ function positiveInteger(value: string | undefined, fallback: number): number {
 }
 
 fc.configureGlobal({
-  endOnFailure: true,
   numRuns: positiveInteger(process.env.FC_NUM_RUNS, DEFAULT_NUM_RUNS),
   seed: Number.isSafeInteger(Number(process.env.FC_SEED)) && process.env.FC_SEED ? Number(process.env.FC_SEED) : DEFAULT_SEED,
 });
