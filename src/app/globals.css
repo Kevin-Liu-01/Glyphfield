@@ -282,7 +282,6 @@ body:has([data-testid='shader-preview-capture']) nextjs-portal {
 }
 
 body {
-  font-family: var(--font-sans);
   font-kerning: normal;
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
@@ -1808,18 +1807,6 @@ html.dark .shader-export-media {
 
 .marketing-v13-theme-heading {
   width: min(100%, 680px);
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.marketing-v13-theme-notes {
-  grid-column: 2;
-  grid-row: 2;
-  padding-top: 1.5rem;
-}
-
-.marketing-v5-theme-gallery-grid > div {
-  overflow: hidden;
 }
 
 /* The MIT artwork and the actual canvas-color inspector share a workbench. */
@@ -1878,39 +1865,12 @@ html.dark .shader-export-media {
   font-size: 0.55rem;
 }
 
-@media (max-width: 1100px) {
-
-  .marketing-v13-theme-notes {
-    grid-column: 2;
-    grid-row: 2;
-  }
-}
-
-@media (max-width: 820px) {
-
-  .marketing-v13-theme-heading,
-.marketing-v13-theme-notes {
-    width: 100%;
-    grid-column: 1;
-    grid-row: auto;
-  }
-}
-
-@media (max-width: 760px) {
-
-  .marketing-v5-product-card:last-child {
-    border-bottom: 0;
-  }
-}
-
 
 
 /* Marketing v20 — the showcase mirrors the real Studio workspaces. */
 
 .marketing-mini-studio-bar > strong {
   flex: none;
-  font-size: 0.62rem;
-  font-weight: 570;
 }
 
 .marketing-mini-studio-bar > div {
@@ -1949,10 +1909,8 @@ html.dark .shader-export-media {
 
 .marketing-mini-identity-body > nav {
   min-width: 0;
-  padding: 0.7rem 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.24rem;
   border-right: 1px solid var(--live-demo-line);
   background: var(--live-demo-paper);
 }
@@ -1969,14 +1927,11 @@ html.dark .shader-export-media {
 }
 
 .marketing-mini-identity-body > nav button {
-  min-height: 30px;
   padding: 0 0.48rem;
   display: flex;
   align-items: center;
   gap: 0.42rem;
-  border-radius: 3px;
   color: var(--live-demo-muted);
-  font-size: 0.52rem;
   text-align: left;
 }
 
@@ -2199,14 +2154,12 @@ html.dark .shader-export-media {
 .marketing-mini-book-swatch--5 { background: linear-gradient(135deg, #6b45ee, #7bffd9); }
 
 .marketing-mini-motion-sources button {
-  min-height: 28px;
   padding: 0 0.38rem;
   display: grid;
   grid-template-columns: 12px minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.3rem;
   border: 1px solid var(--live-demo-line);
-  border-radius: 3px;
   color: var(--live-demo-ink);
   background: var(--live-demo-paper);
   font-size: 0.47rem;
@@ -2246,7 +2199,6 @@ html.dark .shader-export-media {
 
 .marketing-mini-motion-canvas > strong {
   max-width: 92%;
-  font-size: clamp(1.1rem, 3vw, 2rem);
   font-weight: 470;
   letter-spacing: -0.05em;
   text-align: center;
@@ -2279,10 +2231,8 @@ html.dark .shader-export-media {
 
 .marketing-mini-motion-timeline > div {
   min-width: 0;
-  padding: 0.35rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2px;
 }
 
 .marketing-mini-motion-timeline > div button {
@@ -2342,7 +2292,6 @@ html.dark .shader-export-media {
 .marketing-mini-motion-properties > div button {
   min-height: 24px;
   border: 1px solid var(--live-demo-line);
-  border-right: 0;
   font-size: 0.4rem;
 }
 
@@ -2704,104 +2653,9 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
   }
 }
 
-/* Marketing v17 cascade guard — this section intentionally supersedes the archived landing revisions above. */
-.marketing-v5-product-card > .marketing-v5-product-card-image {
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.marketing-v5-agents-copy h2.marketing-v5-agent-title {
-  max-width: 620px;
-  margin: 0;
-  grid-column: 1;
-  grid-row: 2 / 4;
-  font-size: clamp(3rem, 4.6vw, 4.8rem);
-  font-weight: 430;
-  letter-spacing: -0.06em;
-  line-height: 0.92;
-}
-
-.marketing-v5-agents-copy > p:not(.marketing-v5-kicker) {
-  max-width: 680px;
-  margin: 0;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-  color: var(--marketing-v5-muted);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.marketing-v5-agent-stats {
-  margin: 0;
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.marketing-v5-agent-links {
-  margin: 0;
-  grid-column: 2;
-  grid-row: 3;
-}
-
-@media (max-width: 1100px) {
-
-  .marketing-v5-agents-copy h2.marketing-v5-agent-title,
-.marketing-v5-agents-copy > p:not(.marketing-v5-kicker),
-.marketing-v5-agent-stats,
-.marketing-v5-agent-links {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .marketing-v5-agents-copy > p:not(.marketing-v5-kicker) {
-    margin-top: 0.5rem;
-  }
-}
-
-@media (max-width: 760px) {
-
-  .marketing-v5-agents-copy h2.marketing-v5-agent-title {
-    font-size: clamp(2.5rem, 13vw, 3.7rem);
-  }
-}
-
 /* Marketing v17 — keep product evidence clean and move control-to-code into the agent contract. */
 .marketing-v5-product-card > .marketing-v5-product-card-image {
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.marketing-v5-agents-copy h2.marketing-v5-agent-title {
-  max-width: 620px;
-  margin: 0;
-  grid-column: 1;
-  grid-row: 2 / 4;
-  font-size: clamp(3rem, 4.6vw, 4.8rem);
-  font-weight: 430;
-  letter-spacing: -0.06em;
-  line-height: 0.92;
-}
-
-.marketing-v5-agents-copy > p:not(.marketing-v5-kicker) {
-  max-width: 680px;
-  margin: 0;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-  color: var(--marketing-v5-muted);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.marketing-v5-agent-stats {
-  margin: 0;
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.marketing-v5-agent-links {
-  margin: 0;
-  grid-column: 2;
-  grid-row: 3;
 }
 
 .marketing-agent-control-group > header {
@@ -2847,14 +2701,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
   border-right: 0;
 }
 
-.marketing-agent-control > span {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.45rem;
-}
-
 .marketing-agent-control > span > i {
   width: 24px;
   height: 24px;
@@ -2864,11 +2710,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
   border-radius: 4px;
   color: var(--marketing-v5-muted);
   font-style: normal;
-}
-
-.marketing-agent-control svg {
-  width: 12px;
-  height: 12px;
 }
 
 .marketing-agent-control b {
@@ -2884,19 +2725,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
   font-family: var(--font-mono), monospace;
   font-size: 0.58rem;
   font-variant-numeric: tabular-nums;
-}
-
-.marketing-agent-control input {
-  width: 100%;
-  height: 16px;
-  appearance: none;
-  cursor: ew-resize;
-  background: transparent;
-}
-
-.marketing-agent-control input:focus-visible {
-  outline: 2px solid var(--marketing-v5-purple);
-  outline-offset: 3px;
 }
 
 .marketing-agent-json > header,
@@ -2951,12 +2779,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
   background: color-mix(in srgb, #5b7cff 10%, transparent);
 }
 
-.marketing-agent-json strong {
-  color: var(--marketing-v5-ink);
-  font-weight: 560;
-  font-variant-numeric: tabular-nums;
-}
-
 .marketing-agent-cursor > svg {
   width: 18px;
   height: 22px;
@@ -2965,8 +2787,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
 }
 
 .marketing-agent-cursor > span {
-  min-height: 25px;
-  margin: 12px 0 0 -1px;
   padding: 0 0.48rem;
   display: inline-flex;
   align-items: center;
@@ -2994,14 +2814,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
 
 @media (max-width: 1100px) {
 
-  .marketing-v5-agents-copy h2.marketing-v5-agent-title,
-.marketing-v5-agents-copy > p:not(.marketing-v5-kicker),
-.marketing-v5-agent-stats,
-.marketing-v5-agent-links {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
   .marketing-v5-agents-copy > p:not(.marketing-v5-kicker) {
     margin-top: 0.5rem;
   }
@@ -3025,11 +2837,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
 /* Buffered composition converters shared by Design Lab and Playground. */
 
 /* Sticker Maker — a single metal placement surface with tools at its edges. */
-
-/* Playground — one experimental surface, one library dock, one inspector. */
-.design-lab {
-  --design-lab-inspector: 292px;
-}
 
 .design-lab-color {
   display: block;
@@ -3143,7 +2950,6 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
 }
 
 .marketing-v10-faq dl > div {
-  padding: clamp(1.5rem, 3vw, 2.4rem) 0;
   border-bottom: 1px solid var(--marketing-v5-line);
 }
 
@@ -8926,7 +8732,6 @@ html.dark .studio-app[data-studio-contrast='high'] {
 
 .brand-color-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -9075,20 +8880,16 @@ html.dark .studio-app[data-studio-contrast='high'] {
 }
 
 .marketing-v5-nav a {
-  min-width: 86px;
   padding-inline: 1rem;
   display: grid;
   place-items: center;
   border-right: 1px solid var(--marketing-v5-line);
-  color: var(--marketing-v5-muted);
-  font-size: 0.76rem;
   font-weight: 550;
   text-decoration: none;
   transition: color 150ms ease, background-color 150ms ease;
 }
 
 .marketing-v5-primary-link {
-  min-height: 42px;
   padding: 0 1.15rem;
   display: inline-flex;
   align-items: center;
@@ -9104,11 +8905,6 @@ html.dark .studio-app[data-studio-contrast='high'] {
   font-weight: 550;
   text-decoration: none;
   transition: color 150ms ease, background-color 150ms ease;
-}
-
-.marketing-v5-primary-link:hover {
-  color: var(--marketing-v5-black);
-  background: transparent;
 }
 
 .marketing-v5-primary-link svg {
@@ -9136,20 +8932,13 @@ html.dark .studio-app[data-studio-contrast='high'] {
 }
 
 .marketing-v5-hero-copy > h1 {
-  margin: 1.35rem auto 0;
-  font-size: clamp(4.2rem, 8.2vw, 8.4rem);
   font-weight: 550;
-  letter-spacing: -0.075em;
-  line-height: 0.86;
   text-wrap: balance;
 }
 
 .marketing-v5-hero-copy > p:not(.marketing-v5-kicker) {
-  max-width: 690px;
   margin: 2rem auto 0;
   color: var(--marketing-v5-muted);
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  line-height: 1.65;
 }
 
 .marketing-v5-secondary-link {
@@ -9163,10 +8952,6 @@ html.dark .studio-app[data-studio-contrast='high'] {
   font-size: 0.82rem;
   font-weight: 550;
   text-decoration: none;
-}
-
-.marketing-v5-secondary-link:hover {
-  border-color: var(--marketing-v5-black);
 }
 
 .marketing-v5-arc-field {
@@ -9286,8 +9071,6 @@ html.dark .studio-app[data-studio-contrast='high'] {
   margin: 1rem 0 0;
   font-size: clamp(3rem, 5vw, 5.5rem);
   font-weight: 550;
-  letter-spacing: -0.067em;
-  line-height: 0.94;
 }
 
 .marketing-v5-section-heading > p:last-child {
@@ -9299,8 +9082,6 @@ html.dark .studio-app[data-studio-contrast='high'] {
 
 .marketing-v5-capability-grid article {
   position: relative;
-  min-height: 300px;
-  padding: 1.35rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -9368,18 +9149,6 @@ html.dark .studio-app[data-studio-contrast='high'] {
   background: #222;
 }
 
-.marketing-v5-product-card-image img {
-  object-fit: cover;
-  object-position: top left;
-}
-
-.marketing-v5-agents-copy > p:not(.marketing-v5-kicker) {
-  max-width: 620px;
-  margin: 1.6rem 0 0;
-  color: rgb(255 255 255 / 0.58);
-  line-height: 1.7;
-}
-
 .marketing-v5-agent-links {
   margin-top: 2rem;
   display: flex;
@@ -9432,13 +9201,10 @@ html.dark .studio-app[data-studio-contrast='high'] {
   }
 
   .marketing-v5-hero-copy > h1 {
-    font-size: clamp(3.7rem, 18vw, 6.3rem);
     line-height: 0.88;
   }
 
   .marketing-v5-logo-rail > div {
-    min-height: 54px;
-    border-right: 0;
     border-bottom: 1px solid var(--marketing-v5-line);
   }
 
@@ -9542,11 +9308,6 @@ html.dark .studio-app[data-studio-contrast='high'] {
   height: 13px;
 }
 
-.marketing-v5-primary-link:hover {
-  color: white;
-  background: #303030;
-}
-
 html.dark .marketing-page-v5 .marketing-v5-nav a:hover,
 html.dark .marketing-page-v5 .marketing-v5-secondary-link {
   background: #191919;
@@ -9556,11 +9317,6 @@ html.dark .marketing-page-v5 .marketing-v5-primary-link:not(.marketing-v5-primar
   border-color: #efefec;
   color: #111;
   background: #efefec;
-}
-
-.marketing-v5-hero-copy > h1 {
-  letter-spacing: -0.052em;
-  line-height: 0.9;
 }
 
 .marketing-v5-section-heading h2,
@@ -9882,7 +9638,6 @@ html.dark .marketing-page-v5 .marketing-v5-theme-shot--dark {
 }
 
 .marketing-v7-open-source-copy > p {
-  max-width: 610px;
   margin: 1.5rem 0 0;
   color: rgb(255 255 255 / 0.6);
   line-height: 1.65;
@@ -9978,14 +9733,6 @@ html.dark .marketing-page-v5 .marketing-v5-theme-shot--dark {
   box-shadow:
     0 0 0 1px rgb(70 55 154 / 0.24),
     0 0 22px rgb(75 48 181 / 0.42);
-}
-
-html.dark .marketing-page-v5 .marketing-v5-primary-link--iridescent,
-html.dark .marketing-page-v5 .marketing-v5-primary-link--iridescent:hover {
-  color: #111;
-  background:
-    linear-gradient(#f4f4f1, #f4f4f1) padding-box,
-    linear-gradient(115deg, #23346c 0%, #5a42bd 48%, #8a70ff 100%) border-box;
 }
 
 .marketing-v5-copy-prompt svg {
@@ -10333,14 +10080,6 @@ html.dark:has(.marketing-page-v5) body {
   background: transparent;
 }
 
-.marketing-v5-agents-copy h2.marketing-v5-agent-title {
-  max-width: 680px;
-  margin: 0;
-  font-size: clamp(3rem, 3.8vw, 4rem);
-  letter-spacing: -0.055em;
-  line-height: 0.96;
-}
-
 .marketing-v5-agent-title > span {
   display: block;
   white-space: nowrap;
@@ -10533,10 +10272,6 @@ html.dark:has(.marketing-page-v5) body {
   color: var(--marketing-v5-muted);
 }
 
-.marketing-v5-header-actions .marketing-v5-search-launcher kbd {
-  display: none;
-}
-
 .marketing-v5-header-actions .github-star-button__count {
   background: color-mix(in srgb, var(--marketing-v5-paper) 88%, var(--marketing-v5-ink));
 }
@@ -10711,10 +10446,6 @@ html.dark:has(.marketing-page-v5) body {
 
 .marketing-v13-theme-selection {
   inset: 0;
-}
-
-.marketing-v13-theme-notes {
-  padding-top: 1.4rem;
 }
 
 .marketing-v5-theme-gallery-copy .marketing-v13-theme-notes > p {
@@ -11108,8 +10839,6 @@ html.dark:has(.marketing-page-v5) body {
 .marketing-live-material-toolbar svg { width: 12px; height: 12px; }
 
 .marketing-live-material-toolbar button {
-  width: 18px;
-  height: 18px;
   border: 1px solid #4a4a46;
   border-radius: 50%;
   background: var(--material-swatch);
