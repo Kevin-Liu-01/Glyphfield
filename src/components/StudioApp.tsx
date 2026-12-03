@@ -910,13 +910,7 @@ export const StudioWorkspacePanels = memo(function StudioWorkspacePanels({
         tool={tool}
       />
     ) : (
-      <StudioToolWorkspace
-        hasPendingIdentityChanges={hasPendingIdentityChanges}
-        identity={activeIdentity}
-        onIdentityChange={onIdentityChange}
-        onIdentitySave={onIdentitySave}
-        tool={tool}
-      />
+      <StudioToolWorkspace identity={activeIdentity} onIdentityChange={onIdentityChange} tool={tool} />
     );
   }
 
@@ -940,22 +934,13 @@ export const StudioWorkspacePanels = memo(function StudioWorkspacePanels({
             <AnimationStudio active={renderActive} embedded identity={activeIdentity} />
           ) : toolId === 'lottie' ? (
             <LottieStudio active={renderActive} identity={activeIdentity} />
-          ) : toolId === 'material' ? (
+          ) : (
             <ShaderLabStudio
               active={renderActive}
               automationToolId={tool.id}
               identity={activeIdentity}
               onIdentitySave={onIdentitySave}
               tool={DESIGN_LAB_DRAFT_TOOL ?? tool}
-            />
-          ) : (
-            <StudioToolWorkspace
-              active={renderActive}
-              hasPendingIdentityChanges={hasPendingIdentityChanges}
-              identity={activeIdentity}
-              onIdentityChange={onIdentityChange}
-              onIdentitySave={onIdentitySave}
-              tool={tool}
             />
           )}
         </HiddenEditorFreeze>

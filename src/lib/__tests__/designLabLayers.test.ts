@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { readDesignLabSource } from './designLabSource';
 
 const designLab = readDesignLabSource();
-const studioWorkspace = readFileSync(join(process.cwd(), 'src/components/StudioToolWorkspace.tsx'), 'utf8');
+const studioApp = readFileSync(join(process.cwd(), 'src/components/StudioApp.tsx'), 'utf8');
 const editableCanvasLayer = readFileSync(join(process.cwd(), 'src/components/EditableCanvasLayer.tsx'), 'utf8');
 const animationStudio = readFileSync(join(process.cwd(), 'src/components/AnimationStudio.tsx'), 'utf8');
 const exportPreview = readFileSync(join(process.cwd(), 'src/components/ExportPreview.tsx'), 'utf8');
@@ -22,8 +22,8 @@ const studioStyles = ['src/app/globals.css', 'src/app/studio/studio.css']
 
 describe('Playground optional layers', () => {
   it('publishes the Design Lab catalog id through browser automation while retaining the legacy draft scope', () => {
-    expect(studioWorkspace).toContain('automationToolId={tool.id}');
-    expect(studioWorkspace).toContain("tool={{ ...tool, id: 'logo-shader' }}");
+    expect(studioApp).toContain('automationToolId={tool.id}');
+    expect(studioApp).toContain("{ ...MATERIAL_TOOL, id: 'logo-shader' as const }");
     expect(designLab).toContain('toolId: automationToolId ?? tool.id');
   });
 
