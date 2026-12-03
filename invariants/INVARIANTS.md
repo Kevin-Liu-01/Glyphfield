@@ -39,8 +39,9 @@ the code does not keep).
 
 ## Summary
 
-172 invariants in fourteen areas. Phase 1 found and confirmed them; phase 2
-(2026-12-03) fixed the small ones and turned the rest into tests.
+174 invariants in sixteen areas. Phase 1 found and confirmed 172; phase 2
+(2026-12-03) fixed the small ones and turned the rest into tests. Lane A
+reported two more (DOC-01, UI-01), not reproduced here.
 
 | Result | Count |
 |---|---|
@@ -53,6 +54,7 @@ the code does not keep).
 | Proved by argument or by the type system (CD-09, DL-10, WS-01, WS-02, GI-01, GI-04, CO-05, SL-07, EX-24, XP-15) | 10 |
 | Holds under a property search in the suite | 35 |
 | Holds by the phase 1 probes or by reading, not in the suite; or a documented precondition | 48 |
+| Counterexample reported by another lane, not reproduced here (DOC-01, UI-01) | 2 |
 
 WS-01, WS-02 and GI-04 are proved over the real numbers; their phase 2
 property searches check the floating-point code within a tolerance. A few
@@ -1153,11 +1155,47 @@ as documented. Holds by reading.
 **SZ-30 Moodboard tile and board ids** come from templates and are looked up
 through `Map`s. Holds.
 
+## Reported by other lanes
+
+Lane A (dead-code deletion) found these while comparing builds and checking
+the UI. Lane D has not reproduced them.
+
+**DOC-01 Docs code highlighting is a function of the code text.** The same
+`content/` and lockfile should always prerender the same highlighted HTML,
+and within one highlight call the light and dark themes should split a line
+into the same tokens. Docs use fumadocs-mdx's default `rehypeCode` (Shiki)
+with no explicit themes or languages (`source.config.ts`). Reported:
+- Two builds from identical inputs emitted different light-theme colors on
+  20 of 66 prerendered docs pages (1,256 spans).
+- On main, the light and dark themes disagree on token boundaries, e.g. a
+  span that is light `#032F62` (a string) and dark `#F97583` (a keyword). An
+  example is the `url('/brand/launch-background.svg')` line on
+  `/docs/artifacts/download-and-use`.
+
+Effect: docs code samples change color between deployments, and light mode
+can highlight a string as a keyword. Check: a build-to-build diff of the
+prerendered docs, plus a unit test that highlights one line in both themes
+and compares the token boundaries. Status: **COUNTEREXAMPLE**, reported, not
+reproduced. Likely direction: pin the Shiki themes and preload the languages
+in `rehypeCodeOptions`. Not fixed; listed for Kevin.
+
+**UI-01 Opening a control never scrolls a clipped workspace.**
+`.lab-workspace` has `overflow: hidden`, so its scroll position should stay
+0. Reported: in the slide templates, opening the "Brand background asset"
+select scrolls it by 406 px, which leaves a blank band below the panels until
+reload. It happens on main. Effect: the editor layout breaks until reload.
+Check: a browser test that opens each select in the template tools and reads
+`scrollTop` of `.lab-workspace`. Status: **COUNTEREXAMPLE**, reported, not
+reproduced; needs a browser. Not fixed; listed for Kevin.
+
 ## Overlap with other work in flight
 
-- Lane A (dead code): `alignCanvasLayer`, `applyCanvasMutation` and the
-  canvas history helpers, and `usePersistentLiveStore` have no production
-  caller. SL-01's subset fixture will fail if a deletion removes a loadable
+- Lane A (dead code): its branch deletes the canvas history API
+  (`createCanvasHistory`, `commitCanvasChange`, undo, redo, saved versions),
+  which takes CD-12 and its test with it. It may also delete
+  `applyCanvasMutation`, which would drop CD-10, CD-11 and CD-13. This file
+  will be updated once that range is on main. `alignCanvasLayer` and
+  `usePersistentLiveStore` also have no production caller. SL-01's subset fixture will fail if a deletion removes a loadable
   material id; that failure is intended.
 - Speed lane: HI-05 and HI-06 suggest comparing canonical strings instead of
   32-bit hashes, which touches the same memo keys a speed change might.
