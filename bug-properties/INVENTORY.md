@@ -115,16 +115,25 @@ Found while classifying. Phase 2 confirms each one with a property or a repro.
 
 ## Rows that guard dead code
 
-Lane A may delete these. In phase 2, drop the row if the code is gone, or
-point it at the live code.
+Lane A (dead-code deletion) deleted the code under these rows on
+2026-12-03. [RESULTS.md](RESULTS.md) gives each row's outcome.
 
-- `075e542`: `readyLiveMaterialCanvas` has had no production caller since
-  Surface Lab was removed in `c22ee79`.
-- `4de277e`, `c07aea8-b`, `eb50fc0-h`: `resolveShaderGradientMotionClock` is
-  `@deprecated`, and only tests call it. If it survives, retarget these rows to
-  `createLiveMaterialClock`.
-- `84b89d2-a`: `layoutCanvasTextBlock` is unused at HEAD. The row is marked
-  e2e-only because exports now measure text with DOM ranges.
+- `075e542`: `readyLiveMaterialCanvas` had no production caller after Surface
+  Lab was removed in `c22ee79`. Dropped.
+- `4de277e`, `c07aea8-b`, `eb50fc0-h`: `resolveShaderGradientMotionClock` was
+  `@deprecated`, and only tests called it. Retargeted to
+  `ShaderGradientSurface` with `createLiveMaterialClock` and
+  `shaderGradientPathRadius`.
+- `84b89d2-a`: `layoutCanvasTextBlock` was unused. The row stays e2e-only,
+  because exports measure text with DOM ranges.
+- `7f99591-j`: `liveMaterialFrameIsDue` had no product caller. Dropped with its
+  property file, after the property had been proven.
+- `c07aea8-a`: `resolveLoopedMotionFrame` had no product caller. The row now
+  covers `resolveMotionFrame` only, with a regenerated mutant.
+- `e49b087-a`: `buildImageSvgFilter` had no product caller. The row now covers
+  the logo filter only.
+- `f506a2d-d`: `LogoShaderStudio.tsx`, which only re-exported ShaderLabStudio,
+  is deleted. The row stays e2e-only.
 
 ## Notes for phase 2
 

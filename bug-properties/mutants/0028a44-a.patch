@@ -1,8 +1,8 @@
 diff --git a/src/lib/brandOutputKit.ts b/src/lib/brandOutputKit.ts
-index 6c9e0ec..3f86449 100644
+index 0edc9c4..879bdaf 100644
 --- a/src/lib/brandOutputKit.ts
 +++ b/src/lib/brandOutputKit.ts
-@@ -261,7 +261,8 @@ export function displayTrackingEm(letterSpacing: number | undefined, fontSize =
+@@ -260,7 +260,8 @@ export function displayTrackingEm(letterSpacing: number | undefined, fontSize =
  
  /** Display tracking in px for a font size. */
  export function trackingFor(fontSize: number, letterSpacing: number | undefined): number {
@@ -11,7 +11,7 @@ index 6c9e0ec..3f86449 100644
 +  return Number((fontSize * units * 0.018).toFixed(2));
  }
  
- export type BrandImageAsset = Pick<BrandAsset, 'focalPoint' | 'id' | 'label' | 'path' | 'tags' | 'type'>;
+ /** Visual (non-logo, non-reference) assets that can fill an image slot. */
 diff --git a/src/lib/moodboardSvg.ts b/src/lib/moodboardSvg.ts
 index 0cde20a..cb02c87 100644
 --- a/src/lib/moodboardSvg.ts

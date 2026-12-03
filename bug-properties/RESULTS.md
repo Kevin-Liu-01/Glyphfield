@@ -10,22 +10,30 @@ sentence and every judgement call.
 
 - **Scope.** 119 fix commits give 354 bug rows: 157 property-testable, 147
   e2e-only and 50 not testable.
-- **Properties.** 156 of the 157 testable rows have a fast-check property that
+- **Properties.** 155 of the 157 testable rows have a fast-check property that
   passes on main and fails where its bug existed.
   - 83 fail when run on the fix's parent commit.
-  - 73 fail on a saved mutant. A mutant is a patch in
+  - 72 fail on a saved mutant. A mutant is a patch in
     [mutants/](mutants/) that puts the pre-fix logic back into today's code.
     This is used where the fix created the helper under test, or where the
     parent cannot load the test.
 - **Proofs are re-checked independently.**
-  - `node bug-properties/replay.mjs` re-ran all 155 replayable proofs from the
-    results files, on this branch after rebasing onto lane D; each still fails
-    where its bug existed.
+  - `node bug-properties/replay.mjs` re-ran every replayable proof from the
+    results files, after rebasing onto lane D and again on top of lane A's
+    deletions; each still fails where its bug existed.
   - `3fe722c-r` patches an installed dependency, so it was replayed by hand,
     following its patch header. It fails with the mutant package and passes with
     the real one.
-- **Dropped: 1.** `075e542` guards `readyLiveMaterialCanvas`, which has had no
-  production caller since `c22ee79`. Lane A is deleting it.
+- **Dropped: 2.** Lane A deleted the code under these rows as unused.
+  - `075e542` guarded `readyLiveMaterialCanvas`, which had no production
+    caller after `c22ee79`.
+  - `7f99591-j` guarded `liveMaterialFrameIsDue`. Its property was proven
+    first and went with the function.
+- **Narrowed: 2.** Lane A deleted half the code under these rows, and each
+  keeps a proven property for the half that is still live.
+  - `c07aea8-a` lost `resolveLoopedMotionFrame` and now covers
+    `resolveMotionFrame`, with a regenerated mutant.
+  - `e49b087-a` lost `buildImageSvgFilter` and now covers the logo filter.
 - **Retargeted: 3.** `4de277e`, `c07aea8-b` and `eb50fc0-h` were written against
   the deprecated `resolveShaderGradientMotionClock`. They now test what actually
   feeds the Prismatic sphere at HEAD: `ShaderGradientSurface`, with
@@ -36,7 +44,10 @@ sentence and every judgement call.
   `dbc5ed8-c`).
 - **Product code changed: none.** No internal helper was exported. Every
   property drives a public function or mounts the component.
-- **Suite cost.** Lane C adds 91 test files and puts its blocks into 7 of lane D's files.
+- **Suite cost.** Lane C added 91 test files (90 after lane A deleted one) and
+  put its blocks into 7 of lane D's files. After lane B switched Vitest to
+  worker threads, with lane A's deletions applied, the suite runs 378 files and
+  2906 tests in 26.7 s. The measurements below are from before both changes.
   - Measured on this Mac: main (`0e68f6e`) runs 292 files and 2718 tests in
     21.3 s of wall time. This branch runs 383 files and 2962 tests in 33.1 s.
   - Running the properties themselves takes about 15 s of CPU across all files.
@@ -323,13 +334,13 @@ shown to fail: `(parent)` on the fix's parent commit, `(mutant)` with
 | 7f99591-d | studio | `usePersistentState.property.test.tsx` | PROPERTY-FAIL (parent) | PASS | Nothing stored; `schedulePersistentWrite(k0, {})`: the parent's read returned the fallback. |
 | 7f99591-e | studio | `savedDesigns.property.test.ts` | PROPERTY-FAIL (parent) | PASS | IndexedDB missing; an accepted save then a refused save: the parent rejected the accepted save. |
 | 7f99591-f | studio | `savedDesigns.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | One design without a revision; the newer save adds revision "": the rename restored the old record. |
-| 7f99591-j | shaders | `liveMaterialRenderBudget.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | f 24, lastDrawn 5e-324, gap 41.666…: not due under the strict check. With zero jitter from start 1, floating-point rounding made a 60 Hz gap 16.666666666666664… |
+| 7f99591-j | shaders | — (deleted with the function) | dropped (lane A deleted `liveMaterialFrameIsDue`; proven by mutant before that) | — | f 24, lastDrawn 5e-324, gap 41.666…: not due under the strict check. With zero jitter from start 1, floating-point rounding made a 60 Hz gap 16.666666666666664… |
 | 7f99591-k | shaders | `liveMaterialFrameLoop.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | Paused: invalidate, paint, wait 104 ms, paint. The mutant drew again without an invalidate. |
 | 7f99591-m | shaders | `paperShaderTime.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | Frame 0 at time 0, preset `{}`: the mutant returned 1, the fixed epoch. |
 | 7f99591-n | export | `liveMaterialReadiness.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | One child in `error`: the mutant resolved. |
 | 7f99591-o | shaders | `liveMaterialReadiness.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | Capture at 0, enabled, active workspace, neither visible nor kept active: the mutant returned false. |
 | 7f99591-v | studio | `src/components/__tests__/StudioApp.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | Identities `…, project-.LF, project-Mf\`, open `[Mf\, .LF]`, warm both, no active: the mutant returned them in tab order `[Mf\, .LF]`. |
-| c07aea8-a | design-lab | `canvasExport.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | `resolveMotionFrame(1, 8, NaN)` gave index `NaN`. Looped: d 1 ms, 0.5 fps, start 1, elapsed 100 ms gave frame 0, not 1. |
+| c07aea8-a | design-lab | `canvasExport.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | `resolveMotionFrame(1, 8, NaN)` gave index `NaN`; finite: d 92 ms at 60 fps, frame 4.5. (Looped half deleted by lane A.) |
 | c07aea8-b | shaders, export | `src/components/__tests__/ShaderGradientSurface.property.test.tsx` | PROPERTY-FAIL (mutant) | PASS | speed 0, t 0, L 400: `uSpeed` was 1, not 0. With only the time-scaling half of the mutant (ad hoc), speed 0 and t 1 gave `uTime` 0 instead of 0.001. |
 | 8de1f0a-a | export, design-lab | `imagePlacement.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | Box 0.01 × 0.01, image 1 × 0.01: stretched to the box. |
 | 8de1f0a-b | design-lab | `savedDesigns.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | One autosave: the load returned null. |
@@ -341,7 +352,7 @@ shown to fail: `(parent)` on the fix's parent commit, `(mutant)` with
 | 88583ec-b | api | `agentGeneration.property.test.ts` | PROPERTY-FAIL (parent) | PASS | Width 64, height NaN: the parent returned the code `invalid_request`. |
 | be8d1d4-a | canvas | `src/lib/__tests__/canvasInteraction.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | scale 0.02, delta 0: the mutant raised scale to 0.2. |
 | be8d1d4-b | canvas | `src/lib/__tests__/canvasInteraction.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | scale 0.02, mode `resize`, zero delta: the mutant raised both axes to 0.2. |
-| e49b087-a | brand | `logoAppearance.property.test.ts` | PROPERTY-FAIL (parent) | PASS | Shadow on, everything else off, `showSource` false: the parent used `feDropShadow`. |
+| e49b087-a | brand | `logoAppearance.property.test.ts` | PROPERTY-FAIL (parent) | PASS | Shadow on, everything else off, `showSource` false: the parent used `feDropShadow`. (Image-filter half deleted by lane A.) |
 | e49b087-c | brand | `src/lib/__tests__/expressionTemplates.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | Starter with near-black colours (ink `#000000`, paper and emphasis `#000001`): the mutant set ink text on an ink chip. The built-in Starter also fails: ink tex… |
 | 4de277e | shaders, export | `src/components/__tests__/ShaderGradientSurface.property.test.tsx` | PROPERTY-FAIL (mutant) | PASS | speed 5e-324, unpaused, loop 400 ms, captures at 0 and 1 ms: `uSpeed` was 0. |
 | ef1e719-a | export | `canvasExport.property.test.ts` | PROPERTY-FAIL (parent) | PASS | 60 ms at 4 fps (N = 2), 1 × 1 canvas, no protected colors: the parent rendered `[0, 1]` with no sample pass, so the palette came from frame 0 only. |
