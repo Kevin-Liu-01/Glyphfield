@@ -36,7 +36,7 @@
     "test:browsers": "playwright test --config playwright.config.ts",
     "test:safari": "node scripts/check-safari-canvas.mjs",
     "test:watch": "vitest",
-    "typecheck": "fumadocs-mdx && tsc6 --noEmit",
+    "typecheck": "fumadocs-mdx && tsc --noEmit",
     "generate:shader-effects": "node scripts/generate-shader-effects.mjs",
     "test:shader-effects": "node scripts/check-shader-effects.mjs"
   },
@@ -88,6 +88,7 @@
     "tailwindcss": "^4.3.2",
     "ts-complex": "1.0.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript7": "npm:typescript@7.0.2",
     "typescript-eslint": "^8.68.0",
     "vitest": "^3.1.4"
   }

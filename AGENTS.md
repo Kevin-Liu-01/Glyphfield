@@ -87,7 +87,7 @@ describe repository contribution.
 - `pnpm run build` - next build --turbopack
 - `pnpm run test` - vitest run
 - `pnpm run lint` - pnpm lint:fast && pnpm lint:cognitive
-- `pnpm run typecheck` - fumadocs-mdx && tsc6 --noEmit
+- `pnpm run typecheck` - fumadocs-mdx && tsc --noEmit
 - `pnpm run agent-docs` - npx tsx scripts/run-agent-docs.ts
 - Keep this block compact. Put full command catalogs in a generated command index, not in AGENTS.md.
 <!-- agent-docs:auto:commands end -->
@@ -135,6 +135,9 @@ benchmark scripts read `GLYPHFIELD_*` variables, such as
 - Public Studio identity comes from `STUDIO_TOOLS`. Legacy draft IDs such as
   `logo-shader` may remain internal but must not leak from public adapters.
 - Preview, source, persistence, and export must resolve from the same state.
+- `pnpm typecheck` runs the native TypeScript 7 compiler (`tsc`, installed as the
+  `typescript7` alias). The `typescript` package stays the TypeScript 6 JS compiler
+  (`tsc6`) because `next build` and typescript-eslint load its JS API by that name.
 - Use the root `packageManager` pin for installs. Vercel projects need
   `ENABLE_EXPERIMENTAL_COREPACK=1`; pnpm 10 cannot frozen-install the pnpm 11
   patched-dependency lockfile. Verify the production build and public domain,
