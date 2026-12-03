@@ -1,0 +1,14 @@
+diff --git a/src/lib/liveMaterialClock.ts b/src/lib/liveMaterialClock.ts
+index 1fea467..730cada 100644
+--- a/src/lib/liveMaterialClock.ts
++++ b/src/lib/liveMaterialClock.ts
+@@ -9,7 +9,8 @@ function matchingFrameState(state: LiveMaterialFrameState | undefined, engine: L
+ }
+ 
+ export function liveMaterialFramePointer(state: LiveMaterialFrameState | undefined, materialId: string) {
+-  return matchingFrameState(normalizeLiveMaterialFrameState(state), 'webgl', materialId)?.pointer;
++  // Pre-fix: a reopened shader always started its pointer lighting at the centre.
++  return undefined;
+ }
+ 
+ /** A native render-clock anchor, independent of React updates and timeline sampling FPS. */

@@ -1,0 +1,23 @@
+diff --git a/src/lib/liveMaterialClock.ts b/src/lib/liveMaterialClock.ts
+index 1fea467..4536af0 100644
+--- a/src/lib/liveMaterialClock.ts
++++ b/src/lib/liveMaterialClock.ts
+@@ -1,7 +1,8 @@
+ import { normalizeLiveMaterialFrameState, type LiveMaterialFrameState } from './liveMaterialPreview';
+ 
+ export function shouldAdvanceLiveFluid(didRender: boolean, controlledTimeMs: number | null, paused: boolean, rate: number, deltaMs: number) {
+-  return !didRender || (controlledTimeMs === null && !paused && rate > 0 && deltaMs > 0);
++  // Pre-fix: Fluid stepped on every draw, paused, seeked or zero-dt.
++  return true;
+ }
+ 
+ function matchingFrameState(state: LiveMaterialFrameState | undefined, engine: LiveMaterialFrameState['engine'], materialId?: string) {
+@@ -43,7 +44,7 @@ export function createLiveMaterialClock(engine: LiveMaterialFrameState['engine']
+       previous = now;
+       suspended = frozen || !active || paused || captureTimeMs !== null;
+       if (frozen || !active) return frame;
+-      if (captureTimeMs !== null && engine !== 'fluid') {
++      if (captureTimeMs !== null) { // Pre-fix: Fluid stepped by controlled timestamps.
+         frame = anchor ? anchor.frame + (captureTimeMs - anchor.timelineTimeMs) * rate : Math.max(0, captureTimeMs) * rate;
+         appliedAnchor = anchorKey;
+       } else if (anchorKey && anchorKey !== appliedAnchor) {

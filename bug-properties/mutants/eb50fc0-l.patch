@@ -1,0 +1,22 @@
+diff --git a/src/lib/liveMaterialPreview.ts b/src/lib/liveMaterialPreview.ts
+index 2fadb97..0f2e358 100644
+--- a/src/lib/liveMaterialPreview.ts
++++ b/src/lib/liveMaterialPreview.ts
+@@ -13,6 +13,8 @@ export function hasUncommittedShaderPreview(
+   timePreview: { base: number | null; value: number } | null,
+   captureTimeMs: number | null
+ ) {
++  // Pre-fix: capture never checked for an uncommitted drag preview.
++  return false;
+   return Boolean(
+     (settingsPreview?.base === settings && Object.entries(settingsPreview.value)
+       .some(([key, value]) => settings[key as keyof LiveMaterialSettings] !== value))
+@@ -27,6 +29,8 @@ export function hasUncommittedShaderPreview(
+ /** Keep capture transactions immune to uncommitted drag previews. */
+ export function holdLiveMaterialPreviews(channels: readonly string[], groups: readonly string[] = []): () => void {
+   if (typeof window === 'undefined') return () => undefined;
++  // Pre-fix: capture did not hold back drag previews.
++  return () => undefined;
+   const heldChannels = new Set(channels);
+   const heldGroups = new Set(groups);
+   const events = [LIVE_MATERIAL_SETTINGS_PREVIEW_EVENT, LIVE_MATERIAL_PATTERN_SCALE_PREVIEW_EVENT, LIVE_MATERIAL_TIME_PREVIEW_EVENT];

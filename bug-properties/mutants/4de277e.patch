@@ -1,0 +1,13 @@
+diff --git a/src/components/ShaderGradientSurface.tsx b/src/components/ShaderGradientSurface.tsx
+index 52fc66c..51f9aab 100644
+--- a/src/components/ShaderGradientSurface.tsx
++++ b/src/components/ShaderGradientSurface.tsx
+@@ -175,7 +175,7 @@ export default function ShaderGradientSurface({
+           uAmplitude={settings.amplitude}
+           uDensity={settings.density}
+           uFrequency={settings.frequency}
+-          uSpeed={shaderGradientPathRadius(settings.speed)}
++          uSpeed={paused || captureTimeMs !== null ? 0 : shaderGradientPathRadius(settings.speed)}
+           uStrength={settings.strength}
+           uTime={0}
+           wireframe={false}

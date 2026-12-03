@@ -1,0 +1,13 @@
+diff --git a/src/lib/liveMaterialFrameLoop.ts b/src/lib/liveMaterialFrameLoop.ts
+index e891a23..d6dfd25 100644
+--- a/src/lib/liveMaterialFrameLoop.ts
++++ b/src/lib/liveMaterialFrameLoop.ts
+@@ -32,6 +32,8 @@ export function createLiveMaterialFrameLoop({
+     }
+     if (!isAnimating()) {
+       pacer.reset();
++      // Pre-fix: a paused or offscreen renderer re-armed a timer and redrew forever.
++      timeout = window.setTimeout(requestFrame, 120);
+       return;
+     }
+     if (rate >= 55) requestFrame();

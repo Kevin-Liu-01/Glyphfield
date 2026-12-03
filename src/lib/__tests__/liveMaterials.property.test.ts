@@ -4,7 +4,9 @@ import {
   DEFAULT_LIVE_MATERIAL_ID,
   LIVE_MATERIAL_OPTIONS,
   liveMaterialMotionRate,
+  liveMaterialMotionTimeMs,
   normalizeLiveMaterialId,
+  shaderGradientPathRadius,
 } from '../liveMaterials';
 import {
   isShaderLibraryMaterial,
@@ -102,6 +104,65 @@ describe('INV SL-07: motion rate', () => {
       expect(liveMaterialMotionRate(slow)).toBeLessThanOrEqual(liveMaterialMotionRate(fast));
       expect(liveMaterialMotionRate(fast)).toBeLessThanOrEqual(Math.sqrt(1.5) * 2.1);
       expect(liveMaterialMotionRate(slow)).toBeGreaterThanOrEqual(0);
+    }));
+  });
+});
+
+// Lane C: fixed bugs as properties (bug-properties/RESULTS.md).
+
+/** Every double (NaN, ±∞, ±0 and huge values), weighted toward authoring speeds. */
+const anySpeed = fc.oneof(fc.double(), fc.double({ max: 4, min: -2, noNaN: true }));
+const finiteSpeed = fc.oneof(
+  fc.double({ noDefaultInfinity: true, noNaN: true }),
+  fc.double({ max: 4, min: -2, noNaN: true }),
+);
+
+describe('bug dbdddf0: the sphere path radius stays within 0.5', () => {
+  it('maps every speed into [0, 0.5], and to 0 unless it is a positive finite number', () => {
+    fc.assert(fc.property(anySpeed, (speed) => {
+      const radius = shaderGradientPathRadius(speed);
+      expect(radius).toBeGreaterThanOrEqual(0);
+      expect(radius).toBeLessThanOrEqual(0.5);
+      if (!(Number.isFinite(speed) && speed > 0)) expect(radius).toBe(0);
+    }));
+  });
+
+  it('never shrinks the path as a finite speed grows', () => {
+    fc.assert(fc.property(finiteSpeed, finiteSpeed, (a, b) => {
+      const [low, high] = a <= b ? [a, b] : [b, a];
+      expect(shaderGradientPathRadius(low)).toBeLessThanOrEqual(shaderGradientPathRadius(high));
+    }));
+  });
+});
+
+describe('bug ef1e719-e: low speeds move faster than linear, within [0, 3]', () => {
+  it('maps every speed into [0, 3], and to 0 exactly when it is not a positive finite number', () => {
+    fc.assert(fc.property(anySpeed, (speed) => {
+      const rate = liveMaterialMotionRate(speed);
+      expect(rate).toBeGreaterThanOrEqual(0);
+      expect(rate).toBeLessThanOrEqual(3);
+      expect(rate === 0).toBe(!(Number.isFinite(speed) && speed > 0));
+    }));
+  });
+
+  it('is nondecreasing in a finite speed', () => {
+    fc.assert(fc.property(finiteSpeed, finiteSpeed, (a, b) => {
+      const [low, high] = a <= b ? [a, b] : [b, a];
+      expect(liveMaterialMotionRate(low)).toBeLessThanOrEqual(liveMaterialMotionRate(high));
+    }));
+  });
+
+  it('moves an authoring speed in (0, 1.5] faster than the speed itself', () => {
+    // The bug applied speed linearly, so 0.2 animated at 0.2x and looked frozen.
+    fc.assert(fc.property(fc.double({ max: 1.5, min: 0, minExcluded: true, noNaN: true }), (speed) => {
+      expect(liveMaterialMotionRate(speed)).toBeGreaterThan(speed);
+    }));
+  });
+
+  it('scales a positive finite time by the rate, and maps every other time to 0', () => {
+    fc.assert(fc.property(fc.oneof(fc.double(), fc.double({ max: 1e7, min: -1e3, noNaN: true })), anySpeed, (timeMs, speed) => {
+      const expected = Number.isFinite(timeMs) && timeMs > 0 ? timeMs * liveMaterialMotionRate(speed) : 0;
+      expect(liveMaterialMotionTimeMs(timeMs, speed)).toBe(expected);
     }));
   });
 });

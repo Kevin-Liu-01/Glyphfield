@@ -1,0 +1,13 @@
+diff --git a/src/lib/liveMaterialReadiness.ts b/src/lib/liveMaterialReadiness.ts
+index 6698198..666b4b6 100644
+--- a/src/lib/liveMaterialReadiness.ts
++++ b/src/lib/liveMaterialReadiness.ts
+@@ -45,6 +45,8 @@ export function waitForLiveMaterialReady(
+   timeoutMs = 15_000
+ ): Promise<void> {
+   if (!root) return Promise.reject(new Error('The shader preview is unavailable.'));
++  // Pre-fix: export read the pixels at once, ready or not.
++  return Promise.resolve();
+   const hasFailedSurface = () => root.matches('[data-live-material-ready="error"]')
+     || root.querySelector('[data-live-material-ready="error"]') !== null;
+   const hasPendingSurface = () => root.matches('[data-live-material-ready="false"]')

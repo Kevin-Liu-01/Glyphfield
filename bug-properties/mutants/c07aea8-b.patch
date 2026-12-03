@@ -1,0 +1,55 @@
+diff --git a/src/components/ShaderGradientSurface.tsx b/src/components/ShaderGradientSurface.tsx
+index 52fc66c..11c3fe4 100644
+--- a/src/components/ShaderGradientSurface.tsx
++++ b/src/components/ShaderGradientSurface.tsx
+@@ -4,7 +4,7 @@ import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react';
+ import { useFrame, useThree } from '@react-three/fiber';
+ import { useEffect, useRef, useState } from 'react';
+ 
+-import { shaderGradientPathRadius, type LiveMaterialSettings } from '@/lib/liveMaterials';
++import { liveMaterialMotionRate, shaderGradientPathRadius, type LiveMaterialSettings } from '@/lib/liveMaterials';
+ import { resolveLiveMaterialPixelRatio } from '@/lib/liveMaterialRenderBudget';
+ import { createLiveMaterialClock } from '@/lib/liveMaterialClock';
+ import { normalizeLiveMaterialFrameState, registerLiveMaterialRuntime, type LiveMaterialFrameState } from '@/lib/liveMaterialPreview';
+@@ -12,6 +12,7 @@ import { useCommittedRef } from '@/hooks/useCommittedRef';
+ import ShaderSkeleton from './ShaderSkeleton';
+ 
+ function ShaderGradientRenderLifecycle({
++  speed,
+   captureTimeMs,
+   frameState,
+   loopDurationMs,
+@@ -29,6 +30,7 @@ function ShaderGradientRenderLifecycle({
+   paused: boolean;
+   ready: boolean;
+   renderScale: number;
++  speed: number;
+ }) {
+   const { gl: renderer, invalidate, setDpr, setFrameloop, size } = useThree();
+   const firstLitFrame = useRef<number | null>(null);
+@@ -78,7 +80,7 @@ function ShaderGradientRenderLifecycle({
+     const uniform = mesh?.material?.userData?.uTime;
+     if (uniform) {
+       const frame = clock.draw({ now: performance.now(), active: true, paused,
+-        captureTimeMs, frameState, rate: 1 });
++        captureTimeMs, frameState, rate: captureTimeMs !== null ? liveMaterialMotionRate(speed) : 1 });
+       uniform.value = ((frame % loopDurationMs) + loopDurationMs) % loopDurationMs / 1000;
+       didRender.current = true;
+     }
+@@ -129,6 +131,7 @@ export default function ShaderGradientSurface({
+         style={{ height: '100%', inset: 0, opacity: ready ? 1 : 0, position: 'absolute', width: '100%' }}
+       >
+         <ShaderGradientRenderLifecycle
++          speed={settings.speed}
+           captureTimeMs={captureTimeMs}
+           frameState={frameState}
+           loopDurationMs={resolvedLoopDuration}
+@@ -175,7 +178,7 @@ export default function ShaderGradientSurface({
+           uAmplitude={settings.amplitude}
+           uDensity={settings.density}
+           uFrequency={settings.frequency}
+-          uSpeed={shaderGradientPathRadius(settings.speed)}
++          uSpeed={captureTimeMs !== null ? 1 : shaderGradientPathRadius(settings.speed)}
+           uStrength={settings.strength}
+           uTime={0}
+           wireframe={false}

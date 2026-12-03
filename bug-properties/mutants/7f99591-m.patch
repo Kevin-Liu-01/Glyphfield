@@ -1,0 +1,13 @@
+diff --git a/src/lib/paperShaderTime.ts b/src/lib/paperShaderTime.ts
+index ac45a6d..87b39fb 100644
+--- a/src/lib/paperShaderTime.ts
++++ b/src/lib/paperShaderTime.ts
+@@ -17,6 +17,8 @@ export function resolvePaperShaderFrame({ materialId, timeMs, frameState, preser
+   const motionSpeed = presetSpeed > 0 ? presetSpeed : 0.35;
+   const presetFrame = typeof preset.frame === 'number' ? preset.frame : 0;
+   const motionTimeMs = preserveGeometry ? timeMs : liveMaterialMotionTimeMs(timeMs, speed);
++  // Pre-fix: every controlled Paper frame came from the fixed epoch, never the saved native frame.
++  return presetFrame + PAPER_CONTROLLED_FRAME_EPOCH_MS + motionTimeMs * motionSpeed;
+   const state = normalizeLiveMaterialFrameState(frameState);
+   if (!state || state.engine !== 'paper' || (state.materialId && state.materialId !== materialId)) {
+     return presetFrame + PAPER_CONTROLLED_FRAME_EPOCH_MS + motionTimeMs * motionSpeed;

@@ -1,0 +1,14 @@
+diff --git a/src/lib/liveMaterials.ts b/src/lib/liveMaterials.ts
+index 68db8a4..172de58 100644
+--- a/src/lib/liveMaterials.ts
++++ b/src/lib/liveMaterials.ts
+@@ -245,8 +245,7 @@ export function liveMaterialMotionRate(speed: number): number {
+  * near 0.4. Feeding it the shared motion rate (up to 3) swung the sphere across the frame every loop.
+  */
+ export function shaderGradientPathRadius(speed: number): number {
+-  if (!Number.isFinite(speed) || speed <= 0) return 0;
+-  return Math.min(0.5, 0.4 * Math.sqrt(Math.min(1.5, speed)));
++  return liveMaterialMotionRate(speed);
+ }
+ 
+ export function liveMaterialMotionTimeMs(timeMs: number, speed: number): number {

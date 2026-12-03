@@ -1,0 +1,17 @@
+diff --git a/src/lib/liveMaterialPreview.ts b/src/lib/liveMaterialPreview.ts
+index 2fadb97..7d6c165 100644
+--- a/src/lib/liveMaterialPreview.ts
++++ b/src/lib/liveMaterialPreview.ts
+@@ -89,7 +89,11 @@ export function createLiveMaterialPreviewSignal(surface: HTMLElement, attribute:
+     publish() {
+       // Coalesce, never restart: continuous pointer/time events must not starve
+       // the paused converter by continually cancelling its pending redraw.
+-      if (disposed || firstPaint || secondPaint) return;
++      // Pre-fix: every preview event restarted the two-paint wait.
++      if (disposed) return;
++      cancelAnimationFrame(firstPaint);
++      cancelAnimationFrame(secondPaint);
++      secondPaint = 0;
+       firstPaint = requestAnimationFrame(() => {
+         firstPaint = 0;
+         secondPaint = requestAnimationFrame(() => {

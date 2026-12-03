@@ -1,0 +1,13 @@
+diff --git a/src/lib/liveMaterials.ts b/src/lib/liveMaterials.ts
+index 68db8a4..0f980d6 100644
+--- a/src/lib/liveMaterials.ts
++++ b/src/lib/liveMaterials.ts
+@@ -237,7 +237,7 @@ export const DEFAULT_LIVE_MATERIAL_SETTINGS: LiveMaterialSettings = {
+ 
+ export function liveMaterialMotionRate(speed: number): number {
+   if (!Number.isFinite(speed) || speed <= 0) return 0;
+-  return Math.min(3, Math.sqrt(Math.min(1.5, speed)) * 2.1);
++  return Math.min(3, speed);
+ }
+ 
+ /**

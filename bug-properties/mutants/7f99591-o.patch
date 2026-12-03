@@ -1,0 +1,15 @@
+diff --git a/src/lib/liveMaterialReadiness.ts b/src/lib/liveMaterialReadiness.ts
+index 6698198..bbbf509 100644
+--- a/src/lib/liveMaterialReadiness.ts
++++ b/src/lib/liveMaterialReadiness.ts
+@@ -11,8 +11,8 @@ export function shouldMountLiveMaterial({
+   renderVisible: boolean;
+   workspaceActive: boolean;
+ }): boolean {
+-  return enabled && workspaceActive
+-    && (captureTimeMs !== null || activeWhileMounted || renderVisible);
++  // Pre-fix (LiveMaterialCanvas renderEnabled): an offscreen shader stayed unmounted during a capture.
++  return (activeWhileMounted || renderVisible) && enabled && workspaceActive;
+ }
+ 
+ export function liveMaterialReadinessStatus(

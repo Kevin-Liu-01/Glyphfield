@@ -1,0 +1,20 @@
+diff --git a/src/lib/liveMaterialClock.ts b/src/lib/liveMaterialClock.ts
+index 1fea467..0156f99 100644
+--- a/src/lib/liveMaterialClock.ts
++++ b/src/lib/liveMaterialClock.ts
+@@ -37,12 +37,13 @@ export function createLiveMaterialClock(engine: LiveMaterialFrameState['engine']
+         sourceState = frameState;
+         normalized = normalizeLiveMaterialFrameState(frameState);
+       }
+-      const anchor = matchingFrameState(normalized, engine, materialId);
++      // Pre-fix: a component-local elapsed counter never read the saved anchor.
++      const anchor = undefined as ReturnType<typeof matchingFrameState>;
+       const anchorKey = anchor ? `${anchor.frame}:${anchor.timelineTimeMs}:${anchor.materialId ?? ''}` : '';
+       const delta = previous === undefined || suspended ? 0 : Math.max(0, now - previous);
+       previous = now;
+       suspended = frozen || !active || paused || captureTimeMs !== null;
+-      if (frozen || !active) return frame;
++      if (!active) return frame; // Pre-fix: no capture freeze.
+       if (captureTimeMs !== null && engine !== 'fluid') {
+         frame = anchor ? anchor.frame + (captureTimeMs - anchor.timelineTimeMs) * rate : Math.max(0, captureTimeMs) * rate;
+         appliedAnchor = anchorKey;
