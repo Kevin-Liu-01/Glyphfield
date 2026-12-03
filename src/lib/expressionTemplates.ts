@@ -46,6 +46,7 @@ import {
   type LockupPartner,
 } from './expressionModel';
 import { capVisibleFontWeight } from './typography';
+import { ownEntry } from './ownEntry';
 
 // ---------------------------------------------------------------------------
 // Brand recipes: the identity's own device, surfaces, type roles and copy.
@@ -214,7 +215,8 @@ export function brandPatternSettings(identity: BrandIdentity, width: number, hei
 }
 
 export function expressionRecipe(identity: BrandIdentity): ExpressionRecipe {
-  return RECIPES[identity.id] ?? RECIPES[RECIPE_BY_PREVIEW[identity.artDirection.preview]] ?? RECIPES.starter!;
+  const preview = ownEntry(RECIPE_BY_PREVIEW, identity.artDirection.preview);
+  return ownEntry(RECIPES, identity.id) ?? (preview ? ownEntry(RECIPES, preview) : undefined) ?? RECIPES.starter!;
 }
 
 const HEADLINES: Readonly<Record<string, string>> = {
@@ -287,7 +289,7 @@ const CODE_SAMPLES: Readonly<Record<string, CodeSample>> = {
 
 /** The brand's own snippet, or its own tokens: never another company's product code. */
 function codeSample(identity: BrandIdentity): CodeSample {
-  const known = CODE_SAMPLES[identity.id];
+  const known = ownEntry(CODE_SAMPLES, identity.id);
   if (known) return known;
   const title = identity.voice.phrases[0] ?? identity.tagline;
   const own = identity.samples?.code?.snippet.trim();

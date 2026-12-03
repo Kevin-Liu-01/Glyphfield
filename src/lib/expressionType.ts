@@ -1,4 +1,5 @@
 import { LOGO_ARTWORK, type LogoInkBox } from './logoArtwork';
+import { ownEntry } from './ownEntry';
 
 /**
  * Type and logo proportions for expression formats: one modular scale per
@@ -48,7 +49,7 @@ export type LogoArtwork = { aspect: number; ink: LogoInkBox };
 
 /** Bundled artwork for a public logo path; uploads have no record and fill their box. */
 export function logoArtwork(source: string | undefined | null): LogoArtwork | null {
-  return source ? LOGO_ARTWORK[source] ?? null : null;
+  return source ? ownEntry(LOGO_ARTWORK, source) ?? null : null;
 }
 
 /** Render-context lookup from a document's asset records to bundled logo artwork. */

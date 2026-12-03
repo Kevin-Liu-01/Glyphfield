@@ -14,6 +14,7 @@ import {
   type CanvasJsonValue,
   type CanvasPage,
 } from './canvasDocument';
+import { ownEntry } from './ownEntry';
 
 /**
  * The shared expression document: one CanvasDocument (schema 2) for OpenGraph,
@@ -137,7 +138,7 @@ export function resolveExpressionColor(
 ): string {
   if (!value) return fallback;
   if (/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value)) return value.toUpperCase();
-  return colors[value] ?? fallback;
+  return ownEntry(colors, value) ?? fallback;
 }
 
 // ---------------------------------------------------------------------------
@@ -430,7 +431,7 @@ export function withAssets(document: CanvasDocument, assets: readonly CanvasAsse
 export function pageElements(document: CanvasDocument, pageId: string): CanvasElement[] {
   const page = document.pages[pageId];
   if (!page) return [];
-  return page.elementIds.flatMap((id) => document.elements[id] ? [document.elements[id]!] : []);
+  return page.elementIds.flatMap((id) => ownEntry(document.elements, id) ? [ownEntry(document.elements, id)!] : []);
 }
 
 export function elementPageId(document: CanvasDocument, elementId: string): string | null {
@@ -443,10 +444,10 @@ export function slotElement(document: CanvasDocument, pageId: string, slot: stri
 
 export function uniqueElementId(document: CanvasDocument, base: string): string {
   const stem = base.toLowerCase().replace(/[^a-z0-9:-]+/g, '-').replace(/^-+|-+$/g, '') || 'layer';
-  if (!document.elements[stem]) return stem;
+  if (!ownEntry(document.elements, stem)) return stem;
   for (let index = 2; ; index += 1) {
     const candidate = `${stem}-${index}`;
-    if (!document.elements[candidate]) return candidate;
+    if (!ownEntry(document.elements, candidate)) return candidate;
   }
 }
 
@@ -492,7 +493,7 @@ export function pruneAssets(document: CanvasDocument): CanvasDocument {
 // Mutations (immutable; every one bumps the revision)
 
 export function patchElement(document: CanvasDocument, elementId: string, patch: ExpressionElementPatch): CanvasDocument {
-  const element = document.elements[elementId];
+  const element = ownEntry(document.elements, elementId);
   if (!element) return document;
   const next: CanvasElement = {
     ...element,
@@ -523,7 +524,7 @@ export function insertElements(
 }
 
 export function removeElements(document: CanvasDocument, elementIds: readonly string[]): CanvasDocument {
-  const remove = new Set(elementIds.filter((id) => document.elements[id]));
+  const remove = new Set(elementIds.filter((id) => ownEntry(document.elements, id)));
   if (remove.size === 0) return document;
   const elements = Object.fromEntries(Object.entries(document.elements).filter(([id]) => !remove.has(id)));
   const pages = Object.fromEntries(Object.entries(document.pages).map(([pageId, page]) => [
@@ -654,7 +655,7 @@ export function duplicatePage(document: CanvasDocument, pageId: string): { docum
   const nextPageId = uniquePageId(document);
   let scratch = document;
   const copies = page.elementIds.flatMap((id) => {
-    const element = document.elements[id];
+    const element = ownEntry(document.elements, id);
     if (!element) return [];
     const copyId = uniqueElementId(scratch, `${nextPageId}:${id.replace(/^page-\d+:/, '')}`);
     const copy: CanvasElement = { ...structuredClone(element), id: copyId };

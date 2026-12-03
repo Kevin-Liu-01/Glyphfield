@@ -24,6 +24,7 @@ import {
   type ExpressionFontRole,
 } from './expressionModel';
 import { hashString, uploadedFontFamily } from './expressionSource';
+import { ownEntry } from './ownEntry';
 import {
   brandLogoAsset,
   expressionColors,
@@ -329,7 +330,7 @@ export function updateExpressionLayer(
   input: UpdateLayerInput,
   identity: BrandIdentity
 ): CanvasDocument {
-  const element = document.elements[elementId];
+  const element = ownEntry(document.elements, elementId);
   if (!element) throw new RangeError(`Unknown layer ${elementId}.`);
   const draft: PatchDraft = {
     data: { ...input.data },
@@ -358,7 +359,7 @@ export function setLayerAsset(
   elementId: string,
   asset: { libraryAssetId?: string; name: string; source: string; prefix: 'image' | 'logo' | 'partner' | 'shader' | 'upload' }
 ): CanvasDocument {
-  const element = document.elements[elementId];
+  const element = ownEntry(document.elements, elementId);
   if (!element) return document;
   const assetId = asset.prefix === 'upload' ? `upload:${hashString(asset.source)}` : `${asset.prefix}:${asset.libraryAssetId}`;
   const styled = new Set([...readStringArray(element, 'styled'), 'asset']);
@@ -369,7 +370,7 @@ export function setLayerAsset(
 }
 
 export function setUploadedFont(document: CanvasDocument, elementId: string, file: { name: string; url: string }): CanvasDocument {
-  const element = document.elements[elementId];
+  const element = ownEntry(document.elements, elementId);
   if (!element?.textStyle) return document;
   const assetId = `font:upload-${hashString(file.url)}`;
   const styled = new Set([...readStringArray(element, 'styled'), 'role']);

@@ -22,6 +22,7 @@ import {
   type CanvasJsonValue,
 } from './canvasDocument';
 import { normalizeCanvasRotation } from './canvasInteraction';
+import { ownEntry } from './ownEntry';
 import { collectShaderFrameSnapshots, shaderFrameCanvasAsset } from './shaderFrameAssets';
 
 const DESIGN_LAB_SOURCE_VERSION = 4;
@@ -374,8 +375,9 @@ function restoreLayer(document: CanvasDocument, element: CanvasElement): {
       zoom: clamp(1 / Math.max(0.25, Math.min(treatment.crop.width, treatment.crop.height)), 1, 4),
     };
   }
-  if (element.assetId && document.assets[element.assetId]) {
-    layer.url = document.assets[element.assetId]!.source;
+  const asset = element.assetId ? ownEntry(document.assets, element.assetId) : undefined;
+  if (asset) {
+    layer.url = asset.source;
   }
   return { source: layer, type: layerType };
 }

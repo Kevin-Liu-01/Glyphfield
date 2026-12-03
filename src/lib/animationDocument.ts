@@ -25,6 +25,7 @@ import {
 import type { StudioSource } from './renderFrame';
 import type { AnimationArtboard } from './animationArtboards';
 import type { DesignLabProjectIdentity } from './designLabProjectFile';
+import { ownEntry } from './ownEntry';
 
 const ANIMATION_METADATA_KEY = 'animation';
 
@@ -137,7 +138,7 @@ function audioStateFromValue(
     const candidate = objectValue(value);
     if (!candidate) return [];
     const assetId = stringValue(candidate.assetId, '');
-    const asset = assetId ? document.assets[assetId] : undefined;
+    const asset = assetId ? ownEntry(document.assets, assetId) : undefined;
     const source = asset?.source ?? stringValue(candidate.source, '');
     const durationMs = numberValue(candidate.durationMs, 0);
     if (!source || durationMs <= 0) return [];

@@ -1,4 +1,5 @@
 import { inspectSourceText } from './sourceCode';
+import { ownEntry } from './ownEntry';
 
 const CANVAS_DOCUMENT_SCHEMA_VERSION = 2;
 
@@ -266,7 +267,7 @@ export function canvasElementAsset(
   elementId: string
 ): CanvasAsset | null {
   const assetId = document?.elements[elementId]?.assetId;
-  return assetId ? document?.assets[assetId] ?? null : null;
+  return assetId && document ? ownEntry(document.assets, assetId) ?? null : null;
 }
 
 /** Returns an element's portable asset source, or the caller's live preview fallback while embedding. */
@@ -641,9 +642,9 @@ function parseCanvasDocumentV2(value: CanvasJsonObject): CanvasDocument {
   const rawPages = requiredObject(value.pages, 'pages');
   const pages = Object.fromEntries(Object.entries(rawPages).map(([key, page]) => [key, parseCanvasPage(page, key)]));
   const pageIds = requiredStringArray(value.pageIds, 'pageIds');
-  if (pageIds.some((pageId) => !pages[pageId])) throw new TypeError('pageIds references a missing page.');
+  if (pageIds.some((pageId) => !Object.hasOwn(pages, pageId))) throw new TypeError('pageIds references a missing page.');
   for (const page of Object.values(pages)) {
-    if (page.elementIds.some((elementId) => !elements[elementId])) throw new TypeError(`${page.name} references a missing element.`);
+    if (page.elementIds.some((elementId) => !Object.hasOwn(elements, elementId))) throw new TypeError(`${page.name} references a missing element.`);
   }
   const guidesValue = value.guides;
   if (!Array.isArray(guidesValue)) throw new TypeError('guides must be an array.');
@@ -1107,7 +1108,7 @@ function assetPreflightIssue(
   assetId: string,
   assetType: 'asset' | 'font'
 ): CanvasPreflightIssue | null {
-  const asset = document.assets[assetId];
+  const asset = ownEntry(document.assets, assetId);
   if (!asset) {
     return {
       elementId,

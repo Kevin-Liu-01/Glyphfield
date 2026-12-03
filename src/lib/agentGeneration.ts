@@ -49,6 +49,7 @@ import {
 import { expressionFormats, expressionState, type ExpressionToolKind } from '@/lib/expressionModel';
 import { CODE_LANGUAGES } from '@/lib/expressionSvg';
 import { brandBackgroundPalette, brandPatternSettings, expressionLayouts, expressionPartnerOptions } from '@/lib/expressionTemplates';
+import { ownEntry } from '@/lib/ownEntry';
 
 const AGENT_IDENTITY_PRESETS = [
   'custom',
@@ -385,8 +386,8 @@ function liveMaterialSettingsValue(
       catch (error) { throw new AgentGenerationError(error instanceof Error ? error.message : 'Invalid effectProps.', 'shader.settings.effectProps'); }
       return;
     }
-    const fallback = output[key];
-    const control = controls[key];
+    const fallback = ownEntry(output, key);
+    const control = ownEntry(controls, key);
     if (fallback === undefined || !control) {
       throw new AgentGenerationError(`shader.settings.${key} is not a shared material control.`, `shader.settings.${key}`);
     }

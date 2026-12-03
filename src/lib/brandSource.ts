@@ -4,6 +4,7 @@ import {
 } from './brandIdentity';
 import { BRAND_TYPE_STEPS } from './brandTokens';
 import { parseColorRef, SEMANTIC_COLOR_ROLES } from './colorSystem';
+import { ownEntry } from './ownEntry';
 
 /**
  * The BrandIdentity source contract shared by the Brand identity source drawer,
@@ -570,7 +571,7 @@ function validateObject(
   }
   for (const [key, entry] of Object.entries(value)) {
     const fieldPath = joinPath(path, key);
-    const fieldSpec = spec.fields[key];
+    const fieldSpec = ownEntry(spec.fields, key);
     if (!fieldSpec) {
       issue(issues, 'unknown_field', fieldPath, `${fieldPath} is not part of the BrandIdentity contract and is kept as-is.`, 'warning');
       continue;
@@ -732,7 +733,7 @@ function mergeObject(
   const merged: Record<string, unknown> = { ...current };
   for (const [key, value] of Object.entries(patch)) {
     if (value === undefined) continue;
-    const fieldSpec = spec.fields[key];
+    const fieldSpec = ownEntry(spec.fields, key);
     if (replaced.has(key)) {
       merged[key] = value;
     } else if (fieldSpec?.kind === 'object' && isRecord(value)) {

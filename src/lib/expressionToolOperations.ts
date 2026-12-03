@@ -20,6 +20,7 @@ import {
 import { updateExpressionLayer } from './expressionOperations';
 import { hashString, setCodeTab, uploadedFontFamily } from './expressionSource';
 import { expressionFont, expressionPartnerOptions, expressionRecipe, LEGACY_CODE_SAMPLES, setPageSurface } from './expressionTemplates';
+import { ownEntry } from './ownEntry';
 import { defaultTemplatePartnerFont, templatePartnerFontOptions } from './templateAssets';
 
 /** Tool-specific edits behind the content controls and Browser API. */
@@ -113,7 +114,7 @@ export function legacySurfaceValue(document: CanvasDocument, pageId: string): Le
 // Terminal ------------------------------------------------------------------
 
 export function addCodeTab(document: CanvasDocument, elementId: string, tab: Partial<CodeTab> = {}): { document: CanvasDocument; tabId: string } {
-  const element = document.elements[elementId];
+  const element = ownEntry(document.elements, elementId);
   if (!element) throw new RangeError(`Unknown layer ${elementId}.`);
   const tabs = readCodeTabs(element);
   let index = tabs.length + 1;
@@ -121,7 +122,7 @@ export function addCodeTab(document: CanvasDocument, elementId: string, tab: Par
   const id = `tab-${index}`;
   const language = tab.language ?? 'typescript';
   const next: CodeTab = {
-    code: tab.code ?? LEGACY_CODE_SAMPLES[language as keyof typeof LEGACY_CODE_SAMPLES] ?? '',
+    code: tab.code ?? ownEntry<string>(LEGACY_CODE_SAMPLES, language) ?? '',
     highlight: tab.highlight ?? [],
     id,
     language,
@@ -131,7 +132,7 @@ export function addCodeTab(document: CanvasDocument, elementId: string, tab: Par
 }
 
 export function removeCodeTab(document: CanvasDocument, elementId: string, tabId: string): CanvasDocument {
-  const element = document.elements[elementId];
+  const element = ownEntry(document.elements, elementId);
   if (!element) return document;
   const tabs = readCodeTabs(element);
   if (tabs.length <= 1) return document;
@@ -142,11 +143,11 @@ export function removeCodeTab(document: CanvasDocument, elementId: string, tabId
 
 /** Switch a tab's language; untouched samples follow the language, edited code stays. */
 export function setCodeLanguage(document: CanvasDocument, elementId: string, tabId: string, language: string): CanvasDocument {
-  const element = document.elements[elementId];
+  const element = ownEntry(document.elements, elementId);
   const tab = element ? readCodeTabs(element).find(({ id }) => id === tabId) : null;
   if (!element || !tab) return document;
   const samples = Object.values(LEGACY_CODE_SAMPLES) as string[];
-  const sample = LEGACY_CODE_SAMPLES[language as keyof typeof LEGACY_CODE_SAMPLES];
+  const sample = ownEntry<string>(LEGACY_CODE_SAMPLES, language);
   return setCodeTab(document, elementId, tabId, {
     code: sample && samples.includes(tab.code) ? sample : tab.code,
     language,
@@ -167,14 +168,14 @@ function writePartners(document: CanvasDocument, lockupId: string, partners: rea
 }
 
 export function setLockupPartner(document: CanvasDocument, lockupId: string, partnerId: string, patch: Partial<LockupPartner>): CanvasDocument {
-  const element = document.elements[lockupId];
+  const element = ownEntry(document.elements, lockupId);
   if (!element) return document;
   return writePartners(document, lockupId, readLockupPartners(element).map((partner) => partner.id === partnerId ? { ...partner, ...patch } : partner));
 }
 
 /** Choose a partner from the list; a matching "Brand × Partner" headline follows. */
 export function choosePartner(document: CanvasDocument, lockupId: string, partnerId: string, optionId: string, identity: BrandIdentity): CanvasDocument {
-  const element = document.elements[lockupId];
+  const element = ownEntry(document.elements, lockupId);
   if (!element) return document;
   const partners = readLockupPartners(element);
   const previous = partners.find(({ id }) => id === partnerId);
@@ -194,7 +195,7 @@ export function choosePartner(document: CanvasDocument, lockupId: string, partne
 }
 
 export function addLockupPartner(document: CanvasDocument, lockupId: string, identity: BrandIdentity, input: { kind?: 'logo' | 'text'; label?: string; partnerId?: string } = {}): { document: CanvasDocument; id: string } {
-  const element = document.elements[lockupId];
+  const element = ownEntry(document.elements, lockupId);
   if (!element) throw new RangeError('This page has no partner lockup.');
   const partners = readLockupPartners(element);
   let index = partners.length;
@@ -213,7 +214,7 @@ export function addLockupPartner(document: CanvasDocument, lockupId: string, ide
 }
 
 export function removeLockupPartner(document: CanvasDocument, lockupId: string, partnerId: string): CanvasDocument {
-  const element = document.elements[lockupId];
+  const element = ownEntry(document.elements, lockupId);
   if (!element || partnerId === 'brand') return document;
   const partners = readLockupPartners(element);
   if (partners.length <= 1) return document;

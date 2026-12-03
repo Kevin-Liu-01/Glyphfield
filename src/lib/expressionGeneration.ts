@@ -25,6 +25,7 @@ import {
 import { createExpressionDocument, expressionColors, setPageSurface } from './expressionTemplates';
 import { assetArtworkLookup } from './expressionType';
 import { choosePartner, setBackgroundImage, setLegacySurface, setLockupPartner } from './expressionToolOperations';
+import { ownEntry } from './ownEntry';
 
 /**
  * Deterministic, DOM-free expression templates for /api/generate. The same
@@ -78,7 +79,7 @@ const FONT_WIDTH_FACTORS: Readonly<Record<string, number>> = {
   Switzer: 0.95,
 };
 
-export const calibratedTextWidth: TextMeasure = (text, font) => estimateTextWidth(text, font) * (FONT_WIDTH_FACTORS[font.family] ?? 1);
+export const calibratedTextWidth: TextMeasure = (text, font) => estimateTextWidth(text, font) * (ownEntry(FONT_WIDTH_FACTORS, font.family) ?? 1);
 
 function applyTitle(document: CanvasDocument, pageId: string, title: string | undefined): CanvasDocument {
   if (title === undefined) return document;

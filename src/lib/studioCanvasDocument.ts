@@ -68,7 +68,7 @@ export function createStudioCanvasDocument(input: StudioCanvasDocumentInput): Ca
   const elementIds: string[] = [];
 
   for (const layer of input.layers) {
-    if (elements[layer.id]) throw new TypeError(`Studio layer ${layer.id} is duplicated.`);
+    if (Object.hasOwn(elements, layer.id)) throw new TypeError(`Studio layer ${layer.id} is duplicated.`);
     const element = createCanvasElement(layer.id, layer.name, layer.kind, layer.bounds);
     const layerAsset = layer.asset;
     const assetId = layerAsset ? `resource:${layer.id}` : undefined;
