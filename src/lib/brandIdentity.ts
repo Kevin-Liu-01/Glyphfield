@@ -607,6 +607,8 @@ function cloneBrandIdentity(identity: BrandIdentity): BrandIdentity {
     proofAssets: (identity.proofAssets ?? []).map(cloneBrandAsset),
     references: (identity.references ?? []).map((reference) => ({ ...reference })),
     revision: identity.revision ?? 1,
+    // Not required by the source contract; marks and health checks read it.
+    shortName: identity.shortName ?? shortNameFromName(identity.name),
     socialHandle: identity.socialHandle ?? '',
     sourceNotes: [...(identity.sourceNotes ?? [])],
     style: { ...DEFAULT_BRAND_STYLE, ...identity.style },

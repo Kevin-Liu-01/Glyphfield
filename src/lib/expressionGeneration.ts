@@ -176,6 +176,12 @@ function base64Bytes(value: string): Uint8Array {
   return bytes;
 }
 
+/** A usable aspect ratio, or null: `1.2.3` or `.` in a viewBox reads as NaN. */
+function positiveAspect(width: number, height: number): number | null {
+  const aspect = width / height;
+  return Number.isFinite(aspect) && aspect > 0 ? aspect : null;
+}
+
 /** Width / height of an SVG or PNG data URL, read without decoding the image. */
 export function dataUrlAspect(source: string): number | null {
   const match = /^data:([^;,]+)(;base64)?,([\s\S]*)$/.exec(source);
@@ -185,17 +191,18 @@ export function dataUrlAspect(source: string): number | null {
     if (mime === 'image/svg+xml') {
       const text = base64 ? new TextDecoder().decode(base64Bytes(payload!)) : decodeURIComponent(payload!);
       const viewBox = /viewBox=["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(text);
-      if (viewBox && Number(viewBox[2]) > 0) return Number(viewBox[1]) / Number(viewBox[2]);
+      const viewBoxAspect = viewBox ? positiveAspect(Number(viewBox[1]), Number(viewBox[2])) : null;
+      if (viewBoxAspect) return viewBoxAspect;
       const width = /<svg[^>]*\swidth=["']([\d.]+)/.exec(text);
       const height = /<svg[^>]*\sheight=["']([\d.]+)/.exec(text);
-      return width && height && Number(height[1]) > 0 ? Number(width[1]) / Number(height[1]) : null;
+      return width && height ? positiveAspect(Number(width[1]), Number(height[1])) : null;
     }
     if (mime === 'image/png' && base64) {
       const bytes = base64Bytes(payload!.slice(0, 64));
       const view = new DataView(bytes.buffer);
       const width = view.getUint32(16);
       const height = view.getUint32(20);
-      return height > 0 ? width / height : null;
+      return positiveAspect(width, height);
     }
   } catch {
     return null;

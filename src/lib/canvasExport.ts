@@ -164,7 +164,7 @@ export function resolveSeamlessLoopOverlapFrames({
 }): number {
   const outputFrames = buildMotionFrames(durationMs, fps).length;
   const bytesPerFrame = Math.max(1, Math.round(width) * Math.round(height) * 4);
-  const memoryBound = Math.max(2, Math.floor(MAX_LOOP_OVERLAP_BYTES / bytesPerFrame));
+  const memoryBound = Math.max(1, Math.floor(MAX_LOOP_OVERLAP_BYTES / bytesPerFrame));
   const desiredDurationMs = Math.min(700, durationMs * 0.28);
   const desiredFrames = Math.max(2, Math.round(desiredDurationMs / (1_000 / fps)));
   return Math.max(1, Math.min(outputFrames - 1, desiredFrames, memoryBound, MAX_LOOP_OVERLAP_FRAMES));

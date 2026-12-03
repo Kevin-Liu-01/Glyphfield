@@ -59,7 +59,7 @@ const { presets } = await studio.invoke('design.capture.presets');
 const capture = await studio.invoke('design.capture', {
   image: 'data:image/png;base64,...', // or a PNG, JPEG or WebP Blob; under 24 MB
   preset: 'purple-grain',             // capy's purple grain; default 'brand-grain'
-  width: 1920,                        // 960..3840, a multiple of 16; height is width × 9 / 16; also sets the export width
+  width: 1920,                        // 960..3840, rounded to a multiple of 32; height is width × 9 / 16; also sets the export width
 });
 // capture: { artboardId, width, height, materialId, preset }
 const artifact = await studio.invoke('design.export', { format: 'png', download: false });

@@ -645,6 +645,8 @@ export function normalizeLiveMaterialId(value?: string | null): LiveMaterialId {
   const exact = LIVE_MATERIAL_OPTIONS.find(({ id }) => id === value);
   if (exact) return exact.id;
   const legacySuffix = value.split('-').slice(1).join('-');
+  // An empty suffix would match every id; an unknown one-word id is not legacy.
+  if (!legacySuffix) return DEFAULT_LIVE_MATERIAL_ID;
   return LIVE_MATERIAL_OPTIONS.find(({ id }) => id.endsWith(legacySuffix))?.id ?? DEFAULT_LIVE_MATERIAL_ID;
 }
 

@@ -174,8 +174,8 @@ function readFrame(input: Record<string, unknown>): Pick<UiCaptureRequest, 'name
   const optional = (key: 'padding' | 'radius' | 'width', min: number, max: number) => (
     input[key] === undefined ? UI_CAPTURE_DEFAULTS[key] : numberIn(input[key], key, min, max)
   );
-  // A multiple of 16 keeps the 16:9 height a whole, even number of pixels.
-  const width = Math.round(optional('width', UI_CAPTURE_LIMITS.minWidth, UI_CAPTURE_LIMITS.maxWidth) / 16) * 16;
+  // A multiple of 32 makes the 16:9 height 18 × (width / 32): a whole, even number of pixels.
+  const width = Math.round(optional('width', UI_CAPTURE_LIMITS.minWidth, UI_CAPTURE_LIMITS.maxWidth) / 32) * 32;
   return {
     name: typeof input.name === 'string' ? input.name.trim() : 'UI capture',
     padding: optional('padding', 0, UI_CAPTURE_LIMITS.maxPadding),

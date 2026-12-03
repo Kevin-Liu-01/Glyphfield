@@ -1512,7 +1512,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
     mapColorsToBrand,
     playMarker,
     removeMarker: (index: number) => setMarkers(activeMarkers.filter((_, position) => position !== index)),
-    renameMarker: (index: number, name: string) => setMarkers(activeMarkers.map((marker, position) => position === index ? { ...marker, name: name.slice(0, 64) || marker.name } : marker)),
+    renameMarker: (index: number, name: string) => setMarkers(activeMarkers.map((marker, position) => position === index ? { ...marker, name: name.trim().slice(0, 64).trim() || marker.name } : marker)),
     resetColorMap: () => updateEdits((current) => ({ ...current, colorMap: {} })),
     setColorReplacement,
     setLayerText,

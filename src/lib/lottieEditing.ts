@@ -148,7 +148,7 @@ export function listLottieColors(document: LottieDocument): LottieColorSummary[]
 
 export function listLottieMarkers(document: LottieDocument): LottieMarker[] {
   return (Array.isArray(document.markers) ? document.markers : []).flatMap((marker) => {
-    if (!isRecord(marker) || typeof marker.tm !== 'number' || !Number.isFinite(marker.tm)) return [];
+    if (!isRecord(marker) || typeof marker.tm !== 'number' || !Number.isFinite(marker.tm) || marker.tm < 0) return [];
     const name = typeof marker.cm === 'string' && marker.cm.trim() ? marker.cm.trim() : `Marker ${marker.tm}`;
     return [{ duration: typeof marker.dr === 'number' && Number.isFinite(marker.dr) ? Math.max(0, marker.dr) : 0, frame: marker.tm, name }];
   });
@@ -263,7 +263,7 @@ function normalizeMarker(marker: unknown, index: number): LottieMarker {
   if (typeof marker.frame !== 'number' || !Number.isFinite(marker.frame) || marker.frame < 0) throw new TypeError(`edits.markers[${index}].frame must be a non-negative frame.`);
   const duration = marker.duration ?? 0;
   if (typeof duration !== 'number' || !Number.isFinite(duration) || duration < 0) throw new TypeError(`edits.markers[${index}].duration must be a non-negative frame count.`);
-  return { duration, frame: marker.frame, name: marker.name.trim().slice(0, 64) };
+  return { duration, frame: marker.frame, name: marker.name.trim().slice(0, 64).trim() };
 }
 
 /** Validates edits read from source; unknown fields are ignored and limits enforced. */

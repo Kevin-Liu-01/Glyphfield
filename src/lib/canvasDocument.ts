@@ -420,7 +420,13 @@ function dataUrlDetails(source: string): { byteLength: number; mimeType: string 
   const payload = match[2]!;
   const base64 = /;base64,/i.test(source.slice(0, source.indexOf(',') + 1));
   if (!base64) {
-    return { byteLength: new TextEncoder().encode(decodeURIComponent(payload)).length, mimeType };
+    let text = payload;
+    try {
+      text = decodeURIComponent(payload);
+    } catch {
+      // A stray % is not percent-encoding. Measure the text as written.
+    }
+    return { byteLength: new TextEncoder().encode(text).length, mimeType };
   }
   const encoded = payload.replace(/\s/g, '');
   const padding = encoded.endsWith('==') ? 2 : encoded.endsWith('=') ? 1 : 0;

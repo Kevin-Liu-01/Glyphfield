@@ -64,7 +64,7 @@ const artifact = await studio.invoke('design.export', { format: 'png', download:
 | `materialId` | Any material id from `/api/materials`. Overrides the preset's material |
 | `palette` | `'brand'` or three `#RRGGBB` colors. The first is the ground's base. Overrides the preset's palette |
 | `settings` | Numeric ground settings: `amplitude`, `brightness`, `centerX`, `centerY`, `density`, `detail`, `frequency`, `grain`, `rotationX`, `rotationY`, `rotationZ`, `speed`, `strength`. Merged over the preset's |
-| `width` | 960–3840, rounded to a multiple of 16. Defaults to 1600. The height is always width × 9 / 16. It also sets the export width, so the next export is this size |
+| `width` | 960–3840, rounded to a multiple of 32. Defaults to 1600. The height is always width × 9 / 16, a whole, even number. It also sets the export width, so the next export is this size |
 | `padding` | 0–0.3 of the height on every side. Defaults to 0.1 |
 | `radius` | 0–96 artboard pixels. Defaults to 20 |
 | `shadow` | Defaults to `true` |

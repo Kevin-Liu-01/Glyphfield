@@ -90,8 +90,10 @@ export function reconcileDesignLabLayerGroups(
 
 /**
  * Keeps the authored stacking order while removing stale ids and inserting new
- * layers deterministically. Shader layers always remain behind content so the
- * same order can be consumed by the live canvas, source document, and export.
+ * layers deterministically: a new shader goes behind the first content layer,
+ * any other new layer goes on top. The authored order wins otherwise, so a
+ * shader brought to the front stays there. The live canvas, source document
+ * and export all consume this one order.
  */
 export function reconcileDesignLabLayerOrder({
   assets,
@@ -401,7 +403,9 @@ export function designLabSourceFromCanvasDocument(document: CanvasDocument): Can
     const element = document.elements[elementId];
     if (!element) return;
     const layer = restoreLayer(document, element);
-    sourcesByType[layer.type].push(layer.source);
+    const layers = ownEntry(sourcesByType, layer.type);
+    if (!layers) throw new TypeError(`Design Lab element ${elementId} has no known data.layerType.`);
+    layers.push(layer.source);
   });
   const frameAssets = collectShaderFrameSnapshots({ elements: document.elements, metadata }).map((snapshot) => {
     const asset = document.assets[snapshot.assetId];

@@ -70,9 +70,12 @@ export function editTextRuns(previous: string, next: string, runs: readonly Text
   while (oldEnd > start && newEnd > start && previous[oldEnd - 1] === next[newEnd - 1]) { oldEnd--; newEnd--; }
   // Repeated characters make a string diff ambiguous. Prefer the browser's
   // actual replacement range when it explains the edit (including plain paste).
-  if (selection && selectionExplainsEdit(previous, next, selection)) {
-    start = selection.start;
-    oldEnd = selection.end;
+  // A selection read from text that has since changed can reach past it.
+  const offset = (value: number) => Math.max(0, Math.min(previous.length, value));
+  const bounded = selection && { end: offset(Math.max(selection.start, selection.end)), start: offset(Math.min(selection.start, selection.end)) };
+  if (bounded && selectionExplainsEdit(previous, next, bounded)) {
+    start = bounded.start;
+    oldEnd = bounded.end;
     newEnd = next.length - (previous.length - oldEnd);
   }
   const delta = newEnd - oldEnd;

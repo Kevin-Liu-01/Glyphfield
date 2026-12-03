@@ -13,6 +13,7 @@ import {
   readLockupPartners,
   removeElements,
   slotElement,
+  uniqueElementId,
   withAssets,
   type CodeTab,
   type LockupPartner,
@@ -96,7 +97,7 @@ export function setLegacySurface(document: CanvasDocument, pageId: string, surfa
   if (surface !== 'grid' && surface !== 'noise') return texture ? removeElements(next, [texture.id]) : next;
   if (texture) return patchElement(next, texture.id, { data: { texture: surface } });
   const page = next.pages[pageId]!;
-  const element = newExpressionElement(`${pageId}:texture`, surface === 'grid' ? 'Grid texture' : 'Noise texture', 'texture', { height: page.height, rotation: 0, width: page.width, x: 0, y: 0 }, {
+  const element = newExpressionElement(uniqueElementId(next, `${pageId}:texture`), surface === 'grid' ? 'Grid texture' : 'Noise texture', 'texture', { height: page.height, rotation: 0, width: page.width, x: 0, y: 0 }, {
     fill: 'progress', slot: 'texture', spacing: 40, texture: surface,
   });
   const index = slotElement(next, pageId, 'background') ? 1 : 0;

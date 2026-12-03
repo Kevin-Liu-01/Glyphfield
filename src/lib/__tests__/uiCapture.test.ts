@@ -30,7 +30,7 @@ describe('UI capture', () => {
     const custom = resolveUiCaptureRequest({ materialId: 'paper-warp', palette: ['#000000', '#111111', '#222222'] });
     expect(custom).toMatchObject({ materialId: 'paper-warp', presetId: null });
     expect(resolveUiCaptureRequest({}).presetId).toBe('brand-grain');
-    expect(resolveUiCaptureRequest({ width: 1000 }).size).toEqual({ height: 567, width: 1008 });
+    expect(resolveUiCaptureRequest({ width: 1000 }).size).toEqual({ height: 558, width: 992 });
   });
 
   it('rejects unknown fields, presets, materials, colors and a free height', () => {
