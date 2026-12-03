@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     // Next 16 does not optimize this barrel by default; it keeps a root
     // `@phosphor-icons/react` import from compiling every icon.
     optimizePackageImports: ['@phosphor-icons/react'],
+    // Experimental for production builds in Next 16.2: reuses Turbopack work stored in .next/cache.
+    turbopackFileSystemCacheForBuild: true,
   },
   reactStrictMode: true,
   // The build scripts type-check with TypeScript 7 (`tsc --noEmit`) after `next build`.
