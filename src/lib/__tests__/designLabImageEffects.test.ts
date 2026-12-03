@@ -121,4 +121,29 @@ describe('Design Lab image effects', () => {
     const second = await resolveImageEffectOutputs<string, string>(options);
     expect(second.get('effect-x')).toBe(first.get('effect-x'));
   });
+
+  it('hands each pass its beneath pixels and output, so a preview can paint without composing again', async () => {
+    const source = fakeCanvas('source');
+    const seen: { layerId: string; beneath: unknown[]; output: string | null }[] = [];
+    const outputs = await resolveImageEffectOutputs<string, string>({
+      composeBeneath: (context, beneath) => { context.drawImage(fakeCanvas(`compose:${beneath.join('+')}`), 0, 0); },
+      createCanvas: () => fakeCanvas('copy'),
+      height: 10,
+      // Copy what the source holds when the pass reports, before the next pass reuses it.
+      onPass: (layerId, beneath, output) => seen.push({ beneath: [...(beneath as FakeCanvas).draws], layerId, output: output ? (output as FakeCanvas).draws.join() : null }),
+      passes: [
+        { beneath: ['shader-a'], layerId: 'effect-x' },
+        { beneath: ['shader-a', 'effect-x'], layerId: 'effect-y' },
+      ],
+      run: async (layerId) => layerId === 'effect-y' ? null : fakeCanvas(`gpu-${layerId}`),
+      source,
+      width: 10,
+    });
+    expect(seen).toEqual([
+      { beneath: ['compose:shader-a'], layerId: 'effect-x', output: 'gpu-effect-x' },
+      // An unavailable effect still reports, so its canvas shows the layers beneath unchanged.
+      { beneath: ['compose:shader-a+effect-x'], layerId: 'effect-y', output: null },
+    ]);
+    expect([...outputs.keys()]).toEqual(['effect-x']);
+  });
 });

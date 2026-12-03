@@ -1,13 +1,14 @@
 /**
  * Runs one Shaders.com image effect (a component that needs a child image) over pixels the
  * host supplies, such as the composition beneath a Design Lab Effect layer. Browser only.
- * Upstream decodes image URLs itself, so each new source is handed over as a blob URL.
+ * Each call copies the source canvas straight into the effect's GPU texture and renders one
+ * frame, so a call costs about as much as drawing the canvas once.
  */
-import { getNaturalSize, getWebGPUSupport } from 'shaders/core';
+import { getWebGPUSupport } from 'shaders/core';
 import { DEFAULT_LIVE_MATERIAL_SETTINGS } from './liveMaterials';
 import { SHADER_EFFECTS, getShaderEffect, type ShaderEffect, type ShaderEffectProps } from './shaderEffects';
 import type { ShaderEffectPalette } from './shaderEffectsProps';
-import { createShaderEffectsRenderer } from './shaderEffectsRenderer';
+import { CANVAS_SOURCE, createShaderEffectsRenderer } from './shaderEffectsRenderer';
 
 /** Effects that transform an image; these belong in Effect layers, not the material library. */
 export const SHADER_IMAGE_EFFECTS: readonly ShaderEffect[] = SHADER_EFFECTS.filter((effect) => effect.requiresChild);
@@ -26,16 +27,8 @@ export type ShaderEffectProcessor = {
   dispose: () => void;
 };
 
-const SOURCE_TIMEOUT_MS = 10_000;
-
 function nextFrame(): Promise<void> {
   return new Promise((resolve) => requestAnimationFrame(() => resolve()));
-}
-
-function canvasBlobUrl(source: HTMLCanvasElement): Promise<string> {
-  return new Promise((resolve, reject) => source.toBlob((blob) => (
-    blob ? resolve(URL.createObjectURL(blob)) : reject(new Error('The effect source could not be encoded.'))
-  ), 'image/png'));
 }
 
 export async function createShaderEffectProcessor(effectId: string): Promise<ShaderEffectProcessor> {
@@ -46,9 +39,7 @@ export async function createShaderEffectProcessor(effectId: string): Promise<Sha
   const output = document.createElement('canvas');
   const outputContext = output.getContext('2d');
   if (!outputContext) throw new Error('Canvas rendering is unavailable.');
-  // The first source arrives with the first process() call; until then upstream holds its sample.
   let adapter: Awaited<ReturnType<typeof createShaderEffectsRenderer>> | null = null;
-  let sourceUrl: string | null = null;
   let size = '';
   let lastTime = 0;
   let queue: Promise<unknown> = Promise.resolve();
@@ -59,14 +50,16 @@ export async function createShaderEffectProcessor(effectId: string): Promise<Sha
     const width = Math.max(1, source.width);
     const height = Math.max(1, source.height);
     const settings = { ...DEFAULT_LIVE_MATERIAL_SETTINGS, ...palette, effectProps };
-    const nextUrl = await canvasBlobUrl(source);
     if (!adapter) {
-      adapter = await createShaderEffectsRenderer(gpu, effectId, settings, nextUrl, width / height);
-    } else {
-      adapter.renderer.updateUniformValue('source', 'url', nextUrl);
+      const created = await createShaderEffectsRenderer(gpu, effectId, settings, CANVAS_SOURCE, width / height);
+      if (disposed) {
+        created.dispose();
+        throw new Error('The effect processor was disposed.');
+      }
+      adapter = created;
     }
-    const previousUrl = sourceUrl;
-    sourceUrl = nextUrl;
+    const { setSource } = adapter;
+    if (!setSource) throw new Error(`${effectId} cannot read the layers beneath it.`);
     const nextSize = `${width}x${height}`;
     if (nextSize !== size) {
       size = nextSize;
@@ -77,15 +70,12 @@ export async function createShaderEffectProcessor(effectId: string): Promise<Sha
       adapter.renderer.stopAnimation();
     }
     adapter.update(settings, 1, width / height);
-    const startedAt = performance.now();
-    while (!getNaturalSize(nextUrl)) {
-      if (performance.now() - startedAt > SOURCE_TIMEOUT_MS) throw new Error('The effect source did not load.');
-      await adapter.renderer.renderSyntheticFrame(0);
-    }
-    await adapter.renderer.renderSyntheticFrame(Math.max(0, timeSeconds - lastTime), { waitForGpu: true });
+    setSource(source);
+    // The frame copies `source` into its texture, renders and submits. The copy
+    // below is queued after that work, so nothing waits for the GPU here.
+    await adapter.renderer.renderSyntheticFrame(Math.max(0, timeSeconds - lastTime), { waitForGpu: false });
     lastTime = Math.max(lastTime, timeSeconds);
     if (adapter.renderer.getFailureReason()) throw new Error('WebGPU could not render this effect.');
-    if (previousUrl) URL.revokeObjectURL(previousUrl);
     if (output.width !== gpu.width || output.height !== gpu.height) { output.width = gpu.width; output.height = gpu.height; }
     outputContext!.clearRect(0, 0, output.width, output.height);
     outputContext!.drawImage(gpu, 0, 0);
@@ -102,7 +92,6 @@ export async function createShaderEffectProcessor(effectId: string): Promise<Sha
     dispose: () => {
       disposed = true;
       adapter?.dispose();
-      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
     },
   };
 }

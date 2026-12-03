@@ -8,16 +8,17 @@ import { getShaderEffectControls, resolveShaderEffectProps, shaderEffectPaletteP
 import { fc } from './property';
 
 // The real processor runs; only WebGPU (shaders/core) and the upstream renderer are faked.
-const rendered = vi.hoisted(() => ({ created: [] as unknown[], updates: [] as unknown[] }));
+const rendered = vi.hoisted(() => ({ created: [] as unknown[], sources: [] as unknown[], updates: [] as unknown[] }));
 vi.mock('shaders/core', () => ({
-  getNaturalSize: () => ({ height: 1, width: 1 }),
   getWebGPUSupport: async () => ({ supported: true }),
 }));
 vi.mock('../shaderEffectsRenderer', () => ({
+  CANVAS_SOURCE: Symbol('canvas source'),
   createShaderEffectsRenderer: async (_canvas: unknown, _id: string, settings: unknown) => {
     rendered.created.push(settings);
     return {
       dispose: () => undefined,
+      setSource: (canvas: unknown) => { rendered.sources.push(canvas); },
       renderer: {
         getFailureReason: () => null,
         renderSyntheticFrame: async () => undefined,
@@ -32,20 +33,18 @@ vi.mock('../shaderEffectsRenderer', () => ({
 }));
 
 beforeAll(() => {
-  let urls = 0;
   const canvas = () => ({ getContext: () => ({ clearRect: () => undefined, drawImage: () => undefined }), height: 0, width: 0 });
   vi.stubGlobal('document', { createElement: canvas });
   vi.stubGlobal('window', { devicePixelRatio: 1 });
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { callback(0); return 0; });
-  vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:effect-source-${(urls += 1)}`);
-  vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
 });
 afterAll(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
-const source = { height: 6, toBlob: (callback: BlobCallback) => callback(new Blob()), width: 8 } as unknown as HTMLCanvasElement;
+// No toBlob: the source canvas goes to the GPU texture as it is, never encoded.
+const source = { height: 6, width: 8 } as unknown as HTMLCanvasElement;
 
 const hexArb = fc
   .tuple(fc.integer({ max: 255, min: 0 }), fc.integer({ max: 255, min: 0 }), fc.integer({ max: 255, min: 0 }))
@@ -76,6 +75,7 @@ describe('bug 051aec5: image effects take their palette colours from the active 
     await fc.assert(fc.asyncProperty(caseArb, async ({ effectId, explicit, palette, timeSeconds }) => {
       const effectProps: ShaderEffectProps = Object.fromEntries(explicit);
       rendered.created.length = 0;
+      rendered.sources.length = 0;
       rendered.updates.length = 0;
       const pool = createImageEffectProcessorPool();
       await pool.process('effect-layer', effectId, source, effectProps, timeSeconds, palette);
@@ -84,6 +84,7 @@ describe('bug 051aec5: image effects take their palette colours from the active 
       const expected = { ...DEFAULT_LIVE_MATERIAL_SETTINGS, ...palette, effectProps };
       expect(rendered.created).toEqual([expected]);
       expect(rendered.updates).toEqual([expected]);
+      expect(rendered.sources).toEqual([source]);
 
       const resolved = resolveShaderEffectProps(effectId, rendered.updates[0] as LiveMaterialSettings);
       const seeded = shaderEffectPaletteProps(effectId, palette);

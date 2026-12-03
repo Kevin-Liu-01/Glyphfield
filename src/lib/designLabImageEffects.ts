@@ -127,6 +127,7 @@ export async function resolveImageEffectOutputs<Id extends string, EffectId exte
   composeBeneath,
   createCanvas = createDocumentCanvas,
   height,
+  onPass,
   outputs = new Map(),
   passes,
   run,
@@ -140,6 +141,12 @@ export async function resolveImageEffectOutputs<Id extends string, EffectId exte
   ) => unknown;
   createCanvas?: CanvasFactory;
   height: number;
+  /**
+   * Called after each pass with the layers beneath the effect and its output
+   * (null when it is unavailable), so a caller that only shows each effect's
+   * result can draw it without composing the stack again.
+   */
+  onPass?: (layerId: EffectId, beneath: HTMLCanvasElement, output: HTMLCanvasElement | null) => void;
   /** Canvases kept between calls, keyed by layer, so live previews reuse them. */
   outputs?: Map<EffectId, HTMLCanvasElement>;
   passes: readonly ImageEffectPass<Id, EffectId>[];
@@ -156,7 +163,10 @@ export async function resolveImageEffectOutputs<Id extends string, EffectId exte
     sourceContext.clearRect(0, 0, width, height);
     await composeBeneath(sourceContext, pass.beneath, resolved);
     const result = await run(pass.layerId, source);
-    if (!result) continue;
+    if (!result) {
+      onPass?.(pass.layerId, source, null);
+      continue;
+    }
     const output = outputs.get(pass.layerId) ?? createCanvas();
     outputs.set(pass.layerId, output);
     sizeCanvas(output, width, height);
@@ -165,6 +175,7 @@ export async function resolveImageEffectOutputs<Id extends string, EffectId exte
     outputContext.clearRect(0, 0, width, height);
     outputContext.drawImage(result, 0, 0, width, height);
     resolved.set(pass.layerId, output);
+    onPass?.(pass.layerId, source, output);
   }
   return resolved;
 }

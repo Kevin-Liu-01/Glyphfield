@@ -60,7 +60,7 @@ Choosing an effect replaces the layer's converter output with that effect. **Eff
 
 ### Preview
 
-The canvas preview composites the layers beneath the effect at preview size, at most 640 px wide, and runs the effect on that image. While anything beneath the effect moves, the preview updates at up to 10 frames per second, and converters in the same stack follow that rate. When the canvas is paused, the preview redraws only when something changes.
+The canvas preview composites the layers beneath the effect at preview size, at most 640 px wide, and copies that image straight into the effect's GPU texture. While anything beneath the effect moves, the preview updates at up to 60 frames per second, the same rate as the converters, and follows the same rule: when a preview frame takes longer than 14 ms on average, the preview narrows toward 360 px and then drops to 30 frames per second. When the canvas is paused, the preview redraws only when something changes.
 
 ### Export
 
@@ -106,5 +106,5 @@ if (layer?.status === 'unsupported') throw new Error('This browser has no WebGPU
 ## Limits and requirements
 
 - Image effects need WebGPU in the preview and in every export.
-- The image effect preview runs at up to 10 frames per second and at most 640 px wide. Exports run at the full output size.
+- The image effect preview runs at up to 60 frames per second and at most 640 px wide. Exports run at the full output size.
 - Effect layers cannot be placed on the loose canvas.

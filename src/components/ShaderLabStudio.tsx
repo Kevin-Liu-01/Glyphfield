@@ -829,8 +829,6 @@ const CanvasSelectionAssemblyOverlay = memo(function CanvasSelectionAssemblyOver
 
 const DEFAULT_CANVAS_SHADER_ID = 'shader-canvas-1' as const satisfies ShaderLayerId;
 const DESIGN_LAB_INITIAL_PAN = { x: 0, y: -40 };
-/** Image effects re-run on the GPU per preview frame; 10 fps keeps motion beneath them readable. */
-const IMAGE_EFFECT_PREVIEW_FRAME_RATE = 10;
 // High renders live shaders near device resolution; Auto drops to the draft
 // budget after sustained slow frames and returns when they recover. Exports
 // always use output resolution.
@@ -6626,6 +6624,7 @@ export default function ShaderLabStudio({
     composeBeneath,
     height,
     layerIds,
+    onPass,
     timeSeconds,
     width,
   }: {
@@ -6636,6 +6635,7 @@ export default function ShaderLabStudio({
     ) => unknown;
     height: number;
     layerIds: readonly CompositionLayerId[];
+    onPass?: (layerId: EffectLayerId, beneath: HTMLCanvasElement, output: HTMLCanvasElement | null) => void;
     timeSeconds: number;
     width: number;
   }) {
@@ -6647,6 +6647,7 @@ export default function ShaderLabStudio({
     const resolve = () => resolveImageEffectOutputs({
       composeBeneath,
       height,
+      onPass,
       outputs: imageEffectPreviewOutputsRef.current,
       passes: imageEffectPassesFor(layerIds),
       run: async (layerId, pixels) => {
@@ -6752,6 +6753,7 @@ export default function ShaderLabStudio({
   }
 
   const composeFrameRef = useCommittedRef(composeFrame);
+  const paintCompositionEffectRef = useCommittedRef(paintCompositionEffect);
   const imageEffectPassesForRef = useCommittedRef(imageEffectPassesFor);
   const resolvePreviewImageEffectsRef = useCommittedRef(resolvePreviewImageEffects);
   const loadCompositionImagesRef = useCommittedRef(loadCompositionImages);
@@ -6837,21 +6839,57 @@ export default function ShaderLabStudio({
         imageEffectOutputs
       );
     };
-    // Image effects run on the GPU and resolve asynchronously: compose the
-    // layers beneath each one, run it, then paint the whole preview. A paused
+    // The measured cost of each preview sizes the next ones, for converters
+    // and image effects alike: slow frames shrink the preview, then halve
+    // the frame rate; fast ones restore both.
+    const recordRenderDuration = (duration: number) => {
+      renderDurationTotal = renderDurationTotal + duration;
+      renderSamples = renderSamples + 1;
+      if (renderSamples < 8) return;
+      const averageDuration = renderDurationTotal / renderSamples;
+      if (averageDuration > 14) {
+        if (previewWidth > 360) previewWidth = Math.max(360, Math.round(previewWidth * 0.84));
+        else targetFrameRate = 30;
+      } else if (averageDuration < 9) {
+        targetFrameRate = 60;
+        previewWidth = Math.min(640, canvasDimensions.width, Math.round(previewWidth * 1.12));
+      }
+      renderDurationTotal = 0;
+      renderSamples = 0;
+    };
+    // An effect's canvas shows the layers beneath it with its output on top,
+    // which is what the whole-stack compose would copy at that layer.
+    const paintImageEffectCanvas = (layerId: EffectLayerId, beneath: HTMLCanvasElement, output: HTMLCanvasElement | null) => {
+      const canvas = effectCanvasRefs.current.get(layerId);
+      const context = canvas?.getContext('2d');
+      if (!canvas || !context) return;
+      if (canvas.width !== beneath.width) canvas.width = beneath.width;
+      if (canvas.height !== beneath.height) canvas.height = beneath.height;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(beneath, 0, 0);
+      paintCompositionEffectRef.current(context, layerId, canvas.width, canvas.height, undefined, output ? new Map([[layerId, output]]) : undefined);
+    };
+    // Image effects run on the GPU: compose the layers beneath each one and
+    // run it. With only image effects in the stack each pass paints its own
+    // canvas; a converter among them needs the whole-stack compose. A paused
     // canvas renders again if a settling frame arrived during the run.
     const paintImageEffectPreview = (images: Map<string, HTMLImageElement>) => {
       rendering = true;
+      const renderStartedAt = performance.now();
       const width = previewWidth;
       const height = previewHeightFor(width);
+      const imageEffectsOnly = imageEffectPassesForRef.current(previewLayerIds).length === activeEffectIds.length;
       void resolvePreviewImageEffectsRef.current({
         composeBeneath: (context, beneath, resolved) => composeFrameRef.current(context, width, height, images, beneath, undefined, resolved),
         height,
         layerIds: previewLayerIds,
+        onPass: imageEffectsOnly ? paintImageEffectCanvas : undefined,
         timeSeconds: imageEffectPreviewClockRef.current.seconds,
         width,
       }).then((outputs) => {
-        if (!cancelled) paintEffectPreview(images, outputs);
+        if (cancelled) return;
+        if (!imageEffectsOnly) paintEffectPreview(images, outputs);
+        recordRenderDuration(performance.now() - renderStartedAt);
       }).catch(() => {
         // Each effect reports its own failure; a compose error keeps the last frame.
       }).finally(() => {
@@ -6864,7 +6902,7 @@ export default function ShaderLabStudio({
 
     void loadCompositionImagesRef.current().then((images) => {
       if (cancelled) return;
-      // Converters render synchronously; the measured cost sizes the next frames.
+      // Converters render synchronously.
       const paintConverterPreview = () => {
         rendering = true;
         const renderStartedAt = performance.now();
@@ -6876,20 +6914,7 @@ export default function ShaderLabStudio({
           // of leaving the preview loop permanently locked.
           if (paused) pausedRedraw?.request();
         }
-        renderDurationTotal = renderDurationTotal + performance.now() - renderStartedAt;
-        renderSamples = renderSamples + 1;
-        if (renderSamples >= 8) {
-          const averageDuration = renderDurationTotal / renderSamples;
-          if (averageDuration > 14) {
-            if (previewWidth > 360) previewWidth = Math.max(360, Math.round(previewWidth * 0.84));
-            else targetFrameRate = 30;
-          } else if (averageDuration < 9) {
-            targetFrameRate = 60;
-            previewWidth = Math.min(640, canvasDimensions.width, Math.round(previewWidth * 1.12));
-          }
-          renderDurationTotal = 0;
-          renderSamples = 0;
-        }
+        recordRenderDuration(performance.now() - renderStartedAt);
         rendering = false;
       };
       const advanceImageEffectClock = (now: number) => {
@@ -6903,13 +6928,12 @@ export default function ShaderLabStudio({
         advanceImageEffectClock(now);
         const hasImageEffects = imageEffectPassesForRef.current(previewLayerIds).length > 0;
         if (rendering && paused) skippedWhileRendering = true;
-        const frameRate = hasImageEffects ? Math.min(targetFrameRate, IMAGE_EFFECT_PREVIEW_FRAME_RATE) : targetFrameRate;
         const shouldRender = workspaceActiveRef.current
           && projectWorkspaceActiveRef.current
           && inViewport
           && !document.hidden
           && !rendering
-          && framePacer.shouldDraw(now, frameRate, paused);
+          && framePacer.shouldDraw(now, targetFrameRate, paused);
         if (shouldRender && hasImageEffects) paintImageEffectPreview(images);
         else if (shouldRender) paintConverterPreview();
         if (!paused) animationFrame = requestAnimationFrame(tick);
@@ -6939,6 +6963,7 @@ export default function ShaderLabStudio({
     effectPreviewOrderSignature,
     imageEffectPassesForRef,
     loadCompositionImagesRef,
+    paintCompositionEffectRef,
     paused,
     pausedEffectPreviewSignature,
     resolvePreviewImageEffectsRef,
