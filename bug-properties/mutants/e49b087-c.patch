@@ -1,0 +1,13 @@
+diff --git a/src/lib/expressionTemplates.ts b/src/lib/expressionTemplates.ts
+index 2cb14a7..5c7f6ab 100644
+--- a/src/lib/expressionTemplates.ts
++++ b/src/lib/expressionTemplates.ts
+@@ -584,7 +584,7 @@ function proofChip(context: LayoutContext, x: number, bottom: number): SlotSpec[
+   const surface = resolveExpressionColor(context.surface, expressionColors(context.identity), '#FFFFFF');
+   // A chip is its own field, so only an emphasis identical to the page falls back.
+   const chipFill = colorContrastRatio(emphasis, surface) < 1.02 ? context.fg : 'emphasis';
+-  const chipText = foregroundRole(context.identity, chipFill);
++  const chipText = context.dark ? (chipFill === 'paper' ? 'ink' : 'paper') : 'ink';
+   const y = bottom - height;
+   return [
+     { box: { height, width, x, y }, fill: chipFill, kind: 'shape', name: 'Proof chip', radius: Math.min(context.identity.style.borderRadius, 6), shape: 'rect', slot: 'proof-chip' },

@@ -1,0 +1,15 @@
+diff --git a/src/components/brandElementPreviews.tsx b/src/components/brandElementPreviews.tsx
+index 8d032a5..e861267 100644
+--- a/src/components/brandElementPreviews.tsx
++++ b/src/components/brandElementPreviews.tsx
+@@ -268,8 +268,8 @@ function artboardStyle(context: ElementPreviewContext): CSSProperties {
+     // Accent used as text or a thin mark falls back to the text colour when it would not read.
+     '--el-accent-text': contrastRatio(settings.accentColor, settings.backgroundColor) >= 3 ? settings.accentColor : settings.foregroundColor,
+     '--el-bg': settings.backgroundColor,
+-    '--el-body': `'${brandTypographyFamily(identity, 'Body')}', sans-serif`,
+-    '--el-body-weight': capVisibleFontWeight(body.weight ?? 400),
++    '--el-body': `'${brandTypographyFamily(identity, settings.fontRole)}', sans-serif`,
++    '--el-body-weight': capVisibleFontWeight(settings.fontWeight),
+     '--el-code': `'${brandTypographyFamily(identity, 'Code')}', monospace`,
+     '--el-code-weight': capVisibleFontWeight(code.weight ?? 400),
+     '--el-display': `'${brandTypographyFamily(identity, settings.fontRole)}', sans-serif`,

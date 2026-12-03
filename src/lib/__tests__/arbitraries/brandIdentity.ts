@@ -42,6 +42,12 @@ export type BrandIdentityArbOptions = {
   copy?: boolean;
   /** Replace sample person, event and code. Default true. */
   samples?: boolean;
+  /**
+   * Only identities that pass `validateBrandIdentitySource(identity, 'full')`.
+   * The default also generates blank voice-example lines, which full
+   * validation rejects but older data and the book renderers must survive.
+   */
+  valid?: boolean;
 };
 
 /**
@@ -50,13 +56,13 @@ export type BrandIdentityArbOptions = {
  * stay valid.
  */
 export function brandIdentityArb(options: BrandIdentityArbOptions = {}): fc.Arbitrary<BrandIdentity> {
-  const { colors = true, copy = true, samples = true } = options;
+  const { colors = true, copy = true, samples = true, valid = false } = options;
   return fc
     .record({
       base: builtInIdentityArb,
       customers: fc.array(brandLineArb(3), { maxLength: 6 }),
       event: fc.record({ date: brandLineArb(3), location: brandLineArb(3), name: brandLineOrBlankArb(4) }),
-      examples: fc.array(fc.record({ avoid: brandLineArb(), context: brandLineArb(4), write: brandLineOrBlankArb() }), { maxLength: 5 }),
+      examples: fc.array(fc.record({ avoid: brandLineArb(), context: brandLineArb(4), write: valid ? brandLineArb() : brandLineOrBlankArb() }), { maxLength: 5 }),
       hexes: fc.array(brandHexArb, { maxLength: 8, minLength: 8 }),
       mission: brandLineArb(14),
       name: brandLineArb(3),

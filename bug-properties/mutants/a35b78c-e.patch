@@ -1,0 +1,22 @@
+diff --git a/src/lib/expressionTemplates.ts b/src/lib/expressionTemplates.ts
+index 2cb14a7..d74c8c8 100644
+--- a/src/lib/expressionTemplates.ts
++++ b/src/lib/expressionTemplates.ts
+@@ -1030,7 +1030,7 @@ function parseProofFigure(value: string): { label: string; value: string } | nul
+ export function metricFigures(identity: BrandIdentity): { label: string; value: string }[] {
+   const figures = proofFigures(identity);
+   if (figures.length >= 2) return figures;
+-  return [{ label: 'Add a figure', value: '—' }, { label: 'Add a figure', value: '—' }, { label: 'Add a figure', value: '—' }];
++  return [{ label: 'Coverage', value: '98.7%' }, { label: 'Markets', value: '42' }, { label: 'Launch', value: '7d' }];
+ }
+ 
+ export function proofFigures(identity: BrandIdentity): { label: string; value: string }[] {
+@@ -1301,7 +1301,7 @@ const SLIDE_LAYOUTS: Layout[] = [
+       const chartTop = top;
+       const left: SlotSpec[] = figures.length > 0 || c.text('metric-1', '')
+         ? (() => {
+-          const figure = figures[0] ?? { label: 'Add a figure', value: '—' };
++          const figure = figures[0] ?? { label: 'Year over year', value: '+42%' };
+           const metricTop = px(c.height * 0.5);
+           return [
+             { box: { height: lines(c.t.hero, 1, 1.2), width: column, x: c.m, y: metricTop }, content: c.text('metric-1', figure.value), fill: c.accent, fit: true, kind: 'text', maxLines: 1, name: 'Metric', role: 'Display', size: c.t.hero, slot: 'metric-1', tabular: true, valign: 'bottom' } satisfies TextSpec,

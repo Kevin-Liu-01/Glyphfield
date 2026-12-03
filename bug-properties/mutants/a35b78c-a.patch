@@ -1,0 +1,16 @@
+diff --git a/src/lib/expressionSvg.ts b/src/lib/expressionSvg.ts
+index f910796..6a7b49f 100644
+--- a/src/lib/expressionSvg.ts
++++ b/src/lib/expressionSvg.ts
+@@ -275,9 +275,8 @@ function renderLogo(element: CanvasElement, context: ExpressionRenderContext): s
+     ? buildLogoSvgFilter(appearance, tone === 'original' ? (context.colors.ink ?? '#000000') : toneColor, filterId)
+     : tone !== 'original' ? toneFilter(filterId, toneColor) : '';
+   const artwork = context.assetArtwork?.(element.assetId) ?? null;
+-  const fitted = fitAsset(element.bounds, context.assetAspect?.(element.assetId) ?? artwork?.aspect ?? null, artwork, dataString(element, 'align', 'center'));
+-  const aspect = fitted ? 'none' : alignedAspect(element, 'meet');
+-  const { height, width, x, y } = fitted ?? element.bounds;
++  const aspect = alignedAspect(element, 'meet');
++  const { height, width, x, y } = element.bounds;
+   return `${filter ? `<defs>${filter}</defs>` : ''}<image href="${escapeXml(source)}" x="${round(x)}" y="${round(y)}" width="${round(width)}" height="${round(height)}" preserveAspectRatio="${aspect}"${filter ? ` filter="url(#${filterId})"` : ''}/>`;
+ }
+ 

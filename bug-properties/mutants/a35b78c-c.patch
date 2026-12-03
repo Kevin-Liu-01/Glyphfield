@@ -1,0 +1,22 @@
+diff --git a/src/lib/expressionTemplates.ts b/src/lib/expressionTemplates.ts
+index 2cb14a7..0e166d5 100644
+--- a/src/lib/expressionTemplates.ts
++++ b/src/lib/expressionTemplates.ts
+@@ -965,7 +965,7 @@ const PARTNERSHIP_LAYOUTS: Layout[] = [
+ 
+ function slideChrome(c: LayoutContext): SlotSpec[] {
+   return [
+-    logoAt(c, 'wordmark', logoBase(c, 'signature'), c.m, px(c.m * 0.64)),
++    logoAt(c, 'wordmark', logoBase(c, 'signature'), c.m, c.m),
+     meta(c, 'website', 'Footer', { height: px(c.t.caption * 1.5), width: px(c.width * 0.3), x: c.m, y: c.height - px(c.m * 0.64) - px(c.t.caption * 1.5) }, c.identity.website),
+     meta(c, 'page-number', 'Page number', { height: px(c.t.caption * 1.5), width: px(c.width * 0.12), x: c.width - c.m - px(c.width * 0.12), y: c.height - px(c.m * 0.64) - px(c.t.caption * 1.5) }, '{page} / {pages}', { align: 'right', tabular: true }),
+   ];
+@@ -973,7 +973,7 @@ function slideChrome(c: LayoutContext): SlotSpec[] {
+ 
+ /** First content line under the slide chrome. */
+ function slideTop(c: LayoutContext): number {
+-  return px(c.m * 0.64 + logoBase(c, 'signature') + c.t.headline * 1.4);
++  return px(c.height * 0.15);
+ }
+ 
+ /** Bottom of the content area, above the footer. */

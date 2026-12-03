@@ -1,0 +1,13 @@
+diff --git a/src/lib/expressionTemplates.ts b/src/lib/expressionTemplates.ts
+index 2cb14a7..5a5f777 100644
+--- a/src/lib/expressionTemplates.ts
++++ b/src/lib/expressionTemplates.ts
+@@ -1200,7 +1200,7 @@ const SLIDE_LAYOUTS: Layout[] = [
+         ...slideChrome(c),
+         { box: { height: lines(size * 1.4, 1), width: indent, x: c.m, y: top - px(size * 0.1) }, content: '“', fill: c.accent, kind: 'text', maxLines: 1, name: 'Quote mark', role: 'Display', size: px(size * 1.4), slot: 'quote-mark' },
+         quoteText,
+-        meta(c, 'attribution', 'Attribution', { height: px(c.t.body * 1.5), width: px(c.width * 0.4), x: c.m + indent, y: top + px(textHeight) + c.t.lead }, `${c.identity.name}`, { opacity: 0.7, size: c.t.body }),
++        meta(c, 'attribution', 'Attribution', { height: px(c.t.body * 1.5), width: px(c.width * 0.4), x: c.m + indent, y: px(c.height * 0.72) }, `${c.identity.name}`, { opacity: 0.7, size: c.t.body }),
+       ];
+     },
+   },
