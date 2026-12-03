@@ -26,6 +26,9 @@ to encode is either finite (so exhaustion is simpler and covers the real code)
 or depends on IEEE-754 `%` (fmod), which z3's floating-point theory does not
 model directly. z3 is not installed, and nothing below needs it.
 
+File and line references are as of `cd353b7`, the commit phase 1 read; later
+commits (lane A's deletions especially) have moved some lines.
+
 Status values: **holds** (no counterexample found; checked as stated),
 **COUNTEREXAMPLE** (confirmed by running the code; input and output given),
 **precondition** (the function is wrong outside a precondition that every
@@ -39,22 +42,23 @@ the code does not keep).
 
 ## Summary
 
-174 invariants in sixteen areas. Phase 1 found and confirmed 172; phase 2
-(2026-12-03) fixed the small ones and turned the rest into tests. Lane A
-reported two more (DOC-01, UI-01), not reproduced here.
+174 invariants in sixteen areas: 170 active and 4 dropped with deleted code.
+Phase 1 found and confirmed 172; phase 2 (2026-12-03) fixed the small ones and
+turned the rest into tests. Lane A reported two more (DOC-01, UI-01).
 
 | Result | Count |
 |---|---|
-| Counterexamples confirmed by running the code | 61 |
+| Counterexamples confirmed by running the code | 59 |
 | · fixed, each with a test that fails on the old code | 17 |
-| · open, tracked by an `it.fails` test | 41 |
+| · open, tracked by an `it.fails` test | 39 |
 | · open, needs a browser to test (XP-01, XP-02, XP-05) | 3 |
 | Counterexamples suspected from reading only (XP-10, HI-07, HI-12, HI-14, HI-23) | 5 |
 | Proved by exhausting a finite domain (CO-02, CO-03, CO-06, CO-08, SL-01, SL-02, SL-04, SL-05, EX-18, EX-21, XP-11, SZ-10, SZ-25) | 13 |
 | Proved by argument or by the type system (CD-09, DL-10, WS-01, WS-02, GI-01, GI-04, CO-05, SL-07, EX-24, XP-15) | 10 |
-| Holds under a property search in the suite | 35 |
-| Holds by the phase 1 probes or by reading, not in the suite; or a documented precondition | 48 |
-| Counterexample reported by another lane, not reproduced here (DOC-01, UI-01) | 2 |
+| Holds under a property search in the suite | 34 |
+| Holds by the phase 1 probes or by reading, not in the suite; or a documented precondition | 47 |
+| Counterexample reported by another lane (DOC-01 partly reproduced from saved pages, UI-01 not reproduced) | 2 |
+| Dropped because lane A deleted the code (CD-10, CD-11, CD-12, CD-13) | 4 |
 
 WS-01, WS-02 and GI-04 are proved over the real numbers; their phase 2
 property searches check the floating-point code within a tolerance. A few
@@ -119,7 +123,6 @@ Four bug classes recur, and each is better fixed once than per site:
 | GI-05 | A zero-delta resize changes nothing | transform `{ scale: 0.01 }`, `resize-right`, delta `{0,0}` | `widthScale 0.02` | The first pointer move on a resize handle doubles a layer narrower than 0.02 | Browser API, then UI |
 | IP-03 | Floating-point noise is not crop overflow | image 3.3×11 in a 3×10 box, crop on, zoom 1, drag 1 px | `focalPointX` 0.5 → 0 | The next zoom-in pins the image to its left edge | UI |
 | CD-07 | Reading a data URL's size never throws | asset `source: 'data:image/svg+xml,<svg width="100%"/>'` | `URIError: URI malformed` | Saves and exports fail. **Fixed in phase 2** with `advisor/009`'s exact hunk | Browser API, import |
-| CD-10, CD-11 | Canvas mutations keep a document valid; no-ops return the same object | `update-element` with `patch: { id: 'f' }`; `delete-elements` with `[]` | key/id mismatch; revision 2 → 3 | None today: these helpers have no production caller (`content/docs/studio/editor-systems.mdx:109`) | none known |
 
 The remaining counterexamples (EX-08, EX-09, EX-11 to EX-17, XP-04 to
 XP-09, HI-03, SZ-12 to SZ-17, SZ-23, SZ-24) are in their sections below.
@@ -160,7 +163,7 @@ reverting the fix and rerunning the test.
 
 ### Holds under a property search
 
-CD-01, CD-04, CD-05, CD-06, CD-08, CD-09, CD-12; DL-02, DL-03, DL-04, DL-05
+CD-01, CD-04, CD-05, CD-06, CD-08, CD-09; DL-02, DL-03, DL-04, DL-05
 (apart from the crop zoom), DL-06; WS-01, WS-02, WS-03; GI-01, GI-02, GI-03,
 GI-04, GI-08, GI-09, AR-01; IP-01, IP-02, IP-04, IP-05; UC-02, UC-03, UC-04;
 RT-01, RT-02, RT-04, RT-05; CO-01, CO-05, CO-07; SL-07; HI-08 (model-based,
@@ -186,7 +189,7 @@ which is the phase 1 run recorded under each.
 An `it.fails` test asserts the correct behavior on the shrunk input, so it
 passes while the bug exists and fails the day it is fixed, prompting
 whoever fixes it to turn it into a plain test. In the module files: GI-05,
-IP-03, DL-05 (crop zoom), CO-04, CD-10, CD-11, CD-14.
+IP-03, DL-05 (crop zoom), CO-04, CD-14.
 In `src/lib/__tests__/invariantCounterexamples.test.ts`: EX-02, EX-04, EX-05,
 EX-07, EX-08, EX-09, EX-10, EX-12, EX-13, EX-14, EX-15, EX-16, EX-17,
 XP-03, XP-04, XP-07, XP-09, HI-05, HI-06, SZ-03, SZ-04, SZ-05, SZ-07, SZ-08,
@@ -215,7 +218,7 @@ Caveats, so a fix flips the right test:
   WebCodecs, so they need a browser.
 - SL-06 concerns the ordering inside a private helper.
 - Preconditions every current caller meets, documented here only: CD-03,
-  CD-13, CD-15, DL-01, DL-08, DL-09, GI-06, GI-07.
+  CD-15, DL-01, DL-08, DL-09, GI-06, GI-07.
 - The remaining holding invariants (EX-18 to EX-28, XP-13 to XP-24, HI-10 to
   HI-23, SZ-18 to SZ-30) were checked by the phase 1 probes in
   `invariants/scratch/` and are not in the suite yet.
@@ -310,6 +313,7 @@ mutation sequences. Status: **COUNTEREXAMPLE**, unreachable today:
 only from tests, and `content/docs/studio/editor-systems.mdx:109` says no tool
 uses them yet. They are candidates for lane A; if they stay, the property
 test guards them.
+**Dropped** when lane A deleted the canvas mutation and history helpers, which had no product caller (`71f3e9b` and the commits before it). The entry is kept for the record.
 
 **CD-11 No-op mutations return the same object.** `commitCanvasChange` adds a
 history entry unless the result `=== history.present`
@@ -317,6 +321,7 @@ history entry unless the result `=== history.present`
 `resize-element`, `set-lock` and `replace-asset` on an unchanged or locked
 element do too, through `mutateElement`. Status: **COUNTEREXAMPLE**,
 unreachable today (see CD-10).
+**Dropped** when lane A deleted the canvas mutation and history helpers, which had no product caller (`71f3e9b` and the commits before it). The entry is kept for the record.
 
 **CD-12 History algebra.** For a history `h` and a mutation `m` that changes
 `h.present`: `undo(commit(h, m)).present` equals `h.present`;
@@ -324,10 +329,12 @@ unreachable today (see CD-10).
 `commit` empties `future`; undo and redo each move exactly one entry; no two
 entries share an object. Check: model-based property over command sequences.
 Status: holds by construction (every entry is a `structuredClone`).
+**Dropped** when lane A deleted the canvas mutation and history helpers, which had no product caller (`71f3e9b` and the commits before it). The entry is kept for the record.
 
 **CD-13 `move-elements` moves each element once.** Duplicate ids in
 `elementIds` move an element twice. Status: precondition (callers pass
 unique ids); checked in phase 2 if the function has a production caller.
+**Dropped** when lane A deleted the canvas mutation and history helpers, which had no product caller (`71f3e9b` and the commits before it). The entry is kept for the record.
 
 **CD-14 A portable source embeds every referenced asset.**
 `serializeCanvasDocument(d, { portable: true })` should refuse any document
@@ -477,11 +484,11 @@ have the same rotation. The only caller (`EditableCanvasLayer.tsx:753`)
 compares a move or resize preview with its commit, which never changes
 rotation. Status: holds at the caller.
 
-**GI-07 Snapping and single-layer alignment measure the unrotated box.**
-`snapCanvasLayer` gets the rotated hull as its frame from
-`movementSnapFrame` (`EditableCanvasLayer.tsx:918`). `alignCanvasLayer`
-ignores rotation and has no production caller (dead code for lane A).
-Status: holds at the callers.
+**GI-07 Snapping measures the unrotated box.** `snapCanvasLayer` gets the
+rotated hull as its frame from `movementSnapFrame`
+(`EditableCanvasLayer.tsx:918`). Status: holds at the caller.
+`alignCanvasLayer`, which also ignored rotation, had no production caller
+and was deleted by lane A (`2a06a4c`).
 
 **GI-08 Selection toggling.** `nextCanvasLayerSelection` never returns
 duplicates when its inputs have none, and an additive click on the same
@@ -1167,16 +1174,28 @@ into the same tokens. Docs use fumadocs-mdx's default `rehypeCode` (Shiki)
 with no explicit themes or languages (`source.config.ts`). Reported:
 - Two builds from identical inputs emitted different light-theme colors on
   20 of 66 prerendered docs pages (1,256 spans).
-- On main, the light and dark themes disagree on token boundaries, e.g. a
-  span that is light `#032F62` (a string) and dark `#F97583` (a keyword). An
-  example is the `url('/brand/launch-background.svg')` line on
-  `/docs/artifacts/download-and-use`.
+- The light and dark themes disagree on token boundaries: in a build at
+  `002b761`, four spans were light `#032F62` (a string) and dark `#F97583`
+  (a keyword), and branch builds colored the
+  `url('/brand/launch-background.svg')` line on
+  `/docs/artifacts/download-and-use` wrongly. Lane A did not keep those
+  builds, so these examples cannot be checked.
+
+Lane A saved the evidence outside the repository, in
+`/Users/kevinliu/gt/glyphfield-perf/lane-a/doc01/`: the prerendered
+`download-and-use` page from three production builds, with a README listing
+the ten pages that differ between `68a89cb` and its branch. Checked here from
+those files: the `url(...)` line is consistent in all three (string
+`#032F62` light, `#9ECBFF` dark). But the
+`cd353b7` build splits one span differently from the two later builds, and
+that span pairs light string `#032F62` with dark plain text `#E1E4E8`. So the
+token split does vary between builds, and light and dark can disagree.
 
 Effect: docs code samples change color between deployments, and light mode
 can highlight a string as a keyword. Check: a build-to-build diff of the
 prerendered docs, plus a unit test that highlights one line in both themes
-and compares the token boundaries. Status: **COUNTEREXAMPLE**, reported, not
-reproduced. Likely direction: pin the Shiki themes and preload the languages
+and compares the token boundaries. Status: **COUNTEREXAMPLE**, reported, partly
+reproduced from the saved pages. Likely direction: pin the Shiki themes and preload the languages
 in `rehypeCodeOptions`. Not fixed; listed for Kevin.
 
 **UI-01 Opening a control never scrolls a clipped workspace.**
@@ -1190,12 +1209,10 @@ reproduced; needs a browser. Not fixed; listed for Kevin.
 
 ## Overlap with other work in flight
 
-- Lane A (dead code): its branch deletes the canvas history API
-  (`createCanvasHistory`, `commitCanvasChange`, undo, redo, saved versions),
-  which takes CD-12 and its test with it. It may also delete
-  `applyCanvasMutation`, which would drop CD-10, CD-11 and CD-13. This file
-  will be updated once that range is on main. `alignCanvasLayer` and
-  `usePersistentLiveStore` also have no production caller. SL-01's subset fixture will fail if a deletion removes a loadable
+- Lane A (dead code) deleted the canvas mutation and history helpers
+  (`applyCanvasMutation`, `createCanvasHistory`, `commitCanvasChange`, undo,
+  redo, saved versions) and their tests, which drops CD-10 to CD-13. The
+  Design Lab tests build their fixtures with a local helper instead. SL-01's subset fixture will fail if a deletion removes a loadable
   material id; that failure is intended.
 - Speed lane: HI-05 and HI-06 suggest comparing canonical strings instead of
   32-bit hashes, which touches the same memo keys a speed change might.
