@@ -322,20 +322,6 @@ const editStepArb: fc.Arbitrary<SaveStep> = fc.oneof(
   { arbitrary: timingStepArb, weight: 5 },
 );
 
-/**
- * Any history of new edits, then every write lands, then an edit is undone
- * while its write is still in flight.
- */
-const undoDuringWriteArb: fc.Arbitrary<SaveStep[]> = fc.tuple(fc.array(editStepArb, { maxLength: 8 }), fc.integer({ max: 1_000, min: 0 }))
-  .map(([prefix, index]) => [
-    ...prefix,
-    { type: 'drain' },
-    { index, type: 'edit' },
-    { milliseconds: 600, type: 'advance' },
-    { type: 'undo' },
-    { type: 'resolve' },
-  ]);
-
 type PendingWrite = { reject: () => void; resolve: () => void };
 
 /** One editor session: its snapshot history and the writes the hook has started. */
@@ -432,14 +418,7 @@ describe('bug 7f99591-c: an unsaved edit is never reported as saved', () => {
     ), { numRuns: 25 });
   });
 
-  // Bug on main: hydrate A, edit to B, let the debounce start write(B), undo to A, then write(B) lands:
-  // storage holds B, the canvas shows A, status stays 'saved' and no write of A is scheduled.
-  it.fails('also holds when an edit is undone while its write is in flight', async () => {
-    await fc.assert(fc.asyncProperty(
-      fc.option(snapshotArb('stored'), { nil: null }),
-      undoDuringWriteArb,
-      fc.integer({ max: 300, min: 1 }),
-      expectUnsavedEditsReportSaving,
-    ), { numRuns: 10 });
-  });
+  // The undo-during-write case (hydrate A, edit to B, undo to A while B is being
+  // written) still fails on main. Lane D pins it as HI-01 in
+  // src/hooks/__tests__/invariantCounterexamples.test.tsx, so it is not repeated here.
 });

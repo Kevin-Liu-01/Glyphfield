@@ -56,7 +56,7 @@ sentence and every judgement call.
 
 ## Bugs found on main
 
-Each bug below is pinned as an `it.fails` test. The suite stays green, and the
+Each bug below is pinned as an `it.fails` test (the first by lane D). The suite stays green, and the
 test flips to a failure when someone fixes the bug, which is the cue to change
 it to `it`.
 
@@ -73,7 +73,10 @@ it to `it`.
      snapshot only with the last settled write, ignoring the write in flight.
      The completion handler at lines 77-86 never re-queues the current
      snapshot.
-   - Test: `src/hooks/__tests__/useCanvasDocumentAutosave.property.test.tsx`.
+   - Test: lane D found the same bug independently and pins it as HI-01 in
+     `src/hooks/__tests__/invariantCounterexamples.test.tsx`, so lane C does
+     not repeat it. Lane C's `7f99591-c` property covers the other case, a
+     new edit made during a write.
 2. **A moodboard web tile's button covers its body copy on wide, short tiles**
    (`1694e3e-b`).
    - Repro: General Translation, web/hero tile 1520×160, headline and body
@@ -316,7 +319,7 @@ shown to fail: `(parent)` on the fix's parent commit, `(mutant)` with
 | eb50fc0-w | shaders | `shaderMotionCapabilities.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | `paper-fluted-glass-folds` (a static family) offered seeking. The catalog entry for `paper-gem-smoke` had no `motion`. |
 | 7f99591-a | studio | `useCanvasDocumentAutosave.property.test.tsx` | PROPERTY-FAIL (parent) | PASS | Nothing stored, no intermediate edits: the reopened editor loaded before the closing editor's write landed. |
 | 7f99591-b | studio | `useCanvasDocumentAutosave.property.test.tsx` | PROPERTY-FAIL (parent) | PASS | One failed read, no steps: the parent did not retry at 1000 ms. |
-| 7f99591-c | studio | `useCanvasDocumentAutosave.property.test.tsx` | PROPERTY-FAIL (parent) | PASS (new edits); `it.fails` (bug on main) with undo | Stored draft, one edit: the parent reported `'saved'` during the debounce. |
+| 7f99591-c | studio | `useCanvasDocumentAutosave.property.test.tsx` | PROPERTY-FAIL (parent) | PASS (new edits); undo case is lane D's HI-01 | Stored draft, one edit: the parent reported `'saved'` during the debounce. |
 | 7f99591-d | studio | `usePersistentState.property.test.tsx` | PROPERTY-FAIL (parent) | PASS | Nothing stored; `schedulePersistentWrite(k0, {})`: the parent's read returned the fallback. |
 | 7f99591-e | studio | `savedDesigns.property.test.ts` | PROPERTY-FAIL (parent) | PASS | IndexedDB missing; an accepted save then a refused save: the parent rejected the accepted save. |
 | 7f99591-f | studio | `savedDesigns.property.test.ts` | PROPERTY-FAIL (mutant) | PASS | One design without a revision; the newer save adds revision "": the rename restored the old record. |
