@@ -8,7 +8,6 @@ import {
   resolveCanvasStageTransform,
   resolveCenteredCanvasPan,
   resolveCanvasWheelZoomDelta,
-  resolveZoomedScrollPosition,
   translateCanvasFrame,
 } from '@/lib/canvasViewport';
 
@@ -48,20 +47,6 @@ describe('canvas viewport', () => {
     expect(resolveCanvasGridStep(40)).toBe(16);
     expect(resolveCanvasGridStep(10)).toBe(16);
     expect(resolveCanvasGridStep(Number.NaN)).toBe(20);
-  });
-
-  it('keeps the pointer location anchored while zooming', () => {
-    expect(resolveZoomedScrollPosition({
-      currentZoom: 100,
-      nextZoom: 150,
-      pointX: 240,
-      pointY: 180,
-      scrollLeft: 320,
-      scrollTop: 200,
-    })).toEqual({
-      left: 600,
-      top: 390,
-    });
   });
 
   it('centers a restored zoom instead of scaling the canvas toward the top-left', () => {

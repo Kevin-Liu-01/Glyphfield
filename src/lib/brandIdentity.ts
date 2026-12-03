@@ -404,13 +404,6 @@ export function brandTypographyFamily(
     ?? typography.family;
 }
 
-export function brandTypographyWeightRange(
-  identity: BrandIdentity,
-  role: BrandTypography['role']
-): { max: number; min: number } {
-  return fontFamilyWeightRange(brandFontAssets(identity), brandTypographyFamily(identity, role));
-}
-
 export function resolveBrandTypographyWeight(
   identity: BrandIdentity,
   role: BrandTypography['role'],

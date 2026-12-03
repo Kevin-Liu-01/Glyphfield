@@ -10,7 +10,6 @@ import {
   reconcileDesignLabLayerGroups,
   reconcileDesignLabLayerOrder,
   serializeDesignLabCanvasDocument,
-  withDesignLabTimeline,
   type DesignLabDocumentInput,
 } from '../designLabDocument';
 
@@ -351,20 +350,6 @@ describe('Design Lab canvas document adapter', () => {
     expect(composition.textLayers?.[0]?.transform).toMatchObject({ x: 92, y: 300 });
   });
 
-  it('updates only timeline metadata and revision for a live source snapshot', () => {
-    const document = createDesignLabCanvasDocument(designLabInput());
-    const snapshot = withDesignLabTimeline(document, { frame: 11, paused: false }, 48);
-
-    expect(snapshot).not.toBe(document);
-    expect(snapshot.elements).toBe(document.elements);
-    expect(snapshot.pages).toBe(document.pages);
-    expect(snapshot.assets).toBe(document.assets);
-    expect(snapshot.revision).toBe(48);
-    expect(designLabSourceFromCanvasDocument(snapshot)).toMatchObject({
-      timeline: { frame: 11, paused: false },
-    });
-  });
-
   it('reconciles stale and missing layers into one deterministic render order', () => {
     expect(reconcileDesignLabLayerOrder({
       assets: ['asset-photo'],
@@ -440,7 +425,6 @@ describe('Design Lab canvas document adapter', () => {
     expect(() => createDesignLabCanvasDocument(missingId)).toThrow(/asset layer is missing its id/i);
 
     const missingMetadata = { ...createDesignLabCanvasDocument(designLabInput()), metadata: {} };
-    expect(() => withDesignLabTimeline(missingMetadata, { frame: 1 }, 2)).toThrow(/metadata is missing/i);
     expect(() => designLabSourceFromCanvasDocument(missingMetadata)).toThrow(/not a Design Lab composition/i);
 
     const unsupportedBlend = designLabInput();

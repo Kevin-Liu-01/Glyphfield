@@ -71,7 +71,6 @@ export function brandPalette(identity: BrandIdentity): BrandPalette {
   };
 }
 
-
 export function wcagRating(ratio: number): 'AAA' | 'AA' | 'AA large' | 'Fail' {
   if (ratio >= 7) return 'AAA';
   if (ratio >= 4.5) return 'AA';
@@ -264,8 +263,6 @@ export function trackingFor(fontSize: number, letterSpacing: number | undefined)
   return Number((fontSize * displayTrackingEm(letterSpacing, fontSize)).toFixed(2));
 }
 
-export type BrandImageAsset = Pick<BrandAsset, 'focalPoint' | 'id' | 'label' | 'path' | 'tags' | 'type'>;
-
 /** Visual (non-logo, non-reference) assets that can fill an image slot. */
 export function brandVisualAssets(identity: BrandIdentity): BrandAsset[] {
   const assets = Array.isArray(identity.assets) ? identity.assets : [];
@@ -302,9 +299,6 @@ export type BrandDeviceOptions = {
   tone?: BrandDeviceTone;
   width: number;
 };
-
-
-
 
 // Characters from the writing systems GT ships, mixed so no script reads as the default.
 const GLOBE_GLYPHS = ['a', '語', '한', 'あ', 'ب', 'अ', 'ж', 'λ', 'א', 'ก', '文', 'é', 'ñ', 'ア', 'ك', 'φ', 'ß', '字', 'ש', 'ü'];

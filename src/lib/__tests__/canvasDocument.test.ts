@@ -13,11 +13,9 @@ import {
   canvasSourceContentRevision,
   canvasJsonNumber,
   canvasJsonString,
-  commitCanvasChange,
   createCanvasDocument,
   createCanvasElement,
   createEmbeddedCanvasAsset,
-  createCanvasHistory,
   createCanvasPage,
   embedCanvasDocumentAssets,
   insertCanvasElement,
@@ -26,15 +24,11 @@ import {
   parseCanvasDocument,
   preflightCanvasDocument,
   preparePortableCanvasDocument,
-  redoCanvasChange,
   registerCanvasAsset,
-  restoreCanvasVersion,
-  saveCanvasVersion,
   serializeCanvasDocument,
   serializePortableCanvasDocument,
   toCanvasJsonObject,
   toCanvasJsonValue,
-  undoCanvasChange,
 } from '../canvasDocument';
 
 function documentWithImage() {
@@ -385,37 +379,6 @@ describe('canvas document', () => {
     expect(replaced.elements.hero?.style).toEqual(source.elements.hero?.style);
   });
 
-  it('treats a batch as one undoable history change', () => {
-    const source = documentWithImage();
-    const history = createCanvasHistory(source);
-    const changed = commitCanvasChange(history, [
-      { deltaX: 20, deltaY: 0, elementIds: ['hero'], type: 'move-elements' },
-      { bounds: { width: 600 }, elementId: 'hero', type: 'resize-element' },
-    ]);
-    const undone = undoCanvasChange(changed);
-    const redone = redoCanvasChange(undone);
-
-    expect(changed.past).toHaveLength(1);
-    expect(changed.present.elements.hero?.bounds).toMatchObject({ width: 600, x: 100 });
-    expect(undone.present.elements.hero?.bounds).toEqual(source.elements.hero?.bounds);
-    expect(redone.present.elements.hero?.bounds).toEqual(changed.present.elements.hero?.bounds);
-  });
-
-  it('keeps no-op changes and empty history navigation referentially stable', () => {
-    const source = documentWithImage();
-    const history = createCanvasHistory(source);
-    const noChange = commitCanvasChange(history, {
-      deltaX: 10,
-      deltaY: 10,
-      elementIds: ['missing'],
-      type: 'move-elements',
-    });
-
-    expect(noChange).toBe(history);
-    expect(undoCanvasChange(history)).toBe(history);
-    expect(redoCanvasChange(history)).toBe(history);
-  });
-
   it('round-trips guides and complete text styles', () => {
     const source = documentWithImage();
     const pageId = source.pageIds[0]!;
@@ -493,15 +456,6 @@ describe('canvas document', () => {
       expect.objectContaining({ type: 'unembedded-font' }),
     ]));
     expect(() => serializeCanvasDocument(withFont)).toThrow(/Font inter-500 is not embedded/i);
-  });
-
-  it('restores a pixel-identical saved checkpoint', () => {
-    const source = documentWithImage();
-    const version = saveCanvasVersion(source, 'version-one', 'Approved direction', 'Kevin');
-    const restored = restoreCanvasVersion(version);
-
-    expect(restored).toEqual(source);
-    expect(restored).not.toBe(source);
   });
 
   it('preflights missing resources, clipping, and title line limits', () => {

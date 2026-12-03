@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildMotionFrames } from '../canvasExport';
 import {
   DEFAULT_LIVE_MATERIAL_SETTINGS,
   DEFAULT_LIVE_MATERIAL_ID,
@@ -8,7 +7,6 @@ import {
   LIVE_MATERIAL_LOOK_PRESETS,
   LIVE_MATERIAL_PALETTES,
   LIVE_MATERIAL_OPTIONS,
-  PAPER_LIVE_MATERIAL_IDS,
   PAPER_SHADER_FAMILIES,
   PAPER_SHADERS_SOURCE_URL,
   HOLOCLOTH_SOURCE_URL,
@@ -20,8 +18,6 @@ import {
   liveMaterialSourceName,
   liveMaterialCenterOffset,
   normalizeLiveMaterialId,
-  resolveShaderGradientMotionClock,
-  SHADER_GRADIENT_SOURCE_URL,
   WEBGL_FLUID_SOURCE_URL,
   shaderGradientPathRadius,
 } from '../liveMaterials';
@@ -35,31 +31,6 @@ describe('live materials', () => {
     expect(liveMaterialMotionRate(Number.NaN)).toBe(0);
     expect(liveMaterialMotionTimeMs(1_000, 0.22)).toBeCloseTo(liveMaterialMotionRate(0.22) * 1_000);
     expect(liveMaterialMotionTimeMs(0, 0.22)).toBe(0);
-  });
-
-  it('advances Prismatic Sphere through every controlled GIF frame', () => {
-    const frames = buildMotionFrames(2_400, 15);
-    const clocks = frames.map(({ timeMs }) => resolveShaderGradientMotionClock(timeMs, 0.3, false));
-    const phases = clocks.map(({ uSpeed, uTime }) => uSpeed * uTime);
-
-    expect(clocks.every(({ animate }) => animate === 'off')).toBe(true);
-    expect(clocks.every(({ uSpeed }) => uSpeed === liveMaterialMotionRate(0.3))).toBe(true);
-    expect(clocks.map(({ uTime }) => uTime)).toEqual(frames.map(({ timeMs }) => timeMs / 1_000));
-    expect(new Set(phases.map((phase) => phase.toFixed(8))).size).toBe(frames.length);
-    expect(phases.at(-1)).toBeGreaterThan(phases[0] ?? 0);
-  });
-
-  it('keeps the ShaderGradient clock paused outside controlled capture', () => {
-    expect(resolveShaderGradientMotionClock(null, 0.3, true)).toEqual({
-      animate: 'off',
-      uSpeed: liveMaterialMotionRate(0.3),
-      uTime: 0,
-    });
-    expect(resolveShaderGradientMotionClock(null, 0.3, false)).toEqual({
-      animate: 'on',
-      uSpeed: liveMaterialMotionRate(0.3),
-      uTime: 0,
-    });
   });
 
   it('preserves the supplied ShaderGradient preset as editable defaults', () => {
@@ -77,9 +48,6 @@ describe('live materials', () => {
       rotationZ: 70,
       strength: 0.3,
     });
-    expect(SHADER_GRADIENT_SOURCE_URL).toContain('type=sphere');
-    expect(SHADER_GRADIENT_SOURCE_URL).toContain('envPreset=city');
-    expect(SHADER_GRADIENT_SOURCE_URL).toContain('grain=on');
   });
 
   it('centers Paper materials by default and converts editable focal points to shader offsets', () => {
@@ -149,8 +117,6 @@ describe('live materials', () => {
     expect(PAPER_SHADER_FAMILIES).toHaveLength(29);
     expect(paperMaterials).toHaveLength(120);
     expect(LIVE_MATERIAL_OPTIONS.filter(({ engine }) => engine !== 'Shaders.com WebGPU')).toHaveLength(147);
-    expect(paperMaterials.map(({ id }) => id)).toEqual(expect.arrayContaining(PAPER_LIVE_MATERIAL_IDS));
-    expect(new Set(PAPER_LIVE_MATERIAL_IDS).size).toBe(PAPER_LIVE_MATERIAL_IDS.length);
     expect(new Set(paperMaterials.map(({ sourceUrl }) => sourceUrl))).toEqual(new Set([PAPER_SHADERS_SOURCE_URL]));
     expect(paperMaterials.every(({ sourceLabel }) => sourceLabel === 'Paper · Apache-2.0')).toBe(true);
   });

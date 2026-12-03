@@ -3,22 +3,16 @@ import { describe, expect, it } from 'vitest';
 import {
   applyCanvasMutation,
   canvasRevisionFromSignature,
-  commitCanvasChange,
   createCanvasDocument,
   createCanvasElement,
-  createCanvasHistory,
   createEmbeddedCanvasAsset,
   insertCanvasElement,
   parseCanvasDocument,
-  redoCanvasChange,
   registerCanvasAsset,
   serializeCanvasDocument,
-  undoCanvasChange,
   type CanvasDocument,
-  type CanvasMutation,
 } from '../canvasDocument';
 import { canvasDocumentArb } from './arbitraries/canvasDocument';
-import { finiteCoord } from './arbitraries/geometry';
 import { fc } from './property';
 
 // Invariants CD-01 to CD-14 in invariants/INVARIANTS.md. CD-02 (own-record
@@ -95,42 +89,6 @@ describe('INV CD-09: revision numbers', () => {
       const revision = canvasRevisionFromSignature(signature);
       expect(Number.isInteger(revision) && revision >= 1 && revision <= 2 ** 32 - 1).toBe(true);
     }));
-  });
-});
-
-// The mutation and history helpers have no production caller (CD-10).
-function mutationArb(document: CanvasDocument): fc.Arbitrary<CanvasMutation> {
-  const ids = Object.keys(document.elements);
-  const pageId = document.pageIds[0]!;
-  if (!ids.length) return fc.constant({ elementIds: [], type: 'move-elements', deltaX: 1, deltaY: 1 });
-  const id = fc.constantFrom(...ids);
-  return fc.oneof(
-    fc.record({ deltaX: finiteCoord, deltaY: finiteCoord, elementIds: fc.uniqueArray(id, { minLength: 1 }), type: fc.constant('move-elements' as const) }),
-    fc.record({ bounds: fc.record({ height: fc.double({ max: 100, min: 1, noNaN: true }) }), elementId: id, type: fc.constant('resize-element' as const) }),
-    fc.record({ elementId: id, locked: fc.boolean(), type: fc.constant('set-lock' as const) }),
-    fc.record({ elementId: id, index: fc.integer({ max: 8, min: -2 }), pageId: fc.constant(pageId), type: fc.constant('reorder-element' as const) }),
-    fc.record({ elementId: id, patch: fc.record({ hidden: fc.boolean(), name: fc.string({ maxLength: 6 }) }), type: fc.constant('update-element' as const) }),
-    fc.record({ elementIds: fc.uniqueArray(id, { minLength: 1 }), type: fc.constant('delete-elements' as const) })
-  );
-}
-
-describe('INV CD-12: history algebra', () => {
-  it('undoes a commit, redoes an undo, and keeps one entry per step', () => {
-    const scenario = canvasDocumentArb.chain((document) => fc.tuple(fc.constant(document), fc.array(mutationArb(document), { maxLength: 4, minLength: 1 })));
-    fc.assert(fc.property(scenario, ([document, mutations]) => {
-      let history = createCanvasHistory(document);
-      for (const mutation of mutations) {
-        const before = history;
-        history = commitCanvasChange(history, mutation);
-        if (history === before) continue;
-        expect(history.future).toEqual([]);
-        expect(undoCanvasChange(history).present).toEqual(before.present);
-        expect(redoCanvasChange(undoCanvasChange(history)).present).toEqual(history.present);
-      }
-      const steps = history.past.length;
-      const undone = undoCanvasChange(history);
-      if (steps > 0) expect(undone.past.length + undone.future.length).toBe(steps);
-    }), { numRuns: 40 });
   });
 });
 

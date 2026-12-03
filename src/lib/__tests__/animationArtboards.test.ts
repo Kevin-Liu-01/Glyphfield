@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  animationArtboardSnapshotSignature,
   cloneAnimationArtboardSnapshot,
   DEFAULT_ANIMATION_ARTBOARD_ID,
   restoreAnimationArtboardWorkspace,
@@ -78,7 +77,6 @@ describe('Animation Studio artboard workspace', () => {
     expect(original.frameSettings['text-0']!.background.materialSettings.colorB).not.toBe('#123456');
     expect(original.frameSettings['text-0']!.transition!.bezier[0]).toBe(0.2);
     expect(original.sequenceOrder).toEqual(['text-0']);
-    expect(animationArtboardSnapshotSignature(original)).not.toBe(animationArtboardSnapshotSignature(cloned));
   });
 
   it('ignores duplicate and malformed saved artboards', () => {

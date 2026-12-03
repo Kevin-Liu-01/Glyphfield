@@ -279,22 +279,6 @@ export function canvasElementAssetSource(
   return canvasElementAsset(document, elementId)?.source ?? fallback;
 }
 
-export type CanvasDocumentHistory = {
-  future: CanvasDocument[];
-  past: CanvasDocument[];
-  present: CanvasDocument;
-};
-
-export type CanvasSavedVersion = {
-  author: string;
-  createdAt: string;
-  document: CanvasDocument;
-  id: string;
-  name: string;
-  note: string;
-  revision: number;
-};
-
 export type CanvasPreflightIssue = {
   elementId?: string;
   message: string;
@@ -794,10 +778,6 @@ export function serializeCanvasDocument(
   return JSON.stringify(stableJson(value), null, 2);
 }
 
-function cloneDocument(document: CanvasDocument): CanvasDocument {
-  return structuredClone(document);
-}
-
 function updateDocument(document: CanvasDocument, patch: Partial<CanvasDocument>): CanvasDocument {
   return {
     ...document,
@@ -1045,66 +1025,6 @@ export function applyCanvasMutation(document: CanvasDocument, mutation: CanvasMu
     ])
   );
   return updateDocument(document, { elements, pages });
-}
-
-export function createCanvasHistory(document: CanvasDocument): CanvasDocumentHistory {
-  return { future: [], past: [], present: cloneDocument(document) };
-}
-
-export function commitCanvasChange(
-  history: CanvasDocumentHistory,
-  mutation: CanvasMutation | CanvasMutation[]
-): CanvasDocumentHistory {
-  const mutations = Array.isArray(mutation) ? mutation : [mutation];
-  const next = mutations.reduce(applyCanvasMutation, history.present);
-  if (next === history.present) return history;
-  return {
-    future: [],
-    past: [...history.past, cloneDocument(history.present)],
-    present: next,
-  };
-}
-
-export function undoCanvasChange(history: CanvasDocumentHistory): CanvasDocumentHistory {
-  const previous = history.past.at(-1);
-  if (!previous) return history;
-  return {
-    future: [cloneDocument(history.present), ...history.future],
-    past: history.past.slice(0, -1),
-    present: cloneDocument(previous),
-  };
-}
-
-export function redoCanvasChange(history: CanvasDocumentHistory): CanvasDocumentHistory {
-  const next = history.future[0];
-  if (!next) return history;
-  return {
-    future: history.future.slice(1),
-    past: [...history.past, cloneDocument(history.present)],
-    present: cloneDocument(next),
-  };
-}
-
-export function saveCanvasVersion(
-  document: CanvasDocument,
-  id: string,
-  name: string,
-  author: string,
-  note = ''
-): CanvasSavedVersion {
-  return {
-    author,
-    createdAt: new Date().toISOString(),
-    document: cloneDocument(document),
-    id,
-    name,
-    note,
-    revision: document.revision,
-  };
-}
-
-export function restoreCanvasVersion(version: CanvasSavedVersion): CanvasDocument {
-  return cloneDocument(version.document);
 }
 
 function assetPreflightIssue(

@@ -55,12 +55,6 @@ export function templateBackgroundOptions(identity: BrandIdentity): BrandAsset[]
   );
 }
 
-export function defaultTemplatePartner(identity: BrandIdentity): BrandAsset {
-  return identity.proofAssets.find(({ id }) => id === 'ramp')
-    ?? identity.proofAssets[0]
-    ?? NORTHSTAR_PARTNER;
-}
-
 export function templatePartnerFontOptions(
   identity: BrandIdentity,
   partnerId: string,
@@ -104,9 +98,3 @@ export function defaultTemplatePartnerFont(
   return options.find(({ id }) => id === preferredId) ?? options[0]!;
 }
 
-export function defaultTemplatePartnerTreatment(
-  _partnerId: string,
-  _availableIdentities: readonly BrandIdentity[]
-): TemplatePartnerTreatment {
-  return 'logo';
-}

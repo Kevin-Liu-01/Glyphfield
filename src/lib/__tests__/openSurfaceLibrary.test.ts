@@ -2,8 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   OPEN_SURFACE_LIBRARY,
-  openSurfaceMapPath,
-  openSurfaceRemoteMapUrl,
 } from '../openSurfaceLibrary';
 
 describe('open surface library', () => {
@@ -20,15 +18,4 @@ describe('open surface library', () => {
     }
   });
 
-  it('resolves provider-hosted map URLs through a same-origin route', () => {
-    for (const asset of OPEN_SURFACE_LIBRARY) {
-      expect(openSurfaceMapPath(asset.id, 'color')).toBe(`/api/surface-textures/${asset.id}/color`);
-      const remote = openSurfaceRemoteMapUrl(asset, 'color');
-      expect(remote).toMatch(
-        asset.provider === 'Poly Haven'
-          ? /^https:\/\/dl\.polyhaven\.org\//
-          : /^https:\/\/f003\.backblazeb2\.com\/file\/ambientCG-Web\//
-      );
-    }
-  });
 });

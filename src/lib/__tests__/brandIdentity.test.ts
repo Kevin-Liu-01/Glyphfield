@@ -9,7 +9,6 @@ import {
   brandFontAssets,
   brandTypographyFamily,
   brandTypographyRole,
-  brandTypographyWeightRange,
   BUILT_IN_BRAND_IDENTITIES,
   createBrandIdentity,
   duplicateBrandIdentity,
@@ -105,16 +104,13 @@ describe('GT_BRAND_IDENTITY', () => {
       '@font-face{font-family:"Rasmus Inter";src:url("/fonts/inter-variable.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap;}'
     );
     expect(brandFontAssets(GT_BRAND_IDENTITY).some(({ family }) => family === 'Switzer')).toBe(false);
-    expect(brandTypographyWeightRange(GT_BRAND_IDENTITY, 'Display')).toEqual({ max: 900, min: 100 });
     expect(JSON.stringify(GT_BRAND_IDENTITY.dossier)).not.toContain('Switzer');
     expect(GT_BRAND_IDENTITY.graphicSystem.rules.join(' ')).not.toContain('Switzer');
   });
 
   it('resolves requested weights to the font files the browser can actually render', () => {
-    expect(brandTypographyWeightRange(STARTER_BRAND_IDENTITY, 'Display')).toEqual({ max: 500, min: 400 });
     expect(resolveBrandTypographyWeight(STARTER_BRAND_IDENTITY, 'Display', 900)).toBe(500);
     expect(resolveBrandTypographyWeight(STARTER_BRAND_IDENTITY, 'Display', 450)).toBe(500);
-    expect(brandTypographyWeightRange(GT_BRAND_IDENTITY, 'Body')).toEqual({ max: 900, min: 100 });
     expect(resolveBrandTypographyWeight(GT_BRAND_IDENTITY, 'Body', 800)).toBe(800);
   });
 

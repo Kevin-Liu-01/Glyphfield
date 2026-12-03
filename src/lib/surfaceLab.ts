@@ -299,20 +299,3 @@ export const SURFACE_LAB_STICKER_PRESETS: readonly SurfaceLabPreset[] = STICKER_
   })
 );
 
-export const SURFACE_LAB_PRESETS: readonly SurfaceLabPreset[] = [
-  ...SURFACE_LAB_SHEET_PRESETS,
-  ...SURFACE_LAB_SHADER_PRESETS,
-  ...SURFACE_LAB_CLOTH_PRESETS,
-  ...SURFACE_LAB_STICKER_PRESETS,
-];
-
-export function surfaceLabPresets(mode: SurfaceLabMode): readonly SurfaceLabPreset[] {
-  if (mode === 'shader') return SURFACE_LAB_SHADER_PRESETS;
-  if (mode === 'cloth') return SURFACE_LAB_CLOTH_PRESETS;
-  if (mode === 'sticker') return SURFACE_LAB_STICKER_PRESETS;
-  return SURFACE_LAB_SHEET_PRESETS;
-}
-
-export function surfaceLabPreset(id?: string): SurfaceLabPreset | undefined {
-  return SURFACE_LAB_PRESETS.find((preset) => preset.id === id);
-}

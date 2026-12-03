@@ -170,32 +170,6 @@ export function buildLogoSvgFilter(
   return `<filter id="${escapeXml(id)}" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feFlood flood-color="${escapeXml(color)}" result="logo-color"/><feComposite in="logo-color" in2="SourceAlpha" operator="in" result="colored"/>${invert}${dither}${border}${shadow}<feMerge>${merge}</feMerge></filter>`;
 }
 
-export function buildImageSvgFilter(
-  settings: LogoAppearanceSettings,
-  id = 'image-appearance'
-): string {
-  const model = resolveLogoSvgFilterModel(settings, true);
-  const invert = settings.invert
-    ? '<feComponentTransfer in="SourceGraphic" result="inverted"><feFuncR type="table" tableValues="1 0"/><feFuncG type="table" tableValues="1 0"/><feFuncB type="table" tableValues="1 0"/></feComponentTransfer>'
-    : '';
-  const dither = model.ditherEnabled
-    ? `<feTurbulence type="fractalNoise" baseFrequency="${model.ditherFrequencyX.toFixed(4)} ${model.ditherFrequencyY.toFixed(4)}" numOctaves="1" seed="23" stitchTiles="stitch" result="dither-noise"/><feColorMatrix in="dither-noise" type="luminanceToAlpha" result="dither-alpha"/><feComponentTransfer in="dither-alpha" result="dither-threshold"><feFuncA type="discrete" tableValues="${model.ditherTable}"/></feComponentTransfer><feComposite in="${model.filteredSource}" in2="dither-threshold" operator="in" result="dithered"/>`
-    : '';
-  const border = settings.borderEnabled && settings.borderWidth > 0
-    ? `<feMorphology in="SourceAlpha" operator="dilate" radius="${settings.borderWidth}" result="expanded"/><feComposite in="expanded" in2="SourceAlpha" operator="out" result="outline-alpha"/><feFlood flood-color="${escapeXml(settings.borderColor)}" flood-opacity="${settings.borderOpacity / 100}" result="outline-color"/><feComposite in="outline-color" in2="outline-alpha" operator="in" result="outline"/>`
-    : '';
-  const shadow = settings.shadowEnabled
-    ? buildSvgShadow(model.outputSource, settings)
-    : '';
-  const merge = [
-    settings.shadowEnabled ? '<feMergeNode in="shadow"/>' : '',
-    settings.borderEnabled && settings.borderWidth > 0 ? '<feMergeNode in="outline"/>' : '',
-    `<feMergeNode in="${model.outputSource}"/>`,
-  ].join('');
-
-  return `<filter id="${escapeXml(id)}" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">${invert}${dither}${border}${shadow}<feMerge>${merge}</feMerge></filter>`;
-}
-
 const BAYER_4 = [
   0, 8, 2, 10,
   12, 4, 14, 6,

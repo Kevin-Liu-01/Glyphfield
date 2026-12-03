@@ -13,7 +13,7 @@ import { createAnimationCanvasDocument } from '@/lib/animationDocument';
 import { usePortableCanvasWorkspace } from '@/hooks/usePortableCanvasWorkspace';
 import type { CanvasActionHistory } from '@/components/CanvasViewport';
 import { serializeCanvasDocument } from '@/lib/canvasDocument';
-import { DesignVersionFileActions, DesignVersionHeaderControls, DesignVersionHistory, DesignVersionProvider, type DesignVersionControlsProps } from '@/components/DesignVersionControls';
+import { DesignVersionFileActions, DesignVersionHeaderControls, DesignVersionProvider, type DesignVersionControlsProps } from '@/components/DesignVersionControls';
 
 vi.mock('gt-next', () => ({ T: ({ children }: { children: ReactNode }) => children, useGT: () => (text: string) => text }));
 vi.mock('@/hooks/useCachedGT', () => {
@@ -67,7 +67,6 @@ vi.mock('@/components/DesignVersionControls', () => {
     default: (props: DesignVersionControlsProps) => <Provider {...props}><FileActions /><History /></Provider>,
     DesignVersionFileActions: FileActions,
     DesignVersionHeaderControls: HeaderControls,
-    DesignVersionHistory: History,
     DesignVersionProvider: Provider,
     DesignVersionStatus: () => <span data-version-status />,
   };
@@ -417,7 +416,6 @@ describe('Animation Studio viewport playback lifecycle', () => {
     expect(DesignVersionProvider).not.toHaveBeenCalled();
     expect(DesignVersionFileActions).not.toHaveBeenCalled();
     expect(DesignVersionHeaderControls).not.toHaveBeenCalled();
-    expect(DesignVersionHistory).not.toHaveBeenCalled();
     expect(container.querySelector('[data-version-provider]')).toBeNull();
     expect(container.querySelector('[data-studio-header]')).toBeNull();
     expect(createAnimationCanvasDocument).not.toHaveBeenCalled();

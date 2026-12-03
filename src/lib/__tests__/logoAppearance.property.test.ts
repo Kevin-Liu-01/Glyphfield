@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildImageSvgFilter, buildLogoSvgFilter, type LogoAppearanceSettings } from '../logoAppearance';
+import { buildLogoSvgFilter, type LogoAppearanceSettings } from '../logoAppearance';
 import { fc } from './property';
 
 type Primitive = { attributes: Record<string, string>; tag: string };
@@ -93,16 +93,4 @@ describe('bug e49b087-a: a logo or image shadow paints only the shadow, never a 
     }));
   });
 
-  it('image filters paint the source image at most once', () => {
-    fc.assert(fc.property(shadowedSettingsArb, (settings) => {
-      const filter = buildImageSvgFilter(settings, 'image');
-      expect(filter).not.toContain('<feDropShadow');
-      const { byResult, merged, painted } = analyse(filter);
-      expect(painted.filter((source) => source === 'SourceGraphic')).toHaveLength(1);
-      expect(painted).not.toContain('SourceAlpha');
-      expect(merged.filter((name) => name === 'shadow')).toHaveLength(1);
-      const imageResult = settings.ditherEnabled && settings.ditherAmount > 0 ? 'dithered' : settings.invert ? 'inverted' : 'SourceGraphic';
-      expectShadowChain(byResult, imageResult);
-    }));
-  });
 });

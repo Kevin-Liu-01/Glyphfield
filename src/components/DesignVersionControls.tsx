@@ -858,32 +858,6 @@ function DesignVersionOverlay({ layout, state }: {
   </>;
 }
 
-function DesignVersionHistoryContent({ compact, layout, state }: {
-  compact?: boolean;
-  layout: 'panel' | 'toolbar';
-  state: DesignVersionState;
-}) {
-  return <>
-    <DesignVersionTrigger {...state.trigger} compact={compact} />
-    <DesignVersionOverlay layout={layout} state={state} />
-  </>;
-}
-
-export function DesignVersionHistory({ className = '', compact = false, layout }: {
-  className?: string;
-  compact?: boolean;
-  layout?: 'panel' | 'toolbar';
-}) {
-  const state = useDesignVersionState();
-  const resolvedLayout = layout ?? state.layout;
-  return (
-    <div className={`${styles.root} ${className}`.trim()} data-layout={resolvedLayout}
-      ref={state.rootRef} data-design-version-controls data-design-version-history>
-      <DesignVersionHistoryContent compact={compact} layout={resolvedLayout} state={state} />
-    </div>
-  );
-}
-
 export function DesignVersionFileActions() {
   const state = useDesignVersionState();
   return <DesignVersionActions {...state.actions} />;

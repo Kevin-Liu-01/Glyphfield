@@ -16,7 +16,6 @@ import type { BrandIdentity } from '@/lib/brandIdentity';
 import {
   isAssetLayerId,
   isCanvasLayerId,
-  isContentLayerId,
   isEffectLayerId,
   isLogoLayerId,
   isShaderLayerId,
@@ -32,7 +31,6 @@ import {
   type CompositionLogoLayer,
   type CompositionShaderLayer,
   type CompositionTextLayer,
-  type ContentLayerId,
   type ShaderApplication,
   type TextAppearanceSettings,
   type TextLayerId,
@@ -47,7 +45,6 @@ import styles from './DesignLabLayerDock.module.css';
 
 /** Lists at least this long render off-screen rows lazily. */
 export const DESIGN_LAB_LONG_LAYER_LIST = 40;
-
 
 export type DesignLabListedLayer = CompositionAsset | CompositionEffectLayer | CompositionLogoLayer | CompositionShaderLayer | CompositionTextLayer;
 
@@ -110,41 +107,6 @@ export function CanvasLayerKindIcon({ layerId, sticker = false }: { layerId: Com
   if (isTextLayerId(layerId)) return <Type aria-hidden='true' />;
   if (isLogoLayerId(layerId)) return <Layers3 aria-hidden='true' />;
   return <ImagePlus aria-hidden='true' />;
-}
-
-export function resolveLayerDockLayers(
-  layerId: CompositionLayerId,
-  {
-    assets,
-    effects,
-    logos,
-    shaders,
-    text,
-  }: {
-    assets: readonly CompositionAsset[];
-    effects: readonly CompositionEffectLayer[];
-    logos: readonly CompositionLogoLayer[];
-    shaders: readonly CompositionShaderLayer[];
-    text: readonly CompositionTextLayer[];
-  }
-) {
-  return {
-    assetLayer: isAssetLayerId(layerId) ? assets.find(({ id }) => id === layerId) ?? null : null,
-    effectLayer: isEffectLayerId(layerId) ? effects.find(({ id }) => id === layerId) ?? null : null,
-    logoLayer: isLogoLayerId(layerId) ? logos.find(({ id }) => id === layerId) ?? null : null,
-    shaderLayer: isShaderLayerId(layerId) ? shaders.find(({ id }) => id === layerId) ?? null : null,
-    textLayer: isTextLayerId(layerId) ? text.find(({ id }) => id === layerId) ?? null : null,
-  };
-}
-
-export function resolveLayerDockShader(
-  layerId: CompositionLayerId,
-  shaderLayer: CompositionShaderLayer | null,
-  layerShaders: Partial<Record<ContentLayerId, ShaderApplication>>
-): ShaderApplication | null {
-  if (shaderLayer) return shaderLayer;
-  if (!isContentLayerId(layerId)) return null;
-  return layerShaders[layerId] ?? null;
 }
 
 export function LayerDockStaticPreview({

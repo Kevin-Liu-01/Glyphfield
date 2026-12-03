@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { drawCanvasGlyph, drawCanvasImageCover, loadCanvasImage } from '../canvasDrawing';
+import { drawCanvasGlyph, loadCanvasImage } from '../canvasDrawing';
 
 describe('canvas drawing primitives', () => {
   const NativeImage = globalThis.Image;
@@ -21,16 +21,6 @@ describe('canvas drawing primitives', () => {
     expect(setTransform).toHaveBeenLastCalledWith(0.175, 0, 0, 0.175, -4, 8);
     expect(fillText).toHaveBeenLastCalledWith('L', 0, 0);
     expect(context.font).toBe('500 32px Switzer');
-  });
-
-  it('covers the destination without changing the source aspect ratio', () => {
-    const drawImage = vi.fn();
-    const context = { drawImage } as unknown as CanvasRenderingContext2D;
-    const source = {} as CanvasImageSource;
-
-    drawCanvasImageCover(context, source, 400, 200, 300, 300);
-
-    expect(drawImage).toHaveBeenCalledWith(source, -150, 0, 600, 300);
   });
 
   it('requests asynchronous decoding and resolves the loaded image', async () => {

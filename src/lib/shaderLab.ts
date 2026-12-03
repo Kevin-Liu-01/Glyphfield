@@ -1,5 +1,4 @@
 import { getShaderEffect } from './shaderEffects';
-import type { CSSProperties } from 'react';
 
 import {
   DEFAULT_LIVE_MATERIAL_SETTINGS,
@@ -189,10 +188,6 @@ function spreadFamilies(sorted: readonly LiveMaterialOption[]): LiveMaterialOpti
   return spread;
 }
 
-export const SHADER_LAB_FEATURED_MATERIALS: readonly LiveMaterialOption[] = SHADER_LAB_FEATURED_IDS
-  .map((id) => DISCOVERABLE_LIVE_MATERIAL_OPTIONS.find((material) => material.id === id))
-  .filter((material): material is LiveMaterialOption => Boolean(material));
-
 type ShaderLabGroup = Exclude<ShaderLabCategory, 'all'>;
 
 // Shaders.com effects group by their upstream category; other categories are graphic.
@@ -371,45 +366,3 @@ export function shaderPreviewCaptureSettings(
     : tuned;
 }
 
-export function shaderMaterialPreviewStyle(
-  materialId: LiveMaterialId,
-  settings: Pick<LiveMaterialSettings, 'brightness' | 'colorA' | 'colorB' | 'colorC' | 'rotationZ'>
-): CSSProperties {
-  const { colorA, colorB, colorC } = settings;
-  const angle = Math.round(128 + settings.rotationZ);
-  let background: string;
-  let backgroundBlendMode: CSSProperties['backgroundBlendMode'] = 'normal';
-  let backgroundSize: CSSProperties['backgroundSize'] = 'cover';
-
-  if (materialId === 'holo-cloth-silk') {
-    background = [
-      'repeating-linear-gradient(92deg, rgba(255,255,255,.22) 0 1px, rgba(0,0,0,.12) 1px 3px, transparent 3px 5px)',
-      `repeating-linear-gradient(2deg, transparent 0 4px, ${colorC}44 5px, transparent 7px)`,
-      `linear-gradient(${angle}deg, ${colorA}, ${colorB} 36%, #79ffe1 58%, ${colorC})`,
-    ].join(',');
-    backgroundBlendMode = 'overlay, screen, normal';
-    backgroundSize = '7px 100%, 100% 11px, cover';
-  } else if (/(chrome|metal|glass)/.test(materialId)) {
-    background = `linear-gradient(${angle}deg, ${colorA} 0 17%, #f8fbff 27%, ${colorB} 31%, #11131a 43%, ${colorC} 58%, #ffffff 64%, ${colorA} 77%)`;
-  } else if (/(fluid|water|warp|swirl|smoke|metaball)/.test(materialId)) {
-    background = `radial-gradient(circle at 28% 72%, ${colorC}, transparent 34%), radial-gradient(circle at 70% 28%, ${colorB}, transparent 38%), linear-gradient(${angle}deg, ${colorA}, ${colorB})`;
-    backgroundBlendMode = 'screen, screen, normal';
-  } else if (/(dither|pixel|mosaic|grid|halftone)/.test(materialId)) {
-    background = `radial-gradient(circle, ${colorC} 0 1px, transparent 1.5px), linear-gradient(${angle}deg, ${colorA}, ${colorB})`;
-    backgroundSize = '7px 7px, cover';
-  } else if (/(line|circuit|ring|border|ray)/.test(materialId)) {
-    background = `repeating-radial-gradient(ellipse at 50% 90%, ${colorC} 0 1px, transparent 2px 11px), radial-gradient(circle at 50% 80%, ${colorB}, ${colorA} 68%)`;
-    backgroundBlendMode = 'screen, normal';
-  } else {
-    background = `radial-gradient(circle at 24% 26%, ${colorC}, transparent 30%), radial-gradient(circle at 72% 70%, ${colorB}, transparent 38%), linear-gradient(${angle}deg, ${colorA}, ${colorB})`;
-    backgroundBlendMode = 'screen, soft-light, normal';
-  }
-
-  return {
-    backgroundImage: background,
-    backgroundBlendMode,
-    backgroundColor: colorA,
-    backgroundSize,
-    filter: `brightness(${Math.max(0.45, settings.brightness)})`,
-  };
-}

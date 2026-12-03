@@ -6,7 +6,6 @@ import {
   encodeCanvasGif,
   exportCanvasDocumentStill,
   resolveExportDimensions,
-  resolveLoopedMotionFrame,
   resolveMotionFrame,
   resolveSeamlessLoopOverlapFrames,
   seamlessLoopBlendAmount,
@@ -31,8 +30,6 @@ describe('canvas export', () => {
     expect(resolveMotionFrame(1_600, 15, 8.6).index).toBe(9);
     expect(resolveMotionFrame(1_600, 15, 999).index).toBe(23);
     expect(resolveMotionFrame(1_600, 15, Number.NaN).timeMs).toBe(0);
-    expect(resolveLoopedMotionFrame({ durationMs: 1_600, elapsedMs: 1_600, fps: 15 }).index).toBe(0);
-    expect(resolveLoopedMotionFrame({ durationMs: 1_600, elapsedMs: 200, fps: 15, startFrame: 22 }).index).toBe(1);
   });
 
   it('resolves ratio-aware export dimensions with encoder-safe even pixels', () => {

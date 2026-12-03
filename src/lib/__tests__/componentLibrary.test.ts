@@ -13,7 +13,6 @@ import {
   componentRoleColors,
   componentSource,
   defaultComponentSettings,
-  getFirstComponentPattern,
   migrateLegacyComponentDrafts,
   parseComponentSource,
   parseProofStat,
@@ -60,8 +59,6 @@ describe('component catalog', () => {
       expect(pattern.states.every((state) => states.has(state))).toBe(true);
       expect(pattern.states[0]).toBe('default');
     }
-    expect(getFirstComponentPattern('forms')).toBe('inputs');
-    expect(getFirstComponentPattern('content')).toBe('article-body');
   });
 
   it('keeps every version 1 pattern id', () => {

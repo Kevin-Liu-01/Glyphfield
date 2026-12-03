@@ -174,10 +174,6 @@ export function getOpenSurfaceAsset(id?: string): OpenSurfaceAsset | undefined {
   return OPEN_SURFACE_LIBRARY.find((asset) => asset.id === id);
 }
 
-export function openSurfaceMapPath(assetId: string, map: OpenSurfaceMap): string {
-  return `/api/surface-textures/${encodeURIComponent(assetId)}/${map}`;
-}
-
 export function openSurfaceRemoteMapUrl(asset: OpenSurfaceAsset, map: OpenSurfaceMap): string | undefined {
   const mapName = asset.mapNames[map];
   if (!mapName) return undefined;

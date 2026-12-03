@@ -168,6 +168,3 @@ export function restoreAnimationArtboardWorkspace(
   return { activeArtboardId, artboards };
 }
 
-export function animationArtboardSnapshotSignature(snapshot: AnimationArtboardSnapshot): string {
-  return JSON.stringify(snapshot);
-}

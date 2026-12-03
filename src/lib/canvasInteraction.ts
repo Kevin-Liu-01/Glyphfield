@@ -268,24 +268,6 @@ export function snapCanvasLayer(
   };
 }
 
-export function alignCanvasLayer(
-  transform: CanvasLayerTransform,
-  geometry: CanvasLayerGeometry,
-  canvasWidth: number,
-  canvasHeight: number,
-  alignment: CanvasLayerAlignment
-): CanvasLayerTransform {
-  const { height, width } = canvasLayerDimensions(transform, geometry);
-  const centerX = geometry.baseX + geometry.baseWidth / 2;
-  const centerY = geometry.baseY + geometry.baseHeight / 2;
-  if (alignment === 'left') return { ...transform, x: width / 2 - centerX };
-  if (alignment === 'horizontal-center') return { ...transform, x: canvasWidth / 2 - centerX };
-  if (alignment === 'right') return { ...transform, x: canvasWidth - width / 2 - centerX };
-  if (alignment === 'top') return { ...transform, y: height / 2 - centerY };
-  if (alignment === 'vertical-center') return { ...transform, y: canvasHeight / 2 - centerY };
-  return { ...transform, y: canvasHeight - height / 2 - centerY };
-}
-
 /** Degrees in (-180, 180], so saved rotations have one spelling. */
 export function normalizeCanvasRotation(degrees: number): number {
   if (!Number.isFinite(degrees)) return 0;

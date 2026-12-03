@@ -15,14 +15,12 @@ import {
   SHADER_LAB_CATEGORIES,
   SHADER_LAB_SOURCES,
   SHADER_LAB_FEATURED_IDS,
-  SHADER_LAB_FEATURED_MATERIALS,
   SHADER_LIBRARY_DEFAULT_IDS,
   SHADER_LIBRARY_SCENES,
   shaderLabCategory,
   shaderLabCategoryCount,
   shaderLabMaterials,
   shaderLabSettingsFor,
-  shaderMaterialPreviewStyle,
   shaderPreviewAssetPath,
   shaderPreviewCaptureSettings,
 } from '../shaderLab';
@@ -30,7 +28,6 @@ import {
 describe('shader lab', () => {
   it('keeps every library shader discoverable while retaining a curated featured set', () => {
     expect(SHADER_LAB_FEATURED_IDS).toHaveLength(14);
-    expect(SHADER_LAB_FEATURED_MATERIALS).toHaveLength(14);
     expect(shaderLabMaterials('', 'all')).toHaveLength(SHADER_LIBRARY_MATERIAL_COUNT);
     expect(shaderLabMaterials('', 'all').slice(0, 8).map(({ id }) => id)).toEqual([
       'paper-gem-smoke',
@@ -119,8 +116,6 @@ describe('shader lab', () => {
   it('provides tuned Holo Cloth defaults and a deterministic no-WebGL preview', () => {
     const settings = shaderLabSettingsFor('holo-cloth-silk', DEFAULT_LIVE_MATERIAL_SETTINGS);
     expect(settings).toMatchObject({ colorB: DEFAULT_LIVE_MATERIAL_SETTINGS.colorB, detail: 6.2, grain: 24, strength: 0.76 });
-    const clothStyle = shaderMaterialPreviewStyle('holo-cloth-silk', settings);
-    expect(String(clothStyle.backgroundImage)).toContain('repeating-linear-gradient');
   });
 
   it('uses restrained category-aware palettes for captured library previews', () => {

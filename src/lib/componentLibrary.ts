@@ -135,10 +135,6 @@ export type ComponentSurface = 'base' | 'soft';
 export type ComponentTheme = 'light' | 'dark' | 'both';
 export type ComponentCodeFormat = 'react' | 'html';
 
-export function getFirstComponentPattern(family: ComponentFamily): ComponentPatternId {
-  return COMPONENT_PATTERNS.find((pattern) => pattern.family === family)?.id ?? 'buttons';
-}
-
 export function componentPattern(id: string): ComponentPattern | undefined {
   return COMPONENT_PATTERNS.find((pattern) => pattern.id === id);
 }

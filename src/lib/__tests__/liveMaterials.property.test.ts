@@ -12,7 +12,6 @@ import {
   isShaderLibraryMaterial,
   SHADER_LAB_CATEGORIES,
   SHADER_LAB_FEATURED_IDS,
-  SHADER_LAB_FEATURED_MATERIALS,
   SHADER_LAB_KINDS,
   SHADER_LAB_LOADABLE_MATERIAL_IDS,
   SHADER_LAB_SOURCES,
@@ -66,7 +65,6 @@ describe('INV SL-03: material id normalization', () => {
 
 describe('INV SL-04: featured, default and scene ids are library materials', () => {
   it('resolves every one', () => {
-    expect(SHADER_LAB_FEATURED_MATERIALS.map(({ id }) => id)).toEqual(SHADER_LAB_FEATURED_IDS);
     const ids = [...SHADER_LAB_FEATURED_IDS, ...Object.values(SHADER_LIBRARY_DEFAULT_IDS), ...Object.values(SHADER_LIBRARY_SCENES).map(({ materialId }) => materialId)];
     for (const id of ids) {
       expect(SHADER_LAB_LOADABLE_MATERIAL_IDS.has(id), id).toBe(true);

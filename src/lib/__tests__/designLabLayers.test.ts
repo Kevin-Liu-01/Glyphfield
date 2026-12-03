@@ -334,7 +334,6 @@ describe('Playground optional layers', () => {
     expect(designLab).not.toContain('fitContentHeight');
     expect(designLab).toContain('...canvasTextTypography({');
     expect(designLab).toContain('layoutNativeCanvasText({');
-    expect(designLab).not.toContain('layoutCanvasTextBlock(');
     expect(designLab).toContain("context.fontKerning = 'normal';");
     expect(designLab).toContain('context.letterSpacing = `${spacing}px`');
     expect(designLab.match(/await waitForCompositionFonts\(\);/g)).toHaveLength(2);
@@ -492,7 +491,6 @@ describe('Design Lab image import and selection chrome', () => {
 
   it('contains single- and multi-selection chrome inside their canvas viewport', () => {
     expect(editableCanvasLayer).toContain('<CanvasSelectionClip viewport={viewport}>');
-    expect(editableCanvasLayer).not.toContain('useDocumentBody');
     expect(editableCanvasLayer).toContain('canvasSelectionLocalBounds(');
     expect(designLab).toContain('<CanvasSelectionAssemblyOverlay');
     expect(designLab).toContain('<CanvasSelectionClip viewport={viewport}>');

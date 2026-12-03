@@ -60,8 +60,6 @@ export const PAPER_LIVE_MATERIAL_DEFINITIONS: readonly PaperLiveMaterialDefiniti
   }))
 );
 
-export const PAPER_LIVE_MATERIAL_IDS = PAPER_LIVE_MATERIAL_DEFINITIONS.map(({ id }) => id);
-
 export type LiveMaterialId =
   | 'holo-cloth-silk'
   | 'shadergradient-prismatic-sphere'
@@ -137,9 +135,6 @@ export type LiveMaterialLookPreset = {
   name: string;
   settings: Partial<LiveMaterialSettings>;
 };
-
-export const SHADER_GRADIENT_SOURCE_URL =
-  'https://shadergradient.co/customize?animate=on&axesHelper=off&brightness=0.8&cAzimuthAngle=270&cDistance=0.5&cPolarAngle=180&cameraZoom=15.1&color1=%2373bfc4&color2=%23ff810a&color3=%238da0ce&destination=onCanvas&embedMode=off&envPreset=city&format=gif&fov=45&frameRate=10&gizmoHelper=hide&grain=on&lightType=env&pixelDensity=1&positionX=-0.1&positionY=0&positionZ=0&range=enabled&rangeEnd=40&rangeStart=0&rotationX=0&rotationY=130&rotationZ=70&shader=defaults&type=sphere&uAmplitude=3.2&uDensity=0.8&uFrequency=5.5&uSpeed=0.3&uStrength=0.3&uTime=0&wireframe=false&zoomOut=true';
 
 export const SHADERS_SOURCE_URL = 'https://shaders.com/';
 
@@ -252,37 +247,6 @@ export function shaderGradientPathRadius(speed: number): number {
 export function liveMaterialMotionTimeMs(timeMs: number, speed: number): number {
   if (!Number.isFinite(timeMs) || timeMs <= 0) return 0;
   return timeMs * liveMaterialMotionRate(speed);
-}
-
-export type ShaderGradientMotionClock = {
-  animate: 'off' | 'on';
-  uSpeed: number;
-  uTime: number;
-};
-
-/** @deprecated Rendering uses createLiveMaterialClock and ShaderGradientSurface's native uniform bridge. */
-export function resolveShaderGradientMotionClock(
-  captureTimeMs: number | null,
-  speed: number,
-  paused: boolean
-): ShaderGradientMotionClock {
-  if (captureTimeMs !== null) {
-    return {
-      animate: 'off',
-      // ShaderGradient's loop path derives its phase from uTime / loopDuration;
-      // uSpeed controls the path radius. Keep those uniforms independent so a
-      // controlled frame closes at the declared loop duration at every speed.
-      uSpeed: liveMaterialMotionRate(speed),
-      uTime: Math.max(0, captureTimeMs) / 1_000,
-    };
-  }
-
-  return {
-    animate: paused ? 'off' : 'on',
-    // uSpeed is the loop path's radius, not its animation clock.
-    uSpeed: liveMaterialMotionRate(speed),
-    uTime: 0,
-  };
 }
 
 export function liveMaterialCenterOffset(

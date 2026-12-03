@@ -46,8 +46,6 @@ export type BrandTypeScaleStep = BrandTypeStep & {
 
 export type BrandTokenSection = 'color' | 'scale' | 'semantic' | 'type' | 'radius' | 'motion';
 
-export const BRAND_TOKEN_SECTIONS: readonly BrandTokenSection[] = ['color', 'scale', 'semantic', 'type', 'radius', 'motion'];
-
 export type BrandTokenSerializerOptions = {
   /** Complete `@font-face` rules to prepend, such as the brand kit's local font files. */
   fontFaces?: readonly string[];

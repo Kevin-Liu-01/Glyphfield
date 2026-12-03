@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
-  buildImageSvgFilter,
   buildLogoSvgFilter,
   DEFAULT_LOGO_APPEARANCE,
   drawLogoAppearanceLayer,
@@ -125,21 +124,6 @@ describe('logo appearance', () => {
     expect(logoAppearanceDitherMask(DEFAULT_LOGO_APPEARANCE)).toBeNull();
   });
 
-  it('filters live shader and image content without replacing its colors', () => {
-    const filter = buildImageSvgFilter({
-      ...DEFAULT_LOGO_APPEARANCE,
-      borderEnabled: true,
-      ditherEnabled: true,
-      shadowEnabled: true,
-    }, 'live-content');
-
-    expect(filter).toContain('id="live-content"');
-    expect(filter).toContain('<feComposite in="SourceGraphic" in2="dither-threshold"');
-    expect(filter).toContain('<feMorphology in="SourceAlpha"');
-    expect(buildImageSvgFilter(DEFAULT_LOGO_APPEARANCE)).not.toContain('<feTurbulence');
-    expect(buildImageSvgFilter(DEFAULT_LOGO_APPEARANCE)).not.toContain('<feGaussianBlur');
-  });
-
   it('can render only silhouette effects for a shader-filled mark', () => {
     const filter = buildLogoSvgFilter({
       ...DEFAULT_LOGO_APPEARANCE,
@@ -174,9 +158,6 @@ describe('logo appearance', () => {
     expect(imageModel.outputSource).toBe('dithered');
     expect(buildLogoSvgFilter(settings, '#FFFFFF')).toContain(
       `baseFrequency="${logoModel.ditherFrequencyX.toFixed(4)} ${logoModel.ditherFrequencyY.toFixed(4)}"`
-    );
-    expect(buildImageSvgFilter(settings)).toContain(
-      `baseFrequency="${imageModel.ditherFrequencyX.toFixed(4)} ${imageModel.ditherFrequencyY.toFixed(4)}"`
     );
   });
 

@@ -233,13 +233,6 @@ export function retimeKeyframe(
   return sorted;
 }
 
-export function keyframesAreAnimated(keyframes: readonly AnimationKeyframe[] | undefined): boolean {
-  if (!keyframes || keyframes.length < 2) return false;
-  const [first, ...rest] = keyframes;
-  return rest.some((keyframe) => (Object.keys(ANIMATION_POSE_LIMITS) as (keyof AnimationPose)[])
-    .some((key) => keyframe[key] !== first![key]));
-}
-
 export function textAnimationIsActive(textAnimation: TextAnimationSettings | undefined): boolean {
   return Boolean(textAnimation && textAnimation.preset !== 'none' && textAnimation.durationMs > 0);
 }

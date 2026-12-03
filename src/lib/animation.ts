@@ -101,14 +101,6 @@ export function cubicBezierAt(progress: number, curve: CubicBezier): number {
   return cubicCoordinate((low + high) / 2, y1, y2);
 }
 
-export function cycleDurationMs(timing: TimelineTiming): number {
-  if (timing.itemCount <= 0) return 0;
-  if (timing.itemCount === 1) return Math.max(0, timing.holdMs);
-  return (
-    Math.max(0, timing.holdMs) + Math.max(0, timing.transitionMs)
-  ) * timing.itemCount;
-}
-
 export function advancePlaybackTime({
   currentTimeMs,
   durationMs,
@@ -320,23 +312,6 @@ export function resolveTimeline(
   };
 }
 
-export function resolveContinuousSourceFrame(
-  position: TimelinePosition,
-  timing: Pick<TimelineTiming, 'holdMs' | 'transitionMs'>,
-  totalFrames: number
-): number {
-  const lastFrame = Math.max(0, totalFrames - 1);
-  if (lastFrame === 0) return 0;
-
-  const holdMs = Math.max(1, timing.holdMs);
-  const segmentMs = holdMs + Math.max(0, timing.transitionMs);
-  const segmentElapsed = position.elapsedMs - position.index * segmentMs;
-  const progress = position.phase === 'transition'
-    ? 1
-    : clamp(segmentElapsed / holdMs, 0, 1);
-  return progress * lastFrame;
-}
-
 function normalizeGifDuration(durationMs: number): number {
   return Math.max(10, Math.round(durationMs / 10) * 10);
 }
@@ -351,20 +326,6 @@ function distributeDuration(totalMs: number, frameCount: number): number[] {
     remainder -= 10;
   }
   return durations;
-}
-
-export function buildFrameSchedule({
-  fps,
-  holdMs,
-  itemCount,
-  sampleHoldFrames = false,
-  transitionMs,
-}: TimelineTiming & { fps: number; sampleHoldFrames?: boolean }): FrameSchedule[] {
-  return buildSequenceFrameSchedule({
-    fps,
-    layout: uniformSequenceLayout({ holdMs, itemCount, transitionMs }),
-    sampleHold: () => sampleHoldFrames,
-  });
 }
 
 /**

@@ -7,7 +7,6 @@ import {
   type MotionFrame,
   type MotionLoopReport,
   resolveExportDimensions,
-  resolveLoopedMotionFrame,
   resolveMotionFrame,
   resolveSeamlessLoopOverlapFrames,
 } from '../canvasExport';
@@ -203,37 +202,6 @@ describe('bug c07aea8-a: preview and playback frames come from the export frame 
     }));
   });
 
-  it('playback shows frame (start + j) mod N throughout the j-th frame duration, wrapping after exactly N frames', () => {
-    const playbackArb = fc
-      .tuple(durationArb, fpsArb)
-      .chain(([durationMs, fps]) => {
-        const count = buildMotionFrames(durationMs, fps).length;
-        return fc.record({
-          durationMs: fc.constant(durationMs),
-          fps: fc.constant(fps),
-          // Several loops, so a wrap at durationMs instead of N frame durations shows.
-          frame: fc.integer({ max: count * 3, min: 0 }),
-          // Strictly inside the frame's interval, away from rounding at its edges.
-          into: fc.double({ max: 0.95, min: 0.05, noDefaultInfinity: true, noNaN: true }),
-          startFrame: fc.integer({ max: count - 1, min: 0 }),
-        });
-      });
-    fc.assert(fc.property(playbackArb, ({ durationMs, fps, frame, into, startFrame }) => {
-      const frames = buildMotionFrames(durationMs, fps);
-      const frameDurationMs = frames[0]!.durationMs;
-      const result = resolveLoopedMotionFrame({ durationMs, elapsedMs: (frame + into) * frameDurationMs, fps, startFrame });
-      expect(result).toEqual(frames[(startFrame + frame) % frames.length]);
-    }));
-  });
-
-  it('non-finite or negative elapsed time stays on the start frame', () => {
-    const elapsedArb = fc.constantFrom(Number.NaN, Number.NEGATIVE_INFINITY, -1, -1_000);
-    fc.assert(fc.property(durationArb, fpsArb, fc.nat({ max: 400 }), elapsedArb, (durationMs, fps, startFrame, elapsedMs) => {
-      const frames = buildMotionFrames(durationMs, fps);
-      const start = Math.min(frames.length - 1, startFrame);
-      expect(resolveLoopedMotionFrame({ durationMs, elapsedMs, fps, startFrame: start })).toEqual(frames[start]);
-    }));
-  });
 });
 
 // ---------------------------------------------------------------------------

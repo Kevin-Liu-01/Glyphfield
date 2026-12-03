@@ -1,4 +1,3 @@
-import { buildBackgroundSvg, type BackgroundSettings } from '@/lib/backgroundSvg';
 
 export type StickerFinishId =
   | 'holo-vinyl'
@@ -175,10 +174,6 @@ export const DEFAULT_STICKER_FINISH: StickerFinishSettings = {
   ...STICKER_FINISH_PRESETS[0].settings,
 };
 
-export function stickerShaderSource(id: StickerFinishSettings['presetId']): StickerShaderSource | undefined {
-  return STICKER_FINISH_PRESETS.find((preset) => preset.id === id)?.source;
-}
-
 export function stickerFinishSwatch(value?: Partial<StickerFinishSettings>): string {
   const finish = normalizeStickerFinish(value);
   return STICKER_FINISH_PRESETS.find(({ id }) => id === finish.presetId)?.swatch
@@ -315,116 +310,3 @@ export function normalizeStickerFinish(value?: Partial<StickerFinishSettings>): 
   };
 }
 
-function escapeAttribute(value: string): string {
-  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-}
-
-function finishOverlay(id: StickerFinishId | 'custom', background: BackgroundSettings): { defs: string; layers: string } {
-  const presetId = id === 'custom' ? 'holo-vinyl' : id;
-  const common = `<linearGradient id="sticker-glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".96"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sticker-noise" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="19"/><feColorMatrix type="saturate" values="0"/></filter>`;
-
-  if (presetId === 'holo-vinyl') {
-    return { defs: `${common}<linearGradient id="finish-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff78bd"/><stop offset=".18" stop-color="#ffd27a"/><stop offset=".36" stop-color="#b8ff92"/><stop offset=".54" stop-color="#6df5e5"/><stop offset=".72" stop-color="#6aa8ff"/><stop offset=".88" stop-color="#d68aff"/><stop offset="1" stop-color="#ff9fc6"/></linearGradient>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)" data-sticker-finish-layer="spectrum"/>' };
-  }
-  if (presetId === 'prismatic') {
-    return { defs: `${common}<linearGradient id="finish-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b9f"/><stop offset=".25" stop-color="#ffe776"/><stop offset=".5" stop-color="#67efcc"/><stop offset=".75" stop-color="#669dff"/><stop offset="1" stop-color="#c573ff"/></linearGradient><pattern id="finish-pattern" width="56" height="48" patternUnits="userSpaceOnUse"><path d="M0 48L28 0l28 48z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><path d="M0 0l28 48L56 0" fill="none" stroke="#111" stroke-opacity=".28"/></pattern>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)"/><rect width="100%" height="100%" fill="url(#finish-pattern)" data-sticker-finish-layer="facets"/>' };
-  }
-  if (presetId === 'mirror-chrome') {
-    return { defs: `${common}<linearGradient id="finish-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17191d"/><stop offset=".18" stop-color="#f8fafc"/><stop offset=".33" stop-color="#5d626a"/><stop offset=".52" stop-color="#fff"/><stop offset=".66" stop-color="#25282d"/><stop offset=".84" stop-color="#e9edf1"/><stop offset="1" stop-color="#60656d"/></linearGradient>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)" data-sticker-finish-layer="mirror"/>' };
-  }
-  if (presetId === 'brushed-metal') {
-    return { defs: `${common}<linearGradient id="finish-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4d5055"/><stop offset=".35" stop-color="#d8dadd"/><stop offset=".55" stop-color="#73777e"/><stop offset=".78" stop-color="#f3f4f5"/><stop offset="1" stop-color="#5c6066"/></linearGradient><pattern id="finish-pattern" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1H7M0 4H7" stroke="#fff" stroke-opacity=".28" stroke-width=".55"/></pattern>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)"/><rect width="100%" height="100%" fill="url(#finish-pattern)" data-sticker-finish-layer="brushed"/>' };
-  }
-  if (presetId === 'pearl-laminate') {
-    return { defs: `${common}<radialGradient id="finish-fill" cx="28%" cy="24%" r="88%"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#bfe8ff"/><stop offset=".58" stop-color="#f4c9df"/><stop offset=".78" stop-color="#fff4bd"/><stop offset="1" stop-color="#d7d1ff"/></radialGradient>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)" data-sticker-finish-layer="pearl"/>' };
-  }
-  if (presetId === 'glitter-flake') {
-    return { defs: `${common}<linearGradient id="finish-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7958ff"/><stop offset=".5" stop-color="#ff7fba"/><stop offset="1" stop-color="#4ce5cf"/></linearGradient>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)"/><rect width="100%" height="100%" filter="url(#sticker-noise)" opacity=".9" style="mix-blend-mode:screen" data-sticker-finish-layer="glitter"/>' };
-  }
-  if (presetId === 'retroreflective') {
-    return { defs: `${common}<radialGradient id="finish-dot"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#fff"/><stop offset=".24" stop-color="#7e8792"/><stop offset=".64" stop-color="#c9d0d8"/><stop offset="1" stop-color="#616973"/></radialGradient><pattern id="finish-pattern" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4" fill="url(#finish-dot)"/><circle cx="14" cy="14" r="4" fill="url(#finish-dot)"/></pattern>`, layers: '<rect width="100%" height="100%" fill="#737d88"/><rect width="100%" height="100%" fill="url(#finish-pattern)" data-sticker-finish-layer="reflective"/>' };
-  }
-  if (presetId === 'clear-frost') {
-    return { defs: common, layers: '<rect width="100%" height="100%" fill="#eef8fb" fill-opacity=".62"/><rect width="100%" height="100%" filter="url(#sticker-noise)" opacity=".62" style="mix-blend-mode:soft-light" data-sticker-finish-layer="frost"/>' };
-  }
-  if (presetId === 'soft-touch') {
-    return { defs: common, layers: '<rect width="100%" height="100%" fill="#2a2c31" fill-opacity=".4"/><rect width="100%" height="100%" filter="url(#sticker-noise)" opacity=".34" style="mix-blend-mode:soft-light" data-sticker-finish-layer="matte"/>' };
-  }
-  if (presetId === 'epoxy-dome') {
-    return { defs: `${common}<radialGradient id="finish-fill" cx="26%" cy="18%" r="92%"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".18" stop-color="#fff" stop-opacity=".18"/><stop offset=".62" stop-color="#93b5d1" stop-opacity=".08"/><stop offset="1" stop-color="#122337" stop-opacity=".34"/></radialGradient>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)" data-sticker-finish-layer="resin"/>' };
-  }
-  if (presetId === 'embossed-foil') {
-    return { defs: `${common}<linearGradient id="finish-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#473113"/><stop offset=".22" stop-color="#f1cf78"/><stop offset=".44" stop-color="#8c661f"/><stop offset=".62" stop-color="#fff0ae"/><stop offset="1" stop-color="#63471b"/></linearGradient>`, layers: '<rect width="100%" height="100%" fill="url(#finish-fill)"/><rect width="100%" height="100%" filter="url(#sticker-noise)" opacity=".28" style="mix-blend-mode:multiply" data-sticker-finish-layer="foil"/>' };
-  }
-  if (presetId === 'precision-metal-inset') {
-    return {
-      defs: `${common}<linearGradient id="finish-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${escapeAttribute(background.colorC)}"/><stop offset=".22" stop-color="${escapeAttribute(background.colorB)}"/><stop offset=".56" stop-color="${escapeAttribute(background.colorA)}"/><stop offset="1" stop-color="${escapeAttribute(background.colorB)}"/></linearGradient><pattern id="precision-brush" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(92)"><path d="M0 1H5M0 3.6H5" stroke="#fff" stroke-opacity=".18" stroke-width=".45"/></pattern>`,
-      layers: '<rect width="100%" height="100%" fill="url(#finish-fill)" data-sticker-finish-layer="matte-inset"/><rect width="100%" height="100%" fill="url(#precision-brush)" data-sticker-finish-layer="satin-brush"/>',
-    };
-  }
-
-  return { defs: common, layers: '<rect width="100%" height="100%" fill="#fff" fill-opacity=".08" data-sticker-finish-layer="gloss"/>' };
-}
-
-export function buildSurfaceStickerSvg(
-  background: BackgroundSettings,
-  options: {
-    finish?: Partial<StickerFinishSettings>;
-    logo?: string;
-    name: string;
-    stage?: 'proof' | 'transparent';
-    surfaceAsset?: string;
-  }
-): string {
-  const finish = normalizeStickerFinish(options.finish);
-  const shaderSource = stickerShaderSource(finish.presetId);
-  const surfaceSvg = buildBackgroundSvg(background, options.surfaceAsset ? {
-    asset: options.surfaceAsset,
-    assetFit: 'cover',
-    assetOpacity: 100,
-    name: options.name,
-    showLogo: false,
-  } : undefined);
-  const surfaceUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(surfaceSvg)}`;
-  const width = background.width;
-  const height = background.height;
-  const markSize = Math.min(width, height) * Math.max(0.24, Math.min(0.7, background.logoScale / 100 * 1.72));
-  const markX = (width - markSize) / 2 + (background.logoX / 100) * width;
-  const markY = (height - markSize) / 2 + (background.logoY / 100) * height;
-  const scale = Math.max(0.8, Math.min(width, height) / 750);
-  const edge = finish.edgeWidth * scale;
-  const bevel = finish.bevelWidth * scale;
-  const seam = finish.seamWidth * scale;
-  const precisionInset = finish.presetId === 'precision-metal-inset';
-  const cutEdge = edge + (precisionInset ? bevel : 0);
-  const logo = options.logo ? escapeAttribute(options.logo) : undefined;
-  const artShape = logo
-    ? `<image href="${logo}" x="${markX}" y="${markY}" width="${markSize}" height="${markSize}" preserveAspectRatio="xMidYMid meet"/>`
-    : `<rect x="${markX}" y="${markY}" width="${markSize}" height="${markSize}" rx="${markSize * 0.2}"/>`;
-  const overlay = finishOverlay(finish.presetId, background);
-  const finishCoversInk = ['prismatic', 'mirror-chrome', 'brushed-metal', 'retroreflective', 'embossed-foil', 'precision-metal-inset'].includes(finish.presetId);
-  const finishOpacity = (finish.intensity / 100 * (finish.presetId === 'spot-gloss' ? 0.34 : finishCoversInk ? 0.9 : 0.68)).toFixed(3);
-  const glintOpacity = (finish.intensity / 100 * (finish.presetId === 'soft-touch' ? 0.16 : 0.72)).toFixed(3);
-  const textureOpacity = (finish.texture / 100 * 0.42).toFixed(3);
-  const depth = Math.max(0, finish.depth);
-  const stageInset = Math.min(width, height) * 0.045;
-  const precisionDefs = precisionInset
-    ? `<linearGradient id="precision-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20242A"/><stop offset=".17" stop-color="#FFFFFF"/><stop offset=".34" stop-color="#747A82"/><stop offset=".56" stop-color="#F6F7F8"/><stop offset=".74" stop-color="#30343A"/><stop offset="1" stop-color="#BFC4CA"/></linearGradient><filter id="sticker-frame-dilate" x="-50%" y="-50%" width="200%" height="200%"><feMorphology in="SourceAlpha" operator="dilate" radius="${bevel.toFixed(2)}"/></filter><filter id="sticker-seam-dilate" x="-50%" y="-50%" width="200%" height="200%"><feMorphology in="SourceAlpha" operator="dilate" radius="${seam.toFixed(2)}"/></filter><mask id="sticker-frame" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><g fill="#fff" filter="url(#sticker-frame-dilate)">${artShape}</g></mask><mask id="sticker-seam" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><g fill="#fff" filter="url(#sticker-seam-dilate)">${artShape}</g></mask>`
-    : '';
-  const borderLayer = `<rect width="100%" height="100%" fill="${escapeAttribute(finish.borderColor)}" mask="url(#sticker-cut)" data-sticker-finish-layer="cut-border"/>`;
-  const precisionLayers = precisionInset
-    ? `<rect width="100%" height="100%" fill="url(#precision-frame)" mask="url(#sticker-frame)" data-sticker-finish-layer="polished-frame"/><rect width="100%" height="100%" fill="#050608" fill-opacity="${(0.54 + finish.insetDepth / 220).toFixed(3)}" mask="url(#sticker-seam)" data-sticker-finish-layer="separation-seam"/>`
-    : '';
-
-  const sourceAttributes = shaderSource
-    ? ` data-sticker-shader-source="${escapeAttribute(shaderSource.name)}" data-sticker-shader-license="${escapeAttribute(shaderSource.license)}"`
-    : '';
-  const proofStage = options.stage !== 'transparent';
-  const stageLayers = proofStage
-    ? `<rect width="100%" height="100%" fill="url(#sticker-stage)"/><rect width="100%" height="100%" fill="url(#sticker-stage-grid)"/>`
-    : '';
-  const proofLabel = proofStage
-    ? `<text x="${stageInset}" y="${height - stageInset}" fill="#202124" fill-opacity=".58" font-family="ui-monospace,monospace" font-size="${Math.max(10, Math.min(width, height) * 0.018)}" letter-spacing=".14em">${escapeAttribute(options.name.toUpperCase())} / ${escapeAttribute(String(finish.presetId).toUpperCase().replaceAll('-', ' '))}</text>`
-    : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" data-sticker-stage="${proofStage ? 'proof' : 'transparent'}"><defs><linearGradient id="sticker-stage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e6e1"/><stop offset=".55" stop-color="#c9c6c0"/><stop offset="1" stop-color="#a7a49e"/></linearGradient><pattern id="sticker-stage-grid" width="${stageInset}" height="${stageInset}" patternUnits="userSpaceOnUse"><path d="M${stageInset} 0H0V${stageInset}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1"/></pattern><filter id="sticker-dilate" x="-50%" y="-50%" width="200%" height="200%"><feMorphology in="SourceAlpha" operator="dilate" radius="${cutEdge.toFixed(2)}"/></filter><filter id="sticker-shadow" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="${(depth * 0.05).toFixed(2)}" dy="${(depth * 0.17).toFixed(2)}" stdDeviation="${(4 + depth * 0.16).toFixed(2)}" flood-color="#101014" flood-opacity="${(0.18 + depth / 220).toFixed(2)}"/></filter><mask id="sticker-art" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><g fill="#fff">${artShape}</g></mask><mask id="sticker-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><g fill="#fff" filter="url(#sticker-dilate)">${artShape}</g></mask>${precisionDefs}${overlay.defs}</defs>${stageLayers}<g filter="url(#sticker-shadow)" data-sticker-finish="${finish.presetId}"${sourceAttributes}>${borderLayer}${precisionLayers}<image href="${escapeAttribute(surfaceUrl)}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" mask="url(#sticker-art)"/><g mask="url(#sticker-art)" opacity="${finishOpacity}" style="mix-blend-mode:${finish.presetId === 'soft-touch' ? 'multiply' : finishCoversInk ? 'normal' : 'screen'}">${overlay.layers}</g><rect width="100%" height="100%" fill="#fff" filter="url(#sticker-noise)" mask="url(#sticker-art)" opacity="${textureOpacity}" style="mix-blend-mode:soft-light"/><rect x="-${width * 0.3}" y="0" width="${width * 1.6}" height="100%" fill="url(#sticker-glint)" mask="url(#sticker-cut)" opacity="${glintOpacity}" transform="rotate(${finish.glintAngle} ${width / 2} ${height / 2})" style="mix-blend-mode:screen"/></g>${proofLabel}</svg>`;
-}

@@ -19,7 +19,6 @@ import {
   defaultExpressionFormat,
   elementSlot,
   expressionAsset,
-  expressionFormats,
   expressionState,
   insertPage,
   newExpressionElement,
@@ -1390,9 +1389,6 @@ function resolveLayout(kind: ExpressionToolKind, layoutId: string): Layout {
 // ---------------------------------------------------------------------------
 // Building and re-flowing layers
 
-/** Style keys a person changed by hand; layouts re-flow geometry but keep these. */
-export const STYLE_KEYS = ['align', 'casing', 'fill', 'fit', 'lineHeight', 'opacity', 'role', 'size', 'tracking', 'valign', 'weight', 'asset', 'shape', 'radius'] as const;
-
 function styledKeys(element: CanvasElement | null): Set<string> {
   return new Set(element ? readStringArray(element, 'styled') : []);
 }
@@ -1922,6 +1918,3 @@ export function newSlidePage(document: CanvasDocument, identity: BrandIdentity, 
   return { document: applyExpressionLayout(inserted, pageId, layoutId, identity), pageId };
 }
 
-export function expressionFormatsFor(kind: ExpressionToolKind) {
-  return expressionFormats(kind);
-}

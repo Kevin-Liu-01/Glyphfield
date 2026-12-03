@@ -7,8 +7,6 @@ import {
 } from '../brandIdentity';
 import {
   defaultTemplatePartnerFont,
-  defaultTemplatePartnerTreatment,
-  defaultTemplatePartner,
   templateBackgroundOptions,
   templateBrandLogo,
   templatePartnerFontOptions,
@@ -29,10 +27,6 @@ describe('template assets', () => {
   });
 
   it('starts GT partnerships with a real proof logo', () => {
-    expect(defaultTemplatePartner(GT_BRAND_IDENTITY)).toMatchObject({
-      id: 'ramp',
-      path: '/brands/gt/proof/ramp.svg',
-    });
     expect(templatePartnerOptions(GT_BRAND_IDENTITY).map(({ id }) => id)).toEqual(
       expect.arrayContaining(['ramp', 'cursor', 'template-northstar'])
     );
@@ -54,8 +48,6 @@ describe('template assets', () => {
       'ramp',
       BUILT_IN_BRAND_IDENTITIES
     ).map(({ family }) => family)).toContain('Lausanne');
-    expect(defaultTemplatePartnerTreatment('ramp', BUILT_IN_BRAND_IDENTITIES)).toBe('logo');
-    expect(defaultTemplatePartnerTreatment('cursor', BUILT_IN_BRAND_IDENTITIES)).toBe('logo');
   });
 
   it('keeps product identities out of background artwork options', () => {
@@ -69,10 +61,6 @@ describe('template assets', () => {
   });
 
   it('gives a blank project a designed template partner instead of a text placeholder', () => {
-    expect(defaultTemplatePartner(STARTER_BRAND_IDENTITY)).toMatchObject({
-      id: 'template-northstar',
-      path: '/templates/logos/northstar.svg',
-    });
     expect(templateBrandLogo(STARTER_BRAND_IDENTITY, 'slides', false)?.path).toBe(
       '/templates/logos/starter-wordmark.svg'
     );

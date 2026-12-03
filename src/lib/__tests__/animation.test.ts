@@ -3,10 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   advancePlaybackTime,
   animationTimelineChanged,
-  buildFrameSchedule,
-  cycleDurationMs,
   cubicBezierAt,
-  resolveContinuousSourceFrame,
   resolveAnimationPreviewResolution,
   resolveBezierControlPoint,
   resolveAnchor,
@@ -121,66 +118,7 @@ describe('resolveTimeline', () => {
   it('does not reserve transition time for a single state', () => {
     const timing = { itemCount: 1, holdMs: 1250, transitionMs: 240 };
 
-    expect(cycleDurationMs(timing)).toBe(1250);
     expect(resolveTimeline(1249, timing)).toMatchObject({ phase: 'hold' });
-    expect(
-      buildFrameSchedule({ ...timing, fps: 20 }).some(
-        (frame) => frame.position.phase === 'transition'
-      )
-    ).toBe(false);
-  });
-});
-
-describe('resolveContinuousSourceFrame', () => {
-  it('plays through the hold and rests on the last frame during a transition', () => {
-    const timing = { holdMs: 1000, transitionMs: 200 };
-
-    expect(
-      resolveContinuousSourceFrame(
-        resolveTimeline(500, { ...timing, itemCount: 2 }),
-        timing,
-        61
-      )
-    ).toBe(30);
-    expect(
-      resolveContinuousSourceFrame(
-        resolveTimeline(1100, { ...timing, itemCount: 2 }),
-        timing,
-        61
-      )
-    ).toBe(60);
-  });
-});
-
-describe('buildFrameSchedule', () => {
-  it('gives every completed state its exact requested hold time', () => {
-    const schedule = buildFrameSchedule({
-      itemCount: 2,
-      holdMs: 1250,
-      transitionMs: 240,
-      fps: 20,
-    });
-
-    for (const index of [0, 1]) {
-      const holdDuration = schedule
-        .filter((frame) => frame.position.index === index && frame.position.phase === 'hold')
-        .reduce((total, frame) => total + frame.delayMs, 0);
-      expect(holdDuration).toBe(1250);
-    }
-
-    expect(schedule.filter((frame) => frame.position.phase === 'transition').at(-1)?.position.progress).toBeLessThan(1);
-  });
-
-  it('samples a held source continuously only when requested', () => {
-    const timing = {
-      fps: 20,
-      holdMs: 1000,
-      itemCount: 1,
-      transitionMs: 200,
-    };
-
-    expect(buildFrameSchedule(timing)).toHaveLength(1);
-    expect(buildFrameSchedule({ ...timing, sampleHoldFrames: true })).toHaveLength(20);
   });
 });
 

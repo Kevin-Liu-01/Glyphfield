@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import type { LiveMaterialFrameState } from '../liveMaterialPreview';
-import { liveMaterialMotionTimeMs, PAPER_LIVE_MATERIAL_IDS, type PaperLiveMaterialId } from '../liveMaterials';
+import { liveMaterialMotionTimeMs, PAPER_LIVE_MATERIAL_DEFINITIONS, type PaperLiveMaterialId } from '../liveMaterials';
 import { resolvePaperShaderFrame } from '../paperShaderTime';
 import { fc } from './property';
 
-const materialIdArb = fc.constantFrom(...PAPER_LIVE_MATERIAL_IDS.slice(0, 6));
+const materialIdArb = fc.constantFrom(...PAPER_LIVE_MATERIAL_DEFINITIONS.slice(0, 6).map(({ id }) => id));
 const timeArb = fc.double({ max: 1e7, min: 0, noNaN: true });
 
 /** A Paper preset as the shader definitions carry it: a finite speed and frame, or none. */

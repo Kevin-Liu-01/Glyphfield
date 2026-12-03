@@ -7,50 +7,11 @@ import { LabInspectorSection } from '@/components/LabWorkspace';
 import StudioRangeLabel from '@/components/StudioRangeLabel';
 import StudioRange from '@/components/ui/StudioRange';
 import { Button } from '@/components/ui/Button';
-import { useCommittedRef } from '@/hooks/useCommittedRef';
-import { useMountEffect } from '@/hooks/useMountEffect';
-import type { BrandIdentity } from '@/lib/brandIdentity';
-import { blobToDataUrl, escapeXml } from '@/lib/download';
 
 export const INPUT_CLASS =
   'h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-foreground';
 export const TEXTAREA_CLASS =
   'min-h-28 w-full resize-y rounded-md border border-input bg-background p-3 text-sm leading-6 text-foreground outline-none focus:border-foreground';
-
-type LocalAsset = {
-  name: string;
-  url: string;
-};
-
-export function useLocalAsset() {
-  const [asset, setAsset] = useState<LocalAsset | null>(null);
-  const assetRef = useCommittedRef(asset);
-
-  useMountEffect(
-    () => () => {
-      if (assetRef.current) URL.revokeObjectURL(assetRef.current.url);
-    }
-  );
-
-  async function select(file: File) {
-    const nextAsset = { name: file.name, url: await blobToDataUrl(file) };
-    assetRef.current = nextAsset;
-    setAsset(nextAsset);
-  }
-
-  function restore(nextAsset: LocalAsset | null) {
-    assetRef.current = nextAsset;
-    setAsset(nextAsset);
-  }
-
-  function clear() {
-    if (assetRef.current) URL.revokeObjectURL(assetRef.current.url);
-    assetRef.current = null;
-    setAsset(null);
-  }
-
-  return { asset, clear, restore, select };
-}
 
 export function ControlSection({ children, title }: { children: ReactNode; title: ReactNode }) {
   return (
@@ -245,7 +206,3 @@ export function UploadField({
   );
 }
 
-export function monogramDataUrl(identity: BrandIdentity, color: string): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" fill="none"/><text x="256" y="310" text-anchor="middle" fill="${color}" font-family="Switzer, Arial, sans-serif" font-size="180" font-weight="550">${escapeXml(identity.shortName)}</text></svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}

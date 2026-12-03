@@ -35,7 +35,6 @@ export type ExpressionColorRole = (typeof EXPRESSION_COLOR_ROLES)[number];
 export type ExpressionColor = string;
 
 export type ExpressionFontRole = 'Display' | 'Body' | 'Accent' | 'Code';
-export const EXPRESSION_FONT_ROLES: readonly ExpressionFontRole[] = ['Display', 'Body', 'Accent', 'Code'];
 
 export type ExpressionFormat = {
   height: number;
@@ -143,10 +142,6 @@ export function resolveExpressionColor(
 
 // ---------------------------------------------------------------------------
 // Element data accessors
-
-export function elementData(element: CanvasElement): CanvasJsonObject {
-  return element.data;
-}
 
 export function dataString(element: CanvasElement, key: string, fallback = ''): string {
   const value = element.data[key];
@@ -579,23 +574,6 @@ export function reorderElement(document: CanvasDocument, elementId: string, targ
   const elementIds = page.elementIds.filter((id) => id !== elementId);
   elementIds.splice(destination, 0, elementId);
   return touchDocument(document, { pages: { ...document.pages, [pageId]: { ...page, elementIds } } });
-}
-
-export function setPageSettings(
-  document: CanvasDocument,
-  pageId: string,
-  patch: Partial<ExpressionPageSettings>,
-  background?: string
-): CanvasDocument {
-  const page = document.pages[pageId];
-  if (!page) return document;
-  const withPage = background && background !== page.background
-    ? { ...document, pages: { ...document.pages, [pageId]: { ...page, background } } }
-    : document;
-  return touchDocument(withExpressionState(withPage, (state) => ({
-    ...state,
-    pages: { ...state.pages, [pageId]: { ...(state.pages[pageId] ?? { layout: '', surface: 'paper' }), ...patch } },
-  })));
 }
 
 export function setPageNotes(document: CanvasDocument, pageId: string, notes: string): CanvasDocument {

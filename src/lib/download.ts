@@ -93,13 +93,6 @@ function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   });
 }
 
-export function downloadSvg(svg: string, filename: string): void {
-  const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  triggerDownload(url, filename);
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export async function svgToPngBlob(
   svg: string,
   width: number,

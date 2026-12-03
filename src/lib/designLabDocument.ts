@@ -445,26 +445,6 @@ export function serializeExistingDesignLabCanvasDocument(document: CanvasDocumen
   return serializeCanvasDocument(document);
 }
 
-export function withDesignLabTimeline(
-  document: CanvasDocument,
-  timeline: object,
-  revision: number
-): CanvasDocument {
-  const metadata = objectValue(document.metadata[DESIGN_LAB_METADATA_KEY]);
-  if (!metadata) throw new TypeError('The Design Lab metadata is missing.');
-  return {
-    ...document,
-    metadata: {
-      ...document.metadata,
-      [DESIGN_LAB_METADATA_KEY]: {
-        ...metadata,
-        timeline: jsonValue(timeline),
-      },
-    },
-    revision,
-  };
-}
-
 export function parseDesignLabCanvasDocument(source: string): CanvasJsonObject {
   return designLabSourceFromCanvasDocument(parseCanvasDocument(source));
 }
