@@ -1,0 +1,27 @@
+diff --git a/src/lib/designLabClipboard.ts b/src/lib/designLabClipboard.ts
+index 2e07312..2dc25ee 100644
+--- a/src/lib/designLabClipboard.ts
++++ b/src/lib/designLabClipboard.ts
+@@ -251,18 +251,16 @@ export async function writePreparedDesignLabClipboard(
+   const Item = environment.clipboardItem === undefined
+     ? typeof ClipboardItem === 'undefined' ? undefined : ClipboardItem
+     : environment.clipboardItem;
++  // Pre-fix: copy waited for capture, then wrote once, with no text retry.
++  const value = await source;
+   if (clipboard?.write && Item) {
+-    const blob = source.then((value) => new Blob([value], { type: 'text/plain' }));
+-    // Some implementations reject write() before consuming the promised data.
+-    void blob.catch(() => {});
+     try {
+-      await clipboard.write([new Item({ 'text/plain': blob })]);
++      await clipboard.write([new Item({ 'text/plain': new Blob([value], { type: 'text/plain' }) })]);
+       return true;
+     } catch {
+-      // The prepared source may still be written through the text-only API.
++      return false;
+     }
+   }
+-  const value = await source;
+   if (!clipboard?.writeText) return false;
+   try {
+     await clipboard.writeText(value);

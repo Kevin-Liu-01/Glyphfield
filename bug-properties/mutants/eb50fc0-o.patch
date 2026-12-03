@@ -1,0 +1,39 @@
+diff --git a/src/lib/withCapturedShaderImages.ts b/src/lib/withCapturedShaderImages.ts
+index a84488d..4b46725 100644
+--- a/src/lib/withCapturedShaderImages.ts
++++ b/src/lib/withCapturedShaderImages.ts
+@@ -36,19 +36,22 @@ export async function withCapturedShaderImages<T>(
+     // Serial hydration also makes early failure cleanup complete: there are no
+     // outstanding acquisitions that could produce another lease after finally.
+     for (const [key, capture] of captures) {
+-      const pixels = capture.frameBlob ? capture : capture.frameSnapshot;
+-      const presentation = normalizeShaderFramePresentation(pixels.presentation);
+-      const lease = capture.frameBlob ? acquireTransientUrl(capture.frameBlob) : await acquireShaderFrameAssetUrl(capture.frameSnapshot.assetId);
+-      leases.push(lease);
+-      const [image] = await Promise.all([
+-        loadCanvasImage(lease.url),
+-        preloadShaderFramePresentation(presentation),
+-      ]);
+-      if (typeof image.decode === 'function') await image.decode();
+-      if (image.naturalWidth !== pixels.width || image.naturalHeight !== pixels.height) {
+-        throw new Error('The captured shader pixels do not match their saved dimensions.');
++      // Pre-fix: a missing or unreadable frame was skipped, and the compositor
++      // painted its fallback gradient in its place, at whatever size it had.
++      try {
++        const pixels = capture.frameBlob ? capture : capture.frameSnapshot;
++        const presentation = normalizeShaderFramePresentation(pixels.presentation);
++        const lease = capture.frameBlob ? acquireTransientUrl(capture.frameBlob) : await acquireShaderFrameAssetUrl(capture.frameSnapshot.assetId);
++        leases.push(lease);
++        const [image] = await Promise.all([
++          loadCanvasImage(lease.url),
++          preloadShaderFramePresentation(presentation),
++        ]);
++        if (typeof image.decode === 'function') await image.decode();
++        images.set(key, { image, presentation });
++      } catch {
++        continue;
+       }
+-      images.set(key, { image, presentation });
+     }
+     const result = compose(images);
+     if (result && typeof (result as unknown as PromiseLike<unknown>).then === 'function') {

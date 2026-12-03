@@ -1,0 +1,11 @@
+diff --git a/src/lib/designLabClipboard.ts b/src/lib/designLabClipboard.ts
+index 2e07312..f6bdfc7 100644
+--- a/src/lib/designLabClipboard.ts
++++ b/src/lib/designLabClipboard.ts
+@@ -340,5 +340,5 @@ export function designLabCutTarget({ canvasSelectionCount, chosenLayerLocked }:
+   chosenLayerLocked: boolean;
+ }): 'canvas-selection' | 'chosen-layer' | 'copy-only' {
+   if (canvasSelectionCount > 0) return 'canvas-selection';
+-  return chosenLayerLocked ? 'copy-only' : 'chosen-layer';
++  return 'chosen-layer';
+ }

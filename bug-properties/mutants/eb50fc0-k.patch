@@ -1,0 +1,33 @@
+diff --git a/src/lib/captureShaderFrames.ts b/src/lib/captureShaderFrames.ts
+index 2fd9632..9e27b77 100644
+--- a/src/lib/captureShaderFrames.ts
++++ b/src/lib/captureShaderFrames.ts
+@@ -90,15 +90,11 @@ export function beginShaderFrameCapture(
+         continue;
+       }
+       const frozen = freezeLiveMaterialFrame(request.root, timelineTimeMs);
+-      if (!frozen) throw new Error('A shader is still loading. Wait for its preview before capturing this design.');
++      // Pre-fix: a loading renderer was skipped and its fallback painted later.
++      if (!frozen) continue;
+       resumes.push(frozen.resume);
+-      const canvas = document.createElement('canvas');
+-      copies.push({ request, canvas, state: frozen.state, presentation: frozen.presentation });
+-      canvas.width = frozen.canvas.width;
+-      canvas.height = frozen.canvas.height;
+-      const context = canvas.getContext('2d');
+-      if (!context) throw new Error('The shader frame could not be copied.');
+-      context.drawImage(frozen.canvas, 0, 0);
++      // Pre-fix: no synchronous copy; the live canvas is read after encoding yields.
++      copies.push({ request, canvas: frozen.canvas, state: frozen.state, presentation: frozen.presentation });
+     }
+   } catch (error) {
+     resume();
+@@ -125,6 +121,7 @@ export function beginShaderFrameCapture(
+       canvas.height = 0;
+     }
+     return captured;
+-  })().catch((error: unknown) => { resume(); throw error; }).finally(clearCopies);
++  // Pre-fix: an encoding failure left the engines frozen.
++  })().finally(clearCopies);
+   return { result, resume };
+ }

@@ -1,0 +1,13 @@
+diff --git a/src/lib/canvasCheckpointHistory.ts b/src/lib/canvasCheckpointHistory.ts
+index 398efad..f951676 100644
+--- a/src/lib/canvasCheckpointHistory.ts
++++ b/src/lib/canvasCheckpointHistory.ts
+@@ -40,7 +40,7 @@ export function undoCanvasCheckpointHistory<Entry extends CanvasCheckpointEntry>
+   if (!history.present) return null;
+   if (live.signature !== history.present.signature) {
+     return {
+-      history: { ...history, future: [live] },
++      history: { ...history, future: [live, ...history.future] },
+       restored: history.present,
+       undone: live,
+     };

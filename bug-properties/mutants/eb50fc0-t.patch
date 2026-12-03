@@ -1,0 +1,15 @@
+diff --git a/src/lib/designLabClipboard.ts b/src/lib/designLabClipboard.ts
+index 2e07312..179c5fd 100644
+--- a/src/lib/designLabClipboard.ts
++++ b/src/lib/designLabClipboard.ts
+@@ -191,8 +191,8 @@ export function reanchorDesignLabClipboardSnapshot(source: unknown, timeMs: numb
+     if (state) application.frameState = { ...(isRecord(application.frameState) ? application.frameState : {}), ...state, timelineTimeMs: timeMs };
+     if (isRecord(application.frameSnapshot)) application.frameSnapshot = { ...application.frameSnapshot, timeMs };
+   };
+-  snapshot.shaderLayers.forEach(reanchor);
+-  Object.values(snapshot.layerShaders).forEach(reanchor);
++  // Pre-fix: pasted shaders kept the source document's time anchors.
++  void reanchor;
+   snapshot.timeline = { ...(isRecord(snapshot.timeline) ? snapshot.timeline : {}), paused: true, timeMs };
+   return snapshot;
+ }

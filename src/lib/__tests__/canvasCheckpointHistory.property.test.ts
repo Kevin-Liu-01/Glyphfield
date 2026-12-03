@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  type CanvasCheckpointHistory,
   checkpointCanvasHistory,
   redoCanvasCheckpointHistory,
   undoCanvasCheckpointHistory,
-  type CanvasCheckpointHistory,
 } from '../canvasCheckpointHistory';
 import { fc } from './property';
 
@@ -71,6 +71,82 @@ describe('INV HI-09: re-checkpointing an unchanged state adds no entry', () => {
       let history: CanvasCheckpointHistory<Entry> = { future: [], past: [], present: null };
       for (const signature of signatures) history = checkpointCanvasHistory(history, { signature });
       expect(checkpointCanvasHistory(history, { signature: signatures.at(-1)! })).toBe(history);
+    }));
+  });
+});
+
+// Lane C: fixed bugs as properties (bug-properties/RESULTS.md).
+
+type EntryLaneC = { label: string; signature: string };
+
+const MAX_PAST = 39;
+
+/** Distinct signatures for every committed entry, plus one more for the live edit. */
+const scenarioArb = fc.record({
+  futureLength: fc.integer({ max: 5, min: 0 }),
+  pastLength: fc.integer({ max: 45, min: 0 }),
+}).chain(({ futureLength, pastLength }) => fc.uniqueArray(
+  fc.string({ maxLength: 6, minLength: 1 }),
+  { maxLength: pastLength + futureLength + 2, minLength: pastLength + futureLength + 2 },
+).map((signatures) => {
+  const entries = signatures.map((signature, index): EntryLaneC => ({ label: `edit ${index}`, signature }));
+  const history: CanvasCheckpointHistory<EntryLaneC> = {
+    future: entries.slice(pastLength + 1, pastLength + 1 + futureLength),
+    past: entries.slice(0, pastLength),
+    present: entries[pastLength]!,
+  };
+  return { history, live: entries.at(-1)! };
+}));
+
+describe('bug 07c79dc-c: undo of a live edit replaces the redo stack with that edit', () => {
+  it('restores the present, undoes the live edit and leaves exactly [live] to redo', () => {
+    fc.assert(fc.property(scenarioArb, ({ history, live }) => {
+      const before = structuredClone(history);
+      const present = history.present!;
+      const undo = undoCanvasCheckpointHistory(history, live)!;
+
+      expect(undo).not.toBeNull();
+      expect(undo.restored).toBe(present);
+      expect(undo.undone).toBe(live);
+      expect(undo.history.present).toBe(present);
+      expect(undo.history.past).toEqual(before.past);
+      expect(undo.history.future).toHaveLength(1);
+      expect(undo.history.future[0]).toBe(live);
+      expect(history).toEqual(before);
+
+      // The live edit is the only redo, so redo brings it back and nothing obsolete follows it.
+      const redo = redoCanvasCheckpointHistory(undo.history, present.signature)!;
+      expect(redo).not.toBeNull();
+      expect(redo.restored).toBe(live);
+      expect(redo.history.present).toBe(live);
+      expect(redo.history.future).toEqual([]);
+      expect(redo.history.past).toEqual([...before.past, present].slice(-MAX_PAST));
+    }));
+  });
+});
+
+describe('bug 07c79dc-d: redo is unavailable while an uncommitted live edit differs from the present', () => {
+  const withFutureArb = scenarioArb.filter(({ history }) => history.future.length > 0);
+
+  it('returns null for a live signature that is not the present one', () => {
+    fc.assert(fc.property(withFutureArb, ({ history, live }) => {
+      const before = structuredClone(history);
+      expect(redoCanvasCheckpointHistory(history, live.signature)).toBeNull();
+      expect(history).toEqual(before);
+    }));
+  });
+
+  it('restores future[0] and caps past at 39 entries when the live signature is the present one', () => {
+    fc.assert(fc.property(withFutureArb, ({ history }) => {
+      const before = structuredClone(history);
+      const redo = redoCanvasCheckpointHistory(history, history.present!.signature)!;
+      expect(redo).not.toBeNull();
+      expect(redo.restored).toBe(history.future[0]);
+      expect(redo.history.present).toBe(history.future[0]);
+      expect(redo.history.future).toEqual(before.future.slice(1));
+      expect(redo.history.past).toEqual([...before.past, before.present].slice(-MAX_PAST));
+      expect(redo.history.past.length).toBeLessThanOrEqual(MAX_PAST);
+      expect(history).toEqual(before);
     }));
   });
 });

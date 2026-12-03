@@ -1,0 +1,17 @@
+diff --git a/src/lib/shaderFramePresentation.ts b/src/lib/shaderFramePresentation.ts
+index 5601280..b5155fd 100644
+--- a/src/lib/shaderFramePresentation.ts
++++ b/src/lib/shaderFramePresentation.ts
+@@ -226,8 +226,10 @@ export function drawShaderFramePresentation(
+   const source = nativeFilter ? grainSource : numericFilteredImage(image, grainSource, normalized, rasterBounds);
+   context.save();
+   try {
+-    context.filter = nativeFilter && needsFilter ? normalized.filter! : 'none';
+-    context.drawImage(source, bounds.x, bounds.y, bounds.width, bounds.height);
++    // Pre-fix: still export drew the raw shader canvas without Paper's filter or grain.
++    void source;
++    context.filter = 'none';
++    context.drawImage(image, bounds.x, bounds.y, bounds.width, bounds.height);
+   } finally {
+     context.restore();
+   }

@@ -1,0 +1,34 @@
+diff --git a/src/lib/shaderFrameDocument.ts b/src/lib/shaderFrameDocument.ts
+index d1eeacd..1f922ae 100644
+--- a/src/lib/shaderFrameDocument.ts
++++ b/src/lib/shaderFrameDocument.ts
+@@ -102,7 +102,7 @@ function patchWorkspace(
+   const artboards = Array.isArray(workspace.artboards) ? workspace.artboards : [];
+   const nextArtboards = artboards.map((value) => {
+     const artboard = asCanvasJsonObject(value);
+-    if (!artboard || artboard.id !== options.activeArtboardId) return value;
++    if (!artboard || artboard.id !== workspace.activeArtboardId) return value;
+     const snapshot = asCanvasJsonObject(artboard.snapshot) ?? {};
+     const shaderLayers = Array.isArray(snapshot.shaderLayers) ? snapshot.shaderLayers : [];
+     return {
+@@ -119,7 +119,7 @@ function patchWorkspace(
+       },
+     };
+   });
+-  return packDesignWorkspaceJson({ ...workspace, activeArtboardId: options.activeArtboardId, artboards: nextArtboards });
++  return packDesignWorkspaceJson({ ...workspace, artboards: nextArtboards });
+ }
+ 
+ /**
+@@ -139,9 +139,8 @@ export function applyShaderFrameCaptures(
+     throw new TypeError('The shader capture time must be a non-negative finite number.');
+   }
+   const workspace = unpackDesignWorkspaceJson(asCanvasJsonObject(metadata.workspace) ?? {});
+-  if (workspace?.activeArtboardId && workspace.activeArtboardId !== options.activeArtboardId) {
+-    throw new TypeError('The active artboard changed before its shader frames could be captured.');
+-  }
++  // Pre-fix: the capture lands on whichever artboard is active when encoding finishes.
++  void workspace;
+   const elements = { ...document.elements };
+   const applied = new Set<string>();
+   for (const [id, element] of Object.entries(elements)) {

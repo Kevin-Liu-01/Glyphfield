@@ -1,0 +1,30 @@
+diff --git a/src/lib/shaderFrameAssets.ts b/src/lib/shaderFrameAssets.ts
+index 414dba3..37158d0 100644
+--- a/src/lib/shaderFrameAssets.ts
++++ b/src/lib/shaderFrameAssets.ts
+@@ -346,19 +346,16 @@ export async function importShaderFrameAssets(input: CanvasDocument | readonly C
+   for (const asset of assets) {
+     if (!validAssetId(asset.id) || seen.has(asset.id)) continue;
+     seen.add(asset.id);
+-    if (asset.kind !== 'image' || asset.mimeType !== 'image/png') throw new TypeError('Captured shader frame assets must be PNG images.');
+     if (isShaderFrameAssetSource(asset.source)) {
+-      if (assetIdFromSource(asset.source) !== asset.id) throw new TypeError('The shader frame source and id do not match.');
+       await readShaderFrameAsset(asset.id);
+       continue;
+     }
+-    const blob = pngBlobFromDataUrl(asset.source);
+-    const png = await inspectPng(blob);
++    // Pre-fix: frame bytes had no integrity checks (MIME, header, dimensions, hash, remote source).
+     const reference = references.get(asset.id);
+-    if (reference && (png.width !== reference.width || png.height !== reference.height)) {
+-      throw new TypeError('The shader frame dimensions do not match its saved snapshot.');
+-    }
+-    if (await hashAssetId(png.bytes) !== asset.id) throw new TypeError('The shader frame content does not match its saved hash.');
+-    await persistRecord({ blob, pngBytes: png.bytes, height: png.height, id: asset.id, width: png.width });
++    let decoded = '';
++    try { decoded = atob(asset.source.slice(asset.source.indexOf(',') + 1)); } catch { decoded = ''; }
++    const bytes = Uint8Array.from(decoded, (character) => character.charCodeAt(0));
++    const blob = new Blob([bytes], { type: 'image/png' });
++    await persistRecord({ blob, pngBytes: bytes.buffer, height: reference?.height ?? 0, id: asset.id, width: reference?.width ?? 0 });
+   }
+ }

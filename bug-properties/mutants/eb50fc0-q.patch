@@ -1,0 +1,13 @@
+diff --git a/src/lib/effectFrameDocument.ts b/src/lib/effectFrameDocument.ts
+index 978630a..652b32b 100644
+--- a/src/lib/effectFrameDocument.ts
++++ b/src/lib/effectFrameDocument.ts
+@@ -24,6 +24,8 @@ function sorted(value: unknown): unknown {
+ function paintSource(value: unknown): unknown {
+   const source = record(value);
+   if (!source) return source;
++  // Pre-fix: a checkpoint was keyed by layer identity, not by its paint inputs.
++  if (source) return { id: source.id, name: source.name };
+   const { id: _id, name: _name, layerType: _layerType, frameSnapshot, frameState, ...paint } = source;
+   const snapshot = normalizeShaderFrameSnapshot(frameSnapshot);
+   if (snapshot && !(typeof source.id === 'string' && source.id.startsWith('effect-'))) {
