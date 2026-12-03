@@ -138,26 +138,6 @@ body:has(#nd-docs-layout) [data-radix-popper-content-wrapper] ::selection {
   transition: opacity 300ms ease-out, filter 300ms ease-out;
 }
 
-.docs-theme-button__sun {
-  opacity: 1;
-  filter: blur(0);
-}
-
-.docs-theme-button__moon {
-  opacity: 0;
-  filter: blur(3px);
-}
-
-.dark .docs-theme-button__sun {
-  opacity: 0;
-  filter: blur(3px);
-}
-
-.dark .docs-theme-button__moon {
-  opacity: 1;
-  filter: blur(0);
-}
-
 .glyphfield-docs-controls__github.github-star-button,
 .glyphfield-docs-controls__link {
   height: 32px;
@@ -1305,8 +1285,7 @@ body:has(#nd-docs-layout)
 
 /* TOC ------------------------------------------------------------------- */
 
-#nd-docs-layout #nd-toc,
-#nd-docs-layout #nd-toc-placeholder {
+#nd-docs-layout #nd-toc {
   --fd-toc-width: 360px;
 }
 
@@ -1352,15 +1331,6 @@ body:has(#nd-docs-layout)
   background: color-mix(in oklab, var(--docs-bg) 82%, transparent);
   box-shadow: none;
   backdrop-filter: blur(12px);
-}
-
-#nd-docs-layout [data-toc-popover-trigger] {
-  min-height: 40px;
-}
-
-#nd-docs-layout [data-toc-popover-content] {
-  border-top: 1px solid var(--docs-line);
-  background: var(--docs-bg);
 }
 
 /* Phone header and drawer ---------------------------------------------- */

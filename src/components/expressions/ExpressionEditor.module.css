@@ -192,33 +192,6 @@
   gap: 8px;
 }
 
-.numberField {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  align-items: center;
-  gap: 4px;
-  border: 1px solid hsl(var(--input));
-  border-radius: 6px;
-  padding-inline-start: 8px;
-  font-size: 11px;
-  color: hsl(var(--muted-foreground));
-}
-
-.numberField input {
-  height: 32px;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  color: hsl(var(--foreground));
-  outline: none;
-}
-
-.numberField:focus-within {
-  border-color: hsl(var(--foreground));
-}
-
 .iconRow {
   display: flex;
   flex-wrap: wrap;

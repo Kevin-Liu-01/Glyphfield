@@ -2488,19 +2488,6 @@ html.dark .marketing-page-v5 {
 
 .marketing-v13-swiss-grid > b:nth-of-type(3) { top: 75%; }
 
-.marketing-v13-section-index,
-.marketing-v13-card-index {
-  position: relative;
-  z-index: 2;
-  color: #5b7cff;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.56rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
 .marketing-v13-selection-frame--dark {
   --selection-surface: #151515;
 }

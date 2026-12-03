@@ -494,7 +494,7 @@
 }
 
 /* Type scale */
-.d4, .d3, .d2, .d1, .h1, .h2, .h3 {
+.d4, .d2, .d1, .h1, .h2, .h3 {
   margin: 0;
   overflow-wrap: normal;
   word-break: normal;
@@ -507,7 +507,6 @@
 }
 
 .d4 { font-size: 11.2cqi; }
-.d3 { font-size: 8.4cqi; }
 /* Headlines on a 16:10 page stay within 6–8% of the page height per line (1.333 ratio); d3 and d4 are specimens. */
 .d2 { font-size: 5.04cqi; }
 .d1 { font-size: 3.78cqi; line-height: calc(var(--book-display-leading) + 0.02); }

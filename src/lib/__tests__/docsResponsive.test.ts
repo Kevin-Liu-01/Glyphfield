@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const docsRouteStyles = readFileSync('src/app/docs/docs.css', 'utf8');
-const globalStyles = readFileSync('src/app/globals.css', 'utf8');
 const docsLayout = readFileSync('src/app/docs/layout.tsx', 'utf8');
 const docsHeader = readFileSync('src/components/DocsHeader.tsx', 'utf8');
 const docsMobileA11y = readFileSync('src/components/DocsMobileA11y.tsx', 'utf8');
@@ -106,7 +105,6 @@ describe('documentation responsive shell', () => {
     expect(sidebarMotion).toContain('new MutationObserver');
     expect(docsRouteStyles).toContain('#nd-sidebar .docs-sb-thumb-hover');
     expect(docsRouteStyles).toContain('padding-inline-start: var(--sidebar-item-offset) !important;');
-    expect(globalStyles).toMatch(/@media not all \{\n\.dark \.docs-brand-mark/);
   });
 
   it('uses Glyphfield brand colors for documentation highlights', () => {

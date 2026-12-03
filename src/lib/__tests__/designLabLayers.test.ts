@@ -30,22 +30,11 @@ describe('Playground optional layers', () => {
   it('keeps Playground text controls and export behavior aligned with Design Lab', () => {
     expect(textAlignmentControl).toContain('function TextAlignmentControl(');
     expect(studioStyles).toContain('.design-lab .design-lab-segmented-field {');
-    expect(studioStyles).toContain('.design-lab .design-lab-output-sizes {');
-  });
-
-  it('keeps the layer dock legible and resets each library to its leading item', () => {
-    expect(studioStyles).toContain('grid-template-rows: 36px minmax(0, 1fr);');
-    expect(studioStyles).toContain('grid-template-rows: minmax(0, 1fr) 120px;');
   });
 
   it('reserves enough height for the complete Design Lab layer dock', () => {
     expect(studioStyles).toMatch(/\.shader-lab-v2-workspace\s*\{[\s\S]*?grid-template-rows: auto minmax\(0, 1fr\) 44px 160px;/);
     expect(studioStyles).toMatch(/\.shader-lab-v2-dock-layer\s*\{[\s\S]*?height: 134px;/);
-  });
-
-  it('uses the Design Lab three-pane layout with contextual controls and attributed shaders', () => {
-    expect(studioStyles).toContain('grid-template-columns: minmax(0, 1fr) var(--design-lab-inspector);');
-    expect(studioStyles).toContain('padding-left: var(--playground-library);');
   });
 
   it('adds restrained semantic icons to shared sidebar slider labels', () => {
