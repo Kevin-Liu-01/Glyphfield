@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['@phosphor-icons/react'],
   },
   reactStrictMode: true,
+  // The build scripts type-check with TypeScript 7 (`tsc --noEmit`) after `next build`.
+  // Next's own check runs TypeScript 6 and took 35 to 103 s of each build.
+  typescript: { ignoreBuildErrors: true },
   async headers() {
     return [
       {

@@ -84,7 +84,7 @@ describe repository contribution.
 <!-- agent-docs:auto:commands start -->
 - Package scripts detected: 32. Use `package.json` as the exhaustive source.
 - `pnpm run dev` - next dev --turbopack --port 3012
-- `pnpm run build` - next build --turbopack
+- `pnpm run build` - next build --turbopack && tsc --noEmit
 - `pnpm run test` - vitest run
 - `pnpm run lint` - oxlint src vitest.config.ts next.config.ts && eslint src --no-warn-ignored --cache --cache-location node_modules/.cache/eslint/ --concurrency auto
 - `pnpm run typecheck` - fumadocs-mdx && tsc --noEmit
@@ -135,9 +135,10 @@ benchmark scripts read `GLYPHFIELD_*` variables, such as
 - Public Studio identity comes from `STUDIO_TOOLS`. Legacy draft IDs such as
   `logo-shader` may remain internal but must not leak from public adapters.
 - Preview, source, persistence, and export must resolve from the same state.
-- `pnpm typecheck` runs the native TypeScript 7 compiler (`tsc`, installed as the
-  `typescript7` alias). The `typescript` package stays the TypeScript 6 JS compiler
-  (`tsc6`) because `next build` and typescript-eslint load its JS API by that name.
+- `pnpm typecheck` and the build scripts run the native TypeScript 7 compiler (`tsc`,
+  installed as the `typescript7` alias); `next.config.ts` turns off Next's own check.
+  The `typescript` package stays the TypeScript 6 JS compiler (`tsc6`) because
+  `next build` and typescript-eslint load its JS API by that name.
 - Use the root `packageManager` pin for installs. Vercel projects need
   `ENABLE_EXPERIMENTAL_COREPACK=1`; pnpm 10 cannot frozen-install the pnpm 11
   patched-dependency lockfile. Verify the production build and public domain,
