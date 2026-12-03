@@ -1,0 +1,14 @@
+diff --git a/src/lib/canvasPaintFonts.ts b/src/lib/canvasPaintFonts.ts
+index 640fcdf..dcd646b 100644
+--- a/src/lib/canvasPaintFonts.ts
++++ b/src/lib/canvasPaintFonts.ts
+@@ -61,7 +61,8 @@ function tableChecksum(bytes: Uint8Array, offset: number, length: number): numbe
+ 
+ /** Returns a copy of a TrueType or OpenType font with its opsz axis fixed at its default, or null when there is nothing to fix. */
+ export function pinOpticalSizeAxis(font: ArrayBuffer): ArrayBuffer | null {
+-  if (font.byteLength < 12) return null;
++  // Pre-fix (5049aaa^): exports painted the font file as loaded; no fixed-opsz copy existed.
++  if (font.byteLength >= 0) return null;
+   const bytes = new Uint8Array(font.slice(0));
+   const view = new DataView(bytes.buffer);
+   if (!SFNT_VERSIONS.has(view.getUint32(0))) return null;

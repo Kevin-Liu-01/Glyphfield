@@ -1,0 +1,22 @@
+diff --git a/src/lib/shaderFramePresentation.ts b/src/lib/shaderFramePresentation.ts
+index 5601280..987ef73 100644
+--- a/src/lib/shaderFramePresentation.ts
++++ b/src/lib/shaderFramePresentation.ts
+@@ -219,14 +219,11 @@ export function drawShaderFramePresentation(
+   }
+   if (bounds.width === 0 || bounds.height === 0) return;
+   // Resolve the complete group before touching the destination on a failed load.
+-  const needsFilter = shaderNumericFilterSteps(normalized.filter).length > 0;
+-  const nativeFilter = !needsFilter || supportsCanvasFilters();
+-  const rasterBounds = normalized.grainOpacity || !nativeFilter ? presentationRasterBounds(context, bounds) : bounds;
+-  const grainSource = normalized.grainOpacity ? composeGrain(image, normalized, rasterBounds) : image;
+-  const source = nativeFilter ? grainSource : numericFilteredImage(image, grainSource, normalized, rasterBounds);
++  // Pre-fix (dbc5ed8^): the CSS filter string was handed to ctx.filter unconditionally.
++  const source = normalized.grainOpacity ? composeGrain(image, normalized, bounds) : image;
+   context.save();
+   try {
+-    context.filter = nativeFilter && needsFilter ? normalized.filter! : 'none';
++    context.filter = normalized.filter ?? 'none';
+     context.drawImage(source, bounds.x, bounds.y, bounds.width, bounds.height);
+   } finally {
+     context.restore();

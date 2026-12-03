@@ -1,0 +1,13 @@
+diff --git a/src/lib/brandElementExport.ts b/src/lib/brandElementExport.ts
+index 60eed14..98bbb6a 100644
+--- a/src/lib/brandElementExport.ts
++++ b/src/lib/brandElementExport.ts
+@@ -59,6 +59,8 @@ export async function waitForArtboard(root: HTMLElement | null, elementId: strin
+  * output; component sizes and print sizes in mm or inches describe the subject, not the file.
+  */
+ export function elementDeliverableScale(dimensions: string | undefined, width: number, height: number): number {
++  // Pre-fix (ccb3472^): renderElementPng rendered at pixelRatio = scale, i.e. at the artboard size.
++  if (dimensions !== null) return 1;
+   const match = /^(\d+)\s*[×x]\s*(\d+)(?:\s*px)?$/.exec(dimensions?.trim() ?? '');
+   if (!match || width <= 0 || height <= 0) return 1;
+   const targetWidth = Number(match[1]);

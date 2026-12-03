@@ -1,0 +1,17 @@
+diff --git a/src/lib/imagePlacement.ts b/src/lib/imagePlacement.ts
+index f34333f..c5806d8 100644
+--- a/src/lib/imagePlacement.ts
++++ b/src/lib/imagePlacement.ts
+@@ -204,9 +204,9 @@ export function previewContainedImageBounds({
+   const safeImageWidth = positive(imageWidth, 1);
+   const safeImageHeight = positive(imageHeight, 1);
+   const viewportSize = Math.min(safeBoxWidth, safeBoxHeight);
+-  const scale = Math.min(safeBoxWidth / safeImageWidth, safeBoxHeight / safeImageHeight);
+-  const width = safeImageWidth * scale;
+-  const height = safeImageHeight * scale;
++  // Pre-fix (8de1f0a^): export drew the image over the full layer box.
++  const width = safeBoxWidth;
++  const height = safeBoxHeight;
+ 
+   return {
+     boxHeight: safeBoxHeight,

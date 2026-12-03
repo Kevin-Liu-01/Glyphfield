@@ -1,0 +1,24 @@
+diff --git a/src/lib/canvasSvgViewport.ts b/src/lib/canvasSvgViewport.ts
+index 2765fae..ed05e1e 100644
+--- a/src/lib/canvasSvgViewport.ts
++++ b/src/lib/canvasSvgViewport.ts
+@@ -2,7 +2,8 @@ import { loadCanvasImage } from './canvasDrawing';
+ 
+ /** Prepared SVG pixels depend on the embedding viewport as well as the URL. */
+ export function canvasImageViewportKey(source: string, width: number, height: number): string {
+-  return JSON.stringify([source, width, height]);
++  // Pre-fix (84b89d2^): the composition image signature was `${id}:${url}`, without the viewport.
++  return width === height || width !== height ? source : JSON.stringify([source, width, height]);
+ }
+ 
+ /** Give an SVG the same viewport as its live img/mask without changing its artwork. */
+@@ -17,7 +18,8 @@ export function svgAtCanvasViewport(source: string, width: number, height: numbe
+   }
+   // Without a viewBox, img fitting scales the original absolute-coordinate
+   // viewport. Replacing its dimensions would instead move or clip the artwork.
+-  if (!root.hasAttribute('viewBox')) return source;
++  // Pre-fix (84b89d2^): every asset decoded through loadCanvasImage at its intrinsic size.
++  if (!root.hasAttribute('viewBox') || root) return source;
+   // Parsing/serializing retains viewBox, preserveAspectRatio, definitions,
+   // masks, and unknown artwork fields. Only the embedding viewport changes.
+   root.setAttribute('width', String(width));

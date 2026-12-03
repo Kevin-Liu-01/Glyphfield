@@ -1,0 +1,37 @@
+diff --git a/src/components/ShaderLabStudio.tsx b/src/components/ShaderLabStudio.tsx
+index 8f99748..48da934 100644
+--- a/src/components/ShaderLabStudio.tsx
++++ b/src/components/ShaderLabStudio.tsx
+@@ -1300,18 +1300,15 @@ export function createContainedLayer(
+   layer.height = Math.max(1, Math.round(height));
+   const layerContext = layer.getContext('2d');
+   if (!layerContext) return layer;
+-  // Fit in the exact authored box, not its rounded backing buffer. The final
+-  // compositor maps this buffer back to width/height; fitting before that map
+-  // distorts intrinsic image proportions, especially for very small layers.
+-  layerContext.scale(layer.width / width, layer.height / height);
++  // Pre-fix (84b89d2^): fit inside the rounded backing buffer, with no authored-box scale.
+   if (fillFrame && normalizeImageCropSettings(imageCrop).enabled) {
+-    drawImageCrop(layerContext, image, width, height, imageCrop);
++    drawImageCrop(layerContext, image, layer.width, layer.height, imageCrop);
+   } else if (fillFrame) {
+-    layerContext.drawImage(image, 0, 0, width, height);
++    layerContext.drawImage(image, 0, 0, layer.width, layer.height);
+   } else {
+     const bounds = previewContainedImageBounds({
+-      boxHeight: height,
+-      boxWidth: width,
++      boxHeight: layer.height,
++      boxWidth: layer.width,
+       imageHeight: image.naturalHeight || 1,
+       imageWidth: image.naturalWidth || 1,
+     });
+@@ -1329,7 +1326,7 @@ export function createContainedLayer(
+   if (color) {
+     layerContext.globalCompositeOperation = 'source-in';
+     layerContext.fillStyle = color;
+-    layerContext.fillRect(0, 0, width, height);
++    layerContext.fillRect(0, 0, layer.width, layer.height);
+   }
+   return layer;
+ }

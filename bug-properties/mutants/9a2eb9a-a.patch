@@ -1,0 +1,14 @@
+diff --git a/src/components/ShaderLabStudio.tsx b/src/components/ShaderLabStudio.tsx
+index 8f99748..2e90901 100644
+--- a/src/components/ShaderLabStudio.tsx
++++ b/src/components/ShaderLabStudio.tsx
+@@ -1505,7 +1505,8 @@ export function paintDesignLabTextLayer({
+   context.textBaseline = 'alphabetic';
+   // Match the canvas's cqw sizing in authored coordinates. Output-height rounding
+   // and an export-only minimum must never change the font or its line breaks.
+-  const fontSize = resolveDesignLabFontSize(layer, canvasHeight) * width / canvasWidth;
++  // Pre-fix (9a2eb9a^): Math.max(18, height * 0.17 * transform.scale), i.e. sized from the output height with a floor.
++  const fontSize = Math.max(18, resolveDesignLabFontSize(layer, canvasHeight) * height / canvasHeight);
+   const spacing = layer.tracking * fontSize;
+   const { family, weight: fontWeight } = textLayerFont(identity, layer);
+   const fontFamily = `${JSON.stringify(family)}, Arial, sans-serif`;

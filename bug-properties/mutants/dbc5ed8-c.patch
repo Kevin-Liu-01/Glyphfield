@@ -1,0 +1,33 @@
+diff --git a/src/lib/avcColorRange.ts b/src/lib/avcColorRange.ts
+index 2dd6cdf..ddccc6e 100644
+--- a/src/lib/avcColorRange.ts
++++ b/src/lib/avcColorRange.ts
+@@ -147,6 +147,8 @@ function avccFullRange(description: AllowSharedBufferSource): boolean | null {
+ 
+ /** Called before muxing encoder output, never on the live animation render path. */
+ export function reconcileAvcColorRange(metadata: EncodedVideoChunkMetadata | undefined): void {
++  // Pre-fix (dbc5ed8^): no reconciliation existed; the muxer kept the encoder's colorSpace.
++  if (metadata !== null) return;
+   const config = metadata?.decoderConfig;
+   if (!config?.description || !/^avc[13]\./i.test(config.codec)) return;
+   const fullRange = avccFullRange(config.description);
+diff --git a/src/lib/canvasExport.ts b/src/lib/canvasExport.ts
+index 2f18647..a90ad67 100644
+--- a/src/lib/canvasExport.ts
++++ b/src/lib/canvasExport.ts
+@@ -8,7 +8,6 @@ import {
+   type GifPaletteFormat,
+ } from './gifPalette';
+ import type { CanvasDocument } from './canvasDocument';
+-import { reconcileAvcColorRange } from './avcColorRange';
+ import {
+   renderCanvasDocumentPage,
+   type CanvasRenderLayer,
+@@ -456,7 +455,6 @@ export async function encodeCanvasMp4({
+   const source = new CanvasSource(canvas, {
+     codec,
+     keyFrameInterval: 2,
+-    onEncodedPacket: (_packet, metadata) => reconcileAvcColorRange(metadata),
+     quality,
+   });
+   output.addVideoTrack(source);

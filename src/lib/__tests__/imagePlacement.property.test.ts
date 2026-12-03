@@ -6,6 +6,7 @@ import {
   imageCropRenderedBounds,
   imageCropSourceBounds,
   normalizeImageCropSettings,
+  previewContainedImageBounds,
 } from '../imagePlacement';
 import { near } from './arbitraries/geometry';
 import { fc } from './property';
@@ -96,6 +97,46 @@ describe('INV IP-05: fit to canvas', () => {
       expect(near(width / height, imageWidth / imageHeight, 1, 1e-9)).toBe(true);
       expect(width <= canvasWidth * 0.62 * (1 + 1e-12) && height <= canvasHeight * 0.62 * (1 + 1e-12)).toBe(true);
       expect(near(width, canvasWidth * 0.62, canvasWidth, 1e-9) || near(height, canvasHeight * 0.62, canvasHeight, 1e-9)).toBe(true);
+    }));
+  });
+});
+
+// Lane C: fixed bugs as properties (bug-properties/RESULTS.md).
+
+const sizeArb = fc.oneof(
+  fc.integer({ max: 8_000, min: 1 }),
+  fc.double({ max: 8_000, min: 0.01, noDefaultInfinity: true, noNaN: true }),
+);
+
+function closeTo(actual: number, expected: number) {
+  expect(Math.abs(actual - expected)).toBeLessThanOrEqual(1e-9 * Math.max(1, Math.abs(expected)));
+}
+
+describe('bug 8de1f0a-a: export contains image layers like the preview instead of stretching them', () => {
+  it('keeps the image aspect ratio, fits the box touching one pair of edges, and centers it', () => {
+    fc.assert(fc.property(sizeArb, sizeArb, sizeArb, sizeArb, (boxWidth, boxHeight, imageWidth, imageHeight) => {
+      const bounds = previewContainedImageBounds({ boxHeight, boxWidth, imageHeight, imageWidth });
+      closeTo(bounds.width / bounds.height, imageWidth / imageHeight);
+      expect(bounds.width).toBeLessThanOrEqual(boxWidth * (1 + 1e-12));
+      expect(bounds.height).toBeLessThanOrEqual(boxHeight * (1 + 1e-12));
+      closeTo(Math.max(bounds.width / boxWidth, bounds.height / boxHeight), 1);
+      closeTo(bounds.x, (boxWidth - bounds.width) / 2);
+      closeTo(bounds.y, (boxHeight - bounds.height) / 2);
+      expect(bounds).toMatchObject({ boxHeight, boxWidth, viewportSize: Math.min(boxWidth, boxHeight) });
+    }));
+  });
+
+  it('treats a non-positive or non-finite size as 1', () => {
+    const badArb = fc.constantFrom(0, -1, -250.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY);
+    const maybeBad = fc.oneof(sizeArb, badArb);
+    fc.assert(fc.property(maybeBad, maybeBad, maybeBad, maybeBad, (boxWidth, boxHeight, imageWidth, imageHeight) => {
+      const safe = (value: number) => (Number.isFinite(value) && value > 0 ? value : 1);
+      expect(previewContainedImageBounds({ boxHeight, boxWidth, imageHeight, imageWidth })).toEqual(previewContainedImageBounds({
+        boxHeight: safe(boxHeight),
+        boxWidth: safe(boxWidth),
+        imageHeight: safe(imageHeight),
+        imageWidth: safe(imageWidth),
+      }));
     }));
   });
 });
