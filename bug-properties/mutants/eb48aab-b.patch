@@ -1,0 +1,13 @@
+diff --git a/src/components/brandBookPages.tsx b/src/components/brandBookPages.tsx
+index 44c7025..e4ead48 100644
+--- a/src/components/brandBookPages.tsx
++++ b/src/components/brandBookPages.tsx
+@@ -1285,7 +1285,7 @@ function samePage(previous: BookPageViewProps, next: BookPageViewProps): boolean
+ /** One printed page: editorial chrome around the page's single idea. */
+ export const BookPageView = memo(function BookPageView({ context, folio, sectionName }: BookPageViewProps) {
+   const { identity, page, palette } = context;
+-  const surface = pageSurface(identity, page, palette);
++  const surface = brandSurface(palette, page.tone);
+   const Renderer = PAGE_RENDERERS[page.kind];
+   const style = {
+     '--page-bg': surface.background,

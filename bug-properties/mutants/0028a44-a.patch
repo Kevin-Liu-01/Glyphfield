@@ -1,0 +1,27 @@
+diff --git a/src/lib/brandOutputKit.ts b/src/lib/brandOutputKit.ts
+index 6c9e0ec..3f86449 100644
+--- a/src/lib/brandOutputKit.ts
++++ b/src/lib/brandOutputKit.ts
+@@ -261,7 +261,8 @@ export function displayTrackingEm(letterSpacing: number | undefined, fontSize =
+ 
+ /** Display tracking in px for a font size. */
+ export function trackingFor(fontSize: number, letterSpacing: number | undefined): number {
+-  return Number((fontSize * displayTrackingEm(letterSpacing, fontSize)).toFixed(2));
++  const units = Math.max(-3, Math.min(2, letterSpacing ?? 0));
++  return Number((fontSize * units * 0.018).toFixed(2));
+ }
+ 
+ export type BrandImageAsset = Pick<BrandAsset, 'focalPoint' | 'id' | 'label' | 'path' | 'tags' | 'type'>;
+diff --git a/src/lib/moodboardSvg.ts b/src/lib/moodboardSvg.ts
+index 0cde20a..cb02c87 100644
+--- a/src/lib/moodboardSvg.ts
++++ b/src/lib/moodboardSvg.ts
+@@ -200,7 +200,7 @@ function layoutTextBlock(context: TileContext, value: string, options: TextOptio
+   const top = options.anchor === 'bottom' ? options.y - blockHeight : options.y;
+   const x = options.align === 'middle' ? options.x + options.width / 2 : options.x;
+   // Only display type is tightened; body, accent and code keep the face's own spacing.
+-  const tracking = options.uppercase ? n(fitted.fontSize * 0.08) : n(options.role === 'display' ? trackingFor(fitted.fontSize, font.tracking) : 0);
++  const tracking = options.uppercase ? n(fitted.fontSize * 0.08) : n(trackingFor(fitted.fontSize, options.role === 'code' ? 0 : font.tracking));
+   const weight = options.weight ?? font.weight;
+   const color = options.color ?? context.surface.foreground;
+   if (options.field) {

@@ -1,0 +1,23 @@
+diff --git a/src/components/BrandSystemDiagram.tsx b/src/components/BrandSystemDiagram.tsx
+index ddcb197..01f70a6 100644
+--- a/src/components/BrandSystemDiagram.tsx
++++ b/src/components/BrandSystemDiagram.tsx
+@@ -70,8 +70,7 @@ type BrandSystemDiagramProps = {
+ 
+ /** Identities whose rules forbid connecting content with boxes or lines get a typographic diagram. */
+ function allowsConnectors(identity: BrandIdentity): boolean {
+-  const rules = [...(identity.graphicSystem?.rules ?? []), ...(identity.dossier?.prohibited ?? [])].join(' ');
+-  return !/(?:connected workflow boxes|diagram boxes or lines|flowcharts)/i.test(`${rules} ${identity.graphicSystem?.imageDirection ?? ''}`);
++  return Boolean(identity);
+ }
+ 
+ export default function BrandSystemDiagram({ compact = false, identity }: BrandSystemDiagramProps) {
+@@ -88,7 +87,7 @@ export default function BrandSystemDiagram({ compact = false, identity }: BrandS
+   const rule = mixHexColors(ink, paper, 0.84);
+   const accent = palette.accent;
+   // A pale accent (a highlighter, a silver) draws connectors in the quiet ink instead.
+-  const connectorColor = contrastRatio(accent, paper) >= 2 ? accent : quiet;
++  const connectorColor = accent;
+   const connectors = allowsConnectors(identity);
+   const body = brandTypographyRole(identity, 'Body');
+   const display = brandTypographyRole(identity, 'Display');

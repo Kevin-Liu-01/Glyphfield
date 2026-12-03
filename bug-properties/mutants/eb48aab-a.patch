@@ -1,0 +1,17 @@
+diff --git a/src/lib/brandBookModel.ts b/src/lib/brandBookModel.ts
+index 8f5e31a..f28af1f 100644
+--- a/src/lib/brandBookModel.ts
++++ b/src/lib/brandBookModel.ts
+@@ -223,11 +223,7 @@ function imageryPages(identity: BrandIdentity): PageSeed[] {
+ 
+ /** Three distinct levels: when the promise or a phrase repeats the tagline, step to the next line. */
+ function messagingCopy(identity: BrandIdentity): Record<string, string> {
+-  const tagline = identity.tagline;
+-  const candidates = [identity.strategy?.promise, identity.strategy?.concept, identity.positioning].filter((value): value is string => Boolean(value?.trim()));
+-  const promise = candidates.find((value) => value !== tagline) ?? '';
+-  const phrase = (identity.voice?.phrases ?? []).find((value) => value !== tagline && value !== promise) ?? identity.mission ?? '';
+-  return { phrase, promise, tagline };
++  return { phrase: first(identity.voice?.phrases, identity.tagline), promise: identity.strategy?.promise ?? '', tagline: identity.tagline };
+ }
+ 
+ function voicePages(identity: BrandIdentity): PageSeed[] {
