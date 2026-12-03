@@ -79,7 +79,7 @@ Four bug classes recur, and each is better fixed once than per site:
 
 | ID | Violated statement | Shrunk input | Observed | User-visible effect | Reachable from |
 |---|---|---|---|---|---|
-| EX-01 | Every value written into expression SVG markup is escaped | page `background: '#fff"/><image href="x" onerror="alert(4)"/><rect fill="#fff'`; likewise a text layer's `textStyle.color` or a logo's `data.appearance.shadowOffsetX` | `<image onerror>` in the markup that `ExpressionCanvas.tsx:159` and `ExpressionLayersPanel.tsx:74` insert with `dangerouslySetInnerHTML` | **Stored XSS** on the Studio origin: a crafted design file or pasted source runs script that can read every project in local storage. A code-language label of `<b>` makes the SVG malformed, so export fails | Browser API, import, source panel, autosave restore |
+| EX-01 | Every value written into expression SVG markup is escaped | page `background: '#fff"/><image href="x" onerror="alert(4)"/><rect fill="#fff'`; likewise a text layer's `textStyle.color` or a logo's `data.appearance.shadowOffsetX` | `<image onerror>` in the markup that `ExpressionCanvas.tsx:159` and `ExpressionLayersPanel.tsx:74` insert with `dangerouslySetInnerHTML` | **Stored XSS** on the Studio origin: a crafted design file or pasted source runs script that can read every project in local storage. A code-language label of `<b>` makes the SVG malformed, so export fails. **Fixed on this branch** (not yet on main) | Browser API, import, source panel, autosave restore |
 | SZ-02 | An identity the brand validator accepts can be loaded | brand source without `shortName`, applied in replace mode | apply succeeds; `hydrateBrandIdentities` then throws `…reading 'replace'` | On reload the launch catch (`StudioApp.tsx:1481`) shows only the built-in identities, and the next `commitIdentities` writes that list over `glyphfield-projects-v1`: **every custom project is lost** (traced by reading). Unmerged `advisor/007` ("an unreadable list is kept") likely blocks the overwrite; the validator gap remains | UI (brand source drawer), Browser API, HTTP 500 on `/api/generate` |
 | HI-02 | A draft that fails to apply does not stop autosave | stored draft whose `applySource` throws | 11 apply attempts in 10 s, 0 saves, 0 recovery writes | Every edit in that session is lost | any draft the current parser rejects, in every canvas editor |
 | HI-01 | When autosave reports "saved", storage holds the current state | save S0; edit to S1; undo to S0 while the S1 write is in flight | storage holds S1, status `saved` | A crash, or the project open in another tab, shows the undone edit | UI, every canvas editor |
@@ -130,8 +130,8 @@ overridable with `FC_SEED` and `FC_NUM_RUNS`).
    proofs run a stride sample unless `INVARIANT_EXHAUSTIVE=1`. A counterexample
    that stays unfixed becomes an `it.fails` test that prints the shrunk input,
    so it flips to a failure the day it is fixed.
-3. Fix the counterexamples whose fix is small and clearly right:
-   EX-01 (escape four sinks), CD-02, SZ-01, SZ-09 and EX-06 (own-key lookups),
+3. Fix the counterexamples whose fix is small and clearly right (EX-01 is
+   already fixed): CD-02, SZ-01, SZ-09 and EX-06 (own-key lookups),
    DL-07 (name the element), SL-03 (empty suffix), UC-01 (round to 32),
    SZ-02 (default `shortName`), SZ-06 (trim, then slice, then trim),
    EX-03 (unique texture id), EX-11 (finite aspect), XP-06 (`max(1, …)`),
@@ -565,9 +565,15 @@ code language badge is unescaped (`expressionSvg.ts:503`). The editor inserts
 this markup with `dangerouslySetInnerHTML` (`ExpressionCanvas.tsx:159`,
 `ExpressionLayersPanel.tsx:74`). Status: **COUNTEREXAMPLE** (table). Also: a
 numeric `borderColor` crashes rendering (`value.replaceAll is not a
-function`). Fix: `escapeXml` at the four sinks; validate `textStyle.color` and
-`page.background` as hex in `normalizeExpressionDocument`; parse `appearance`
-with the existing `logoAppearance()` reader. Small and clearly right.
+function`). **Fixed** on this branch: the text fill, page background and badge
+label are escaped, and appearance goes through one typed reader,
+`readLogoAppearance` in `logoAppearance.ts`, which replaces the private copy
+in `expressionWorkspaceSource.ts`. Escaping leaves every legitimate color
+unchanged. `src/lib/__tests__/expressionSvgEscaping.test.ts` parses the
+markup the way the editor does, and fails on the old code. Still open:
+`normalizeExpressionDocument` accepts non-hex `textStyle.color` and
+`page.background` (EX-28), which now render as invalid colors instead of
+markup.
 
 **EX-02 Re-flow keeps unowned layers.** `applyExpressionLayout` removes every
 slotted layer the new layout does not use (`expressionTemplates.ts:1806`), so
