@@ -1,0 +1,51 @@
+diff --git a/src/lib/savedDesigns.ts b/src/lib/savedDesigns.ts
+index c50c26b..0852427 100644
+--- a/src/lib/savedDesigns.ts
++++ b/src/lib/savedDesigns.ts
+@@ -270,39 +270,18 @@ async function writeSavedDesignRecords(
+   await transactionComplete(transaction);
+ }
+ 
++// Mutant 70d3688-b: before the fix, saved designs were one localStorage array per
++// workspace (DesignVersionControls' usePersistentState), whose write errors were swallowed.
+ export async function loadSavedDesigns(workspaceKey: string): Promise<SavedDesign[]> {
+-  const database = await openSavedDesignDatabase();
+-  try {
+-    const transaction = database.transaction(SAVED_DESIGN_STORE_NAME, 'readonly');
+-    const records = await requestResult(
+-      transaction.objectStore(SAVED_DESIGN_STORE_NAME)
+-        .index(SAVED_DESIGN_WORKSPACE_INDEX)
+-        .getAll(workspaceKey)
+-    ) as SavedDesignRecord[];
+-    const storedDesigns = records.map(({ design }) => design);
+-    const legacyDesigns = legacySavedDesigns(workspaceKey).filter(
+-      (legacy) => !storedDesigns.some(({ id }) => id === legacy.id)
+-    );
+-    if (legacyDesigns.length > 0) {
+-      await writeSavedDesignRecords(database, workspaceKey, legacyDesigns);
+-      try {
+-        window.localStorage.removeItem(workspaceKey);
+-      } catch {
+-        // The IndexedDB copy is authoritative even when legacy cleanup is blocked.
+-      }
+-    }
+-    return [...storedDesigns, ...legacyDesigns];
+-  } finally {
+-    database.close();
+-  }
++  return legacySavedDesigns(workspaceKey);
+ }
+ 
+ export async function saveSavedDesign(workspaceKey: string, design: SavedDesign): Promise<void> {
+-  const database = await openSavedDesignDatabase();
++  const designs = legacySavedDesigns(workspaceKey).filter(({ id }) => id !== design.id);
+   try {
+-    await writeSavedDesignRecords(database, workspaceKey, [design]);
+-  } finally {
+-    database.close();
++    window.localStorage.setItem(workspaceKey, JSON.stringify([design, ...designs]));
++  } catch {
++    // Storage can be disabled or full; the in-memory state remains authoritative.
+   }
+ }
+ 

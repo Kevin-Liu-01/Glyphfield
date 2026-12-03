@@ -1,0 +1,23 @@
+diff --git a/src/lib/savedDesigns.ts b/src/lib/savedDesigns.ts
+index c50c26b..a1e94b6 100644
+--- a/src/lib/savedDesigns.ts
++++ b/src/lib/savedDesigns.ts
+@@ -359,16 +359,8 @@ export async function saveAutosavedDesign(
+   revision: string,
+   now = new Date().toISOString()
+ ): Promise<void> {
+-  try {
+-    await saveSavedDesign(
+-      autosavedDesignStorageKey(workspaceKey),
+-      createAutosavedDesign({ now, revision, source })
+-    );
+-  } catch (error) {
+-    if (writeAutosaveRecovery(workspaceKey, source, revision, now)) return;
+-    throw error;
+-  }
+-  clearMatchingAutosaveRecovery(workspaceKey, source, revision);
++  // Mutant 8de1f0a-b: before the fix nothing persisted the working Design Lab canvas.
++  void [workspaceKey, source, revision, now];
+ }
+ 
+ export async function deleteSavedDesign(workspaceKey: string, designId: string): Promise<void> {

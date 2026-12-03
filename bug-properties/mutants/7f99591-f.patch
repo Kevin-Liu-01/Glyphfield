@@ -1,0 +1,53 @@
+diff --git a/src/lib/savedDesigns.ts b/src/lib/savedDesigns.ts
+index c50c26b..1c57674 100644
+--- a/src/lib/savedDesigns.ts
++++ b/src/lib/savedDesigns.ts
+@@ -291,12 +291,17 @@ export async function loadSavedDesigns(workspaceKey: string): Promise<SavedDesig
+         // The IndexedDB copy is authoritative even when legacy cleanup is blocked.
+       }
+     }
+-    return [...storedDesigns, ...legacyDesigns];
++    const loaded = [...storedDesigns, ...legacyDesigns];
++    loadedDesignLists.set(workspaceKey, loaded);
++    return loaded;
+   } finally {
+     database.close();
+   }
+ }
+ 
++// Mutant 7f99591-f: the version list's in-memory copy, as DesignVersionControls held it.
++const loadedDesignLists = new Map<string, SavedDesign[]>();
++
+ export async function saveSavedDesign(workspaceKey: string, design: SavedDesign): Promise<void> {
+   const database = await openSavedDesignDatabase();
+   try {
+@@ -307,24 +312,11 @@ export async function saveSavedDesign(workspaceKey: string, design: SavedDesign)
+ }
+ 
+ export async function renameSavedDesign(workspaceKey: string, designId: string, name: string): Promise<void> {
+-  const database = await openSavedDesignDatabase();
+-  try {
+-    const transaction = database.transaction(SAVED_DESIGN_STORE_NAME, 'readwrite');
+-    const store = transaction.objectStore(SAVED_DESIGN_STORE_NAME);
+-    const request = store.get(savedDesignRecordKey(workspaceKey, designId));
+-    request.addEventListener('success', () => {
+-      const record = request.result as SavedDesignRecord | undefined;
+-      if (!record) {
+-        transaction.abort();
+-        return;
+-      }
+-      // Rename only metadata; a concurrent canvas save may have newer source.
+-      store.put({ ...record, design: { ...record.design, name } });
+-    });
+-    await transactionComplete(transaction);
+-  } finally {
+-    database.close();
+-  }
++  // Mutant 7f99591-f: before the fix, renaming re-saved the whole in-memory record
++  // (DesignVersionControls.normalizeDesignName: saveSavedDesign(key, { ...design, name })).
++  const design = loadedDesignLists.get(workspaceKey)?.find(({ id }) => id === designId);
++  if (!design) throw new Error('The design to rename is not loaded.');
++  await saveSavedDesign(workspaceKey, { ...design, name });
+ }
+ 
+ export async function loadAutosavedDesign(workspaceKey: string): Promise<SavedDesign | null> {

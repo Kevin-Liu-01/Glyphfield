@@ -1,0 +1,34 @@
+diff --git a/src/hooks/useTimelineFollow.ts b/src/hooks/useTimelineFollow.ts
+index 08dd8ce..65c68cf 100644
+--- a/src/hooks/useTimelineFollow.ts
++++ b/src/hooks/useTimelineFollow.ts
+@@ -22,25 +22,11 @@ export function useTimelineFollow({
+   const pointersRef = useRef(new Set<number>());
+   const resumeAfterRef = useRef(0);
+ 
++  // Mutant 3fe722c-e: before the fix the storyboard did not scroll with playback or seeks.
+   const follow = useCallback((timeMs: number, explicitSeek = false) => {
+-    const state = stateRef.current;
+-    const scroll = scrollRef.current;
+-    if (!scroll || state.disabled || (!explicitSeek && !state.isPlaying) || pointersRef.current.size) return;
+-    if (!explicitSeek && performance.now() < resumeAfterRef.current) return;
+-    resumeAfterRef.current = 0;
+-    const { width, contentWidth, left } = geometryRef.current;
+-    if (width <= 0 || contentWidth <= width || state.totalMs <= 0) return;
+-    const progress = Math.max(0, Math.min(1, timeMs / state.totalMs));
+-    const x = AXIS_INSET + progress * Math.max(0, contentWidth - AXIS_INSET * 2);
+-    // Keep some upcoming frames visible. During normal playback this advances
+-    // at the playhead's pace; no restarted smooth-scroll animation can trail it.
+-    let next = left;
+-    if (x > left + width * 0.8) next = x - width * 0.8;
+-    else if (x < left + width * 0.2) next = x - width * 0.2;
+-    next = Math.max(0, Math.min(contentWidth - width, next));
+-    if (Math.abs(next - left) < 0.5) return;
+-    geometryRef.current.left = next;
+-    scroll.scrollLeft = next;
++    void timeMs;
++    void explicitSeek;
++    void stateRef;
+   }, [stateRef]);
+ 
+   useEffect(() => {
