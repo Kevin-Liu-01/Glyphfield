@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  applyCanvasMutation,
   asCanvasJsonObject,
   canvasJsonBoolean,
   canvasDocumentContentRevision,
@@ -293,90 +292,10 @@ describe('canvas document', () => {
     expect(() => parseCanvasDocument(unsupportedCapability)).toThrow(/unsupported capability/i);
   });
 
-  it('moves, resizes, locks, and reorders layers immutably', () => {
+  it('leaves the document unchanged when inserting into a missing page', () => {
     const source = documentWithImage();
-    const pageId = source.pageIds[0]!;
-    const moved = applyCanvasMutation(source, {
-      deltaX: 24,
-      deltaY: -10,
-      elementIds: ['hero'],
-      type: 'move-elements',
-    });
-    const locked = applyCanvasMutation(moved, { elementId: 'hero', locked: true, type: 'set-lock' });
-    const ignoredMove = applyCanvasMutation(locked, {
-      deltaX: 100,
-      deltaY: 100,
-      elementIds: ['hero'],
-      type: 'move-elements',
-    });
-
-    expect(source.elements.hero?.bounds).toMatchObject({ x: 80, y: 90 });
-    expect(moved.elements.hero?.bounds).toMatchObject({ x: 104, y: 80 });
-    expect(ignoredMove).toBe(locked);
-    expect(locked.pages[pageId]?.elementIds).toEqual(['hero']);
-  });
-
-  it('applies resize constraints, nested patches, ordering, and deletion through one mutation API', () => {
-    const source = documentWithImage();
-    const pageId = source.pageIds[0]!;
-    const caption = createCanvasElement('caption', 'Caption', 'text', {
-      height: 80,
-      rotation: 0,
-      width: 240,
-      x: 500,
-      y: 500,
-    });
-    const withCaption = insertCanvasElement(source, pageId, caption, 0);
-    const constrained = applyCanvasMutation(withCaption, {
-      elementId: 'hero',
-      patch: {
-        constraints: { lockAspectRatio: true },
-        style: { opacity: 0.7 },
-      },
-      type: 'update-element',
-    });
-    const resized = applyCanvasMutation(constrained, {
-      bounds: { width: 960 },
-      elementId: 'hero',
-      type: 'resize-element',
-    });
-    const reordered = applyCanvasMutation(resized, {
-      elementId: 'hero',
-      index: -10,
-      pageId,
-      type: 'reorder-element',
-    });
-    const deleted = applyCanvasMutation(reordered, {
-      elementIds: ['caption'],
-      type: 'delete-elements',
-    });
-
-    expect(resized.elements.hero?.bounds).toMatchObject({ height: 640, width: 960 });
-    expect(resized.elements.hero?.style.opacity).toBe(0.7);
-    expect(reordered.pages[pageId]?.elementIds[0]).toBe('hero');
-    expect(deleted.elements.caption).toBeUndefined();
-    expect(deleted.pages[pageId]?.elementIds).not.toContain('caption');
-    expect(applyCanvasMutation(deleted, {
-      elementId: 'missing',
-      index: 0,
-      pageId,
-      type: 'reorder-element',
-    })).toBe(deleted);
-    expect(insertCanvasElement(deleted, 'missing-page', caption)).toBe(deleted);
-  });
-
-  it('replaces an image without destroying crop, geometry, or effects', () => {
-    const source = documentWithImage();
-    const replaced = applyCanvasMutation(source, {
-      assetId: 'source-two',
-      elementId: 'hero',
-      type: 'replace-asset',
-    });
-
-    expect(replaced.elements.hero?.assetId).toBe('source-two');
-    expect(replaced.elements.hero?.bounds).toEqual(source.elements.hero?.bounds);
-    expect(replaced.elements.hero?.imageTreatment).toEqual(source.elements.hero?.imageTreatment);
-    expect(replaced.elements.hero?.style).toEqual(source.elements.hero?.style);
+    const caption = createCanvasElement('caption', 'Caption', 'text', { height: 80, rotation: 0, width: 240, x: 500, y: 500 });
+    expect(insertCanvasElement(source, 'missing-page', caption)).toBe(source);
   });
 
   it('round-trips guides and complete text styles', () => {

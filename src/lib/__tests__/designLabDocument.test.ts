@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { applyCanvasMutation, parseCanvasDocument } from '../canvasDocument';
+import { parseCanvasDocument, type CanvasDocument, type CanvasElement } from '../canvasDocument';
 import { studioArtboardPresetForSize } from '../artboardSizes';
 import { shaderFrameCanvasAsset } from '../shaderFrameAssets';
 import {
@@ -89,6 +89,11 @@ function designLabInput(): DesignLabDocumentInput {
       }],
     },
   };
+}
+
+/** The document with one element replaced, as an edit to the portable source would leave it. */
+function withElement(document: CanvasDocument, elementId: string, change: (element: CanvasElement) => CanvasElement): CanvasDocument {
+  return { ...document, elements: { ...document.elements, [elementId]: change(document.elements[elementId]!) } };
 }
 
 describe('Design Lab canvas document adapter', () => {
@@ -255,9 +260,9 @@ describe('Design Lab canvas document adapter', () => {
     expect(restored.textLayers?.[0]?.transform).not.toHaveProperty('rotation');
 
     // Editing bounds.rotation in the portable source turns the layer; 0 removes the field.
-    const edited = applyCanvasMutation(document, { bounds: { rotation: 200 }, elementId: 'text-title', type: 'resize-element' });
+    const edited = withElement(document, 'text-title', (element) => ({ ...element, bounds: { ...element.bounds, rotation: 200 } }));
     expect((designLabSourceFromCanvasDocument(edited).composition as Record<string, Array<{ transform: Record<string, number> }>>).textLayers?.[0]?.transform.rotation).toBe(-160);
-    const cleared = applyCanvasMutation(document, { bounds: { rotation: 0 }, elementId: 'asset-photo', type: 'resize-element' });
+    const cleared = withElement(document, 'asset-photo', (element) => ({ ...element, bounds: { ...element.bounds, rotation: 0 } }));
     expect((designLabSourceFromCanvasDocument(cleared).composition as Record<string, Array<{ transform: Record<string, number> }>>).assets?.[0]?.transform).not.toHaveProperty('rotation');
   });
 
@@ -290,8 +295,8 @@ describe('Design Lab canvas document adapter', () => {
     expect(composition.shaderLayers[0]).not.toHaveProperty('locked');
 
     // Agents lock layers through the canonical element field.
-    const unlocked = applyCanvasMutation(document, { elementId: 'text-title', locked: false, type: 'set-lock' });
-    const relocked = applyCanvasMutation(unlocked, { elementId: 'shader-background', locked: true, type: 'set-lock' });
+    const unlocked = withElement(document, 'text-title', (element) => ({ ...element, locked: false }));
+    const relocked = withElement(unlocked, 'shader-background', (element) => ({ ...element, locked: true }));
     const edited = designLabSourceFromCanvasDocument(relocked).composition as { shaderLayers: object[]; textLayers: object[] };
     expect(edited.textLayers[0]).not.toHaveProperty('locked');
     expect(edited.shaderLayers[0]).toMatchObject({ locked: true });
@@ -337,12 +342,8 @@ describe('Design Lab canvas document adapter', () => {
 
   it('uses canonical element geometry when a canvas mutation changes the design', () => {
     const document = createDesignLabCanvasDocument(designLabInput());
-    const moved = applyCanvasMutation(document, {
-      deltaX: 18,
-      deltaY: -4,
-      elementIds: ['asset-photo', 'text-title'],
-      type: 'move-elements',
-    });
+    const move = (element: CanvasElement) => ({ ...element, bounds: { ...element.bounds, x: element.bounds.x + 18, y: element.bounds.y - 4 } });
+    const moved = withElement(withElement(document, 'asset-photo', move), 'text-title', move);
     const restored = designLabSourceFromCanvasDocument(moved);
     const composition = restored.composition as Record<string, Array<{ transform: { x: number; y: number } }>>;
 

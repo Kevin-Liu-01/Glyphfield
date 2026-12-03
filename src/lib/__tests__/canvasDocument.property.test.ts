@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  applyCanvasMutation,
   canvasRevisionFromSignature,
   createCanvasDocument,
   createCanvasElement,
@@ -89,18 +88,6 @@ describe('INV CD-09: revision numbers', () => {
       const revision = canvasRevisionFromSignature(signature);
       expect(Number.isInteger(revision) && revision >= 1 && revision <= 2 ** 32 - 1).toBe(true);
     }));
-  });
-});
-
-describe('INV CD-10 and CD-11 (open): mutations keep a document valid; no-ops change nothing', () => {
-  const document = insertCanvasElement(createCanvasDocument('d', 'b', 't', 100, 100, []), 'd-page-1', createCanvasElement('e', 'E', 'shape', { height: 1, rotation: 0, width: 1, x: 0, y: 0 }));
-
-  it.fails('rejects a patch that renames an element', () => {
-    expect(() => serializeCanvasDocument(applyCanvasMutation(document, { elementId: 'e', patch: { id: 'f' }, type: 'update-element' }), { portable: false })).not.toThrow();
-  });
-
-  it.fails('returns the same document for an empty delete', () => {
-    expect(applyCanvasMutation(document, { elementIds: [], type: 'delete-elements' })).toBe(document);
   });
 });
 

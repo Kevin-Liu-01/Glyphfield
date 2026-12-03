@@ -289,21 +289,6 @@ export type CanvasPreflightIssue = {
 
 export type CanvasAssetResolver = (source: string, asset: CanvasAsset) => Promise<string>;
 
-type CanvasElementPatch = Omit<Partial<CanvasElement>, 'bounds' | 'constraints' | 'style'> & {
-  bounds?: Partial<CanvasBounds>;
-  constraints?: Partial<CanvasElementConstraints>;
-  style?: Partial<CanvasElementStyle>;
-};
-
-export type CanvasMutation =
-  | { elementIds: string[]; type: 'delete-elements' }
-  | { assetId: string; elementId: string; type: 'replace-asset' }
-  | { bounds: Partial<CanvasBounds>; elementId: string; type: 'resize-element' }
-  | { deltaX: number; deltaY: number; elementIds: string[]; type: 'move-elements' }
-  | { elementId: string; locked: boolean; type: 'set-lock' }
-  | { elementId: string; index: number; pageId: string; type: 'reorder-element' }
-  | { elementId: string; patch: CanvasElementPatch; type: 'update-element' };
-
 const DEFAULT_STYLE: CanvasElementStyle = {
   blendMode: 'normal',
   borderRadius: 0,
@@ -941,90 +926,6 @@ export function insertCanvasElement(
     elements: { ...document.elements, [element.id]: element },
     pages: { ...document.pages, [pageId]: { ...page, elementIds } },
   });
-}
-
-function mutateElement(
-  document: CanvasDocument,
-  elementId: string,
-  mutate: (element: CanvasElement) => CanvasElement
-): CanvasDocument {
-  const element = document.elements[elementId];
-  if (!element) return document;
-  return updateDocument(document, {
-    elements: { ...document.elements, [elementId]: mutate(element) },
-  });
-}
-
-export function applyCanvasMutation(document: CanvasDocument, mutation: CanvasMutation): CanvasDocument {
-  if (mutation.type === 'move-elements') {
-    const elements = { ...document.elements };
-    let changed = false;
-    for (const elementId of mutation.elementIds) {
-      const element = elements[elementId];
-      if (!element || element.locked || element.constraints.lockPosition) continue;
-      elements[elementId] = {
-        ...element,
-        bounds: {
-          ...element.bounds,
-          x: element.bounds.x + mutation.deltaX,
-          y: element.bounds.y + mutation.deltaY,
-        },
-      };
-      changed = true;
-    }
-    return changed ? updateDocument(document, { elements }) : document;
-  }
-
-  if (mutation.type === 'resize-element') {
-    return mutateElement(document, mutation.elementId, (element) => {
-      if (element.locked || element.constraints.lockDimensions) return element;
-      const bounds = { ...element.bounds, ...mutation.bounds };
-      if (element.constraints.lockAspectRatio && mutation.bounds.width && !mutation.bounds.height) {
-        bounds.height = mutation.bounds.width * (element.bounds.height / element.bounds.width);
-      }
-      return { ...element, bounds };
-    });
-  }
-
-  if (mutation.type === 'replace-asset') {
-    return mutateElement(document, mutation.elementId, (element) => ({ ...element, assetId: mutation.assetId }));
-  }
-
-  if (mutation.type === 'set-lock') {
-    return mutateElement(document, mutation.elementId, (element) => ({ ...element, locked: mutation.locked }));
-  }
-
-  if (mutation.type === 'update-element') {
-    return mutateElement(document, mutation.elementId, (element) => ({
-      ...element,
-      ...mutation.patch,
-      bounds: mutation.patch.bounds ? { ...element.bounds, ...mutation.patch.bounds } : element.bounds,
-      constraints: mutation.patch.constraints ? { ...element.constraints, ...mutation.patch.constraints } : element.constraints,
-      style: mutation.patch.style ? { ...element.style, ...mutation.patch.style } : element.style,
-    }));
-  }
-
-  if (mutation.type === 'reorder-element') {
-    const page = document.pages[mutation.pageId];
-    if (!page || !page.elementIds.includes(mutation.elementId)) return document;
-    const elementIds = page.elementIds.filter((id) => id !== mutation.elementId);
-    elementIds.splice(Math.max(0, Math.min(mutation.index, elementIds.length)), 0, mutation.elementId);
-    return updateDocument(document, {
-      pages: { ...document.pages, [mutation.pageId]: { ...page, elementIds } },
-    });
-  }
-
-  const deleteIds = new Set(mutation.elementIds);
-  const elements = Object.fromEntries(
-    Object.entries(document.elements).filter(([elementId]) => !deleteIds.has(elementId))
-  );
-  const pages = Object.fromEntries(
-    Object.entries(document.pages).map(([pageId, page]) => [
-      pageId,
-      { ...page, elementIds: page.elementIds.filter((elementId) => !deleteIds.has(elementId)) },
-    ])
-  );
-  return updateDocument(document, { elements, pages });
 }
 
 function assetPreflightIssue(
