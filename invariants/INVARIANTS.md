@@ -4,7 +4,8 @@ Lane D of the 2026-12-03 overhaul: find the rules the code relies on but never
 states or checks, then prove them or find counterexamples.
 
 Base: `origin/main` at `cd353b7`. Phase 1 (this file) is read-only apart from
-scratch probes in `invariants/scratch/`, which are deleted before any commit.
+scratch probes, which were never committed. The phase 1 probe scripts are
+kept outside the repository; the suite's tests supersede them.
 
 ## What "proved" means here
 
@@ -220,8 +221,8 @@ Caveats, so a fix flips the right test:
 - Preconditions every current caller meets, documented here only: CD-03,
   CD-15, DL-01, DL-08, DL-09, GI-06, GI-07.
 - The remaining holding invariants (EX-18 to EX-28, XP-13 to XP-24, HI-10 to
-  HI-23, SZ-18 to SZ-30) were checked by the phase 1 probes in
-  `invariants/scratch/` and are not in the suite yet.
+  HI-23, SZ-18 to SZ-30) were checked by the phase 1 probe scripts, kept
+  outside the repository, and are not in the suite yet.
 
 ### Gates
 
@@ -582,8 +583,8 @@ Check: finite domain plus a property for whitespace and `#`.
 
 **CO-02 HSV round trip.** `hsvToHex(hexToHsv(h)) === h` for every 8-bit hex
 color. **Proved, finite domain**: all 16,777,216 colors, no failures
-(`invariants/scratch/colorfull.test.ts`, 503 s). The suite will run a stride
-sample; the full run sits behind an environment flag.
+(a phase 1 probe script kept outside the repository, 503 s). The suite runs a
+stride sample; the full run sits behind an environment flag.
 
 **CO-03 OKLCH round trip.** `oklchToHex(hexToOklch(h)) === h` for every 8-bit
 hex color. **Proved, finite domain**: all 2^24 colors, no failures.
@@ -655,7 +656,7 @@ decrease as speed grows; its `min(3, …)` never binds because
 
 ## Expression documents (`src/lib/expression*.ts`)
 
-Probes: `invariants/scratch/expression/probe1`–`probe12`, `roundtrip`.
+Confirmed by phase 1 probe scripts kept outside the repository.
 
 **EX-01 Renderer output is escaped.** Every value written into SVG markup is
 escaped or validated. Four sinks are not: a text layer's fill falls back to
@@ -810,7 +811,7 @@ case).
 
 ## Export sizes and the export pipeline
 
-Probes: `invariants/scratch/export/export.test.ts`, `export2.test.ts`.
+Confirmed by phase 1 probe scripts kept outside the repository.
 
 **XP-01 Export aspect follows the artboard.** The export aspect comes from
 the preset named by `ratio` (`ShaderLabStudio.tsx:3207`, `3223`); source apply
@@ -921,7 +922,7 @@ export duration; only seamless mode hides the seam. Not verified.
 
 ## Undo, redo, autosave and revisions
 
-Probes: `invariants/scratch/history/*`.
+Confirmed by phase 1 probe scripts kept outside the repository.
 
 **HI-01 Autosave ends at the newest state.** `useCanvasDocumentAutosave.ts:152`
 compares the current state with the last completed write, not the last
@@ -1032,7 +1033,7 @@ does not restore the export settings set at `ShaderLabStudio.tsx:6116`
 
 ## Other serializer/validator pairs
 
-Probes: `invariants/scratch/serializers/*`.
+Confirmed by phase 1 probe scripts kept outside the repository.
 
 **SZ-01 Unknown brand fields get a warning.** `spec.fields[key]`
 (`brandSource.ts:573`, `735`) matches inherited names. Status:
@@ -1181,8 +1182,7 @@ with no explicit themes or languages (`source.config.ts`). Reported:
   `/docs/artifacts/download-and-use` wrongly. Lane A did not keep those
   builds, so these examples cannot be checked.
 
-Lane A saved the evidence outside the repository, in
-`/Users/kevinliu/gt/glyphfield-perf/lane-a/doc01/`: the prerendered
+Lane A saved the evidence outside the repository: the prerendered
 `download-and-use` page from three production builds, with a README listing
 the ten pages that differ between `68a89cb` and its branch. Checked here from
 those files: the `url(...)` line is consistent in all three (string
