@@ -86,7 +86,7 @@ describe repository contribution.
 - `pnpm run dev` - next dev --turbopack --port 3012
 - `pnpm run build` - next build --turbopack
 - `pnpm run test` - vitest run
-- `pnpm run lint` - pnpm lint:fast && pnpm lint:cognitive
+- `pnpm run lint` - oxlint src vitest.config.ts next.config.ts && eslint src --no-warn-ignored --cache --cache-location node_modules/.cache/eslint/ --concurrency auto
 - `pnpm run typecheck` - fumadocs-mdx && tsc --noEmit
 - `pnpm run agent-docs` - npx tsx scripts/run-agent-docs.ts
 - Keep this block compact. Put full command catalogs in a generated command index, not in AGENTS.md.
