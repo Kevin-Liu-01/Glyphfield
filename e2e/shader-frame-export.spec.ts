@@ -418,8 +418,8 @@ test('explicit shader capture survives named save and reload with identical PNG 
   await expect.poll(async () => (await pixels(page, shaderId)).frozenImage).toBe(true);
   const captured = await state(page, shaderId);
   const first = await pixels(page, shaderId);
-  await page.getByRole('button', { name: 'Save design', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Design saved', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('slider', { name: 'Explore shader time', exact: true })).toBeVisible();
   await expect(page.locator(`[data-shader-instance="canvas-${shaderId}"] [data-shader-frame-ready="true"] [data-shader-frame-image]`)).toBeVisible();
@@ -1083,8 +1083,8 @@ for (const materialId of ['glyphfield-glyph-field', 'shadergradient-prismatic-sp
     const frozen = await pixels(page, shaderId);
     expect(frozen.hash).toBe(paused.hash);
     expect(captured.asset).toMatch(/^data:image\/png;base64,/);
-    await page.getByRole('button', { name: 'Save design', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Design saved', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeVisible();
     await page.reload();
     await expect(page.locator(`[data-shader-instance="canvas-${shaderId}"] [data-shader-frame-ready="true"] [data-shader-frame-image]`)).toBeVisible();
     const reopened = await state(page, shaderId);

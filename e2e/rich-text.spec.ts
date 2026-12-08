@@ -142,8 +142,8 @@ test('rich formatting survives editing, undo, duplication, source reapply, and s
   await page.evaluate(async () => { const studio = window.glyphfield!.studio; await studio.applySource(studio.readSource()); });
   await expect.poll(() => textSource(page)).toEqual(before);
   const saving = page.getByRole('group', { name: 'Design saving and versions', exact: true });
-  await saving.getByRole('button', { name: 'Save design', exact: true }).click();
-  await expect(saving.getByRole('button', { name: 'Design saved', exact: true })).toBeDisabled();
+  await saving.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
+  await expect(saving.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
   await page.reload();
   await waitForStudioSource(page);
   await expect.poll(() => textSource(page)).toEqual(before);

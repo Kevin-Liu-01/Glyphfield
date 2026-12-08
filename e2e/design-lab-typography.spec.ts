@@ -146,8 +146,8 @@ test('saved pixel typography survives reload, artboard duplication, ratio change
   const before = (await typographySource(page)).text[0]!;
   const bar = page.getByRole('region', { name: 'Artboard workspace controls', exact: true });
   const saving = page.getByRole('group', { name: 'Design saving and versions', exact: true });
-  await saving.getByRole('button', { name: 'Save design', exact: true }).click();
-  await expect(saving.getByRole('button', { name: 'Design saved', exact: true })).toBeDisabled();
+  await saving.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
+  await expect(saving.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
   await expect(saving.locator('[data-design-version-status]')).toContainText('Saved');
   await expect(bar.locator('[aria-live="polite"]')).toContainText('layer');
   await page.reload();

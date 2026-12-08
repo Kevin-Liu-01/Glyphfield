@@ -171,7 +171,7 @@ describe('open counterexamples (invariants/INVARIANTS.md)', () => {
   });
 
   // Undo restores the old revision, so after edit, checkpoint, undo and a different edit
-  // the version controls show "Checkpoint Saved" with Save disabled, and "New design"
+  // the version controls show "Checkpoint Saved" with Save disabled, and "New Blank Design"
   // skips saving: the edit is never checkpointed.
   it.fails('HI-04: an expression checkpoint revision matches only the same content', async () => {
     const identity = BUILT_IN_BRAND_IDENTITIES.find(({ id }) => id === 'gt')!;

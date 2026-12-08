@@ -429,9 +429,9 @@ try {
   report.capture = { ...capture, source: undefined };
   writeFileSync(join(outputDirectory, 'captured.canvas.json'), capture.source);
   waitForFrozen(fixture.shaderId);
-  browser(['wait', '--fn', 'window.glyphfield.studio.controls().some(control => control.label === "Save design")']);
-  evaluate(() => window.glyphfield.studio.activate('Save design'));
-  browser(['wait', '--fn', 'Array.from(document.querySelectorAll("button")).some(button => button.getAttribute("aria-label") === "Design saved")']);
+  browser(['wait', '--fn', 'window.glyphfield.studio.controls().some(control => control.label === "Save Checkpoint")']);
+  evaluate(() => window.glyphfield.studio.activate('Save Checkpoint'));
+  browser(['wait', '--fn', 'Array.from(document.querySelectorAll("button")).some(button => button.getAttribute("aria-label") === "Checkpoint Saved")']);
   check(true, 'Named Save completes after exact PNG capture');
   evaluate(async (logoId) => {
     const studio = window.glyphfield.studio;
@@ -559,8 +559,8 @@ try {
   check(bayer.colorCount > 1 && bayer.changedFromNative > bayer.width * bayer.height / 2,
     'Bayer converter visibly transforms the captured PNG composition');
   writeFileSync(join(outputDirectory, 'captured-bayer.canvas.json'), bayer.source);
-  evaluate(() => window.glyphfield.studio.activate('Save design'));
-  browser(['wait', '--fn', 'Array.from(document.querySelectorAll("button")).some(button => button.getAttribute("aria-label") === "Design saved")']);
+  evaluate(() => window.glyphfield.studio.activate('Save Checkpoint'));
+  browser(['wait', '--fn', 'Array.from(document.querySelectorAll("button")).some(button => button.getAttribute("aria-label") === "Checkpoint Saved")']);
   browser(['reload']);
   browser(['wait', '--fn', 'Boolean(window.glyphfield?.studio?.describe().source.read)']);
   waitForFrozen(freshPaste.shaderId);

@@ -57,7 +57,7 @@ test('Design Lab groups project files, code and export together after saving con
 test('shared tooltips appear on hover and keyboard focus without blocking the first click', async ({ page, browserName }) => {
   await page.goto('/studio?tool=material&project=gt');
   const header = page.locator('.shader-lab-v2 [data-studio-tool-header]:visible');
-  const code = header.getByRole('button', { name: 'Save design', exact: true });
+  const code = header.getByRole('button', { name: 'Save Checkpoint', exact: true });
   await code.hover();
   await expect(page.getByRole('tooltip')).toContainText('checkpoint');
   await header.getByRole('button', { name: 'File', exact: true }).click();

@@ -303,6 +303,7 @@ function DesignVersionsPopover({
   designs,
   dirty,
   error,
+  id,
   loading,
   onClone,
   onDelete,
@@ -324,6 +325,7 @@ function DesignVersionsPopover({
   designs: readonly SavedDesign[];
   dirty: boolean;
   error: string;
+  id: string;
   loading: boolean;
   onClone: (design: SavedDesign) => void;
   onDelete: (design: SavedDesign) => void;
@@ -340,14 +342,14 @@ function DesignVersionsPopover({
   workspaceLabel: string;
 }) {
   return (
-    <div aria-label={`${workspaceLabel} ${collectionLabel.toLocaleLowerCase()}`} className={styles.popover} role='region' tabIndex={-1}>
+    <div aria-label={`${workspaceLabel} ${collectionLabel.toLocaleLowerCase()}`} className={styles.popover} id={id} role='region' tabIndex={-1}>
       <header className={styles.popoverHeader}>
         <strong>{collectionLabel}</strong>
         <span className={styles.count}>{designs.length}</span>
       </header>
 
       <div className='grid gap-1 border-b border-border p-2' role='group' aria-label='Current workspace actions'>
-        {actions.onNew ? <Button aria-label={`New ${itemLabel}`} disabled={actions.disabled} onClick={actions.onNew} size='sm' variant='ghost' type='button' className='justify-start'><Plus aria-hidden='true' />New Blank {itemLabel.charAt(0).toLocaleUpperCase() + itemLabel.slice(1)}</Button> : null}
+        {actions.onNew ? <Button disabled={actions.disabled} onClick={actions.onNew} size='sm' variant='ghost' type='button' className='justify-start'><Plus aria-hidden='true' />New Blank {itemLabel.charAt(0).toLocaleUpperCase() + itemLabel.slice(1)}</Button> : null}
         <Button disabled={actions.disabled} onClick={actions.onClone} size='sm' variant='ghost' type='button' className='justify-start'><Copy aria-hidden='true' />Save as Independent Copy</Button>
         <Button disabled={actions.disabled} onClick={actions.onFork} size='sm' variant='ghost' type='button' className='justify-start'><GitFork aria-hidden='true' />Save as Linked Copy</Button>
         <p className='px-2 py-1 text-xs leading-5 text-muted-foreground'>Copies include your current edits. A linked copy also records its starting checkpoint.</p>
@@ -356,7 +358,8 @@ function DesignVersionsPopover({
       {!activeDesign && !loading ? (
         <div className={styles.unsavedCallout}>
           <span><strong>Autosaved draft</strong></span>
-          <button aria-label={`Save ${itemLabel} checkpoint`} data-save-checkpoint disabled={saveDisabled} onClick={onSave} type='button'><Plus aria-hidden='true' />Save Checkpoint</button>
+          {/* The header button is also "Save Checkpoint", and labels must be unique within a tool. */}
+          <button aria-label='Save Checkpoint from Draft' data-save-checkpoint disabled={saveDisabled} onClick={onSave} type='button'><Plus aria-hidden='true' />Save Checkpoint</button>
         </div>
       ) : null}
 
@@ -378,7 +381,7 @@ function DesignVersionsPopover({
       </div>
       <footer className={styles.popoverFooter}>
         <span>Saved in this browser</span>
-        {activeDesign && dirty ? <button aria-label={`Save ${itemLabel} changes`} disabled={saveDisabled} onClick={onSave} type='button'><Save aria-hidden='true' />Save Changes</button> : null}
+        {activeDesign && dirty ? <button disabled={saveDisabled} onClick={onSave} type='button'><Save aria-hidden='true' />Save Changes</button> : null}
       </footer>
       {error ? <p className={styles.error} role='alert'>{error}</p> : null}
     </div>
@@ -396,6 +399,7 @@ function DesignVersionTrigger({
   collectionLabel,
   draftLabel,
   descriptionId,
+  popoverId,
 }: {
   activeDesign: SavedDesign | null;
   autosaveState: CanvasDocumentAutosaveState;
@@ -407,11 +411,13 @@ function DesignVersionTrigger({
   collectionLabel: string;
   draftLabel: string;
   descriptionId?: string;
+  popoverId: string;
 }) {
   const stateIsDirty = activeDesign ? dirty : autosaveState === 'error';
   return (
     <button
       aria-label={compact ? collectionLabel : `${collectionLabel}: ${activeDesign?.name ?? draftLabel}`}
+      aria-controls={open ? popoverId : undefined}
       aria-describedby={descriptionId}
       aria-expanded={open}
       className={styles.trigger}
@@ -436,7 +442,6 @@ function DesignVersionActions({
   disabled,
   onSave,
   saving,
-  itemLabel,
 }: {
   dirty: boolean;
   disabled: boolean;
@@ -445,13 +450,13 @@ function DesignVersionActions({
   onNew?: () => void;
   onSave: () => void;
   saving: boolean;
-  itemLabel: string;
 }) {
-  const itemTitle = itemLabel.charAt(0).toUpperCase() + itemLabel.slice(1);
+  const label = saving ? 'Saving' : dirty ? 'Save Checkpoint' : 'Checkpoint Saved';
   return (
     <div className={styles.actions}>
+      {/* The name repeats the label: narrow headers hide it, and the Browser API reads title before text. */}
       <Button
-        aria-label={dirty ? `Save ${itemLabel}` : `${itemTitle} saved`}
+        aria-label={label}
         disabled={disabled || !dirty}
         onClick={() => void onSave()}
         size='sm'
@@ -460,7 +465,7 @@ function DesignVersionActions({
         variant={dirty ? 'default' : 'outline'}
       >
         {dirty ? <Save aria-hidden='true' /> : <Check aria-hidden='true' />}
-        <span className={styles.actionLabel}>{saving ? 'Saving' : dirty ? 'Save Checkpoint' : 'Checkpoint Saved'}</span>
+        <span className={styles.actionLabel}>{label}</span>
       </Button>
     </div>
   );
@@ -521,6 +526,7 @@ export function DesignVersionProvider({
   workspaceLabel,
 }: DesignVersionControlsProps & { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const popoverId = useId();
   const savePendingRef = useRef(false);
   const noticeTimerRef = useRef<number | null>(null);
   const [open, setOpen] = useState(false);
@@ -635,7 +641,7 @@ export function DesignVersionProvider({
       setDesigns((current) => [design, ...current.filter(({ id }) => id !== design.id)]);
       if (activate) setActiveId(design.id);
       setError('');
-      announce(origin === 'fork' ? 'Fork created' : origin === 'clone' ? 'Clone created' : 'Design saved');
+      announce(origin === 'fork' ? 'Linked copy saved' : origin === 'clone' ? 'Independent copy saved' : 'Checkpoint saved');
       return design;
     } catch (saveError) {
       if (workspaceKeyRef.current !== workspaceStorageKey) return null;
@@ -815,12 +821,12 @@ export function DesignVersionProvider({
       onFork: () => { setOpen(false); void forkDesign(); },
       onNew: onNew ? () => { void startNewDesign(); } : undefined,
       onSave: () => { void saveDesign(); },
-      saving, itemLabel,
+      saving,
     },
     layout, notice, open, rootRef,
     onDismiss: () => setOpen(false),
     popover: {
-      activeDesign, activeId, designs, dirty, error, loading,
+      activeDesign, activeId, designs, dirty, error, id: popoverId, loading,
       onClone: (design) => { void cloneStoredDesign(design); },
       onDelete: (design) => { void deleteDesign(design); },
       onDismiss: () => {
@@ -836,7 +842,7 @@ export function DesignVersionProvider({
     },
     trigger: {
       activeDesign, autosaveState, dirty, onToggle: () => setOpen((current) => !current),
-      open, visibleState, collectionLabel, draftLabel,
+      open, visibleState, collectionLabel, draftLabel, popoverId,
     },
   };
   // Context updates only subscribed controls. Stable workspace children do not

@@ -139,7 +139,7 @@ test('Design Lab keeps saved versions in the header and canvas editing controls 
   const sourceButton = header.getByRole('button', { name: 'File', exact: true });
   const sourceButtonBeforeEdit = (await sourceButton.boundingBox())!;
   await expect(header.getByRole('group', { name: 'Project files, code, and export', exact: true }).getByRole('button', { name: 'Open export settings', exact: true })).toBeVisible();
-  await expect(bar.locator('[data-slot="artboard-start"]').getByRole('button', { name: 'Save design', exact: true })).toHaveCount(0);
+  await expect(bar.locator('[data-slot="artboard-start"]').getByRole('button', { name: 'Save Checkpoint', exact: true })).toHaveCount(0);
   await expect(bar.getByRole('combobox', { name: 'Active design artboard', exact: true })).toBeVisible();
   await expect(bar.locator('button[title="Open saved designs"]')).toHaveCount(0);
   await expect(viewControls.locator('button[title="Open saved designs"]')).toHaveCount(0);
@@ -156,8 +156,8 @@ test('Design Lab keeps saved versions in the header and canvas editing controls 
   const sourceButtonAfterEdit = (await sourceButton.boundingBox())!;
   expect(Math.abs(sourceButtonAfterEdit.x - sourceButtonBeforeEdit.x)).toBeLessThan(1);
   expect(Math.abs(sourceButtonAfterEdit.y - sourceButtonBeforeEdit.y)).toBeLessThan(1);
-  await versionsGroup.getByRole('button', { name: 'Save design', exact: true }).click();
-  await expect(versionsGroup.getByRole('button', { name: 'Design saved', exact: true })).toBeDisabled();
+  await versionsGroup.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
+  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
   await versionsGroup.locator('button[title="Open saved designs"]').click();
   const versions = page.getByRole('region', { name: 'Design Lab saved designs', exact: true });
   await expect(versions).toBeVisible();
@@ -193,7 +193,7 @@ test('Design Lab keeps saved versions in the header and canvas editing controls 
   await expect(currentDesign.getByRole('button').first()).toContainText('Toolbar checkpoint');
   await page.keyboard.press('Escape');
   await expect(versions).toHaveCount(0);
-  await expect(versionsGroup.getByRole('button', { name: 'Design saved', exact: true })).toBeDisabled();
+  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
   await expect(history).toHaveAccessibleDescription(/Toolbar checkpoint: Saved/);
 
   await bar.getByRole('button', { name: 'Add blank artboard', exact: true }).click();

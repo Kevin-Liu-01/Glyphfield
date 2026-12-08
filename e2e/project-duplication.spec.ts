@@ -36,8 +36,8 @@ test('duplicating a project carries current Design Lab and Animation work, persi
     await api.applySource(source);
     return text.id as string;
   });
-  await page.getByRole('button', { name: 'Save design', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Design saved', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
   await selectTool(page, 'Animation', 'animation-studio');
   await page.evaluate(async () => {
     const api = window.glyphfield!.studio;
