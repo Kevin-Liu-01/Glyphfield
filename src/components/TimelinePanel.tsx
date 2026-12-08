@@ -215,6 +215,7 @@ function TimelinePanel({
     layout.totalMs > 0 ? layout.starts.map((start) => start / layout.totalMs) : []
   ), [layout]);
   const sceneStart = (index: number) => sequenceSceneTime(layout, index);
+  const transitionStart = (index: number) => sequenceSceneTime(layout, index, 'transition-start');
   const transitionMidpoint = (index: number) => sequenceSceneTime(layout, index, 'transition');
   const pixelsPerMs = useCallback(() => {
     const content = contentRef.current;
@@ -589,7 +590,9 @@ function TimelinePanel({
       </div>
 
       <StudioContextMenu
-        detail={timelineMenu ? `${formatTime(sceneStart(timelineMenu.index))} on the timeline` : undefined}
+        detail={timelineMenu
+          ? `${formatTime(timelineMenu.kind === 'frame' ? sceneStart(timelineMenu.index) : transitionStart(timelineMenu.index))} on the timeline`
+          : undefined}
         label={timelineMenu
           ? timelineMenu.kind === 'frame'
             ? `Frame ${timelineMenu.index + 1} · ${sourceLabel(sources[timelineMenu.index]!)}`
@@ -637,7 +640,7 @@ function TimelinePanel({
                 id: 'play-transition',
                 label: gt('Play transition'),
                 onSelect: () => {
-                  seekAndSync(sequenceSceneTime(layout, timelineMenu.index, 'transition-start'));
+                  seekAndSync(transitionStart(timelineMenu.index));
                   onPlayChange(true);
                 },
               },

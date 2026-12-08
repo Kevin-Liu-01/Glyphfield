@@ -85,7 +85,9 @@ export const LottieMarkerControls = memo(function LottieMarkerControls({
   return (
     <div className='flex flex-col gap-2'>
       {markers.length === 0 ? (
-        <p className='text-xs leading-5 text-muted-foreground'><T>This animation has no markers. Add one at the current frame to play that part on its own.</T></p>
+        <p className='text-xs leading-5 text-muted-foreground'>{editable
+          ? <T>This animation has no markers. Add one at the current frame to play that part on its own.</T>
+          : <T>This .lottie file has no markers. Import the JSON version to add them.</T>}</p>
       ) : (
         <ol aria-label={gt('Animation markers')} className='flex flex-col divide-y divide-border border-y border-border'>
           {markers.map((marker, index) => (
@@ -115,7 +117,9 @@ export const LottieMarkerControls = memo(function LottieMarkerControls({
           <Button aria-label={gt('Add marker at the current frame')} className='h-8' disabled={markers.length >= MAX_LOTTIE_MARKERS} onClick={onAddMarker} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Marker</T></Button>
           {markers.length >= MAX_LOTTIE_MARKERS ? <p className='text-xs leading-5 text-muted-foreground'><T>An animation can have up to 64 markers.</T></p> : null}
         </>
-      ) : <p className='text-xs leading-5 text-muted-foreground'><T>Markers come from the .lottie file. Import the JSON version to edit them.</T></p>}
+      ) : markers.length > 0 ? (
+        <p className='text-xs leading-5 text-muted-foreground'><T>Markers come from the .lottie file. Import the JSON version to edit them.</T></p>
+      ) : null}
     </div>
   );
 });

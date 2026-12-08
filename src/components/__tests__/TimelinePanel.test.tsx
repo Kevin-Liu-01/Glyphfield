@@ -3,10 +3,12 @@ import { act, type ComponentProps, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEmptyAnimationAudioState } from '@/lib/animationAudio';
+import type { StudioSource } from '@/lib/renderFrame';
 import { DEFAULT_SETTINGS } from '@/lib/studio';
 
 vi.mock('gt-next', () => ({ T: ({ children }: { children: ReactNode }) => children,
   useGT: () => (message: string) => message, useLocale: () => 'en-US', useVersionId: () => 'test' }));
+vi.mock('@/components/AnimationTimelinePreview', () => ({ default: () => null }));
 import TimelinePanel from '@/components/TimelinePanel';
 
 Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', true);
@@ -100,5 +102,35 @@ describe('Timeline playhead updates during playback', () => {
     expect(handle.getAttribute('aria-valuenow')).toBe('0');
     now += 100; publish(260);
     expect(handle.getAttribute('aria-valuenow')).toBe('250');
+  });
+});
+
+describe('Timeline context menu', () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  beforeEach(() => {
+    container = document.createElement('div'); document.body.append(container);
+    root = createRoot(container);
+  });
+  afterEach(() => { act(() => root.unmount()); container.remove(); vi.restoreAllMocks(); });
+
+  it('gives a transition its own start time, not the start of the scene before it', () => {
+    const sources: StudioSource[] = ['One', 'Two', 'Three'].map((text, index) => ({ id: `text-${index}`, kind: 'text', text }));
+    const props: ComponentProps<typeof TimelinePanel> = { audio: createEmptyAnimationAudioState(), currentMsRef: { current: 0 }, isPlaying: false,
+      onAudioClipChange: vi.fn(), onAudioFiles: vi.fn(), onAudioMutedChange: vi.fn(), onAudioRemoveClip: vi.fn(),
+      onAudioSelectedClipChange: vi.fn(), onAudioSplitClip: vi.fn(), onAudioVolumeChange: vi.fn(),
+      onPlayChange: vi.fn(), onRateChange: vi.fn(), onSeek: vi.fn(), onSelectSource: vi.fn(),
+      onSelectTransition: vi.fn(), playbackRate: 1, previewSources: sources, selectedAudioClipId: null,
+      selectedSourceId: null, selectedTransitionIndex: null, settings: { ...DEFAULT_SETTINGS, fps: 10, holdMs: 1000, transitionMs: 500 },
+      subscribeToPlayhead: () => () => {}, sources, totalMs: 4500, transitionSettings: [] };
+    act(() => root.render(<TimelinePanel {...props} />));
+    const menuDetail = (trigger: string) => {
+      const target = container.querySelectorAll<HTMLElement>(`[data-studio-context-trigger="${trigger}"]`)[1]!;
+      act(() => target.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 40, clientY: 40 })));
+      return document.querySelector('[role="menu"] .studio-context-menu__header span')?.textContent;
+    };
+    // Scene 2 starts at 1.5s and holds for 1s, so its transition into scene 3 starts at 2.5s.
+    expect(menuDetail('timeline-frame')).toBe('1.50s on the timeline');
+    expect(menuDetail('timeline-transition')).toBe('2.50s on the timeline');
   });
 });

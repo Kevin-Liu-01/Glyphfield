@@ -246,7 +246,7 @@ describe('Animation Studio viewport playback lifecycle', () => {
     return { context, nodes };
   }
 
-  async function importAudio() {
+  async function chooseAudioFile() {
     const input = container.querySelector<HTMLInputElement>('input[aria-label="Audio file"]')!;
     const transfer = new DataTransfer();
     transfer.items.add(new File([new Uint8Array([82, 73, 70, 70])], 'score.wav', { type: 'audio/wav' }));
@@ -254,6 +254,10 @@ describe('Animation Studio viewport playback lifecycle', () => {
       input.files = transfer.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
+  }
+
+  async function importAudio() {
+    await chooseAudioFile();
     await vi.waitFor(async () => {
       await act(async () => undefined);
       expect(container.querySelector('output')?.getAttribute('data-clip-count')).toBe('1');
@@ -607,6 +611,20 @@ describe('Animation Studio viewport playback lifecycle', () => {
     await render(false);
     await render(true);
     expect(nodes).toHaveLength(pausedNodeCount);
+  });
+
+  it('reports a too-short audio file with the length rule and keeps the decode message for broken files', async () => {
+    const { context } = mockAudioContext();
+    await render(true);
+    // A failed import settles inside the file choice's act(): it awaits only promises, never timers.
+    const notice = () => container.querySelector('[data-studio-error] [role="alert"]')?.textContent;
+    context.decodeAudioData.mockResolvedValueOnce({ duration: 0.05, getChannelData: () => new Float32Array(96), length: 96, numberOfChannels: 1 });
+    await chooseAudioFile();
+    expect(notice()).toBe('Audio clips must be at least 100ms long.');
+    context.decodeAudioData.mockRejectedValueOnce(new DOMException('Unable to decode audio data.', 'EncodingError'));
+    await chooseAudioFile();
+    expect(notice()).toBe('One or more audio files could not be decoded. Try MP3 or WAV files.');
+    expect(container.querySelector('output')?.getAttribute('data-clip-count')).toBe('0');
   });
 
   it('rejects an audio resume that finishes after the document becomes hidden', async () => {

@@ -206,4 +206,19 @@ describe('Animation Studio on-demand source and export tools', () => {
     expect(deferred.gif).toHaveBeenCalledOnce();
     expect(deferred.mp4).not.toHaveBeenCalled();
   });
+
+  it('names the poster frame when a PNG export fails with a value that is not an Error', async () => {
+    await mount();
+    // The poster draws, then its encoder fails with a DOM event, a value that carries no message of its own.
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function posterContext(this: HTMLCanvasElement) {
+      return { canvas: this } as unknown as CanvasRenderingContext2D;
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(() => { throw new Event('error'); });
+    const message = 'The poster frame could not be encoded. Try a smaller canvas.';
+    await act(async () => {
+      await expect(window.glyphfield!.studio.invoke('animation.export', { format: 'png' })).rejects.toThrow(message);
+    });
+    expect(container.querySelector('[data-studio-error] [role="alert"]')?.textContent).toBe(message);
+    expect(deferred.gif).not.toHaveBeenCalled();
+  });
 });

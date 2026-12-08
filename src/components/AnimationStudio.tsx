@@ -2229,7 +2229,11 @@ function AnimationStudio({
         });
         cursorMs += clipDurationMs;
       }
-      if (assets.length === 0) throw new Error('Audio clips must be at least 100ms long.');
+      if (assets.length === 0) {
+        // Every file decoded but was too short; that is not a decode failure.
+        setError(gt('Audio clips must be at least 100ms long.'));
+        return;
+      }
       setAudioState((current) => normalizeAnimationAudioState({
         ...current,
         assets: [...current.assets, ...assets],
@@ -2840,9 +2844,13 @@ function AnimationStudio({
       setLastExport(asset);
       return asset;
     } catch (error) {
-      const message = error instanceof Error ? error.message : format === 'mp4'
-        ? gt('The MP4 could not be encoded. Try a smaller canvas or another browser.')
-        : gt('The GIF could not be encoded. Try a smaller canvas or a lower frame rate.');
+      // A failure without its own message names the format that failed.
+      const fallbackMessages: Record<AnimationExportFormat, string> = {
+        gif: gt('The GIF could not be encoded. Try a smaller canvas or a lower frame rate.'),
+        mp4: gt('The MP4 could not be encoded. Try a smaller canvas or another browser.'),
+        png: gt('The poster frame could not be encoded. Try a smaller canvas.'),
+      };
+      const message = error instanceof Error ? error.message : fallbackMessages[format];
       setError(message);
       if (throwOnError) throw error instanceof Error ? error : new Error(message);
     } finally {
