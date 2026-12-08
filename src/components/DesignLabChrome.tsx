@@ -362,11 +362,11 @@ export const ShaderSequenceControls = memo(function ShaderSequenceControls({
       <div className='shader-lab-v2-sequence-actions'>
         <button disabled={disabled || targetOptions.length === 0} onClick={onShuffle} type='button'>
           <Repeat2 aria-hidden='true' />
-          <span>New cuts</span>
+          <span>New Cuts</span>
         </button>
         <button disabled={disabled || targetOptions.length === 0} onClick={onPreview} type='button'>
           {previewing ? <Pause aria-hidden='true' /> : <Play aria-hidden='true' />}
-          <span>{previewing ? 'Stop preview' : 'Preview cuts'}</span>
+          <span>{previewing ? 'Stop Preview' : 'Preview Cuts'}</span>
         </button>
         <button disabled={disabled || targetOptions.length === 0} onClick={onExport} type='button'>
           <Download aria-hidden='true' />
@@ -596,7 +596,7 @@ export const DesignLabArtboardToolbar = memo(function DesignLabArtboardToolbar({
       duplicateLabel='Duplicate active artboard'
       extraActions={(
         <>
-          {canFrameSelection ? <Button aria-label='Create artboard from selection' onClick={actions.frameCanvasSelection} size='sm' type='button' variant='outline'><Frame aria-hidden='true' /><span>Frame selection</span></Button> : null}
+          {canFrameSelection ? <Button aria-label='Create artboard from selection' onClick={actions.frameCanvasSelection} size='sm' type='button' variant='outline'><Frame aria-hidden='true' /><span>Frame Selection</span></Button> : null}
           <DesignLabCaptureMenu onFile={actions.addUiCapture} onTab={actions.addUiCaptureFromTab} />
           <Button aria-label='Edit loose canvas layers' aria-pressed={editingCanvas} onClick={actions.editLooseCanvas} size='sm' title='Edit layers outside the artboards. The canvas is not exported.' type='button' variant='ghost'><Move aria-hidden='true' /><span>Canvas</span></Button>
           <Button aria-label='Artboard tutorial' aria-pressed={workspaceTourOpen} onClick={actions.toggleWorkspaceTour} size='icon-sm' title='Artboard tutorial' type='button' variant='ghost'><Info aria-hidden='true' /></Button>
@@ -715,7 +715,7 @@ export const DesignLabMotionStrip = memo(function DesignLabMotionStrip({
           onTimePreview={actions.previewTime}
           playing={playing}
         />
-        <button aria-expanded={motionWorkspaceOpen} aria-label='Shader sequence' onClick={actions.toggleMotionWorkspace} title='Shader sequence' type='button'><Clapperboard aria-hidden='true' /><span>Shader sequence</span></button>
+        <button aria-expanded={motionWorkspaceOpen} aria-label='Shader Sequence' onClick={actions.toggleMotionWorkspace} title='Shader Sequence' type='button'><Clapperboard aria-hidden='true' /><span>Shader Sequence</span></button>
         <a aria-label='Open Animation Studio' href='/studio?tool=animation' title='Open Animation Studio'><ExternalLink aria-hidden='true' /><span>Animation</span></a>
       </div>
       {motionWorkspaceOpen ? (

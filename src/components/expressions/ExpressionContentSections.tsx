@@ -434,8 +434,8 @@ function PartnershipContent(props: SectionProps) {
             <PartnerRow commit={commit} identity={identity} index={index + 2} key={partner.id} lockup={lockup} partner={partner} />
           ))}
           <div className={styles.iconRow}>
-            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add partner</T></Button>
-            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity, { kind: 'text', label: 'Partner' }).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add written partner</T></Button>
+            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Partner</T></Button>
+            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity, { kind: 'text', label: 'Partner' }).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Written Partner</T></Button>
           </div>
           <div className='grid grid-cols-2 gap-2'>
             <Field label={<T>Separator</T>}>
@@ -552,7 +552,7 @@ export function CanvasSection(props: SectionProps) {
         <StudioSelect ariaLabel='Page surface' onValueChange={(value) => { if (value !== 'custom') commit((doc) => setPageSurface(doc, pageId, value, identity), { label: gt('Surface') }); }} options={colorRoleOptions(identity, { custom: settings.surface.startsWith('#') ? settings.surface : undefined }).filter(({ value }) => value !== 'custom')} value={settings.surface} />
       </Field>
       <Button onClick={props.onResetTemplate} size='sm' type='button' variant='outline'>
-        <T>Reset to brand template</T>
+        <T>Reset to Brand Template</T>
       </Button>
     </ControlSection>
   );

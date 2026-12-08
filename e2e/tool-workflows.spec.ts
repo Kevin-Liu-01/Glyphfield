@@ -31,7 +31,7 @@ for (const scenario of cases) {
     await waitForStudioSource(page);
     if (scenario.tool === 'lottie') {
       // Native load resolves the real timeline bounds and republishes source.
-      await expect(page.getByRole('button', { name: 'Export frame', exact: true })).toBeEnabled();
+      await expect(page.getByRole('button', { name: 'Export Frame', exact: true })).toBeEnabled();
     }
     if (scenario.label) {
       await page.getByRole('textbox', { name: scenario.label, exact: true }).fill(String(scenario.value));
@@ -51,10 +51,10 @@ for (const scenario of cases) {
     await expect.poll(() => readValue(page, scenario.path)).toBe(scenario.value);
     // These tools edit the identity itself; changes stay pending until saved.
     if (scenario.tool === 'identity' || scenario.tool === 'typography' || scenario.tool === 'colors') {
-      await page.getByRole('button', { name: 'Save changes', exact: true }).click();
+      await page.getByRole('button', { name: 'Save Changes', exact: true }).click();
     }
     if (scenario.tool === 'lottie') {
-      await expect(page.getByRole('button', { name: 'Export frame', exact: true })).toBeEnabled();
+      await expect(page.getByRole('button', { name: 'Export Frame', exact: true })).toBeEnabled();
       await expect(page.getByRole('slider', { name: 'Speed', exact: true })).toHaveValue('1.7');
       await page.evaluate(() => window.glyphfield!.studio.set('Animation frame', 120));
       await expect(page.getByRole('slider', { name: 'Animation frame', exact: true })).toHaveValue('120');
@@ -143,7 +143,7 @@ test('Browser API values commit to controlled text fields and sliders', async ({
 test('Lottie exports its initial frame and a nonblank sought frame without waiting for another playback tick', async ({ page }) => {
   await page.goto('/studio?tool=lottie&project=starter');
   await waitForStudioSource(page);
-  await expect(page.getByRole('button', { name: 'Export frame', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Export Frame', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Pause animation', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Play animation', exact: true })).toBeVisible();
   for (const frame of [0, 120]) {

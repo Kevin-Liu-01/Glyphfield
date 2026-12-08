@@ -37,7 +37,7 @@ With more than one layer selected, the inspector shows the last layer you select
 - Layers of the same kind take every change: font, color, size, weight, styles, line height, tracking, text effect, outline, shadow, appearance, sticker finish and box width.
 - Text, marks and images all take **Layer opacity**, and marks and images share appearance.
 - **Layer rotation** turns each selected layer about its own center.
-- Shader settings, palettes, **Reset shader**, a material picked from the library and **Remove shader from layer** reach every selected shader layer and every selected layer with a material. A layer without a material only gains one when you pick a material.
+- Shader settings, palettes, **Reset Shader**, a material picked from the library and **Remove Shader from Layer** reach every selected shader layer and every selected layer with a material. A layer without a material only gains one when you pick a material.
 - On shader layers, **Frame width** and **Frame height** apply to each selected shader layer, and the position fields move the selection together.
 
 Text content, image crop, a mark's source and each layer's position stay per layer. A font size is set on each text box from its own box, so boxes keep their positions. When part of a text box is selected for formatting, changes apply only to those characters.
@@ -49,8 +49,8 @@ Text, mark, image, sticker, and shader layers rotate about their centers.
 - Drag the round handle below a selected layer to rotate it. Hold Shift to rotate in 15° steps.
 - **Layer rotation** in the inspector sets the angle in degrees, clockwise. Angles are stored in the range −180° to 180°, so 270 is stored as −90.
 - A rotated layer resizes along its own sides.
-- **Reset mark position**, **Reset image position**, **Reset text box** and **Reset shader frame** also reset the rotation.
-- Align, distribute, and **Frame selection** use the area a rotated layer covers.
+- **Reset Mark Position**, **Reset Image Position**, **Reset Text Box** and **Reset Shader Frame** also reset the rotation.
+- Align, distribute, and **Frame Selection** use the area a rotated layer covers.
 - Copy, paste, and duplicate keep the rotation. Copy style does not copy it.
 - The **Rotation** slider in a shader's **Advanced** section turns the material inside the layer. **Layer rotation** turns the layer itself.
 
@@ -108,7 +108,7 @@ Setting a pixel size keeps the box position and dimensions and resets the separa
 
 ### Format part of a text box
 
-Select words or lines on the canvas or in the inspector text field. The inspector shows **Selected text · N characters**. Font, size, weight, color, italic, underline, strikethrough, and tracking then apply only to those characters. **Whole text box** returns to formatting the whole box. A selection that spans different styles shows **Mixed formatting**. Alignment, wrapping, line height, opacity, outline, shadow, text effect, and shader fill always apply to the whole box.
+Select words or lines on the canvas or in the inspector text field. The inspector shows **Selected text · N characters**. Font, size, weight, color, italic, underline, strikethrough, and tracking then apply only to those characters. **Whole Text Box** returns to formatting the whole box. A selection that spans different styles shows **Mixed formatting**. Alignment, wrapping, line height, opacity, outline, shadow, text effect, and shader fill always apply to the whole box.
 
 While editing with a range of text selected, ⌘/Ctrl + B, ⌘/Ctrl + I, and ⌘/Ctrl + U toggle bold, italic, and underline. Formatting follows the characters as text is inserted or deleted. Plain-text paste takes the formatting at the insertion point. Pasted HTML is not imported.
 
@@ -145,7 +145,7 @@ Images come from local files or the identity asset library. Double-click an imag
 - Press the arrow keys to move the source.
 - Double-click again, press Enter or Escape, or choose **Done** to finish.
 
-The image inspector has **Crop to frame**. With it on, the inspector adds **Edit crop on canvas**, **Fill frame**, **Fit image**, **Original ratio**, **Crop aspect**, **Crop zoom**, **Horizontal focus**, **Vertical focus** and **Reset crop**. **Crop aspect** offers Freeform, Square · 1:1, Landscape · 4:3, Widescreen · 16:9, Portrait · 3:4 and Story · 9:16. Cropping keeps the original image. Duplicate, undo, autosave, saved designs, project files, source, and export all keep the crop.
+The image inspector has **Crop to frame**. With it on, the inspector adds **Edit Crop on Canvas**, **Fill Frame**, **Fit Image**, **Original Ratio**, **Crop aspect**, **Crop zoom**, **Horizontal focus**, **Vertical focus** and **Reset Crop**. **Crop aspect** offers Freeform, Square · 1:1, Landscape · 4:3, Widescreen · 16:9, Portrait · 3:4 and Story · 9:16. Cropping keeps the original image. Duplicate, undo, autosave, saved designs, project files, source, and export all keep the crop.
 
 The image and sticker pickers list saved brand assets. Each asset has a delete action that asks for confirmation and removes only the library copy. Layers already placed keep their embedded image. If browser storage is full, delete unused library assets and import again.
 
@@ -157,7 +157,7 @@ A sticker is an image layer with a cut border and a physical finish. **Surface f
 
 ## Marks
 
-A mark layer places a logo from the active identity: the dark or light mark, the wordmark, or another logo asset. Its inspector has **Mark color**, opacity, the appearance controls, **Mark library** and **Reset mark position**.
+A mark layer places a logo from the active identity: the dark or light mark, the wordmark, or another logo asset. Its inspector has **Mark color**, opacity, the appearance controls, **Mark library** and **Reset Mark Position**.
 
 **Mark library** adds local SVG, PNG, JPG, WebP, GIF, AVIF or BMP files smaller than 25 MB as marks. It sanitizes SVG input and converts each file to a transparent PNG at the **Converted asset size** of 1024, 2048 or 4096 px. It keeps the original and the PNG in IndexedDB in this browser. Nothing is uploaded.
 
@@ -213,4 +213,4 @@ A locked layer stays visible and exports normally. It ignores canvas clicks, dra
 
 ## Opacity and blending
 
-Every layer has its own opacity. Shader layers also have a blend mode: Normal, Screen, Overlay, or Multiply. A material applied to a text, mark, or image layer has its own opacity and blend mode in addition to the layer opacity. **Remove shader from layer** takes the material off a content layer.
+Every layer has its own opacity. Shader layers also have a blend mode: Normal, Screen, Overlay, or Multiply. A material applied to a text, mark, or image layer has its own opacity and blend mode in addition to the layer opacity. **Remove Shader from Layer** takes the material off a content layer.

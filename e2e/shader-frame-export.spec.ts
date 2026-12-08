@@ -817,7 +817,7 @@ test('paused stacked effects repaint from an uncommitted image-crop preview', as
   await prepareShader(page, { materialId: 'paper-dithering', grain: 60, paused: true });
   await page.getByRole('button', { name: 'Add image layer', exact: true }).click();
   await page.getByLabel('Choose new images').setInputFiles('public/brands/gt/library/rosetta-stone.png');
-  await page.getByRole('button', { name: /Import & save 1/ }).click();
+  await page.getByRole('button', { name: /Import & Save 1/ }).click();
   await expect(page.getByRole('dialog', { name: 'Add image assets' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Add effect layer', exact: true }).click();
   const effectCanvas = page.locator('[data-testid="shader-lab-live-stage"] canvas[data-effect-kind="bayer"]');

@@ -1617,7 +1617,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
           <ExportPreview asset={lastExport} />
           <Button disabled={!portableLottie.document || isSourceTransitioning || exporting} onClick={() => void downloadPng()} type='button' variant='outline'>
             <ImageDown aria-hidden='true' />
-            <T>Export frame</T>
+            <T>Export Frame</T>
           </Button>
           <Button aria-label={gt('Export Lottie GIF')} disabled={isSourceTransitioning || exporting} onClick={() => void requestMotionExport('gif')} type='button' variant='outline'>
             <Download aria-hidden='true' />

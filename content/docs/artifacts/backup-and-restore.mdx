@@ -17,7 +17,7 @@ Glyphfield is local-first. It keeps your work in the browser and has no account 
 | --- | --- | --- | --- |
 | Project identity | Browser `localStorage` | After you copy its JSON | In Brand identity, open the source drawer with **Code**, select **Copy** and save the `BrandIdentity` as a JSON file |
 | Tool drafts and navigation | Browser `localStorage` | No | Copy the source of each important tool from its source drawer |
-| Autosaves and named saves in Design Lab, Animation, Lottie and the expression tools | IndexedDB, plus a small recovery journal in `localStorage` | No. They stay in one browser profile and origin | Select **Save checkpoint**, then copy the current CanvasDocument from the source drawer |
+| Autosaves and named saves in Design Lab, Animation, Lottie and the expression tools | IndexedDB, plus a small recovery journal in `localStorage` | No. They stay in one browser profile and origin | Select **Save Checkpoint**, then copy the current CanvasDocument from the source drawer |
 | Converted Design Lab assets | IndexedDB, and asset records in the CanvasDocument | Only when the bytes are embedded | Copy the editable source, and keep any original file that it does not embed |
 | Captured shader frames | PNG files in IndexedDB, named by content hash | When the PNG bytes are embedded in the CanvasDocument assets | Capture the intended look and keep the complete editable source. A timestamp alone does not reproduce the frame |
 | Uploaded images, fonts, Lottie files and audio | Browser memory, object URLs or embedded records, depending on the tool | Not always | Keep the original authorized files beside the source |
@@ -59,7 +59,7 @@ launch-system/
 
 1. Open the project and **Design Lab**, the layered composition tool.
 2. Wait until the save status shows **Autosaved**.
-3. Select **Save checkpoint** so the current state has a named save.
+3. Select **Save Checkpoint** so the current state has a named save.
 4. Open the source drawer with **Code** and select **Copy**.
 5. Save the copied JSON outside the browser as `design-name.canvas.json`.
 6. Export one PNG proof at the intended size.
@@ -104,10 +104,10 @@ A captured PNG keeps the approved still even when the shader engine, GPU or brow
 1. Open the correct project and tool.
 2. Open the source drawer with **Code**.
 3. Paste the complete saved document.
-4. Select **Apply code** and fix any validation error it reports.
+4. Select **Apply Code** and fix any validation error it reports.
 5. Confirm the layer count and the front-to-back order.
 6. Inspect the logos, images, fonts, shader frames, converter colors and output size.
-7. Select **Save checkpoint** only after the restored composition looks right.
+7. Select **Save Checkpoint** only after the restored composition looks right.
 
 ### With the Browser API
 

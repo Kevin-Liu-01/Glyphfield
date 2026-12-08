@@ -166,8 +166,8 @@ export default function CanvasMinimap({ items, view, onPan, onFitAll, onCenterSe
         </rect>
       </svg>
       <div className={styles.actions} role='group' aria-label={gt('Artboard map actions')}>
-        <button type='button' aria-label={gt('Fit all')} title={gt('Fit all artboards in view')} onClick={onFitAll}>
-          <Maximize2 aria-hidden='true' /><span>{gt('Fit all')}</span>
+        <button type='button' aria-label={gt('Fit All')} title={gt('Fit all artboards in view')} onClick={onFitAll}>
+          <Maximize2 aria-hidden='true' /><span>{gt('Fit All')}</span>
         </button>
         <button type='button' aria-label={gt('Center selected artboard')} title={gt('Center selected artboard without changing zoom')}
           disabled={!items.some((item) => item.active)} onClick={onCenterSelected}>

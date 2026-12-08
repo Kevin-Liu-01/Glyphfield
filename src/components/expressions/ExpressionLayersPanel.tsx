@@ -156,7 +156,7 @@ function SlidesSection({
         <div className={styles.iconRow}>
           <Button onClick={() => api.addSlide(newLayout)} size='sm' type='button' variant='outline'>
             <Plus aria-hidden='true' />
-            <T>Add slide</T>
+            <T>Add Slide</T>
           </Button>
           <Button aria-label={gt('Duplicate slide')} onClick={() => api.duplicateSlide(activePageId)} size='icon-sm' title={gt('Duplicate slide')} type='button' variant='ghost'>
             <Copy aria-hidden='true' />

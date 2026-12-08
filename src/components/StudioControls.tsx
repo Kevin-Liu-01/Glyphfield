@@ -823,7 +823,7 @@ function SelectedFrameBackgroundControls({
       </div>
       {hasSelectedBackgroundOverride ? (
         <Button className='w-full' onClick={onResetSelectedBackgroundOverride} size='sm' type='button' variant='outline'>
-          <T>Use base background</T>
+          <T>Use Base Background</T>
         </Button>
       ) : null}
       <div className='flex flex-col gap-1 text-xs text-muted-foreground'>
@@ -1086,7 +1086,7 @@ function AnimationTransitionControls({ controls }: { controls: StudioControlsPro
           />
           {(playhead.layout.transitions[selectedTransitionIndex] ?? settings.transitionMs) !== settings.transitionMs ? (
             <Button className='h-7 self-end px-2 text-xs' onClick={() => motion.onTransitionTimingChange(null)} size='sm' type='button' variant='ghost'>
-              <RotateCcw aria-hidden='true' /><T>Use sequence duration</T>
+              <RotateCcw aria-hidden='true' /><T>Use Sequence Duration</T>
             </Button>
           ) : null}
         </div>
@@ -1118,7 +1118,7 @@ function AnimationTransitionControls({ controls }: { controls: StudioControlsPro
       {hasSelectedTransitionOverride ? (
         <Button className='w-full' onClick={onResetSelectedTransition} size='sm' type='button' variant='outline'>
           <RotateCcw aria-hidden='true' />
-          <T>Use sequence transition</T>
+          <T>Use Sequence Transition</T>
         </Button>
       ) : null}
     </>

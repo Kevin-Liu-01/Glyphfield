@@ -4,7 +4,7 @@ description: Edit the brand type system with four roles, a modular scale and var
 icon: Type
 ---
 
-Typography edits the active brand identity's four type roles and its modular type scale. Its tool ID is `typography`. The roles are Display, Body, Accent and Code. Changes write to the identity as pending changes. Select **Save changes** in the save notice to keep them, or switch to Brand identity and call `identity.save`.
+Typography edits the active brand identity's four type roles and its modular type scale. Its tool ID is `typography`. The roles are Display, Body, Accent and Code. Changes write to the identity as pending changes. Select **Save Changes** in the save notice to keep them, or switch to Brand identity and call `identity.save`.
 
 <DocsMedia
   alt='General Translation typography with the role library, the live specimen and the inspector'
@@ -16,7 +16,7 @@ Typography edits the active brand identity's four type roles and its modular typ
 
 | Region | Contents |
 | --- | --- |
-| Tool header | **File** (**Advanced** → **Edit source code**) and **Copy type tokens** |
+| Tool header | **File** (**Advanced** → **Edit source code**) and **Copy Type Tokens** |
 | Left sidebar | **Typography roles**: the four roles in their own faces with family, scale step, size and weight, and **Add font file to identity** |
 | Canvas | The view buttons **Show Specimen view**, **Show Scale view**, **Show Pairing view**, **Show Wrap view** and **Show Fonts view** |
 | Right sidebar | The selected role's sections |
@@ -33,8 +33,8 @@ The inspector edits the selected role:
 | **Variable axes** | The axes read from the font file. When the font has an `opsz` optical size axis, **Match optical size to font size** sets the optical size from the font size. Turn it off to set a fixed **Optical size**. When the font has an `slnt` slant axis, **Slant** sets the angle. A font without these axes says so. |
 | **Type scale** | **Base size** (10 to 24 px), **Named ratio** (Minor second, Major second, Minor third, Major third, Perfect fourth, Augmented fourth, Perfect fifth or Golden ratio), **Ratio** (1.067 to 1.8) and the scale step of the selected role |
 | **Specimen** | **Sample text**, alignment (Left or Center) and **Measure** (30 to 90 characters) |
-| **Role guidance** | The guidance below for the current roles, and **Apply recommended tracking** |
-| **Type tokens** | The type section of the brand tokens as CSS variables, a Tailwind v4 theme or DTCG JSON, with **Copy type tokens** |
+| **Role guidance** | The guidance below for the current roles, and **Apply Recommended Tracking** |
+| **Type tokens** | The type section of the brand tokens as CSS variables, a Tailwind v4 theme or DTCG JSON, with **Copy Type Tokens** |
 
 The axes are read in the browser. A WOFF2 file needs a browser that can decode Brotli, and a WOFF file needs `DecompressionStream` with deflate. Otherwise the axes show as not readable.
 
@@ -54,7 +54,7 @@ Typography checks every role at its scale size. Display sizes are 28 px and larg
 | Scale | Warnings for a base below 14 px or a Display role less than 1.5 times the body size. Notes for a ratio below 1.125 or above 1.5. |
 | Weight | Body text below weight 300 |
 
-**Apply recommended tracking** sets −0.02 em on display-size roles and 0 on text roles whose tracking breaks the rule.
+**Apply Recommended Tracking** sets −0.02 em on display-size roles and 0 on text roles whose tracking breaks the rule.
 
 ## Views
 

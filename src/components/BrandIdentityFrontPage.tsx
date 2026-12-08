@@ -161,7 +161,7 @@ function HealthSummary({ onNavigate, report }: { onNavigate: (section: BrandIden
         })}
       </p>
       <Button onClick={() => onNavigate('health')} size='sm' type='button' variant='outline'>
-        <ShieldCheck aria-hidden='true' /><T>Review findings</T>
+        <ShieldCheck aria-hidden='true' /><T>Review Findings</T>
       </Button>
     </section>
   );
@@ -188,11 +188,11 @@ function QuickActions({
         <span><strong><T>Set up with your agent</T></strong><small><T>Claude Code, Codex or Cursor researches the brand and fills it in.</T></small></span>
       </button>
       <div className={styles.secondaryActions}>
-        <Button onClick={onExportKit} size='sm' type='button' variant='outline'><Download aria-hidden='true' /><T>Download brand kit</T></Button>
-        <Button onClick={onOpenSource} size='sm' type='button' variant='outline'><Code2 aria-hidden='true' /><T>Edit source</T></Button>
+        <Button onClick={onExportKit} size='sm' type='button' variant='outline'><Download aria-hidden='true' /><T>Download Brand Kit</T></Button>
+        <Button onClick={onOpenSource} size='sm' type='button' variant='outline'><Code2 aria-hidden='true' /><T>Edit Source</T></Button>
         {edited ? (
           <Button onClick={onRestore} size='sm' title={gt('Replace your edits with the shipped version of this built-in identity')} type='button' variant='ghost'>
-            <RotateCcw aria-hidden='true' /><T>Restore the shipped version</T>
+            <RotateCcw aria-hidden='true' /><T>Restore the Shipped Version</T>
           </Button>
         ) : null}
       </div>

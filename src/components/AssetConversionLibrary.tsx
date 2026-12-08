@@ -128,7 +128,7 @@ export default function AssetConversionLibrary({
 
       {onSelect && selectedAssetId ? (
         <Button className='mt-2 w-full' onClick={() => onSelect(null)} size='sm' type='button' variant='outline'>
-          <T>Use the brand mark</T>
+          <T>Use the Brand Mark</T>
         </Button>
       ) : null}
 

@@ -16,7 +16,7 @@ Lottie plays and edits vector animations. Its tool ID is `lottie`. It accepts Lo
 
 | Region | Contents |
 | --- | --- |
-| Tool header | **Save checkpoint**, **Saved designs**, the save status, **File** (**Edit source code**, and **Reset Lottie editor** under Workspace), **Export frame**, **GIF** (**Export Lottie GIF**), **MP4** (**Export Lottie MP4**), and **Export JSON** or **Export .lottie** |
+| Tool header | **Save Checkpoint**, **Saved designs**, the save status, **File** (**Edit source code**, and **Reset Lottie editor** under Workspace), **Export Frame**, **GIF** (**Export Lottie GIF**), **MP4** (**Export Lottie MP4**), and **Export JSON** or **Export .lottie** |
 | Left sidebar | **Lottie sources**: **Import .lottie or JSON**, the seven built-in studies, and **Browse LottieFiles** |
 | Canvas | The animation in the shared canvas viewport, with **Pause animation** or **Play animation**, the **Animation frame** slider with marker ticks, the canvas size, and the frame count, duration, and speed |
 | Right inspector | **Playback**, **Markers**, **Layers**, **Appearance** and, when the background is a live material, **Live material** |
@@ -61,7 +61,7 @@ With reduced motion on, playback starts paused at the middle of the segment.
 
 ## Markers
 
-Markers name segments of the timeline. `Play marker <name>` sets the in and out frames to that segment and plays it. **Add marker** creates "Segment N" from the current frame to the out point. Each marker has a name field of up to 64 characters and `Remove marker <name>`. An animation keeps at most 64 markers. **Add marker** is unavailable at 64, and editing the markers of an imported file with more keeps its first 64. JSON markers are written into the exported document's `markers`. Markers in a `.lottie` bundle are read from the bundle and play the same way.
+Markers name segments of the timeline. `Play marker <name>` sets the in and out frames to that segment and plays it. **Add Marker** creates "Segment N" from the current frame to the out point. Each marker has a name field of up to 64 characters and `Remove marker <name>`. An animation keeps at most 64 markers. **Add Marker** is unavailable at 64, and editing the markers of an imported file with more keeps its first 64. JSON markers are written into the exported document's `markers`. Markers in a `.lottie` bundle are read from the bundle and play the same way.
 
 ## Layers and text
 
@@ -87,7 +87,7 @@ For a `.lottie` bundle, **Appearance** shows only the canvas size and fit. **Sho
 
 **Corner radius** and **Stroke width** appear while **Palette recolors all artwork** is on. They then apply to every static rectangle radius and every static stroke width in a JSON document. A radius is limited to half the rectangle's shorter side. In the built-in studies, strokes named with `weight=N` keep their relative weights. In other documents every static stroke takes the **Stroke width** value. With the switch off, imported JSON keeps its authored radii and stroke widths.
 
-The built-in studies recolor through the three palette slots. When **Palette recolors all artwork** is off, imported JSON keeps its authored colors and **File colors** lists the 16 most used static fill, stroke, gradient stop and text colors. Replace a color with the picker or a brand token. **Brand tokens** maps every document color at once, and **Original** restores the originals. Brand mapping sends colors with an OKLCH chroma of at least 0.06 to the brand's accents in order of chroma, and sends neutrals to the brand neutral nearest in lightness.
+The built-in studies recolor through the three palette slots. When **Palette recolors all artwork** is off, imported JSON keeps its authored colors and **File colors** lists the 16 most used static fill, stroke, gradient stop and text colors. Replace a color with the picker or a brand token. **Brand Tokens** maps every document color at once, and **Original** restores the originals. Brand mapping sends colors with an OKLCH chroma of at least 0.06 to the brand's accents in order of chroma, and sends neutrals to the brand neutral nearest in lightness.
 
 **Live material** appears when the background type is **Live material** and the canvas is not transparent. It has **Quick look**, **Material**, **Color system**, **Form**, **Light and texture**, **Orientation**, **Center**, and **Motion**. During export, material time follows the output clock.
 
@@ -95,7 +95,7 @@ The built-in studies recolor through the three palette slots. When **Palette rec
 
 | Action | Result |
 | --- | --- |
-| **Export frame** | A PNG of the current frame and background at the canvas size, named `<id>-frame-<n>.png` |
+| **Export Frame** | A PNG of the current frame and background at the canvas size, named `<id>-frame-<n>.png` |
 | **GIF** | The trimmed segment at 25 FPS with a 256-color global palette that protects the three artwork colors, named `<id>.gif` |
 | **MP4** | The trimmed segment at 30 FPS, named `<id>.mp4` |
 | **Export JSON** or **Export .lottie** | The edited JSON, which keeps the source file name, or the original `.lottie` archive |

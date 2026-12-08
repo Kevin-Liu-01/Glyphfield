@@ -37,7 +37,7 @@ type LottieRecord = Record<string, unknown>;
 
 const LAYER_TYPES: Record<number, LottieLayerSummary['type']> = { 0: 'precomp', 1: 'solid', 2: 'image', 3: 'null', 4: 'shape', 5: 'text' };
 const MAX_EDITED_TEXT = 500;
-/** A saved draft restores at most this many markers, so Add marker stops here too. */
+/** A saved draft restores at most this many markers, so Add Marker stops here too. */
 export const MAX_LOTTIE_MARKERS = 64;
 
 function isRecord(value: unknown): value is LottieRecord {

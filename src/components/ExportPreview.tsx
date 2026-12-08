@@ -121,7 +121,7 @@ function exportDimensions(asset: ExportPreviewAsset): string | null {
 }
 
 function exportPreviewTriggerLabel(asset: ExportPreviewAsset, triggerLabel?: string): string {
-  return triggerLabel || `${asset.format} preview`;
+  return triggerLabel || `${asset.format} Preview`;
 }
 
 function exportFileMetadata(dimensions: string | null, asset: ExportPreviewAsset): string {
@@ -202,7 +202,7 @@ function ExportPreviewActions({
   let label = `Download ${format}`;
   if (needsRefresh) {
     icon = <RefreshCw aria-hidden='true' />;
-    label = 'Updating preview…';
+    label = 'Updating Preview…';
   } else if (downloaded) {
     icon = <CheckCircle2 aria-hidden='true' />;
     label = 'Downloaded';

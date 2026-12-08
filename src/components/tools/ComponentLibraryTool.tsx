@@ -371,7 +371,7 @@ function ComponentLibraryTool({ identity, tool }: { identity: BrandIdentity; too
       actions={(
         <Button onClick={() => { const text = codeText(componentCode(identityRef.current, store.get())); void copyText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1200); }); }} type='button' variant='outline'>
           {copied ? <Check aria-hidden='true' /> : <Copy aria-hidden='true' />}
-          {copied ? <T>Copied</T> : <T>Copy code</T>}
+          {copied ? <T>Copied</T> : <T>Copy Code</T>}
         </Button>
       )}
       automation={{ actions: studioToolActionNames('buttons'), invoke: (action, input) => {

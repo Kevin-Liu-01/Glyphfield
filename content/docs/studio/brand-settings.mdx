@@ -21,7 +21,7 @@ Brand identity edits the `BrandIdentity` of the active project. Its tool ID is `
 | Left sidebar, **Edit identity** group | **Voice & strategy**, **Logos & assets**, **Color system**, **Typography**, **System defaults** and **Direction & references** |
 | Main area | The selected section. Every section except **Overview** shows the brand mark and the section name at the top. |
 
-Edits stay pending until you save them. While the active project has pending edits, the Studio shows the notice **Save these brand changes?** with **Ignore** and **Save changes**. An agent saves with `identity.save`. **Identity JSON** opens the complete identity as `<id>-brand-identity.json` in the export preview.
+Edits stay pending until you save them. While the active project has pending edits, the Studio shows the notice **Save these brand changes?** with **Ignore** and **Save Changes**. An agent saves with `identity.save`. **Identity JSON** opens the complete identity as `<id>-brand-identity.json` in the export preview.
 
 ## Overview
 
@@ -29,8 +29,8 @@ Edits stay pending until you save them. While the active project has pending edi
 | --- | --- |
 | Brand cover | The brand name in the Display face, the tagline and the positioning on the brand's dominant color. The cover uses the ink color when ink has a larger share of the palette than paper. For Starter and your own brands the picture is the graphic device drawn live from the palette, so palette and device changes show at once. For a reference brand it is the first match of an asset tagged `cover`, the asset with ID `identity-field`, any `background` or `texture` asset, or the palette drawn in proportion. A footnote reads "Your brand", "Starter template" or "Reference brand", followed by the website. |
 | **Starter kit** | Starter and your own brands only. **Directions** applies a whole direction. **Palette**, **Type**, **Device** and **Corners** each change one part. See [Starter kit](#starter-kit). |
-| Quick actions | **Set up with your agent**, **Download brand kit** (the ZIP), **Edit source** and, for an edited built-in identity, **Restore the shipped version**. Restoring stages the shipped identity as a pending change. Save to keep it. |
-| Health summary | The score out of 100, the grade, the counts of errors, warnings and suggestions, and **Review findings** |
+| Quick actions | **Set up with your agent**, **Download Brand Kit** (the ZIP), **Edit Source** and, for an edited built-in identity, **Restore the Shipped Version**. Restoring stages the shipped identity as a pending change. Save to keep it. |
+| Health summary | The score out of 100, the grade, the counts of errors, warnings and suggestions, and **Review Findings** |
 | **What is defined** | Every audited section with a summary, a completeness meter and **Edit** |
 | System at a glance | The mark on light and dark, the palette in proportion, an "Aa" specimen in the Display face with the family names, and the graphic device drawn live with its name and first two rules |
 | **Identity essentials** | **Brand name**, **Short name** (up to 8 characters), **Website**, **Contact email**, **Social handle**, **Tagline**, **Positioning**, **Mission** and **Description** |
@@ -40,9 +40,9 @@ Edits stay pending until you save them. While the active project has pending edi
 
 **Set up with agent** writes a ready-to-run prompt for a coding agent such as Claude Code, Codex or Cursor. The agent operates the Studio through the Browser API at `window.glyphfield.studio`, the scripting interface that each Studio tool registers in the page. It researches the brand from its website, repository or design files, fills every section, adds logo and font files, runs the audit, saves the identity and exports the kit.
 
-- **Add brand project** → **Set up with your agent** opens a new, empty brand on this panel. Every tool reads the identity's logo files, colors, contrast pairs, font files, voice and strategy. The agent copies them from the brand's own sources and notes each source. **Fill it in yourself** opens **Voice & strategy** instead.
+- **Add brand project** → **Set up with your agent** opens a new, empty brand on this panel. Every tool reads the identity's logo files, colors, contrast pairs, font files, voice and strategy. The agent copies them from the brand's own sources and notes each source. **Fill It In Yourself** opens **Voice & strategy** instead.
 - **New brand** and **Improve this brand** switch the prompt. The Studio selects **New brand** for a project that is not built in when its tagline, positioning or palette still has the values a new project starts with.
-- **Copy prompt** copies the prompt. It has nine steps: research, brief, connect, validate, apply, files, audit, save and export, and report.
+- **Copy Prompt** copies the prompt. It has nine steps: research, brief, connect, validate, apply, files, audit, save and export, and report.
 - **Resources** lists four links, each with a copy button: this project's URL at `/studio?tool=identity&project=<id>`, the workflow guide at `/docs/agents/brand-setup.md`, the identity schema at `/api/brand/validate` and the agent skill at `skills/glyphfield-brand/SKILL.md`.
 - **What your agent can call** lists every `identity.*` action with its description.
 
@@ -70,7 +70,7 @@ Each check is an error, a warning or a suggestion, worth 3, 2 and 1 points. A se
 
 The **Contrast pairs** panel measures every declared text pair against WCAG 2.2 AA: 4.5:1 for level `AA` and 3:1 for `AA-large`. Without declared pairs, the audit checks ink on paper and ink on muted at `AA`. It also checks ink or paper on the accent at `AA-large`, using whichever has more contrast. The semantic light and dark roles from [Color tokens](/docs/studio/colors) do not count toward the score.
 
-Findings are grouped under **Errors**, **Warnings** and **Suggestions**. Each finding shows the problem, its detail and its ID, an **Agent prompt** button that copies a self-contained instruction, and **Edit**. A finding with an automatic fix also has a one-click fix button:
+Findings are grouped under **Errors**, **Warnings** and **Suggestions**. Each finding shows the problem, its detail and its ID, an **Agent Prompt** button that copies a self-contained instruction, and **Edit**. A finding with an automatic fix also has a one-click fix button:
 
 | Fix ID | Change |
 | --- | --- |
@@ -87,7 +87,7 @@ Findings are grouped under **Errors**, **Warnings** and **Suggestions**. Each fi
 | `logo-surfaces` | Sets each logo slot's surface to the surface the slot is for |
 | `font-bindings` | Binds each role to a stored font file of its family |
 
-**Copy prompt for all findings** copies one prompt for every error and warning. It leaves out suggestions.
+**Copy Prompt for All Findings** copies one prompt for every error and warning. It leaves out suggestions.
 
 ## Brand kit
 
@@ -112,7 +112,7 @@ Findings are grouped under **Errors**, **Warnings** and **Suggestions**. Each fi
 | --- | --- |
 | **Strategy** | **Challenge**, **Central concept**, **Brand promise**, **Desired outcome**, strategic pillars and personality traits |
 | **Voice** | Voice principles, approved phrases, language to avoid and greetings |
-| **Voice examples** | For each example, the context, the line to write and the line to avoid. **Add example** adds one. |
+| **Voice examples** | For each example, the context, the line to write and the line to avoid. **Add Example** adds one. |
 | **Audience, products and proof** | Audiences, brand values, products, product one-liners in the form `Name: what it does`, proof statements, and customers (up to 48, kept apart from proof). A one-liner without a colon is ignored. |
 | **Template samples** | **Sample person**, **Role**, **Event name**, **Event location**, **Event date**, **Event time**, **Install command**, **Code sample title**, **Code sample**, product actions, and a latest update (a title, then one change per line) |
 
@@ -185,11 +185,11 @@ The General Translation (GT) identity is built from GT's brand canon. Its color 
 
 GT sets Display, Body and Accent in Rasmus Inter and Code in Geist Mono. Rasmus Inter is Rasmus Andersson's Inter Variable 4.1, font version 4.001, with its optical-size and weight axes. It is bundled as `public/fonts/inter-variable.ttf`. Both faces are licensed under the SIL Open Font License 1.1. The picture library holds nine pieces of GT artwork: the glyph globes, the globe and mark, the glyph and horizon fields, the speed marks, the How GT works still and the signal gem smoke. It also holds ten artifact pictures, such as the Rosetta Stone and the Blue Marble, printed through an 8 × 8 Bayer dither. Each picture records its credit and license. GT's marks and artwork are © General Translation, Inc., included with permission for this identity only. Seven artifact pictures are public domain, and the Rosetta Stone, Devanagari manuscript and Louisbourg lighthouse screens are CC BY-SA 4.0 adaptations. `THIRD_PARTY_NOTICES.md` and `public/brands/ASSET-NOTICE.md` in the repository list every credit.
 
-Each built-in identity records a fingerprint of the version it shipped with in `presetFingerprint`. When a Glyphfield release ships a newer version, an untouched built-in identity is replaced by it. An edited built-in identity keeps every edit and gains the fields and assets it did not have. It also drops links to bundled files that a release removed. Files you uploaded stay. **Restore the shipped version** replaces the edits with the current shipped identity.
+Each built-in identity records a fingerprint of the version it shipped with in `presetFingerprint`. When a Glyphfield release ships a newer version, an untouched built-in identity is replaced by it. An edited built-in identity keeps every edit and gains the fields and assets it did not have. It also drops links to bundled files that a release removed. Files you uploaded stay. **Restore the Shipped Version** replaces the edits with the current shipped identity.
 
 ## Source format
 
-**File** → **Edit source code** shows the complete `BrandIdentity`. **Apply code** validates it against the BrandIdentity JSON Schema and replaces the identity. `GET /api/brand/validate` serves that schema. The fields `id`, `kind`, `revision`, `builtIn` and `presetFingerprint` keep their project values. Unknown fields are kept. An error names every invalid path, for example `colors[1].hex must be a six-digit HEX color such as "#1A2B3C". Glyphfield received "#FFF".`
+**File** → **Edit source code** shows the complete `BrandIdentity`. **Apply Code** validates it against the BrandIdentity JSON Schema and replaces the identity. `GET /api/brand/validate` serves that schema. The fields `id`, `kind`, `revision`, `builtIn` and `presetFingerprint` keep their project values. Unknown fields are kept. An error names every invalid path, for example `colors[1].hex must be a six-digit HEX color such as "#1A2B3C". Glyphfield received "#FFF".`
 
 The top-level fields are `applications`, `artDirection`, `assets`, `audiences`, `colorPairings`, `colorSystem`, `colors`, `contactEmail`, `customers`, `description`, `dossier`, `fonts`, `greetings`, `graphicSystem`, `mission`, `motion`, `name`, `positioning`, `productDetails`, `products`, `proof`, `proofAssets`, `references`, `samples`, `shortName`, `socialHandle`, `sourceNotes`, `strategy`, `style`, `tagline`, `typeScale`, `typography`, `values`, `voice` and `website`, plus the project fields above. Asset and font paths must be `data:` URLs or root-relative paths on the Glyphfield origin. [Identity fields](https://github.com/Kevin-Liu-01/Glyphfield/blob/main/skills/glyphfield-brand/references/identity-fields.md) describes each field.
 

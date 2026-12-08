@@ -347,16 +347,16 @@ function DesignVersionsPopover({
       </header>
 
       <div className='grid gap-1 border-b border-border p-2' role='group' aria-label='Current workspace actions'>
-        {actions.onNew ? <Button aria-label={`New ${itemLabel}`} disabled={actions.disabled} onClick={actions.onNew} size='sm' variant='ghost' type='button' className='justify-start'><Plus aria-hidden='true' />New blank {itemLabel}</Button> : null}
-        <Button aria-label={`Clone ${itemLabel}`} disabled={actions.disabled} onClick={actions.onClone} size='sm' variant='ghost' type='button' className='justify-start'><Copy aria-hidden='true' />Save as independent copy</Button>
-        <Button aria-label={`Fork ${itemLabel}`} disabled={actions.disabled} onClick={actions.onFork} size='sm' variant='ghost' type='button' className='justify-start'><GitFork aria-hidden='true' />Save as linked copy</Button>
+        {actions.onNew ? <Button aria-label={`New ${itemLabel}`} disabled={actions.disabled} onClick={actions.onNew} size='sm' variant='ghost' type='button' className='justify-start'><Plus aria-hidden='true' />New Blank {itemLabel.charAt(0).toLocaleUpperCase() + itemLabel.slice(1)}</Button> : null}
+        <Button aria-label={`Clone ${itemLabel}`} disabled={actions.disabled} onClick={actions.onClone} size='sm' variant='ghost' type='button' className='justify-start'><Copy aria-hidden='true' />Save as Independent Copy</Button>
+        <Button aria-label={`Fork ${itemLabel}`} disabled={actions.disabled} onClick={actions.onFork} size='sm' variant='ghost' type='button' className='justify-start'><GitFork aria-hidden='true' />Save as Linked Copy</Button>
         <p className='px-2 py-1 text-xs leading-5 text-muted-foreground'>Copies include your current edits. A linked copy also records its starting checkpoint.</p>
       </div>
 
       {!activeDesign && !loading ? (
         <div className={styles.unsavedCallout}>
           <span><strong>Autosaved draft</strong></span>
-          <button aria-label={`Save ${itemLabel} checkpoint`} data-save-checkpoint disabled={saveDisabled} onClick={onSave} type='button'><Plus aria-hidden='true' />Save checkpoint</button>
+          <button aria-label={`Save ${itemLabel} checkpoint`} data-save-checkpoint disabled={saveDisabled} onClick={onSave} type='button'><Plus aria-hidden='true' />Save Checkpoint</button>
         </div>
       ) : null}
 
@@ -378,7 +378,7 @@ function DesignVersionsPopover({
       </div>
       <footer className={styles.popoverFooter}>
         <span>Saved in this browser</span>
-        {activeDesign && dirty ? <button aria-label={`Save ${itemLabel} changes`} disabled={saveDisabled} onClick={onSave} type='button'><Save aria-hidden='true' />Save changes</button> : null}
+        {activeDesign && dirty ? <button aria-label={`Save ${itemLabel} changes`} disabled={saveDisabled} onClick={onSave} type='button'><Save aria-hidden='true' />Save Changes</button> : null}
       </footer>
       {error ? <p className={styles.error} role='alert'>{error}</p> : null}
     </div>
@@ -460,7 +460,7 @@ function DesignVersionActions({
         variant={dirty ? 'default' : 'outline'}
       >
         {dirty ? <Save aria-hidden='true' /> : <Check aria-hidden='true' />}
-        <span className={styles.actionLabel}>{saving ? 'Saving' : dirty ? 'Save checkpoint' : 'Checkpoint saved'}</span>
+        <span className={styles.actionLabel}>{saving ? 'Saving' : dirty ? 'Save Checkpoint' : 'Checkpoint Saved'}</span>
       </Button>
     </div>
   );

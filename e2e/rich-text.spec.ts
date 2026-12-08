@@ -92,7 +92,7 @@ test('selected words and lines use existing typography controls without changing
   await selectRange(editor, 22, 27);
   await editor.press('ControlOrMeta+i');
   await expect.poll(async () => (await textSource(page)).runs?.at(-1)).toEqual({ start: 22, end: 27, style: { fontStyle: 'italic' } });
-  await page.getByRole('button', { name: 'Whole text box', exact: true }).click();
+  await page.getByRole('button', { name: 'Whole Text Box', exact: true }).click();
   await page.getByRole('button', { name: 'Italic text', exact: true }).click();
   await expect.poll(async () => (await textSource(page)).fontStyle).toBe('italic');
   expect((await textSource(page)).runs?.every(({ style }) => !('fontStyle' in style))).toBe(true);

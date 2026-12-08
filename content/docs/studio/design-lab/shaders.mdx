@@ -16,10 +16,10 @@ When a material is replaced, the previous material stays on screen in a paused s
 
 | Section | Controls |
 | --- | --- |
-| **Shader color** | **Base color**, **Mid color**, and **Light color**. Palette buttons apply the identity palette or one of seven presets (Monochrome chrome, Mercury, Ultraviolet, Signal lime, Copper heat, Arctic, Vermilion ink). **Reset shader** restores the material's starting settings and zoom. A link opens the material's source when it has one |
+| **Shader color** | **Base color**, **Mid color**, and **Light color**. Palette buttons apply the identity palette or one of seven presets (Monochrome chrome, Mercury, Ultraviolet, Signal lime, Copper heat, Arctic, Vermilion ink). **Reset Shader** restores the material's starting settings and zoom. A link opens the material's source when it has one |
 | **Effect settings** | Shaders.com materials only: the material's [native controls](/docs/studio/shader-library#native-shaderscom-controls) |
 | **Shader settings** | **Shader zoom** 0.1× to 10× on a logarithmic slider, **Layer opacity**, a blend mode (Normal, Screen, Overlay or Multiply), **Center X** and **Center Y** (Paper materials), **Shader speed** 0 to 1.5, **Frequency** 0.5 to 12, **Warp** 0 to 1.5, **Detail** 0.5 to 9, **Texture** (grain) 0 to 100 and **Light** (brightness) 0.35 to 1.6 |
-| **Shader frame** | **Horizontal position** and **Vertical position** in pixels, **Frame width** and **Frame height** (2% to 300% of the artboard), **Layer rotation** and **Reset shader frame** |
+| **Shader frame** | **Horizontal position** and **Vertical position** in pixels, **Frame width** and **Frame height** (2% to 300% of the artboard), **Layer rotation** and **Reset Shader Frame** |
 | **Advanced** | **Amplitude** 0 to 10, **Density** 0.1 to 2 and **Rotation** −180° to 180°. This rotation turns the material inside the layer. **Layer rotation** turns the layer itself |
 
 Shaders.com materials show **Shader speed** and their native controls. Frequency, Warp, Detail, Texture, Light, and the **Advanced** section do not apply to them, so Design Lab hides them. Each native control uses the range, step, and choices that its `nativeControls` entry in `/api/materials` declares.
@@ -59,7 +59,7 @@ The strip below the canvas controls the time of the selected shader layer:
 | **Previous shader frame (1/60 second)** and **Next shader frame (1/60 second)** | Step one frame |
 | **Extend shader exploration by 30 seconds** | Lengthen the slider's range by 30 seconds |
 | **Capture shader frame** | Save the visible pixels as a lossless PNG checkpoint |
-| **Shader sequence** | Open the shader sequence panel |
+| **Shader Sequence** | Open the shader sequence panel |
 
 Pausing, playing, and scrubbing are editing operations. They do not encode a PNG or write captured-frame assets. Live shaders target 60 FPS whatever the export settings are, and hidden or paused renderers stop drawing. Playback does not lengthen the slider's range.
 
@@ -85,8 +85,8 @@ A shader sequence turns one shader layer into a timeline of 8 to 12 materials. T
 | **Cuts** | 8 to 12 shaders |
 | **Final hold** | 3, 4, 5, or 6 seconds |
 | Pacing | **Accelerating** or **Even** |
-| **New cuts** | Rotates to another set of intro materials |
-| **Preview cuts** and **Stop preview** | Play the sequence on the canvas, or stop it |
+| **New Cuts** | Rotates to another set of intro materials |
+| **Preview Cuts** and **Stop Preview** | Play the sequence on the canvas, or stop it |
 | **Export MP4** | Exports the sequence as MP4 |
 
 The timeline records the material IDs, the start and end time of each segment, the target shader layer, the sequence offset, and the paused frame. Preview, GIF, and MP4 use the same timeline. Stop the preview before saving, copying, exploring time, or exporting. The preview swaps materials temporarily and is not the saved composition. The panel's **Export MP4** exports the sequence as MP4. The Browser API exports it as GIF or MP4 with `design.export.shader-sequence.gif` and `design.export.shader-sequence.mp4`.

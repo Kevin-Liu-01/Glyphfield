@@ -253,7 +253,7 @@ export default function BrandSettingsStudio({
 
   async function save(): Promise<{ saved: true }> {
     const save = onSaveRef.current;
-    if (!save) throw new Error('Saving is not available here. Use the Save changes notice.');
+    if (!save) throw new Error('Saving is not available here. Use the Save Changes notice.');
     save(current());
     await waitForCommit();
     return { saved: true };

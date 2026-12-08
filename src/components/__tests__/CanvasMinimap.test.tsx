@@ -92,10 +92,10 @@ describe('lightweight canvas minimap', () => {
     expect(host.querySelector('[aria-label="Tidy and fit artboards"]')).toBeNull();
     await act(() => root.render(<CanvasMinimap items={items} view={view} onPan={onPan}
       onFitAll={onFitAll} onCenterSelected={onCenterSelected} onArrange={onArrange} />));
-    const fit = host.querySelector<HTMLButtonElement>('[aria-label="Fit all"]')!;
+    const fit = host.querySelector<HTMLButtonElement>('[aria-label="Fit All"]')!;
     const center = host.querySelector<HTMLButtonElement>('[aria-label="Center selected artboard"]')!;
     const tidy = host.querySelector<HTMLButtonElement>('[aria-label="Tidy and fit artboards"]')!;
-    expect(fit.textContent).toContain('Fit all');
+    expect(fit.textContent).toContain('Fit All');
     expect(center.textContent).toBe('Center');
     expect(tidy.textContent).toBe('Tidy');
     const originalItems = JSON.stringify(items);
@@ -117,7 +117,7 @@ describe('lightweight canvas minimap', () => {
   it('uses distinct decorative icons without replacing action names or adding tab stops', async () => {
     await act(() => root.render(<CanvasMinimap items={items} view={view} onPan={onPan}
       onFitAll={onFitAll} onCenterSelected={onCenterSelected} onArrange={onArrange} />));
-    const artwork = ['Fit all', 'Center selected artboard', 'Tidy and fit artboards'].map((label) => {
+    const artwork = ['Fit All', 'Center selected artboard', 'Tidy and fit artboards'].map((label) => {
       const button = host.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
       expect(button.type).toBe('button');
       expect(button.tabIndex).toBe(0);
@@ -130,14 +130,14 @@ describe('lightweight canvas minimap', () => {
     expect(new Set(artwork).size).toBe(3);
   });
 
-  it('disables Center without an active artboard while Fit all and optional Tidy remain independent', async () => {
+  it('disables Center without an active artboard while Fit All and optional Tidy remain independent', async () => {
     await act(() => root.render(<CanvasMinimap items={items.map((item) => ({ ...item, active: false }))}
       view={view} onPan={onPan} onFitAll={onFitAll} onCenterSelected={onCenterSelected} onArrange={onArrange} />));
     const center = host.querySelector<HTMLButtonElement>('[aria-label="Center selected artboard"]')!;
     expect(center.disabled).toBe(true);
     await act(() => center.click());
     expect(onCenterSelected).not.toHaveBeenCalled();
-    expect(host.querySelector<HTMLButtonElement>('[aria-label="Fit all"]')!.disabled).toBe(false);
+    expect(host.querySelector<HTMLButtonElement>('[aria-label="Fit All"]')!.disabled).toBe(false);
     expect(host.querySelector<HTMLButtonElement>('[aria-label="Tidy and fit artboards"]')!.disabled).toBe(false);
   });
 

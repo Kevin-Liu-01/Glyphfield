@@ -51,7 +51,7 @@ test('set up with your agent creates an empty brand and opens its agent setup pa
   await expect(selected).not.toHaveAttribute('data-project-id', 'starter');
   await expect(page.locator('main[data-section="agent"]')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Set up this brand with your coding agent.' })).toBeVisible();
-  await page.getByRole('button', { name: 'Fill it in yourself', exact: true }).click();
+  await page.getByRole('button', { name: 'Fill It In Yourself', exact: true }).click();
   await expect(page.locator('main[data-section="strategy"]')).toBeVisible();
 });
 

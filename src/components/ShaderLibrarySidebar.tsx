@@ -167,7 +167,7 @@ function ShaderLibraryBrowser({
           type='button'
           variant='outline'
         >
-          <T>Show more shaders</T>
+          <T>Show More Shaders</T>
         </Button>
       ) : null}
     </div>

@@ -16,7 +16,7 @@ Animation is a sequence editor for brand motion. Its tool ID is `animation`. Eac
 
 | Region | Contents |
 | --- | --- |
-| Tool header | **Save checkpoint**, **Saved animations**, the save status, **File** (**Edit source code**, **Open project file**, **Download project file**, **Export poster frame**), **GIF**, and **Export MP4** |
+| Tool header | **Save Checkpoint**, **Saved animations**, the save status, **File** (**Edit source code**, **Open project file**, **Download project file**, **Export poster frame**), **GIF**, and **Export MP4** |
 | Left sidebar | **Scenes and layers**, **Sequence defaults**, **Output** and **Brand starters** |
 | Center | The artboard bar, the canvas with size handles, the transport and storyboard, and the audio track |
 | Right inspector | The selected scene, transition, or background, or "Nothing selected" |
@@ -121,10 +121,10 @@ Entrances use the scene's display face and metrics. The default is 640 ms with e
 Select a transition on the storyboard to edit the cut out of a scene:
 
 - **Background blend**: Crossfade, Directional wipe, or Radial reveal.
-- **Cut duration**: 0 to 2000 ms. **Use sequence duration** removes the override.
+- **Cut duration**: 0 to 2000 ms. **Use Sequence Duration** removes the override.
 - A package from the gallery: Morph fade, Type / delete, Crossfade, Scale fade, Slide fade, Rise fade, Zoom through, Blur swipe, Flip fade, Spring pop, Rotate fade or Drift fade. Type / delete works on text scenes only.
 - Easing: material, snappy, soft or dramatic, or a cubic Bézier curve with X1, Y1, X2 and Y2 fields. X runs from 0 to 1 and Y from −1 to 2.
-- **Use sequence transition** removes the override.
+- **Use Sequence Transition** removes the override.
 
 These settings are stored on that scene's outgoing transition. Type / delete reveals and removes characters without a cursor. Morph fade uses blur, opacity, and scale, and works between text and image scenes in any combination. Selecting a transition moves the playhead to its midpoint.
 
@@ -145,13 +145,13 @@ Right-click the storyboard for **Edit frame**, **Jump to frame start**, **Play f
 
 The **Base background** row sets the background behind every scene: **Solid color**, **Gradient** or **Live shader**. **Gradient** has two colors and a **Gradient angle**. A live shader comes from a compact [shader library](/docs/studio/shader-library) browser. **Shader framing** sets **Shader zoom**, **Horizontal position**, and **Vertical position**. **Motion and texture** sets **Shader speed** 0 to 1.5, **Frequency** 0.2 to 12, **Detail** 0.5 to 8, **Intensity** 0 to 1, **Grain** 0 to 100% and **Rotation** −180° to 180°.
 
-Each scene row has a **Background** button that shows **Uses base** or **Custom for this scene**. Select it and edit the background to give that scene its own: Solid, Gradient, or Live shader with the full live material controls, plus **Background effects**. **Use base background** in the inspector, or the row's `Use base background for <scene>` button, removes that scene's override.
+Each scene row has a **Background** button that shows **Uses base** or **Custom for this scene**. Select it and edit the background to give that scene its own: Solid, Gradient, or Live shader with the full live material controls, plus **Background effects**. **Use Base Background** in the inspector, or the row's `Use base background for <scene>` button, removes that scene's override.
 
 Shader time follows the animation playhead, so scrubbing shows the material frame that export captures. Pausing the sequence pauses the material. Shader zoom uses the same 0.1× to 10× logarithmic scale as Design Lab.
 
 ## Audio
 
-**Add audio** imports audio files the browser can decode, and files can also be dropped on the track. Clips sit on the audio track below the storyboard. Each clip has **Timeline**, **In** and **Out** positions in seconds, a clip level, **Split** and **Delete selected audio clip**. **Split** cuts the clip at the playhead. Drag a clip to move it, or drag its edges to trim it. **Mute audio** and **Master audio volume** apply to the whole track. Clips must be at least 100 ms long. The waveform is decoded locally. MP4 export mixes overlapping clips unless the track is muted. GIF has no audio.
+**Add Audio** imports audio files the browser can decode, and files can also be dropped on the track. Clips sit on the audio track below the storyboard. Each clip has **Timeline**, **In** and **Out** positions in seconds, a clip level, **Split** and **Delete selected audio clip**. **Split** cuts the clip at the playhead. Drag a clip to move it, or drag its edges to trim it. **Mute audio** and **Master audio volume** apply to the whole track. Clips must be at least 100 ms long. The waveform is decoded locally. MP4 export mixes overlapping clips unless the track is muted. GIF has no audio.
 
 ## Artboards
 
@@ -159,7 +159,7 @@ The artboard bar has the active artboard picker, the size button, **Add animatio
 
 ## Saving
 
-Working drafts autosave. **Save checkpoint** creates a named checkpoint, and **Save changes** updates it. **Saved animations** lists checkpoints and marks the **Current** one. It offers **New blank animation**, **Save as independent copy**, **Save as linked copy**, **Rename** and **Delete** with confirmation. The two copy buttons have the accessible labels `Clone animation` and `Fork animation`. Undo and Redo cover sequence edits, scene settings, images, and artboards. Checkpoints stay in this browser. Use a [project file](/docs/studio/project-files) to share or back them up.
+Working drafts autosave. **Save Checkpoint** creates a named checkpoint, and **Save Changes** updates it. **Saved animations** lists checkpoints and marks the **Current** one. It offers **New Blank Animation**, **Save as Independent Copy**, **Save as Linked Copy**, **Rename** and **Delete** with confirmation. The two copy buttons have the accessible labels `Clone animation` and `Fork animation`. Undo and Redo cover sequence edits, scene settings, images, and artboards. Checkpoints stay in this browser. Use a [project file](/docs/studio/project-files) to share or back them up.
 
 ## Export
 

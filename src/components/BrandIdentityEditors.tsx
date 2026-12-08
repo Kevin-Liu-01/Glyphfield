@@ -101,7 +101,7 @@ function VoiceExamples({ identity, update }: { identity: BrandIdentity; update: 
   const change = (index: number, patch: Partial<BrandVoiceExample>) => setExamples(examples.map((example, itemIndex) => (itemIndex === index ? { ...example, ...patch } : example)));
   return (
     <Panel
-      actions={<Button onClick={() => setExamples([...examples, { avoid: '', context: '', write: '' }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add example</T></Button>}
+      actions={<Button onClick={() => setExamples([...examples, { avoid: '', context: '', write: '' }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Example</T></Button>}
       description={<T>Each example shows a line the brand writes in one place and the version it avoids.</T>}
       title={<T>Voice examples</T>}
     >
@@ -342,7 +342,7 @@ function ColorPairs({ identity, update }: { identity: BrandIdentity; update: Bra
   const setPairs = (next: NonNullable<BrandIdentity['colorPairings']>) => update({ colorPairings: next });
   return (
     <Panel
-      actions={<Button onClick={() => setPairs([...(declared.length ? declared : results.map(({ background, foreground, level, usage }) => ({ background, foreground, level, usage }))), { background: 'paper', foreground: 'ink', level: 'AA', usage: gt('Text') }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add pair</T></Button>}
+      actions={<Button onClick={() => setPairs([...(declared.length ? declared : results.map(({ background, foreground, level, usage }) => ({ background, foreground, level, usage }))), { background: 'paper', foreground: 'ink', level: 'AA', usage: gt('Text') }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Pair</T></Button>}
       description={declared.length ? <T>The brand allows these text and background pairs. The audit checks each pair against WCAG AA.</T> : <T>No pairs are declared, so the audit checks ink on paper, ink on muted and text on the accent.</T>}
       title={<T>Text pairs</T>}
     >
@@ -375,7 +375,7 @@ export function ColorSection({ identity, update }: { identity: BrandIdentity; up
   return (
     <div className={styles.sectionStack}>
       <Panel
-        actions={<Button onClick={() => update({ colors: [...identity.colors, { hex: '#808080', id: tokenId('New color', new Set(identity.colors.map(({ id }) => id))), name: gt('New color'), proportion: 0, role: gt('Describe what this color is for') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add color</T></Button>}
+        actions={<Button onClick={() => update({ colors: [...identity.colors, { hex: '#808080', id: tokenId('New color', new Set(identity.colors.map(({ id }) => id))), name: gt('New color'), proportion: 0, role: gt('Describe what this color is for') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Color</T></Button>}
         description={gt('Shares add up to {total}%. Aim for about 60% main color, 30% secondary color and 10% accent.', { total })}
         title={<T>Palette</T>}
       >
@@ -582,7 +582,7 @@ function ApplicationsEditor({ identity, update }: { identity: BrandIdentity; upd
   const categories: BrandApplication['category'][] = ['foundation', 'product', 'marketing', 'editorial', 'social', 'developer', 'event', 'physical'];
   return (
     <Panel
-      actions={<Button onClick={() => update({ applications: [...identity.applications, { category: 'marketing', description: '', format: '1:1', id: `application-${Date.now().toString(36)}`, name: gt('New application') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add application</T></Button>}
+      actions={<Button onClick={() => update({ applications: [...identity.applications, { category: 'marketing', description: '', format: '1:1', id: `application-${Date.now().toString(36)}`, name: gt('New application') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Application</T></Button>}
       description={<T>List the places the identity must work. Moodboards and brand books build their application pages from this list.</T>}
       title={<T>Applications</T>}
     >

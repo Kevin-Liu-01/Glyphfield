@@ -671,7 +671,7 @@ export default function ExpressionEditor({ identity, kind, tool }: { identity: B
           <StudioActionMenu
             disabled={exporting || !portable.document}
             icon={<FileDown aria-hidden='true' />}
-            label={gt('More exports')}
+            label={gt('More Exports')}
             sections={[{
               items: [
                 { description: gt('Self-contained vector with embedded fonts and images'), icon: <FileDown aria-hidden='true' />, id: 'svg', label: gt('Export SVG'), onSelect: () => void exportPage('svg') },

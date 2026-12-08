@@ -17,7 +17,7 @@ for (const [index, example] of LOTTIE_EXAMPLES.entries()) {
     const other = LOTTIE_EXAMPLES[(index + 1) % LOTTIE_EXAMPLES.length];
     // Each preset rebuilds the WebGL player. The default Chromium project renders WebGL in
     // software, where a rebuild takes seconds, so these waits get their own budget.
-    const exportFrame = page.getByRole('button', { name: 'Export frame', exact: true });
+    const exportFrame = page.getByRole('button', { name: 'Export Frame', exact: true });
     await page.getByRole('button', { name: new RegExp(`^0${(index + 1) % LOTTIE_EXAMPLES.length + 1} ${other.name}`) }).click();
     await expect(exportFrame).toBeEnabled({ timeout: 30_000 });
     await page.getByRole('button', { name: new RegExp(`^0${index + 1} ${example.name}`) }).click();
@@ -88,12 +88,12 @@ test('Lottie respects reduced motion and keeps the chosen scene visible', async 
   await waitForStudioSource(page);
   await expect(page.getByRole('button', { name: 'Play animation', exact: true })).toBeVisible();
   // A paused player shows the middle frame once it loads; read the frame after that.
-  await expect(page.getByRole('button', { name: 'Export frame', exact: true })).toBeEnabled({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Export Frame', exact: true })).toBeEnabled({ timeout: 30_000 });
   const frame = page.getByRole('slider', { name: 'Animation frame', exact: true });
   const initial = await frame.inputValue();
   await page.waitForTimeout(300);
   await expect(frame).toHaveValue(initial);
   await page.getByRole('button', { name: /^06 Network orbit/ }).click();
-  await expect(page.getByRole('button', { name: 'Export frame', exact: true })).toBeEnabled({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Export Frame', exact: true })).toBeEnabled({ timeout: 30_000 });
   await expect(page.getByRole('button', { name: 'Play animation', exact: true })).toBeVisible();
 });

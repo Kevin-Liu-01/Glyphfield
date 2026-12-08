@@ -725,7 +725,7 @@ function TileInspector({
       ))}
       <Button onClick={() => onChange({ hidden: !tile.hidden })} size='sm' type='button' variant='outline'>
         {tile.hidden ? <Eye aria-hidden='true' /> : <EyeOff aria-hidden='true' />}
-        {tile.hidden ? <T>Show tile</T> : <T>Hide tile</T>}
+        {tile.hidden ? <T>Show Tile</T> : <T>Hide Tile</T>}
       </Button>
     </LabInspectorSection>
   );

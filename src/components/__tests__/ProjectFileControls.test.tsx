@@ -106,7 +106,7 @@ describe('project-file controls', () => {
     expect(designRead).not.toHaveBeenCalled();
     expect(onOpen).toHaveBeenCalledExactlyOnceWith('validated animation');
     expect(container.querySelector('button')?.title).toContain('Animation Studio');
-    expect(container.querySelector('.studio-toolbar-action-label')?.textContent).toBe('Open project');
+    expect(container.querySelector('.studio-toolbar-action-label')?.textContent).toBe('Open Project');
   });
 
   it('does not claim success when the host refuses an import', async () => {

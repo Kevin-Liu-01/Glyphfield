@@ -334,7 +334,7 @@ function GuidanceSection({ actions, identity, role }: { actions: TypeActions; id
       ) : <p className={styles.guidanceOk}><Check aria-hidden='true' /><T>Leading, tracking, measure and scale are within the usual ranges.</T></p>}
       {offTracking.length ? (
         <Button onClick={actions.applyRecommendedTracking} size='sm' title={offTracking.join(', ')} type='button' variant='outline'>
-          <T>Apply recommended tracking</T>
+          <T>Apply Recommended Tracking</T>
         </Button>
       ) : null}
     </LabInspectorSection>
@@ -350,7 +350,7 @@ function TokensSection({ format, identity, onCopy, onFormatChange }: { format: T
     <LabInspectorSection meta={TYPE_TOKEN_FORMATS.find(({ id }) => id === format)?.label} title={<T>Type tokens</T>}>
       <StudioSelect ariaLabel={gt('Type token format')} onValueChange={(value) => { if (isTypeTokenFormat(value)) onFormatChange(value); }} options={TYPE_TOKEN_FORMATS.map(({ id, label }) => ({ label: gt(label), value: id }))} value={format} />
       <pre aria-label={gt('Type token preview')} className={`${styles.code} studio-scroll-area`} tabIndex={0}>{code}</pre>
-      <Button onClick={onCopy} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Copy type tokens</T></Button>
+      <Button onClick={onCopy} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Copy Type Tokens</T></Button>
     </LabInspectorSection>
   );
 }
@@ -565,7 +565,7 @@ function TypographyTool({ identity, onIdentityChange, tool }: { identity: BrandI
           actions={(
             <Button onClick={() => void copyTokens()} type='button' variant='outline'>
               {copied ? <Check aria-hidden='true' /> : <Copy aria-hidden='true' />}
-              {copied ? <T>Copied</T> : <T>Copy type tokens</T>}
+              {copied ? <T>Copied</T> : <T>Copy Type Tokens</T>}
             </Button>
           )}
           automation={{ actions: studioToolActionNames('typography'), invoke: (action, input) => {

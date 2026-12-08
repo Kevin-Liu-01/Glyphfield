@@ -7577,7 +7577,7 @@ export default function ShaderLabStudio({
               ref={materialLoadMoreRef}
               type='button'
             >
-              <span>Load more shaders</span>
+              <span>Load More Shaders</span>
               <small>{remainingMaterialCount} remaining</small>
             </button>
           ) : null}

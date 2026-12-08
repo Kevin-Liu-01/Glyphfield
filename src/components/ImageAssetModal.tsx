@@ -183,7 +183,7 @@ export default function ImageAssetModal({
             >
               <Upload aria-hidden='true' />
               <div><strong>Drop images here</strong><span>PNG, JPG, WebP, AVIF, GIF, BMP or SVG · 4 MB each</span></div>
-              <Button onClick={() => fileInputRef.current?.click()} size='sm' type='button' variant='outline'>Browse files</Button>
+              <Button onClick={() => fileInputRef.current?.click()} size='sm' type='button' variant='outline'>Browse Files</Button>
               <input
                 accept='image/*,.svg,.avif,.bmp'
                 aria-label='Choose new images'
@@ -274,7 +274,7 @@ export default function ImageAssetModal({
           </div>
           <Button disabled={busy} onClick={onClose} type='button' variant='outline'>Cancel</Button>
           <Button disabled={pending.length === 0 || busy} loading={busy} onClick={() => void onImport(pending)} type='button'>
-            <Upload aria-hidden='true' />Import &amp; save{pending.length > 0 ? ` ${pending.length}` : ''}
+            <Upload aria-hidden='true' />Import &amp; Save{pending.length > 0 ? ` ${pending.length}` : ''}
           </Button>
         </footer>
       </section>

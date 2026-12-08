@@ -263,7 +263,7 @@ function distinctLinesCheck(identity: BrandIdentity): Check {
     detail: passed
       ? 'Tagline, promise and phrases are distinct lines.'
       : [repeatedPromise ? 'The promise repeats the tagline.' : '', repeatedPhrases ? `${repeatedPhrases} approved ${repeatedPhrases === 1 ? 'phrase repeats' : 'phrases repeat'} the tagline or promise.` : ''].filter(Boolean).join(' '),
-    fix: !repeatedPromise && repeatedPhrases > 0 ? { id: 'distinct-phrases', label: 'Remove repeated phrases' } : undefined,
+    fix: !repeatedPromise && repeatedPhrases > 0 ? { id: 'distinct-phrases', label: 'Remove Repeated Phrases' } : undefined,
     hint: 'Give each line its own job: tagline is the public line, strategy.promise is what a customer can rely on, and voice.phrases are other lines the brand already uses publicly. Do not repeat one line across them.',
     id: 'voice-distinct-lines',
     passed,
@@ -298,7 +298,7 @@ function logoChecks(identity: BrandIdentity): Check[] {
     if (asset && slot.surface !== 'any' && asset.surface !== slot.surface && asset.surface !== 'any') {
       checks.push({
         detail: `${slot.id} is marked for ${asset.surface} surfaces, but this slot is for ${slot.surface} surfaces.`,
-        fix: { id: 'logo-surfaces', label: 'Match logo surfaces to their slots' },
+        fix: { id: 'logo-surfaces', label: 'Match Logo Surfaces to Their Slots' },
         hint: `Set the ${slot.id} asset's surface to "${slot.surface}", or move the file to the slot that matches its colors.`,
         id: `logo-surface-${slot.id}`,
         passed: false,
@@ -385,7 +385,7 @@ function codeAndFontChecks(identity: BrandIdentity): Check[] {
     detail: unused.length
       ? `${unused.length} stored ${unused.length === 1 ? 'font is' : 'fonts are'} not used by any role: ${[...new Set(unused.map(({ family }) => family))].join(', ')}.`
       : 'Every stored font renders a typography role.',
-    fix: unused.length ? { id: 'prune-fonts', label: 'Remove unused fonts' } : undefined,
+    fix: unused.length ? { id: 'prune-fonts', label: 'Remove Unused Fonts' } : undefined,
     hint: 'Remove font records no typography role uses, usually leftovers from the template the project started from: identity.fix { fixId: \'prune-fonts\' }, or identity.apply with remove: { fonts: [id] }.',
     id: 'type-unused-fonts',
     passed: unused.length === 0,
@@ -409,7 +409,7 @@ function typographyChecks(identity: BrandIdentity): Check[] {
         : bound
           ? `${role} renders with ${typography.family}.`
           : `${role} names ${typography.family}, but no stored font file renders it.`,
-      fix: typography && !bound && familyStored ? { id: 'font-bindings', label: 'Bind roles to stored fonts' } : undefined,
+      fix: typography && !bound && familyStored ? { id: 'font-bindings', label: 'Bind Roles to Stored Fonts' } : undefined,
       hint: `Add the font file that renders the ${role} role with identity.font.add { file, roles: ['${role}'] }; use the brand's licensed files (woff2 preferred) from its repository or design files.`,
       id: `type-role-${role.toLocaleLowerCase()}`,
       passed: bound,
@@ -440,7 +440,7 @@ function typographyChecks(identity: BrandIdentity): Check[] {
     detail: scale
       ? `Type scale is ${scale.basePx}px × ${scale.ratio}.`
       : 'No type scale is set, so sizes can differ between layouts.',
-    fix: scale ? undefined : { id: 'type-scale', label: 'Use a 1.25 scale' },
+    fix: scale ? undefined : { id: 'type-scale', label: 'Use a 1.25 Scale' },
     hint: 'Set typeScale { basePx, ratio } from the brand\'s CSS (its body size and the ratio between heading sizes). Use a ratio of at least 1.2.',
     id: 'type-scale',
     passed: Boolean(scale && scale.ratio >= 1.2),
@@ -451,7 +451,7 @@ function typographyChecks(identity: BrandIdentity): Check[] {
   const body = identity.typography.find(({ role }) => role === 'Body');
   checks.push({
     detail: `Body line height is ${body?.lineHeight ?? 'unset'}. Reading text needs 1.4 or more.`,
-    fix: { id: 'body-leading', label: 'Set body line height to 1.5' },
+    fix: { id: 'body-leading', label: 'Set Body Line Height to 1.5' },
     hint: 'Set the Body role lineHeight between 1.4 and 1.7.',
     id: 'type-body-leading',
     passed: (body?.lineHeight ?? 1.5) >= 1.35,
@@ -519,7 +519,7 @@ function imageryChecks(identity: BrandIdentity): Check[] {
     },
     {
       detail: missingAlt.length ? `${missingAlt.length} ${missingAlt.length === 1 ? 'asset has' : 'assets have'} no alt text.` : 'Every asset has alt text.',
-      fix: missingAlt.length ? { id: 'alt-text', label: 'Use labels as alt text' } : undefined,
+      fix: missingAlt.length ? { id: 'alt-text', label: 'Use Labels as Alt Text' } : undefined,
       hint: 'Write alt text for every asset that describes what it shows.',
       id: 'imagery-alt-text',
       passed: missingAlt.length === 0,
@@ -597,7 +597,7 @@ function customersCheck(identity: BrandIdentity): Check {
   const mixed = brandProofCustomerNames(identity);
   return {
     detail: mixed.length ? `The proof list holds customer names: ${mixed.slice(0, 4).join(', ')}. Templates need them apart from proof statements.` : 'Customer names and proof statements are kept apart.',
-    fix: mixed.length ? { id: 'separate-customers', label: 'Move names to customers' } : undefined,
+    fix: mixed.length ? { id: 'separate-customers', label: 'Move Names to Customers' } : undefined,
     hint: 'Put customer or client names in customers and keep proof for statements such as published metrics. Use only names the brand shows publicly.',
     id: 'products-customers',
     passed: mixed.length === 0,
@@ -637,7 +637,7 @@ function namingChecks(identity: BrandIdentity): Check[] {
       detail: identity.socialHandle && !identity.socialHandle.startsWith('@')
         ? `Social handle "${identity.socialHandle}" does not start with @.`
         : 'Social handle format is consistent.',
-      fix: identity.socialHandle && !identity.socialHandle.startsWith('@') ? { id: 'social-handle', label: 'Prefix the handle with @' } : undefined,
+      fix: identity.socialHandle && !identity.socialHandle.startsWith('@') ? { id: 'social-handle', label: 'Prefix the Handle with @' } : undefined,
       hint: 'Set socialHandle to the brand\'s handle starting with @.',
       id: 'naming-social-handle',
       passed: !identity.socialHandle || identity.socialHandle.startsWith('@'),
@@ -670,7 +670,7 @@ function shortNameCheck(identity: BrandIdentity): Check {
         : shortName.length < 2
           ? `Short name "${shortName}" is one letter, so layouts that print it look like a placeholder.`
           : `Short name "${shortName}" should be one word that starts with a capital, such as GT, BSMNT or Stripe.`,
-    fix: lowercase ? { id: 'short-name', label: 'Capitalize the short name' } : undefined,
+    fix: lowercase ? { id: 'short-name', label: 'Capitalize the Short Name' } : undefined,
     hint: 'Set shortName to the short form the brand itself uses: its abbreviation (GT, BSMNT) or, for a one-word brand, its name (Stripe). One word, up to eight characters.',
     id: 'naming-short-name',
     passed,

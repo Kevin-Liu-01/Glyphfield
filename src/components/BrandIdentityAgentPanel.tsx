@@ -57,9 +57,9 @@ export default function BrandIdentityAgentPanel({
         </ol>
         <div className={styles.agentIntroActions}>
           <Button onClick={() => onCopy(prompt, gt('Agent prompt copied.'))} size='sm' type='button'>
-            <Copy aria-hidden='true' /><T>Copy prompt</T>
+            <Copy aria-hidden='true' /><T>Copy Prompt</T>
           </Button>
-          <Button onClick={onFillManually} size='sm' type='button' variant='outline'><T>Fill it in yourself</T></Button>
+          <Button onClick={onFillManually} size='sm' type='button' variant='outline'><T>Fill It In Yourself</T></Button>
         </div>
       </section>
 

@@ -58,7 +58,7 @@ export function DownloadProjectFileButton(props: Pick<ProjectFileControlsProps, 
   const { save, pending, message, error, dismissError } = useProjectFileDownload(props);
   return <span className='inline-flex min-w-0 items-center gap-1'>
     <Button aria-label='Download project file' disabled={props.disabled} loading={pending} onClick={() => void save()} size='sm' type='button' variant='outline'>
-      <Download aria-hidden='true' /><span className='studio-toolbar-action-label'>Project file</span>
+      <Download aria-hidden='true' /><span className='studio-toolbar-action-label'>Project File</span>
     </Button>
     <StudioErrorNotice error={error} onDismiss={dismissError} title='Project download failed' />
     {message ? <span className='sr-only' role='status'>{message}</span> : null}
@@ -114,7 +114,7 @@ export function OpenProjectFileButton(props: Pick<ProjectFileControlsProps, 'dis
   const { input, choose, pending, message, error, dismissError, workspaceLabel } = useProjectFileOpen(props);
   return <span className='inline-flex min-w-0 items-center gap-1'>
     <Button aria-label='Open project file' disabled={props.disabled} loading={pending} onClick={choose} size='sm' title={`Open an editable ${workspaceLabel} project file in this workspace`} type='button' variant='outline'>
-      <Upload aria-hidden='true' /><span className='studio-toolbar-action-label'>Open project</span>
+      <Upload aria-hidden='true' /><span className='studio-toolbar-action-label'>Open Project</span>
     </Button>
     {input}
     <StudioErrorNotice error={error} onDismiss={dismissError} title='Could not open project' />

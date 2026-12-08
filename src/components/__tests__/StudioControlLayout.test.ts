@@ -184,7 +184,7 @@ describe('shared Studio control layout', () => {
     expect(controls).toContain("backgroundTransition: backgroundTransition as StudioSettings['backgroundTransition']");
     expect(controls).toContain("ariaLabel={gt('Background blend')}");
     expect(controls).toContain("ariaLabel={gt('Default background blend')}");
-    expect(controls).toContain('<T>Use sequence transition</T>');
+    expect(controls).toContain('<T>Use Sequence Transition</T>');
     expect(controls).toContain("label={<T>Transition duration</T>}");
     expect(controls).not.toContain('onSelect={(packageId) => onSettingsChange({ packageId })}');
     expect(controls).not.toContain('onChange={(bezier) => onSettingsChange({ bezier })}');
@@ -192,7 +192,7 @@ describe('shared Studio control layout', () => {
     expect(controls).toContain('limit={30}');
     expect(controls).not.toContain("className='animation-shader-controls' open");
     expect(gallery).toContain("layout?: 'grid' | 'sidebar'");
-    expect(shaderLibrary).toContain('<T>Show more shaders</T>');
+    expect(shaderLibrary).toContain('<T>Show More Shaders</T>');
     expect(styles).toMatch(/\.animation-layer-create\s*\{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);/);
     expect(styles).toMatch(/\.animation-scene-background\s*\{[\s\S]*?min-height: 38px;/);
     expect(styles).toMatch(/\.animation-sequence-background\s*\{[\s\S]*?min-height: 48px;/);

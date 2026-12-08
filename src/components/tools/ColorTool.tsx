@@ -200,7 +200,7 @@ function TokenSection({ actions, id }: { actions: ColorInspectorActions; id: str
         variant='outline'
       >
         <Trash2 aria-hidden='true' />
-        <T>Remove color</T>
+        <T>Remove Color</T>
       </Button>
     </LabInspectorSection>
   );
@@ -230,7 +230,7 @@ function ScaleSection({ actions, id }: { actions: ColorInspectorActions; id: str
         <StudioCheckbox aria-label={gt('Anchor the brand value')} checked={resolved.anchor} onChange={(event) => actions.commitScale(id, { anchor: event.target.checked })} />
         <span><T>Keep the exact brand value as a step</T></span>
       </label>
-      <Button disabled={!settings} onClick={() => actions.commitScale(id, null)} size='sm' type='button' variant='outline'><RotateCcw aria-hidden='true' /><T>Reset scale</T></Button>
+      <Button disabled={!settings} onClick={() => actions.commitScale(id, null)} size='sm' type='button' variant='outline'><RotateCcw aria-hidden='true' /><T>Reset Scale</T></Button>
     </LabInspectorSection>
   );
 }
@@ -292,7 +292,7 @@ function RoleSection({ actions, identity, role }: { actions: ColorInspectorActio
       })}
       <Button onClick={() => { actions.setRole('light', role, null); actions.setRole('dark', role, null); }} size='sm' type='button' variant='outline'>
         <RotateCcw aria-hidden='true' />
-        {gt('Derive {role} from the palette', { role: meta.label })}
+        {gt('Derive {role} from the Palette', { role: meta.label })}
       </Button>
     </LabInspectorSection>
   );
@@ -307,7 +307,7 @@ function TokensSection({ format, identity, onCopy, onFormatChange }: { format: C
     <LabInspectorSection meta={COLOR_TOKEN_FORMATS.find(({ id }) => id === format)?.label} title={<T>Export tokens</T>}>
       <StudioSelect ariaLabel={gt('Token format')} onValueChange={(value) => { if (isColorTokenFormat(value)) onFormatChange(value); }} options={COLOR_TOKEN_FORMATS.map(({ id, label }) => ({ label: gt(label), value: id }))} value={format} />
       <pre aria-label={gt('Token preview')} className={`${styles.code} studio-scroll-area`} tabIndex={0}>{code}</pre>
-      <Button onClick={onCopy} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Copy these tokens</T></Button>
+      <Button onClick={onCopy} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Copy These Tokens</T></Button>
     </LabInspectorSection>
   );
 }
@@ -729,7 +729,7 @@ function ColorTool({ identity, onIdentityChange, tool }: { identity: BrandIdenti
             <>
               <Button disabled={undoDepth === 0} onClick={undo} title={undoDepth === 0 ? gt('Change a color to enable undo.') : gt('Restore the previous color value.')} type='button' variant='outline'>
                 <RotateCcw aria-hidden='true' />
-                <T>Undo color</T>
+                <T>Undo Color</T>
               </Button>
               <CopyTokensButton copied={copied} error={copyError} onCopy={() => void copyTokens()} />
             </>
@@ -757,7 +757,7 @@ function ColorTool({ identity, onIdentityChange, tool }: { identity: BrandIdenti
 function CopyTokensButton({ copied, error, onCopy }: { copied: boolean; error: boolean; onCopy: () => void }) {
   const gt = useGT();
   const icon = copied ? <Check aria-hidden='true' /> : error ? <X aria-hidden='true' /> : <Copy aria-hidden='true' />;
-  const label = copied ? <T>Copied</T> : error ? <T>Try copy again</T> : <T>Copy tokens</T>;
+  const label = copied ? <T>Copied</T> : error ? <T>Try Copy Again</T> : <T>Copy Tokens</T>;
   return <Button onClick={onCopy} title={error ? gt('Clipboard access was denied. Try again.') : undefined} type='button' variant='outline'>{icon}{label}</Button>;
 }
 
@@ -783,7 +783,7 @@ function LegacyDraftNotice({ onApply, onDiscard }: { onApply: () => void; onDisc
     <div className={styles.notice} role='status'>
       <p><T>An earlier version of this tool kept these color edits apart from the brand.</T></p>
       <div>
-        <Button onClick={onApply} size='sm' type='button' variant='outline'><T>Apply earlier edits</T></Button>
+        <Button onClick={onApply} size='sm' type='button' variant='outline'><T>Apply Earlier Edits</T></Button>
         <Button onClick={onDiscard} size='sm' type='button' variant='ghost'><T>Discard</T></Button>
       </div>
     </div>

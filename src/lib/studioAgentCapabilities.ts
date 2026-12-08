@@ -177,7 +177,7 @@ export const STUDIO_TOOL_ACTION_CONTRACTS = {
       output: '{ matrix: [{ foreground, background, ratio, wcag, apca, apcaLevel, approved }], pairings, semantic: { light, dark } }',
     },
     'colors.pairing.toggle': {
-      description: 'Approve or remove one text pairing in colorPairings. New pairs record AA (4.5:1) or AA-large (3:1); pairs below 3:1 are refused. The change is pending until identity.save or Save changes.',
+      description: 'Approve or remove one text pairing in colorPairings. New pairs record AA (4.5:1) or AA-large (3:1); pairs below 3:1 are refused. The change is pending until identity.save or Save Changes.',
       input: '{ foreground: color id, background: color id }',
       output: 'The resulting colorPairings array',
     },

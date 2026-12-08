@@ -54,7 +54,7 @@ function FindingRow({
           </Button>
         ) : null}
         <Button aria-label={gt('Copy agent prompt for {title}', { title: finding.title })} onClick={() => onCopy(finding.agentPrompt, gt('Agent prompt copied.'))} size='sm' type='button' variant='ghost'>
-          <Copy aria-hidden='true' /><T>Agent prompt</T>
+          <Copy aria-hidden='true' /><T>Agent Prompt</T>
         </Button>
         <Button aria-label={gt('Edit {title}', { title: finding.title })} onClick={() => onNavigate(HEALTH_SECTION_TARGET[finding.section])} size='sm' type='button' variant='ghost'><T>Edit</T></Button>
       </div>
@@ -90,7 +90,7 @@ export default function BrandIdentityHealthPanel({
           })}</p>
         </div>
         <Button disabled={!report.findings.length} onClick={() => onCopy(allFindingsPrompt(report), gt('Prompt for every finding copied.'))} size='sm' type='button' variant='outline'>
-          <Copy aria-hidden='true' /><T>Copy prompt for all findings</T>
+          <Copy aria-hidden='true' /><T>Copy Prompt for All Findings</T>
         </Button>
       </section>
 

@@ -80,7 +80,7 @@ describe('AnimationAudioTrack', () => {
     expect(container.querySelector('.animation-audio-track')?.firstElementChild).toBe(
       container.querySelector('.animation-audio-lane')
     );
-    expect(container.textContent).toContain('Add audio');
+    expect(container.textContent).toContain('Add Audio');
     expect(container.querySelectorAll('.animation-audio-lane-guides i')).toHaveLength(8);
     expect(container.querySelector('[data-selected="true"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Selected audio clip volume"]')).not.toBeNull();

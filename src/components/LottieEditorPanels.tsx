@@ -112,7 +112,7 @@ export const LottieMarkerControls = memo(function LottieMarkerControls({
       )}
       {editable ? (
         <>
-          <Button aria-label={gt('Add marker at the current frame')} className='h-8' disabled={markers.length >= MAX_LOTTIE_MARKERS} onClick={onAddMarker} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add marker</T></Button>
+          <Button aria-label={gt('Add marker at the current frame')} className='h-8' disabled={markers.length >= MAX_LOTTIE_MARKERS} onClick={onAddMarker} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Marker</T></Button>
           {markers.length >= MAX_LOTTIE_MARKERS ? <p className='text-xs leading-5 text-muted-foreground'><T>An animation can have up to 64 markers.</T></p> : null}
         </>
       ) : <p className='text-xs leading-5 text-muted-foreground'><T>Markers come from the .lottie file. Import the JSON version to edit them.</T></p>}
@@ -236,7 +236,7 @@ export const LottieSourceColorControls = memo(function LottieSourceColorControls
   return (
     <div className='flex flex-col gap-3'>
       <div className='grid grid-cols-2 gap-1.5'>
-        <Button aria-label={gt('Map colors to brand tokens')} className='h-8' onClick={onBrandMap} size='sm' type='button' variant='outline'><T>Brand tokens</T></Button>
+        <Button aria-label={gt('Map colors to brand tokens')} className='h-8' onClick={onBrandMap} size='sm' type='button' variant='outline'><T>Brand Tokens</T></Button>
         <Button aria-label={gt('Restore original colors')} className='h-8' disabled={Object.keys(colorMap).length === 0} onClick={onReset} size='sm' type='button' variant='ghost'><T>Original</T></Button>
       </div>
       {colors.length === 0 ? <p className='text-xs leading-5 text-muted-foreground'><T>This file has no static colors to replace.</T></p> : null}

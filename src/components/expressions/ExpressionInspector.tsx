@@ -165,8 +165,8 @@ function LayerSection({ actions, commit, element, identity, document }: Inspecto
       <div aria-label={gt('Arrange layer')} className={styles.iconRow} role='group'>
         <Button aria-label={gt('Bring layer forward')} onClick={() => actions.reorder(element.id, 'forward')} size='icon-sm' title={gt('Bring forward')} type='button' variant='outline'><ArrowUp aria-hidden='true' /></Button>
         <Button aria-label={gt('Send layer backward')} onClick={() => actions.reorder(element.id, 'backward')} size='icon-sm' title={gt('Send backward')} type='button' variant='outline'><ArrowDown aria-hidden='true' /></Button>
-        <Button onClick={() => actions.reorder(element.id, 'front')} size='sm' type='button' variant='outline'><T>To front</T></Button>
-        <Button onClick={() => actions.reorder(element.id, 'back')} size='sm' type='button' variant='outline'><T>To back</T></Button>
+        <Button onClick={() => actions.reorder(element.id, 'front')} size='sm' type='button' variant='outline'><T>To Front</T></Button>
+        <Button onClick={() => actions.reorder(element.id, 'back')} size='sm' type='button' variant='outline'><T>To Back</T></Button>
       </div>
       <div aria-label={gt('Align layer to artboard')} className={styles.iconRow} role='group'>
         {ALIGNMENTS.map(({ icon: Icon, label, value }) => (
@@ -176,8 +176,8 @@ function LayerSection({ actions, commit, element, identity, document }: Inspecto
         ))}
       </div>
       <div className={styles.iconRow}>
-        <Button onClick={() => actions.duplicate([element.id])} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Duplicate layer</T></Button>
-        <Button onClick={() => actions.remove([element.id])} size='sm' type='button' variant='outline'><Trash2 aria-hidden='true' /><T>Delete layer</T></Button>
+        <Button onClick={() => actions.duplicate([element.id])} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Duplicate Layer</T></Button>
+        <Button onClick={() => actions.remove([element.id])} size='sm' type='button' variant='outline'><Trash2 aria-hidden='true' /><T>Delete Layer</T></Button>
       </div>
       {document.assets[element.assetId ?? ''] ? <p className={styles.hint}>{document.assets[element.assetId!]!.name}</p> : null}
     </ControlSection>
@@ -434,8 +434,8 @@ export function SelectionInspector(props: InspectorProps & { selection: readonly
           ))}
         </div>
         <div className={styles.iconRow}>
-          <Button onClick={() => props.actions.duplicate(ids)} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Duplicate selection</T></Button>
-          <Button onClick={() => props.actions.remove(ids)} size='sm' type='button' variant='outline'><Trash2 aria-hidden='true' /><T>Delete selection</T></Button>
+          <Button onClick={() => props.actions.duplicate(ids)} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Duplicate Selection</T></Button>
+          <Button onClick={() => props.actions.remove(ids)} size='sm' type='button' variant='outline'><Trash2 aria-hidden='true' /><T>Delete Selection</T></Button>
         </div>
       </ControlSection>
     );

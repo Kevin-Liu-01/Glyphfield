@@ -301,7 +301,7 @@ export function PairingView({ identity, onUseFont }: { identity: BrandIdentity; 
               <footer>
                 <span><strong>{font.family}</strong> + {bodyFamily}</span>
                 <Button disabled={active} onClick={() => onUseFont('Display', font)} size='sm' type='button' variant='outline'>
-                  {active ? <T>Display face</T> : gt('Use {family} for Display', { family: font.family })}
+                  {active ? <T>Display Face</T> : gt('Use {family} for Display', { family: font.family })}
                 </Button>
               </footer>
             </article>

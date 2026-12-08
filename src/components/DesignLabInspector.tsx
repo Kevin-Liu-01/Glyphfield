@@ -699,16 +699,16 @@ export const DesignLabAssetLayerInspector = memo(function DesignLabAssetLayerIns
           <div className='shader-lab-v2-image-crop-controls'>
             <div className='shader-lab-v2-image-crop-actions'>
               <Button onClick={() => onCropEditingChange(!cropEditing)} size='sm' type='button' variant={cropEditing ? 'secondary' : 'outline'}>
-                {cropEditing ? <Check aria-hidden='true' /> : <Crop aria-hidden='true' />}{cropEditing ? 'Finish cropping' : 'Edit crop on canvas'}
+                {cropEditing ? <Check aria-hidden='true' /> : <Crop aria-hidden='true' />}{cropEditing ? 'Finish Cropping' : 'Edit Crop on Canvas'}
               </Button>
               <Button onClick={() => updateAsset({ imageCrop: { ...DEFAULT_IMAGE_CROP, enabled: true } })} size='sm' type='button' variant='ghost'>
-                <Frame aria-hidden='true' />Fill frame
+                <Frame aria-hidden='true' />Fill Frame
               </Button>
               <Button onClick={() => { onCropEditingChange(false); updateAsset({ imageCrop: { ...crop, enabled: false } }); }} size='sm' type='button' variant='ghost'>
-                <ImageDown aria-hidden='true' />Fit image
+                <ImageDown aria-hidden='true' />Fit Image
               </Button>
               <Button onClick={() => onCropAspectChange('original')} size='sm' type='button' variant='ghost'>
-                <FileImage aria-hidden='true' />Original ratio
+                <FileImage aria-hidden='true' />Original Ratio
               </Button>
             </div>
             <label className='shader-lab-v2-field'>
@@ -756,7 +756,7 @@ export const DesignLabAssetLayerInspector = memo(function DesignLabAssetLayerIns
               type='button'
               variant='ghost'
             >
-              <RotateCcw aria-hidden='true' />Reset crop
+              <RotateCcw aria-hidden='true' />Reset Crop
             </Button>
           </div>
         ) : null}
@@ -808,7 +808,7 @@ export const DesignLabAssetLayerInspector = memo(function DesignLabAssetLayerIns
           type='button'
           variant='outline'
         >
-          <Sticker aria-hidden='true' />Make sticker
+          <Sticker aria-hidden='true' />Make Sticker
         </Button>
       ) : null}
     </div>
@@ -898,7 +898,7 @@ function DesignLabTextStyleButtons({ layer, weight, boldAvailable, onChange }: {
 function TextSelectionScope({ range, mixed, onClear }: { range: TextSelectionRange | null; mixed: boolean; onClear: () => void }) {
   return <div className='mb-3 flex items-center justify-between gap-2 text-xs text-muted-foreground' data-canvas-selection-preserve>
     <span role='status'>{range ? `Selected text · ${range.end - range.start} characters` : 'Whole text box'}{mixed ? ' · Mixed formatting' : ''}</span>
-    {range ? <Button onClick={onClear} size='sm' variant='ghost'>Whole text box</Button> : null}
+    {range ? <Button onClick={onClear} size='sm' variant='ghost'>Whole Text Box</Button> : null}
   </div>;
 }
 
@@ -1262,7 +1262,7 @@ export const DesignLabShaderInspector = memo(function DesignLabShaderInspector({
         <button
           onClick={resetSelectedShader}
           type='button'
-        ><RotateCcw aria-hidden='true' />Reset shader</button>
+        ><RotateCcw aria-hidden='true' />Reset Shader</button>
         {material.sourceUrl ? (
           <a href={material.sourceUrl} rel='noreferrer' target='_blank'>{material.sourceLabel ?? 'View source'}<ExternalLink aria-hidden='true' /></a>
         ) : null}
@@ -1446,7 +1446,7 @@ export const DesignLabShaderFrameInspector = memo(function DesignLabShaderFrameI
         <DesignLabRotationField onChange={onRotate} value={transform.rotation ?? 0} />
       </div>
       <Button onClick={() => onChange({ ...DEFAULT_LAYER_TRANSFORM })} size='sm' type='button' variant='outline'>
-        <RotateCcw aria-hidden='true' />Reset shader frame
+        <RotateCcw aria-hidden='true' />Reset Shader Frame
       </Button>
     </LabInspectorSection>
   );
@@ -1676,9 +1676,9 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
             ))}
           </div>
           <div className='design-artboard-inspector-actions'>
-            <button onClick={() => actions.addArtboard(false)} type='button'><Plus aria-hidden='true' />New artboard</button>
+            <button onClick={() => actions.addArtboard(false)} type='button'><Plus aria-hidden='true' />New Artboard</button>
             <button disabled={editingCanvas} onClick={() => actions.addArtboard(true)} type='button'><Copy aria-hidden='true' />Duplicate</button>
-            <button onClick={actions.arrangeArtboards} type='button'><LayoutGrid aria-hidden='true' />Arrange all</button>
+            <button onClick={actions.arrangeArtboards} type='button'><LayoutGrid aria-hidden='true' />Arrange All</button>
             <button disabled={editingCanvas} onClick={actions.removeActiveArtboard} type='button'><Trash2 aria-hidden='true' />Delete</button>
             <button aria-pressed={workspaceTourOpen} onClick={actions.toggleWorkspaceTour} type='button'><span aria-hidden='true'>?</span>Artboard tutorial</button>
           </div>
@@ -1821,11 +1821,11 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
         )}</OptionalRender>
         {selectedLayerShader ? (
           <Button className='mt-2 w-full' onClick={actions.removeShaderFromSelectedContent} size='sm' type='button' variant='ghost'>
-            <X aria-hidden='true' />Remove shader from layer
+            <X aria-hidden='true' />Remove Shader from Layer
           </Button>
         ) : null}
-        {selectedLogoLayer ? <Button className='mt-2 w-full' onClick={() => actions.resetLogoTransform(selectedLogoLayer.id)} size='sm' type='button' variant='ghost'><RotateCcw aria-hidden='true' />Reset mark position</Button> : null}
-        {selectedAsset ? <Button className='mt-2 w-full' onClick={() => actions.resetAssetTransform(selectedAsset.id)} size='sm' type='button' variant='ghost'><RotateCcw aria-hidden='true' />Reset image position</Button> : null}
+        {selectedLogoLayer ? <Button className='mt-2 w-full' onClick={() => actions.resetLogoTransform(selectedLogoLayer.id)} size='sm' type='button' variant='ghost'><RotateCcw aria-hidden='true' />Reset Mark Position</Button> : null}
+        {selectedAsset ? <Button className='mt-2 w-full' onClick={() => actions.resetAssetTransform(selectedAsset.id)} size='sm' type='button' variant='ghost'><RotateCcw aria-hidden='true' />Reset Image Position</Button> : null}
         {selectedTextLayer ? (
           <Button
             className='mt-2 w-full'
@@ -1833,7 +1833,7 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
             size='sm'
             type='button'
             variant='ghost'
-          ><RotateCcw aria-hidden='true' />Reset text box</Button>
+          ><RotateCcw aria-hidden='true' />Reset Text Box</Button>
         ) : null}
       </LabInspectorSection>}</OptionalRender>
 

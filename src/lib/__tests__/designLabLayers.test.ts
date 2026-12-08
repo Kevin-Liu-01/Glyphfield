@@ -64,7 +64,7 @@ describe('Playground optional layers', () => {
     expect(designLab).not.toContain("shader-lab-v2-composition-subhead'><h4>Output</h4>");
     expect(exportPreview).toContain('configuration?: ReactNode;');
     expect(exportPreview).toContain("<strong>Export settings</strong>");
-    expect(exportPreview).toContain("label = 'Updating preview…';");
+    expect(exportPreview).toContain("label = 'Updating Preview…';");
     expect(studioStyles).toContain('.shader-export-settings,');
     expect(studioStyles).toContain('.shader-export-format {');
   });
@@ -162,8 +162,8 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("data-canvas-fit-target='true'");
     expect(designLab).toContain('function arrangeArtboards()');
     expect(designLab).toContain('arrangeCanvasFrames(');
-    expect(designLab).toContain('New artboard');
-    expect(designLab).toContain('Arrange all');
+    expect(designLab).toContain('New Artboard');
+    expect(designLab).toContain('Arrange All');
     expect(designLab).toContain("selectLabel='Active design artboard'");
     expect(designLab).toContain('<StudioArtboardBar');
     expect(designLab).toContain('onSelect={(id) => selectArtboardFromPicker(id as DesignArtboardId)}');
@@ -223,7 +223,7 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("sequenceOffset: Math.max(0, Math.round(next.sequenceOffset))");
     expect(designLab).toContain('shuffleShaderSequence: () => updateShaderSequenceSettings({ sequenceOffset: normalizedShaderSequenceSettings.sequenceOffset + 1 })');
     expect(designLab).toContain('onShuffle={actions.shuffleShaderSequence}');
-    expect(designLab).toContain('New cuts');
+    expect(designLab).toContain('New Cuts');
     expect(designLab).toContain('Open Animation Studio');
   });
 
@@ -464,7 +464,7 @@ describe('Design Lab image import and selection chrome', () => {
     expect(designLab).toContain("addTextLayer('sticker')");
     expect(designLab).toContain("kind: placementMode");
     expect(designLab).toContain("aria-label={sticker ? 'Sticker appearance' : 'Image appearance'}");
-    expect(designLab).toContain('<Sticker aria-hidden=\'true\' />Make sticker');
+    expect(designLab).toContain('<Sticker aria-hidden=\'true\' />Make Sticker');
   });
 
   it('crops image layers non-destructively in live previews, source, and export', () => {

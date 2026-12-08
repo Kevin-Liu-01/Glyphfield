@@ -359,7 +359,7 @@ export default function AnimationAudioTrack({
           </div>
           <div className='animation-audio-edit-actions'>
             <Button onClick={() => fileInputRef.current?.click()} size='sm' type='button' variant='outline'>
-              <Plus aria-hidden='true' /><T>Add audio</T>
+              <Plus aria-hidden='true' /><T>Add Audio</T>
             </Button>
             <Button
               aria-label={gt('Split selected audio clip at the playhead')}

@@ -1187,7 +1187,7 @@ function StudioSaveToast({
       </Button>
       <Button onClick={() => onSave(identityId)} size='sm' type='button'>
         <Save aria-hidden='true' />
-        <T>Save changes</T>
+        <T>Save Changes</T>
       </Button>
     </div>
   );
@@ -2132,7 +2132,7 @@ export default function StudioApp() {
       {deleteConfirmationId === activeIdentity.id && !activeIdentity.builtIn ? (
         <StudioConfirmDialog
           cancelLabel={gt('Cancel')}
-          confirmLabel={gt('Delete project')}
+          confirmLabel={gt('Delete Project')}
           description={gt('This removes {name} from your projects in this browser. You cannot undo it.', { name: activeIdentity.name })}
           onCancel={() => setDeleteConfirmationId(null)}
           onConfirm={() => {
