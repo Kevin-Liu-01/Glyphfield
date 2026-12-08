@@ -138,7 +138,7 @@ test('Animation keeps saving and versions together in the header, with canvas ed
   expect(compactStatus.trailingGap).toBeLessThanOrEqual(1);
   await expect(versionsGroup.getByRole('button', { name: 'Save animation', exact: true })).toBeVisible();
   await history.click();
-  for (const name of ['Fork animation', 'Clone animation']) {
+  for (const name of ['Save as Linked Copy', 'Save as Independent Copy']) {
     await expect(page.getByRole('region', { name: 'Animation Studio saved animations', exact: true }).getByRole('button', { name, exact: true })).toBeVisible();
   }
   await page.keyboard.press('Escape');

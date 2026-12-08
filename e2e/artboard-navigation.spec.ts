@@ -161,6 +161,9 @@ test('Design Lab keeps saved versions in the header and canvas editing controls 
   await versionsGroup.locator('button[title="Open saved designs"]').click();
   const versions = page.getByRole('region', { name: 'Design Lab saved designs', exact: true });
   await expect(versions).toBeVisible();
+  for (const name of ['Save as Independent Copy', 'Save as Linked Copy']) {
+    await expect(versions.getByRole('button', { name, exact: true })).toBeVisible();
+  }
   const currentDesign = versions.locator('[data-active="true"]');
   await expect(currentDesign).toHaveCount(1);
   await expect(currentDesign.getByText('Current', { exact: true })).toBeVisible();

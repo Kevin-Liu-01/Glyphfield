@@ -34,13 +34,19 @@ async function settle() {
   }
 }
 
+/** A button's aria-label, or else its text, which is what assistive technology announces. */
+function findButton(label: string, scope: ParentNode = document): HTMLButtonElement | undefined {
+  return [...scope.querySelectorAll<HTMLButtonElement>('button')]
+    .find((candidate) => (candidate.getAttribute('aria-label') ?? candidate.textContent?.trim()) === label);
+}
+
 function button(label: string): HTMLButtonElement {
   // Secondary checkpoint operations now live in the saved-design surface.
-  if (/^(Fork design|Clone design|New animation)$/.test(label) && !document.querySelector(`button[aria-label="${label}"]`)) {
+  if (/^(Save as Linked Copy|Save as Independent Copy|New animation)$/.test(label) && !findButton(label)) {
     const trigger = document.querySelector<HTMLButtonElement>('[data-design-version-history] button[aria-expanded="false"], [data-design-version-controls] button[aria-expanded="false"]');
     if (trigger) act(() => trigger.click());
   }
-  const candidate = document.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`);
+  const candidate = findButton(label);
   if (!candidate) throw new Error(`Missing button: ${label}`);
   return candidate;
 }
@@ -198,8 +204,8 @@ describe('DesignVersionControls', () => {
     expect(container.querySelector('[data-design-version-header-controls]')).not.toBeNull();
     const actions = history.previousElementSibling;
     expect(actions?.contains(button('Save design'))).toBe(true);
-    expect(actions?.querySelector('button[aria-label="Fork design"]')).toBeNull();
-    expect(actions?.querySelector('button[aria-label="Clone design"]')).toBeNull();
+    expect(findButton('Save as Linked Copy', actions!)).toBeUndefined();
+    expect(findButton('Save as Independent Copy', actions!)).toBeUndefined();
     expect(actions?.previousElementSibling).toBeNull();
     expect(history.nextElementSibling).toBe(status);
     const descriptionId = history.getAttribute('aria-describedby');
@@ -207,8 +213,8 @@ describe('DesignVersionControls', () => {
     expect(document.getElementById(descriptionId!)).toBe(status);
     await click(history);
     expect(document.querySelector('[role="region"]')).not.toBeNull();
-    expect(document.querySelector('[role="region"]')?.contains(button('Fork design'))).toBe(true);
-    expect(document.querySelector('[role="region"]')?.contains(button('Clone design'))).toBe(true);
+    expect(document.querySelector('[role="region"]')?.contains(button('Save as Linked Copy'))).toBe(true);
+    expect(document.querySelector('[role="region"]')?.contains(button('Save as Independent Copy'))).toBe(true);
     await renderStatus('saving');
     expect(container.querySelector('header [role="status"]')).toBe(status);
     expect(history.getAttribute('aria-describedby')).toBe(descriptionId);
@@ -264,15 +270,25 @@ describe('DesignVersionControls', () => {
       source: '{"version":3}',
     });
 
-    await click(button('Fork design'));
+    await click(button('Save as Linked Copy'));
     designs = await loadSavedDesigns(WORKSPACE_KEY);
     const fork = designs.find(({ origin }) => origin === 'fork');
     expect(fork).toMatchObject({ parentId: designs.find(({ origin }) => origin === 'saved')?.id });
 
-    await click(button('Clone design'));
+    await click(button('Save as Independent Copy'));
     designs = await loadSavedDesigns(WORKSPACE_KEY);
     expect(designs.filter(({ origin }) => origin === 'clone')).toHaveLength(1);
     expect(designs.every(({ source }) => source === '{"version":3}')).toBe(true);
+  });
+
+  it('names the copy buttons by their visible text so voice control can say what it sees', async () => {
+    await render();
+
+    for (const label of ['Save as Independent Copy', 'Save as Linked Copy']) {
+      const copy = button(label);
+      expect(copy.hasAttribute('aria-label')).toBe(false);
+      expect(copy.textContent).toBe(label);
+    }
   });
 
   it('waits for an exact prepared source before saving and blocks duplicate capture requests', async () => {
@@ -283,8 +299,8 @@ describe('DesignVersionControls', () => {
     await click(button('Save design'));
     expect(prepareSource).toHaveBeenCalledTimes(1);
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toHaveLength(0);
-    expect(button('Fork design').disabled).toBe(true);
-    await click(button('Fork design'));
+    expect(button('Save as Linked Copy').disabled).toBe(true);
+    await click(button('Save as Linked Copy'));
     expect(prepareSource).toHaveBeenCalledTimes(1);
     await act(async () => {
       finishCapture('{"capturedFrame":1234.5}');
@@ -363,7 +379,7 @@ describe('DesignVersionControls', () => {
       await persist(key, design);
     });
     try {
-      await click(button('Fork design'));
+      await click(button('Save as Linked Copy'));
       await click(container.querySelector<HTMLButtonElement>('button[title="Open saved designs"]')!);
       const openOther = [...document.querySelectorAll<HTMLButtonElement>('[role="region"] button')]
         .find((candidate) => candidate.textContent?.includes('Beta'))!;
@@ -444,8 +460,8 @@ describe('DesignVersionControls', () => {
     await click(openFirst);
     expect(container.querySelector('button[data-state="Opening"]')).not.toBeNull();
     expect(button('Save design').disabled).toBe(true);
-    expect(button('Fork design').disabled).toBe(true);
-    expect(button('Clone design').disabled).toBe(true);
+    expect(button('Save as Linked Copy').disabled).toBe(true);
+    expect(button('Save as Independent Copy').disabled).toBe(true);
     expect(openSecond.disabled).toBe(true);
     await click(openSecond);
     expect(onOpen).toHaveBeenCalledExactlyOnceWith(first.source);
@@ -455,7 +471,7 @@ describe('DesignVersionControls', () => {
     });
     expect(trigger.textContent).toContain('Alpha');
     expect(document.querySelector('[role="region"]')).toBeNull();
-    expect(button('Fork design').disabled).toBe(false);
+    expect(button('Save as Linked Copy').disabled).toBe(false);
   });
 
   it('opens, clones, and deletes stored designs without losing their portable source', async () => {
@@ -834,8 +850,8 @@ describe('DesignVersionControls', () => {
     await render({ source: null });
 
     expect(button('Save design').disabled).toBe(true);
-    expect(button('Fork design').disabled).toBe(true);
-    expect(button('Clone design').disabled).toBe(true);
+    expect(button('Save as Linked Copy').disabled).toBe(true);
+    expect(button('Save as Independent Copy').disabled).toBe(true);
     expect(button('Save design checkpoint').disabled).toBe(true);
     await click(button('Save design checkpoint'));
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toEqual([]);

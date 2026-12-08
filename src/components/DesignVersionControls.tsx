@@ -348,8 +348,8 @@ function DesignVersionsPopover({
 
       <div className='grid gap-1 border-b border-border p-2' role='group' aria-label='Current workspace actions'>
         {actions.onNew ? <Button aria-label={`New ${itemLabel}`} disabled={actions.disabled} onClick={actions.onNew} size='sm' variant='ghost' type='button' className='justify-start'><Plus aria-hidden='true' />New Blank {itemLabel.charAt(0).toLocaleUpperCase() + itemLabel.slice(1)}</Button> : null}
-        <Button aria-label={`Clone ${itemLabel}`} disabled={actions.disabled} onClick={actions.onClone} size='sm' variant='ghost' type='button' className='justify-start'><Copy aria-hidden='true' />Save as Independent Copy</Button>
-        <Button aria-label={`Fork ${itemLabel}`} disabled={actions.disabled} onClick={actions.onFork} size='sm' variant='ghost' type='button' className='justify-start'><GitFork aria-hidden='true' />Save as Linked Copy</Button>
+        <Button disabled={actions.disabled} onClick={actions.onClone} size='sm' variant='ghost' type='button' className='justify-start'><Copy aria-hidden='true' />Save as Independent Copy</Button>
+        <Button disabled={actions.disabled} onClick={actions.onFork} size='sm' variant='ghost' type='button' className='justify-start'><GitFork aria-hidden='true' />Save as Linked Copy</Button>
         <p className='px-2 py-1 text-xs leading-5 text-muted-foreground'>Copies include your current edits. A linked copy also records its starting checkpoint.</p>
       </div>
 
