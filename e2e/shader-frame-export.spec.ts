@@ -44,7 +44,11 @@ async function prepareShader(page: Page, options: { materialId?: string; timeMs?
     return { shaderId: shader.id, materialId: shader.data.materialId };
   }, options);
   const surface = page.locator(`[data-testid="shader-lab-live-stage"] [data-shader-instance="canvas-${fixture.shaderId}"]`);
-  await expect(surface.locator('[data-live-material-ready="true"]')).toHaveCount(1);
+  // Chromium's software WebGL can block the page for more than 10 s while it
+  // draws Shader Gradient's first lit frames on a loaded machine.
+  const slowStart = fixture.materialId === 'shadergradient-prismatic-sphere';
+  test.slow(slowStart, 'Shader Gradient starts slowly in software WebGL');
+  await expect(surface.locator('[data-live-material-ready="true"]')).toHaveCount(1, { timeout: slowStart ? 45_000 : undefined });
   await expect(surface.locator('canvas')).toBeVisible();
   await expect(page.locator('[data-testid="shader-lab-live-stage"] [data-shader-time-restoring="true"]')).toHaveCount(0);
   // Dithering is intentionally a two-color raster, not an empty preview.
@@ -429,6 +433,33 @@ test('explicit shader capture survives named save and reload with identical PNG 
   expect(restored.snapshot).toEqual(captured.snapshot);
   expect(restored.motion).toEqual(captured.motion);
   expect(await pixels(page, shaderId)).toEqual(first);
+});
+
+test('a library shader capture reopens paused on its PNG after named save and reload', async ({ page }) => {
+  // The default design's shader keeps the library's unset settings in memory,
+  // which saving drops; prepareShader authors its shader through JSON instead.
+  await page.goto('/studio?tool=material');
+  await page.getByRole('button', { name: 'Open export settings', exact: true }).waitFor();
+  await waitForStudioSource(page);
+  const shaderId = await page.evaluate(() => {
+    const source = JSON.parse(window.glyphfield!.studio.readSource());
+    return (Object.values(source.elements) as Array<{ id: string; kind: string }>).find(({ kind }) => kind === 'shader')!.id;
+  });
+  const frame = page.locator(`[data-shader-instance="canvas-${shaderId}"] [data-shader-frame-ready="true"] [data-shader-frame-image]`);
+  await expect(page.locator(`[data-shader-instance="canvas-${shaderId}"] [data-live-material-ready="true"]`)).toHaveCount(1);
+  await page.getByRole('button', { name: 'Capture shader frame', exact: true }).click();
+  await expect(frame).toBeVisible();
+  const captured = await state(page, shaderId);
+  await page.getByRole('button', { name: 'Save checkpoint', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeVisible();
+  await page.reload();
+  await expect(frame).toBeVisible();
+  const reopened = await state(page, shaderId);
+  expect(reopened.motion.paused).toBe(true);
+  expect(reopened.motion.timeMs).toBe(captured.motion.timeMs);
+  expect(reopened.asset).toBe(captured.asset);
+  // The reopened checkpoint matches what was saved.
+  await expect(page.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeVisible();
 });
 
 test('captured shader PNG and JPG downloads preserve the same selected frame', async ({ page }, testInfo) => {

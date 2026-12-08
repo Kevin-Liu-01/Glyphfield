@@ -35,14 +35,20 @@ export type ShaderFrameCaptureRequest = {
   existing?: CapturedShaderFrame;
 };
 
-/** Presentation-independent recipe; placement, opacity and blending remain editable. */
+/**
+ * Presentation-independent recipe; placement, opacity and blending remain editable.
+ * Unset settings are left out, as saving the design as JSON leaves them out, so a
+ * reopened design still matches the frame captured from it.
+ */
 export function shaderFrameRecipeKey(application: {
   materialId: string;
   settings: object;
   shaderSize: number;
 }): string {
   return JSON.stringify([application.materialId, application.shaderSize,
-    Object.entries(application.settings).sort(([left], [right]) => left.localeCompare(right))]);
+    Object.entries(application.settings)
+      .filter(([, value]) => value !== undefined)
+      .sort(([left], [right]) => left.localeCompare(right))]);
 }
 
 export function shaderFrameMatches(
@@ -52,6 +58,16 @@ export function shaderFrameMatches(
 ): boolean {
   return Boolean(snapshot && snapshot.recipeKey === shaderFrameRecipeKey(application)
     && typeof snapshot.timeMs === 'number' && (timeMs === undefined || Math.abs(snapshot.timeMs - timeMs) < 0.01));
+}
+
+/** True when a paused artboard shows one of these shaders as the PNG captured from it. */
+export function holdsCapturedShaderFrame(
+  applications: Iterable<(Parameters<typeof shaderFrameRecipeKey>[0] & { frameSnapshot?: ShaderFrameSnapshot }) | undefined>
+): boolean {
+  for (const application of applications) {
+    if (application && shaderFrameMatches(application.frameSnapshot, application)) return true;
+  }
+  return false;
 }
 
 /**

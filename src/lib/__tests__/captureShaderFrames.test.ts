@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { beginShaderFrameCapture, shaderFrameMatches, shaderFrameRecipeKey, type CapturedShaderFrame } from '../captureShaderFrames';
+import { beginShaderFrameCapture, holdsCapturedShaderFrame, shaderFrameMatches, shaderFrameRecipeKey, type CapturedShaderFrame } from '../captureShaderFrames';
 import { canvasToImageBlob } from '../canvasExport';
 import { freezeLiveMaterialFrame } from '../liveMaterialPreview';
 import { createShaderFrameAsset, validateShaderFramePng } from '../shaderFrameAssets';
@@ -147,5 +147,26 @@ describe('atomic displayed shader frame capture', () => {
     expect(shaderFrameMatches(snapshot, { ...application, settings: { speed: 1, colorA: '#ff0000' } }, 500)).toBe(true);
     expect(shaderFrameMatches(snapshot, { ...application, shaderSize: 2 }, 500)).toBe(false);
     expect(shaderFrameMatches(snapshot, application, 501)).toBe(false);
+  });
+
+  it('holds a captured frame only while a shader still matches the PNG captured from it', () => {
+    const frameSnapshot = { assetId: 'saved', version: 1 as const, width: 20, height: 10, timeMs: 500, recipeKey: shaderFrameRecipeKey(application) };
+    expect(holdsCapturedShaderFrame([])).toBe(false);
+    expect(holdsCapturedShaderFrame([undefined, application])).toBe(false);
+    expect(holdsCapturedShaderFrame([application, { ...application, frameSnapshot }])).toBe(true);
+    // An edit after the capture replaces the PNG with the renderer, so it no longer holds.
+    expect(holdsCapturedShaderFrame([{ ...application, frameSnapshot, shaderSize: 2 }])).toBe(false);
+  });
+
+  it('still matches a captured frame after the design is saved as JSON and reopened', () => {
+    // Shaders picked from the library carry effectProps: undefined, which JSON drops.
+    const picked = { ...application, settings: { ...application.settings, effectProps: undefined } };
+    const frameSnapshot = { assetId: 'saved', version: 1 as const, width: 20, height: 10, timeMs: 500, recipeKey: shaderFrameRecipeKey(picked) };
+    const reopened = JSON.parse(JSON.stringify({ ...picked, frameSnapshot })) as typeof picked & { frameSnapshot: typeof frameSnapshot };
+    expect('effectProps' in reopened.settings).toBe(false);
+    expect(shaderFrameMatches(reopened.frameSnapshot, reopened, 500)).toBe(true);
+    expect(holdsCapturedShaderFrame([reopened])).toBe(true);
+    // A setting that is set, even to null, is still part of the recipe.
+    expect(shaderFrameMatches(frameSnapshot, { ...picked, settings: { ...picked.settings, effectProps: null } }, 500)).toBe(false);
   });
 });

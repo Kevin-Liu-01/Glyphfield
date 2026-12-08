@@ -33,7 +33,7 @@ import { canvasInsertionColors } from '@/lib/canvasInsertionColors';
 import CanvasSelectionMenu, { type CanvasSelectionMenuPosition } from '@/components/CanvasSelectionMenu';
 import CanvasSelectionClip, { canvasSelectionLocalBounds, paintCanvasSelectionBounds, trackCanvasSelectionNavigation } from '@/components/CanvasSelectionClip';
 import AuthenticShaderPreview from '@/components/AuthenticShaderPreview';
-import { beginShaderFrameCapture, shaderFrameMatches, shaderFrameRecipeKey, type CapturedShaderFrame, type ShaderFrameCaptureRequest } from '@/lib/captureShaderFrames';
+import { beginShaderFrameCapture, holdsCapturedShaderFrame, shaderFrameMatches, shaderFrameRecipeKey, type CapturedShaderFrame, type ShaderFrameCaptureRequest } from '@/lib/captureShaderFrames';
 import { captureComposedEffectFrames } from '@/lib/captureEffectFrames';
 import { pauseShaderFrames } from '@/lib/pauseShaderFrames';
 import { selectedCanvasLayerElement } from '@/lib/designLabCanvasPreview';
@@ -621,11 +621,15 @@ function designArtboardDisplaySize(dimensions: StudioArtboardDimensions, display
 }
 
 /**
- * Opened projects play their shaders. Every source capture stores a paused
- * timeline, so honouring it would open each project on a frozen canvas.
+ * Opened projects play their shaders from the saved time, because a pause on
+ * its own is an editing state. An artboard that shows a captured shader frame
+ * keeps its pause: that PNG is saved with the design, and playing would
+ * replace it with newly rendered pixels.
  */
-function playingSnapshot(snapshot: DesignArtboardSnapshot): DesignArtboardSnapshot {
-  return { ...snapshot, timeline: { ...snapshot.timeline, paused: false } };
+function openedArtboardSnapshot(snapshot: DesignArtboardSnapshot): DesignArtboardSnapshot {
+  const paused = snapshot.timeline.paused
+    && holdsCapturedShaderFrame([...snapshot.shaderLayers, ...Object.values(snapshot.layerShaders)]);
+  return { ...snapshot, timeline: { ...snapshot.timeline, paused } };
 }
 
 function restoreDesignArtboardWorkspace(
@@ -639,7 +643,7 @@ function restoreDesignArtboardWorkspace(
     return [{
       ...artboard,
       name: resolvedDesignArtboardName(artboard.name),
-      snapshot: playingSnapshot(cloneArtboardSnapshot(artboard.snapshot)),
+      snapshot: openedArtboardSnapshot(cloneArtboardSnapshot(artboard.snapshot)),
       x: artboard.x,
       y: artboard.y,
     }];
@@ -6128,7 +6132,7 @@ export default function ShaderLabStudio({
       ? Math.max(0, parsed.timeline!.timeMs!)
       : nextPreviewFrame * 1_000 / nextExportSettings.fps;
     const restoredRatio = parsed.ratio ?? ratio;
-    const restoredActiveSnapshot: DesignArtboardSnapshot = {
+    const restoredActiveSnapshot = openedArtboardSnapshot({
       assets: nextAssets,
       backgroundColor: (parsed.composition.backgroundColor ?? canvasBackground).toUpperCase(),
       dimensions: normalizeStudioArtboardDimensions(
@@ -6144,8 +6148,8 @@ export default function ShaderLabStudio({
       shaderLayers: nextShaderLayers,
       shaderSequence: nextShaderSequence,
       textLayers: nextTextLayers,
-      timeline: { frame: nextPreviewFrame, paused: false, timeMs: nextTimeMs },
-    };
+      timeline: { frame: nextPreviewFrame, paused: parsed.timeline?.paused === true, timeMs: nextTimeMs },
+    });
     const restoredWorkspace = restoreDesignArtboardWorkspace(parsed.workspace, restoredActiveSnapshot);
     const restoredWorkspaceSnapshot = restoredWorkspace.artboards.find(
       ({ id }) => id === restoredWorkspace.activeArtboardId
@@ -6187,7 +6191,7 @@ export default function ShaderLabStudio({
     setPreviewFrame(nextPreviewFrame);
     previewTimeRef.current = nextTimeMs;
     setPreviewTimeMs(nextTimeMs);
-    setPaused(false);
+    setPaused(restoredActiveSnapshot.timeline.paused);
     setSelectedLayerId(null);
     setSelectedCanvasLayerIds([]);
   }
