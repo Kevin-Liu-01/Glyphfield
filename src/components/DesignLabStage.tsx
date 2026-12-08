@@ -695,16 +695,16 @@ export const DesignLabArtboardFrame = memo(function DesignLabArtboardFrame({
         data-canvas-selection-preserve
       >
         <button
-          aria-description='Arrow keys move the artboard 16 px. Hold Shift to move it 64 px.'
           aria-keyshortcuts='Shift+F10'
-          aria-label={`Move ${artboard.name}`}
+          aria-label={`Move ${artboard.name}. Drag, or use the arrow keys.`}
           onKeyDown={(event) => nudgeArtboard(event, artboard)}
+          title='Drag to move · Arrow keys nudge · Shift moves farther'
           type='button'
         >
           <Move aria-hidden='true' />
           <span>{artboard.name}</span>
         </button>
-        <span>{ratioPresentation.label} · {snapshot.layerOrder.length} layer{snapshot.layerOrder.length === 1 ? '' : 's'}</span>
+        <span>{ratioPresentation.label} · {snapshot.layerOrder.length} layers</span>
       </header>
       <div
         className={`shader-lab-v2-stage shader-lab-v2-stage-${snapshot.ratio}`}

@@ -372,7 +372,7 @@ export function layerKind(id: CompositionLayerId) {
   if (isShaderLayerId(id)) return 'Shader';
   if (isEffectLayerId(id)) return 'Converter';
   if (isLogoLayerId(id)) return 'Brand mark';
-  if (isTextLayerId(id)) return 'Text';
+  if (isTextLayerId(id)) return 'Editable text';
   return 'Image';
 }
 

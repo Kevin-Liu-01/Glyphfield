@@ -40,7 +40,7 @@ async function readSourceImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(reader.error ?? new Error('The image could not be read.'));
+    reader.onerror = () => reject(reader.error ?? new Error('Could not read the image.'));
     reader.readAsDataURL(file);
   });
 }
@@ -117,7 +117,7 @@ function NativeControl({ name, control, value, onChange, onPreview }: { name: st
     if (!file) return;
     if (file.size > 12_000_000) { event.target.setCustomValidity(gt('Choose an image under 12 MB.')); event.target.reportValidity(); return; }
     event.target.setCustomValidity('');
-    void readSourceImage(file).then(onChange).catch((cause: unknown) => { input.setCustomValidity(cause instanceof Error ? cause.message : gt('The image could not be imported.')); input.reportValidity(); });
+    void readSourceImage(file).then(onChange).catch((cause: unknown) => { input.setCustomValidity(cause instanceof Error ? cause.message : gt('Could not import image.')); input.reportValidity(); });
   }} />{value ? <button type='button' className='text-left underline' onClick={() => onChange('')}><T>Use the sample image</T></button> : null}</label>;
   if (types.includes('color')) return <NativeColorControl label={label} value={value} onChange={onChange} onPreview={onPreview} />;
   if (control.options?.length) return <label className='flex flex-col gap-2 text-xs'>{label}<StudioSelect ariaLabel={ariaLabel} value={String(value)} options={control.options.map((option) => ({ label: option.label, value: String(option.value) }))} onValueChange={(next) => onChange(control.options!.find((option) => String(option.value) === next)!.value)} /></label>;
@@ -149,7 +149,7 @@ export default function ShaderEffectsControls({ layerSource = false, materialId,
   return <div className='flex flex-col gap-4'>
     <p className='text-xs leading-5 text-muted-foreground'>
       {gt('Shaders.com · {category} · WebGPU', { category: effect.category })}
-      {layerSource ? ` ${gt('Applies to the layers beneath this effect.')}` : effect.requiresChild ? ` ${gt('Applies to your image. Without one, it uses a sample image in the shader colors.')}` : ''}
+      {layerSource ? ` ${gt('Applies to the layers beneath this effect.')}` : effect.requiresChild ? ` ${gt('Applies to your image, or to a sample mapped onto the shader colors when no image is attached.')}` : ''}
     </p>
     {groups.map((group) => <details open key={group} className='border-t border-border pt-3'><summary className='cursor-pointer text-xs font-medium'>{group}</summary><div className='flex flex-col gap-4 pt-4'>
       {controls.filter(([, control]) => (control.group ?? 'Effect') === group).map(([name, control]) => <NativeControl key={name} name={name} control={control} value={props[name]} onChange={(next) => onChange(withField(name, next))} onPreview={onPreview ? (next) => onPreview(withField(name, next)) : undefined} />)}

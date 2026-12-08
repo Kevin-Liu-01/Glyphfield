@@ -130,7 +130,7 @@ describe('Timeline context menu', () => {
       return document.querySelector('[role="menu"] .studio-context-menu__header span')?.textContent;
     };
     // Scene 2 starts at 1.5s and holds for 1s, so its transition into scene 3 starts at 2.5s.
-    expect(menuDetail('timeline-frame')).toBe('1.50s on the timeline');
-    expect(menuDetail('timeline-transition')).toBe('2.50s on the timeline');
+    expect(menuDetail('timeline-frame')).toBe('1.50s on master timeline');
+    expect(menuDetail('timeline-transition')).toBe('2.50s on master timeline');
   });
 });

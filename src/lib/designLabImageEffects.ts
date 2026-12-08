@@ -158,7 +158,7 @@ export async function resolveImageEffectOutputs<Id extends string, EffectId exte
   const resolved = new Map<EffectId, HTMLCanvasElement>();
   sizeCanvas(source, width, height);
   const sourceContext = source.getContext('2d');
-  if (!sourceContext) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
+  if (!sourceContext) throw new Error('Canvas rendering is unavailable.');
   for (const pass of passes) {
     sourceContext.clearRect(0, 0, width, height);
     await composeBeneath(sourceContext, pass.beneath, resolved);
@@ -171,7 +171,7 @@ export async function resolveImageEffectOutputs<Id extends string, EffectId exte
     outputs.set(pass.layerId, output);
     sizeCanvas(output, width, height);
     const outputContext = output.getContext('2d');
-    if (!outputContext) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
+    if (!outputContext) throw new Error('Canvas rendering is unavailable.');
     outputContext.clearRect(0, 0, width, height);
     outputContext.drawImage(result, 0, 0, width, height);
     resolved.set(pass.layerId, output);

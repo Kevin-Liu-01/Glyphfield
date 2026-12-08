@@ -177,7 +177,8 @@ export function PaletteView({
     <div className={styles.view} data-surface={surface}>
       <div className={styles.viewHeader}>
         <div>
-          <h3><T>Selected color</T></h3>
+          <h3><T>Live token proof</T></h3>
+          <p><T>The selected color as a surface, with its pair, logo and action.</T></p>
         </div>
         <div aria-label={gt('Proof surface')} className={styles.segmented} role='group'>
           {(['paper', 'ink', 'grid'] as const).map((value) => (
@@ -245,7 +246,7 @@ export function RolesView({ identity, selectedRole }: { identity: BrandIdentity;
       <div className={styles.viewHeader}>
         <div>
           <h3><T>Semantic roles</T></h3>
-          <p><T>Every product surface uses these roles. Light and dark values come from the palette until you override a role.</T></p>
+          <p><T>Every product surface reads these roles. Light and dark derive from the palette until you override a role.</T></p>
         </div>
       </div>
       <div className={styles.proofPair}>
@@ -274,7 +275,7 @@ export function RolesView({ identity, selectedRole }: { identity: BrandIdentity;
                     <span className={styles.roleCell}>
                       <i style={{ backgroundColor: value.hex }} />
                       <code>{value.ref}</code>
-                      {value.overridden ? <em title={gt('Overridden. The derived default is {ref}.', { ref: value.defaultRef })}>●</em> : null}
+                      {value.overridden ? <em title={gt('Overridden; derived default is {ref}', { ref: value.defaultRef })}>●</em> : null}
                       {failures.length ? (
                         <span className={styles.failBadge} title={failures.map((check) => `${check.foreground} on ${check.background}: ${check.ratio.toFixed(2)}:1 < ${check.minimum}:1`).join('\n')}>
                           {failures[0]!.ratio.toFixed(1)}
@@ -308,7 +309,7 @@ export function ScalesView({ selectedId }: { selectedId: string }) {
       <div className={styles.viewHeader}>
         <div>
           <h3><T>OKLCH scales</T></h3>
-          <p><T>Each color has 11 steps with evenly spaced lightness. The dot marks the exact brand value.</T></p>
+          <p><T>Eleven steps per color with even perceptual lightness. The dot marks the exact brand value.</T></p>
         </div>
       </div>
       <div className={styles.scaleGrid} role='list'>
@@ -338,7 +339,7 @@ export function ScalesView({ selectedId }: { selectedId: string }) {
             {selected.scale.map((swatch, index) => <circle className={styles.scaleDot} cx={index * 100 + 50} cy={150 - swatch.lightness * 140} key={swatch.step} r={swatch.anchored ? 7 : 4} />)}
           </svg>
           <table className={styles.scaleTable}>
-            <thead><tr><th scope='col'><T>Step</T></th><th scope='col'>HEX</th><th scope='col'>L</th><th scope='col'>C</th><th scope='col'>H</th><th scope='col'><T>On white</T></th><th scope='col'><T>On black</T></th></tr></thead>
+            <thead><tr><th scope='col'><T>Step</T></th><th scope='col'>HEX</th><th scope='col'>L</th><th scope='col'>C</th><th scope='col'>H</th><th scope='col'><T>on white</T></th><th scope='col'><T>on black</T></th></tr></thead>
             <tbody>
               {selected.scale.map((swatch) => (
                 <tr data-anchored={swatch.anchored ? 'true' : undefined} key={swatch.step}>
@@ -378,7 +379,7 @@ export function ContrastView({ identity, metric, onMetricChange }: { identity: B
       <div className={styles.viewHeader}>
         <div>
           <h3><T>Contrast matrix</T></h3>
-          <p><T>Rows are text colors and columns are backgrounds. Select a readable cell to approve that pair for text.</T></p>
+          <p><T>Rows are text, columns are backgrounds. Select a readable cell to approve the pair for text.</T></p>
         </div>
         <div aria-label={gt('Contrast metric')} className={styles.segmented} role='group'>
           <button aria-pressed={metric === 'wcag'} onClick={() => onMetricChange('wcag')} type='button'>WCAG 2</button>
@@ -424,7 +425,7 @@ export function ContrastView({ identity, metric, onMetricChange }: { identity: B
                           disabled={!readable && !approved}
                           onClick={() => actions.togglePairing(cell.foreground, cell.background)}
                           style={{ backgroundColor: cell.backgroundHex, color: cell.foregroundHex }}
-                          title={readable ? undefined : gt('Below 3:1. Use it for decoration only.')}
+                          title={readable ? undefined : gt('Below 3:1; use for decoration only')}
                           type='button'
                         >
                           <span>Aa</span>
@@ -497,7 +498,7 @@ export function VisionView({ identity, mode, onModeChange }: { identity: BrandId
       <div className={styles.viewHeader}>
         <div>
           <h3><T>Color vision</T></h3>
-          <p><T>This is how people with color vision deficiencies see the palette. The simulation uses the Machado 2009 model at full severity.</T></p>
+          <p><T>The palette as people with color vision deficiencies see it (Machado 2009 at full severity).</T></p>
         </div>
       </div>
       <div className={styles.visionGrid} role='radiogroup' aria-label={gt('Vision simulation')}>
@@ -517,7 +518,7 @@ export function VisionView({ identity, mode, onModeChange }: { identity: BrandId
       <section aria-label={gt('Confusable pairs')} className={styles.pairings}>
         <header>
           <h4><T>Confusable pairs</T></h4>
-          <span>{mode === 'normal' ? gt('Choose a simulation') : confusable.length ? gt('{count} pairs are hard to tell apart', { count: confusable.length }) : gt('Every pair stays distinct')}</span>
+          <span>{mode === 'normal' ? gt('Choose a simulation') : confusable.length ? gt('{count} pairs nearly merge', { count: confusable.length }) : gt('Every pair stays distinct')}</span>
         </header>
         {confusable.length ? (
           <ul>
@@ -530,7 +531,7 @@ export function VisionView({ identity, mode, onModeChange }: { identity: BrandId
                     <i style={{ backgroundColor: simulateColorVision(first.hex, mode) }} />
                     <i style={{ backgroundColor: simulateColorVision(second.hex, mode) }} />
                   </span>
-                  <span className={styles.pairText}><strong>{nameOf(pair.first)} / {nameOf(pair.second)}</strong><small>{gt('ΔE is {distance} here and {typical} in typical vision. Add a label, an icon or a lightness difference to tell them apart.', { distance: pair.distance.toFixed(3), typical: pair.typicalDistance.toFixed(3) })}</small></span>
+                  <span className={styles.pairText}><strong>{nameOf(pair.first)} / {nameOf(pair.second)}</strong><small>{gt('ΔE {distance} here, {typical} in typical vision. Pair them with a label, icon or lightness change.', { distance: pair.distance.toFixed(3), typical: pair.typicalDistance.toFixed(3) })}</small></span>
                 </li>
               );
             })}
@@ -576,12 +577,12 @@ export function ProportionView({ onRebalanceChange, rebalance }: { onRebalanceCh
       <div className={styles.viewHeader}>
         <div>
           <h3><T>Proportion</T></h3>
-          <p><T>A color's share is how much of a layout it covers. Aim for one dominant color, a secondary color and a small accent.</T></p>
+          <p><T>How much of a layout each color covers. One dominant field, a secondary, and a rare accent.</T></p>
         </div>
       </div>
       <div className={styles.proportionLayout}>
         <div aria-label={gt('Proportion waffle chart')} className={styles.waffle} role='img'>
-          {cells.length ? cells.map((hex, index) => <i key={index} style={{ backgroundColor: hex }} />) : <p><T>No color has a share yet.</T></p>}
+          {cells.length ? cells.map((hex, index) => <i key={index} style={{ backgroundColor: hex }} />) : <p><T>No proportions yet.</T></p>}
         </div>
         <div className={styles.proportionList}>
           {colors.map((color) => (
@@ -608,8 +609,8 @@ export function ProportionView({ onRebalanceChange, rebalance }: { onRebalanceCh
       <footer className={styles.proportionFooter} data-passes={summary.passes ? 'true' : 'false'}>
         <p>
           {hasShares
-            ? gt('Shares add up to {total}%. {dominant} covers {share}% and the accent covers {accent}%.', { accent: summary.accent, dominant: colors.find(({ id }) => id === summary.dominant?.id)?.name ?? '—', share: summary.dominant?.share ?? 0, total: Math.round(summary.total) })
-            : gt('Set shares so layouts can tell the dominant color from the accent.')}
+            ? gt('Total {total}%. {dominant} covers {share}%; the accent covers {accent}%.', { accent: summary.accent, dominant: colors.find(({ id }) => id === summary.dominant?.id)?.name ?? '—', share: summary.dominant?.share ?? 0, total: Math.round(summary.total) })
+            : gt('Set proportions so layouts can tell the dominant field from the accent.')}
         </p>
         <div>
           <Button onClick={actions.normalizeProportions} size='sm' type='button' variant='outline'><T>Normalize to 100%</T></Button>

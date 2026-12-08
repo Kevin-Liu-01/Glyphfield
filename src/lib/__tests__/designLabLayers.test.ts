@@ -64,7 +64,7 @@ describe('Playground optional layers', () => {
     expect(designLab).not.toContain("shader-lab-v2-composition-subhead'><h4>Output</h4>");
     expect(exportPreview).toContain('configuration?: ReactNode;');
     expect(exportPreview).toContain("<strong>Export settings</strong>");
-    expect(exportPreview).toContain("label = 'Updating Preview…';");
+    expect(exportPreview).toContain("label = 'Updating preview…';");
     expect(studioStyles).toContain('.shader-export-settings,');
     expect(studioStyles).toContain('.shader-export-format {');
   });
@@ -82,8 +82,8 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("gifLoop: 'seamless'");
     expect(designLab).toContain("loopMode: normalizedExportSettings.gifLoop");
     expect(designLab).toContain('onLoopReport: (report) => { loopReport = report; }');
-    expect(designLab.includes('frames crossfade into the first.')).toBe(true);
-    expect(exportPreview).toContain('The loop closes exactly');
+    expect(designLab.includes('frame overlap; not a native shader period')).toBe(true);
+    expect(exportPreview).toContain('Pixel-perfect loop verified');
     expect(studioStyles).toContain('.shader-export-loop-proof {');
   });
 
@@ -162,8 +162,8 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("data-canvas-fit-target='true'");
     expect(designLab).toContain('function arrangeArtboards()');
     expect(designLab).toContain('arrangeCanvasFrames(');
-    expect(designLab).toContain('New Artboard');
-    expect(designLab).toContain('Arrange All');
+    expect(designLab).toContain('New artboard');
+    expect(designLab).toContain('Arrange all');
     expect(designLab).toContain("selectLabel='Active design artboard'");
     expect(designLab).toContain('<StudioArtboardBar');
     expect(designLab).toContain('onSelect={(id) => selectArtboardFromPicker(id as DesignArtboardId)}');
@@ -223,7 +223,7 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("sequenceOffset: Math.max(0, Math.round(next.sequenceOffset))");
     expect(designLab).toContain('shuffleShaderSequence: () => updateShaderSequenceSettings({ sequenceOffset: normalizedShaderSequenceSettings.sequenceOffset + 1 })');
     expect(designLab).toContain('onShuffle={actions.shuffleShaderSequence}');
-    expect(designLab).toContain('New Cuts');
+    expect(designLab).toContain('New cuts');
     expect(designLab).toContain('Open Animation Studio');
   });
 
@@ -248,7 +248,7 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("<AppearanceFilteredContent");
     expect(designLab).toContain("kind={sticker ? 'sticker' : 'image'}");
     expect(designLab).toContain("<AssetConversionLibrary");
-    expect(designLab).toContain('<span>Mark library</span>');
+    expect(designLab).toContain('SVG conversion & mark library');
     expect(designLab).toContain("label='Font weight'");
     expect(designLab).toContain("aria-label='Italic text'");
     expect(designLab).toContain("aria-label='Underline text'");
@@ -453,7 +453,7 @@ describe('Design Lab image import and selection chrome', () => {
     expect(designLab).toContain("document.addEventListener('paste', handlePaste)");
     expect(designLab).toContain('fitImageLayerToCanvas({');
     expect(designLab).toContain("className='shader-lab-v2-dock-add-image'");
-    expect(designLab).toContain('Each image is centered and fitted at its original aspect ratio.');
+    expect(designLab).toContain('Images keep their aspect ratio when added.');
     expect(studioStyles).toContain('.shader-lab-v2-image-drop-overlay {');
   });
 
@@ -464,7 +464,7 @@ describe('Design Lab image import and selection chrome', () => {
     expect(designLab).toContain("addTextLayer('sticker')");
     expect(designLab).toContain("kind: placementMode");
     expect(designLab).toContain("aria-label={sticker ? 'Sticker appearance' : 'Image appearance'}");
-    expect(designLab).toContain('<Sticker aria-hidden=\'true\' />Make Sticker');
+    expect(designLab).toContain('<Sticker aria-hidden=\'true\' />Make sticker');
   });
 
   it('crops image layers non-destructively in live previews, source, and export', () => {

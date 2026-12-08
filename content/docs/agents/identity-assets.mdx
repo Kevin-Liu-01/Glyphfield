@@ -1,6 +1,6 @@
 ---
 title: Identities and custom assets
-description: Use a built-in brand identity in a generation request or change its name, colors and logo. Local images are sent as base64 data URLs.
+description: Choose a built-in brand identity for a generation request, override its name, colors and logo, and embed local images as base64 data URLs.
 icon: BadgeCheck
 ---
 
@@ -14,11 +14,11 @@ Every `POST /api/generate` request accepts an `identity` object, the brand that 
 
 An unknown built-in ID returns `unknown_identity`. An invalid complete identity, or an `id` sent with other fields, returns `invalid_identity`.
 
-<DocsMedia alt='Brand identity tool showing the General Translation cover, the brand health score and the section list' caption='The General Translation identity in the Brand identity tool' src='/screenshots/studio-gt-identity-light-2026.webp' />
+<DocsMedia alt='Glyphfield Brand identity workspace showing the shared identity and asset system' caption='The Brand identity tool holds more fields than a generation override' meta='Assets · provenance · type · color' src='/screenshots/studio-gt-identity-light-2026.webp' />
 
 ## Presets
 
-- `starter` is the default. It is the complete neutral Starter identity, which is original Glyphfield work.
+- `starter` is the default: the complete neutral Starter identity, which is original Glyphfield work.
 - `basement`, `gt`, `ramp`, `mintlify`, `tailwind`, `viteplus`, `cloudflare` and `stripe` load the reference identities with their bundled logo files.
 - `custom` starts from Starter's colors and type without its logo. Without `logoDataUrl`, the output shows a monogram made from `shortName`.
 - `template` is still accepted for older requests. It has no built-in record and behaves like `custom`.
@@ -96,8 +96,8 @@ The reference identities were built from each brand's published sources, capture
 
 These identities are included for design study and interoperability. Brand names, marks and source assets belong to their owners. Glyphfield's MIT license covers the software and the original templates. It grants no trademark rights and implies no endorsement.
 
-The General Translation identity, GT for short, follows GT's own brand canon. Its marks and brand-system artwork are © General Translation, Inc. They are included with permission for that identity and are not covered by the MIT license. This artwork includes the glyph globes, the glyph and horizon fields, the speed marks, the signal gem smoke and the product still.
+The General Translation (GT) identity follows GT's own brand canon. Its marks and brand-system artwork are © General Translation, Inc. They are included with permission for that identity and are not covered by the MIT license. This artwork includes the glyph globes, the glyph and horizon fields, the speed marks, the signal gem smoke and the product still.
 
-The GT identity also carries ten artifact pictures. They are GT's dithered screens of public-domain and CC BY-SA 4.0 originals. Each asset record has `attribution`, `license` and `sourceUrl` fields, and [Third-party notices](https://github.com/Kevin-Liu-01/Glyphfield/blob/main/THIRD_PARTY_NOTICES.md#general-translation-artifact-pictures) lists all ten. Show the `attribution` credit wherever you publish one of these pictures.
+The GT identity also carries ten artifact pictures. They are GT's dithered screens of public-domain and CC BY-SA 4.0 originals. Each asset record carries its credit (`attribution`), `license` and `sourceUrl`, and [Third-party notices](https://github.com/Kevin-Liu-01/Glyphfield/blob/main/THIRD_PARTY_NOTICES.md#general-translation-artifact-pictures) lists all ten. Show the credit wherever you publish one of these pictures.
 
 Reference identities also bundle the font files for their Display, Body, Accent and Code roles, so they render in their own typefaces instead of Glyphfield's interface font. Those files keep their original licenses, and Glyphfield's MIT license does not relicense them. [`public/fonts/brands/README.md`](https://github.com/Kevin-Liu-01/Glyphfield/blob/main/public/fonts/brands/README.md) lists the role map and the redistribution terms.

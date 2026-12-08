@@ -75,7 +75,7 @@ export const STICKER_FINISH_PRESETS: readonly {
   swatch: string;
 }[] = [
   {
-    description: 'Rainbow laminate with a clear die-cut rim and a moving highlight.',
+    description: 'Rainbow spectral laminate, clear die-cut rim, and a sharp traveling highlight.',
     id: 'holo-vinyl',
     label: 'Holo vinyl',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 46, edgeWidth: 15, glintAngle: 28, intensity: 76, presetId: 'holo-vinyl', texture: 22 },
@@ -83,7 +83,7 @@ export const STICKER_FINISH_PRESETS: readonly {
     swatch: 'linear-gradient(130deg,#ffb7d5 0%,#fff3a4 22%,#9fffd9 44%,#89c8ff 66%,#d9a7ff 84%,#fff 100%)',
   },
   {
-    description: 'Geometric rainbow facets like prismatic reflective film.',
+    description: 'Geometric rainbow facets modeled after prismatic reflective film.',
     id: 'prismatic',
     label: 'Prismatic',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 38, edgeWidth: 14, glintAngle: 52, intensity: 82, presetId: 'prismatic', texture: 34 },
@@ -91,7 +91,7 @@ export const STICKER_FINISH_PRESETS: readonly {
     swatch: 'conic-gradient(from 35deg,#ff6b9d,#ffe66d,#70ffcc,#59a9ff,#bd75ff,#ff6b9d)',
   },
   {
-    description: 'High-contrast silver mirror with a bright band of studio light.',
+    description: 'High-contrast silver mirror with a crisp studio-light band.',
     id: 'mirror-chrome',
     label: 'Mirror chrome',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 54, edgeWidth: 13, glintAngle: 112, intensity: 88, presetId: 'mirror-chrome', texture: 4 },
@@ -105,14 +105,14 @@ export const STICKER_FINISH_PRESETS: readonly {
     swatch: 'repeating-linear-gradient(92deg,#777 0 1px,#d9d9d9 1px 3px,#999 3px 4px)',
   },
   {
-    description: 'Milky opal sheen that shifts from soft blue to rose.',
+    description: 'Milky opal interference with a soft blue-to-rose color shift.',
     id: 'pearl-laminate',
     label: 'Pearl laminate',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 34, edgeWidth: 16, glintAngle: 36, intensity: 58, presetId: 'pearl-laminate', texture: 14 },
     swatch: 'radial-gradient(circle at 28% 26%,#fff 0%,#bde8ff 30%,#f7c8dd 62%,#fff5cf 100%)',
   },
   {
-    description: 'Fine reflective flakes in a clear glossy laminate.',
+    description: 'Fine reflective particles suspended in a clear glossy laminate.',
     id: 'glitter-flake',
     label: 'Glitter flake',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 42, edgeWidth: 15, glintAngle: 64, intensity: 78, presetId: 'glitter-flake', texture: 88 },
@@ -120,7 +120,7 @@ export const STICKER_FINISH_PRESETS: readonly {
     swatch: 'radial-gradient(circle at 25% 32%,#fff 0 3%,transparent 4%),radial-gradient(circle at 70% 62%,#fff 0 2%,transparent 3%),linear-gradient(135deg,#724cff,#ff81bd,#55e6d2)',
   },
   {
-    description: 'Microprismatic high-visibility film with a bright flash.',
+    description: 'Microprismatic high-visibility film with a concentrated flash response.',
     id: 'retroreflective',
     label: 'Retroreflective',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 30, edgeWidth: 12, glintAngle: 92, intensity: 92, presetId: 'retroreflective', texture: 72 },
@@ -134,7 +134,7 @@ export const STICKER_FINISH_PRESETS: readonly {
     swatch: 'linear-gradient(135deg,rgba(255,255,255,.9),rgba(182,211,220,.58)),radial-gradient(circle,#fff 0 1px,transparent 1px)',
   },
   {
-    description: 'Low-glare laminate with a dry, velvety surface.',
+    description: 'Diffuse low-glare laminate with a dry, velvety surface response.',
     id: 'soft-touch',
     label: 'Soft touch',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 24, edgeWidth: 14, glintAngle: 40, intensity: 18, presetId: 'soft-touch', texture: 38 },
@@ -148,21 +148,21 @@ export const STICKER_FINISH_PRESETS: readonly {
     swatch: 'linear-gradient(115deg,#30343a 0 38%,#fff 45%,#474c55 53% 100%)',
   },
   {
-    description: 'A thick clear resin dome with rounded edge light and added depth.',
+    description: 'A thick clear resin dome with rounded edge light and amplified depth.',
     id: 'epoxy-dome',
     label: 'Epoxy dome',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 82, edgeWidth: 19, glintAngle: 24, intensity: 86, presetId: 'epoxy-dome', texture: 2 },
     swatch: 'radial-gradient(circle at 28% 20%,#fff 0 7%,transparent 18%),linear-gradient(145deg,#98b9d4,#263f5c)',
   },
   {
-    description: 'Pressed metallic foil with a low raised edge and textured paper.',
+    description: 'Pressed metallic foil with a restrained raised edge and tactile paper tooth.',
     id: 'embossed-foil',
     label: 'Embossed foil',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, depth: 68, edgeWidth: 12, glintAngle: 136, intensity: 72, presetId: 'embossed-foil', texture: 48 },
     swatch: 'linear-gradient(140deg,#5e441e,#f6dc91 30%,#9d772e 50%,#fff0b1 68%,#60451f)',
   },
   {
-    description: 'A metal rim and fine seam around a recessed satin insert, like a machined emblem.',
+    description: 'A polished structural metal perimeter, microscopic seam, and recessed satin insert inspired by precision-manufactured emblems.',
     id: 'precision-metal-inset',
     label: 'Precision metal inset',
     settings: { ...DEFAULT_EDGE_ARCHITECTURE, bevelWidth: 18, borderColor: '#F4F2EC', depth: 78, edgeWidth: 10, glintAngle: 18, insetDepth: 72, intensity: 88, presetId: 'precision-metal-inset', seamWidth: 3, texture: 46 },

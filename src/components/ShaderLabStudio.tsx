@@ -100,6 +100,26 @@ function isCanvasClipboardEditingTarget(target: EventTarget | null): boolean {
   return isCanvasTextEditingTarget(target);
 }
 
+function designLabInspectorDescription({
+  hasContent,
+  hasEffect,
+  hasLayerShader,
+  hasShader,
+  materialName,
+}: {
+  hasContent: boolean;
+  hasEffect: boolean;
+  hasLayerShader: boolean;
+  hasShader: boolean;
+  materialName: string;
+}): string {
+  if (hasShader) return 'Tune this full-canvas material, then place it anywhere in the layer stack.';
+  if (hasEffect) return 'Convert every layer beneath this point without flattening the composition.';
+  if (hasContent) {
+    return `Style, position, and export this layer${hasLayerShader ? ` with ${materialName} applied` : ''}.`;
+  }
+  return 'Select a layer to edit its content and appearance, or add a new one below.';
+}
 import { useAncestorWorkspaceActivity } from '@/hooks/useAncestorWorkspaceActivity';
 import { useConvertedAssets } from '@/hooks/useConvertedAssets';
 import { useCommittedRef } from '@/hooks/useCommittedRef';
@@ -644,24 +664,24 @@ function restoreDesignArtboardWorkspace(
 
 const DESIGN_ARTBOARD_TOUR_STEPS = [
   {
-    description: 'Each artboard is exported on its own. Copy and paste an artboard or any selected layers with Cmd/Ctrl+C and V.',
+    description: 'Each artboard is an independent export surface. Copy and paste an artboard or any selected layers with Cmd/Ctrl+C and V.',
     Icon: Frame,
-    title: 'Artboards',
+    title: 'Build with artboards',
   },
   {
-    description: 'Drag an inactive artboard by its surface, or any artboard by its name. Click inside an artboard to edit its layers. Use the artboard map to move around, center the selected artboard or fit everything in view.',
+    description: 'Drag an inactive artboard by its surface or any artboard by its name. Click its contents to edit. Use the artboard map to navigate, center the selected board, or fit everything.',
     Icon: Move,
-    title: 'Arranging artboards',
+    title: 'Arrange the workspace',
   },
   {
-    description: 'Click the empty canvas to add layers outside the artboards. Drag a layer out of an artboard or back into one. Frame selection makes a new artboard from loose layers. The canvas is saved in project files but never exported.',
+    description: 'Click empty canvas to add loose ideas. Drag layers out of an artboard or back into one. Frame selection turns loose layers into an output; project files save everything.',
     Icon: Frame,
-    title: 'The canvas',
+    title: 'Work beyond the frame',
   },
   {
     description: 'Select an artboard, then add and arrange its layers below. Export always uses the active artboard.',
     Icon: Layers3,
-    title: 'Editing and export',
+    title: 'Edit in context',
   },
 ] as const;
 
@@ -950,7 +970,7 @@ async function parseCompositionSource(source: string): Promise<DesignLabComposit
     if (canvas && (canvas.id !== DESIGN_CANVAS_ID || canvas.x !== 0 || canvas.y !== 0
       || canvas.snapshot?.dimensions.width !== DESIGN_CANVAS_DIMENSIONS.width
       || canvas.snapshot?.dimensions.height !== DESIGN_CANVAS_DIMENSIONS.height || canvas.displayScale !== undefined)) {
-      throw new TypeError('The canvas keeps a fixed position and size. Move its layers instead.');
+      throw new TypeError('The canvas coordinate space is fixed; move its layers instead.');
     }
     parsed.workspace = unpackDesignWorkspace(parsed.workspace) as DesignArtboardWorkspaceSource;
     delete parsed.workspace.canvas;
@@ -1645,7 +1665,7 @@ function designAutomationExportInput(input: unknown): DesignAutomationExportInpu
   }
   const { download, format, mode } = input as { download?: unknown; format?: unknown; mode?: unknown };
   if (!['gif', 'jpg', 'mp4', 'png'].includes(String(format))) {
-    throw new TypeError('design.export format must be png, jpg, gif or mp4.');
+    throw new TypeError('design.export format must be png, jpg, gif, or mp4.');
   }
   if (mode !== undefined && mode !== 'standard' && mode !== 'shader-sequence') {
     throw new TypeError('design.export mode must be standard or shader-sequence.');
@@ -3617,7 +3637,7 @@ export default function ShaderLabStudio({
     if (sequencePreviewingRef.current) throw new Error('Stop the shader sequence preview before exploring a shader frame.');
     if (exportJobRef.current || frameCapturePendingRef.current) throw new Error('Wait for the current shader capture or export before seeking.');
     if (!Number.isFinite(timeMs) || timeMs < 0) throw new Error('Choose a nonnegative shader time.');
-    if (!compositionCanSeek) throw new Error('Fluid is a live simulation, so it cannot jump to a time. Capture the current frame instead.');
+    if (!compositionCanSeek) throw new Error('Fluid is a stateful simulation. Capture a frame instead of seeking its history.');
     if (!paused) beginShaderTimeScrub();
     setShaderLayers((current) => current.map((layer) => ({ ...layer, frameSnapshot: undefined })));
     setLayerShaders((current) => Object.fromEntries(Object.entries(current).map(([id, application]) => [id,
@@ -3989,7 +4009,7 @@ export default function ShaderLabStudio({
     const captured = await parseCompositionSource(serializeExistingDesignLabCanvasDocument(await captureCompositionFrame()));
     const snapshot = captured.workspace?.artboards?.find((artboard) => artboard.id === artboardId)?.snapshot;
     if (!snapshot || activeArtboardIdRef.current !== artboardId) {
-      throw new Error('The active artboard changed before its shader frames were saved. Try again.');
+      throw new Error('The active artboard changed before its shader frames could be preserved.');
     }
     return { artboardId, snapshot: cloneArtboardSnapshot(snapshot) };
   }
@@ -4070,7 +4090,7 @@ export default function ShaderLabStudio({
         setExportError(null);
         return true;
       } catch (error) {
-        setExportError(error instanceof Error ? error.message : 'The shader frames for this artboard could not be saved.');
+        setExportError(error instanceof Error ? error.message : 'The artboard shader frames could not be preserved.');
         return false;
       } finally {
         artboardOperationRef.current = false;
@@ -4767,7 +4787,7 @@ export default function ShaderLabStudio({
     try {
       assertMotionIsSeekable('sequence');
     } catch (error) {
-      setExportError(error instanceof Error ? error.message : 'This shader sequence cannot be previewed.');
+      setExportError(error instanceof Error ? error.message : 'This shader sequence cannot be time-sampled.');
       return;
     }
     sequencePreviewingRef.current = true;
@@ -4831,7 +4851,7 @@ export default function ShaderLabStudio({
     kind: CompositionEffectKind = 'bayer',
     image?: { effectId: DesignLabImageEffectId; effectProps?: ShaderEffectProps }
   ): EffectLayerId | null {
-    if (editingCanvas) { setExportError('Effect layers need an artboard. Open one or frame your selection.'); return null; }
+    if (editingCanvas) { setExportError('Frame your selection to apply a composition-wide converter.'); return null; }
     const id = `effect-${globalThis.crypto?.randomUUID?.() ?? Date.now()}` as EffectLayerId;
     const preset = COMPOSITION_EFFECT_PRESETS.find((option) => option.kind === kind)!;
     const imageEffect = designLabImageEffect(image?.effectId);
@@ -5220,7 +5240,7 @@ export default function ShaderLabStudio({
 
   const importAndSaveImages = useCallback(async (items: readonly PendingImageImport[]) => {
     setImageImportError(null);
-    setImageImportState({ message: `Saving ${items.length} image${items.length === 1 ? '' : 's'}…`, status: 'importing' });
+    setImageImportState({ message: `Verifying and saving ${items.length} image${items.length === 1 ? '' : 's'}…`, status: 'importing' });
     const results = await Promise.allSettled(items.map(async ({ file, label }) => {
       const image = await readEmbeddedImageFile(file);
       await loadCanvasImage(image.source);
@@ -5245,8 +5265,8 @@ export default function ShaderLabStudio({
       setImageImportRequest(null);
       setImageImportState({
         message: failedCount > 0
-          ? `Saved and placed ${placed.nextAssets.length} image${placed.nextAssets.length === 1 ? '' : 's'}. ${failedCount} file${failedCount === 1 ? '' : 's'} could not be imported.`
-          : `Saved ${placed.nextAssets.length} image${placed.nextAssets.length === 1 ? '' : 's'} to Assets and placed ${placed.nextAssets.length === 1 ? 'it' : 'them'}.`,
+          ? `Saved and placed ${placed.nextAssets.length}; ${failedCount} file${failedCount === 1 ? '' : 's'} failed.`
+          : `Saved ${placed.nextAssets.length} image${placed.nextAssets.length === 1 ? '' : 's'} to Assets and placed ${placed.nextAssets.length} on canvas.`,
         status: failedCount > 0 ? 'error' : 'success',
       });
     } catch (error) {
@@ -5266,7 +5286,7 @@ export default function ShaderLabStudio({
       });
       setImageImportError(null);
       setImageImportState({
-        message: `Deleted ${asset.label} from Assets. Layers that already use it are kept.`,
+        message: `Deleted ${asset.label} from Assets. Existing canvas layers were kept.`,
         status: 'success',
       });
     } catch (error) {
@@ -5368,7 +5388,7 @@ export default function ShaderLabStudio({
     });
     if (target === 'copy-only') {
       void copyDesignLabSelectionFromMenu(false, layerIds).then((copied) => {
-        if (copied) announceCanvasClipboard('The layer is locked, so it was copied. Unlock it to cut it.');
+        if (copied) announceCanvasClipboard('The layer is locked, so it was copied and not cut');
       });
       return;
     }
@@ -5550,7 +5570,7 @@ export default function ShaderLabStudio({
     else if (layer === 'mark') addBrandMarkLayer();
     else if (layer === 'image') openImageImport();
     else if (layer === 'sticker') openImageImport([], 'sticker');
-    else if (editingCanvas) announceCanvasClipboard('Effect layers need an artboard. Open one or frame your selection.');
+    else if (editingCanvas) announceCanvasClipboard('Frame your selection to apply composition-wide effects');
     else addEffectLayer();
   }
 
@@ -5707,7 +5727,7 @@ export default function ShaderLabStudio({
       selectCanvasAssembly(id);
       setCropEditingLayerId(id);
       setSelectionMenuPosition(null);
-      announceCanvasClipboard(`Editing the crop for ${asset.name}. Drag the image inside the frame.`);
+      announceCanvasClipboard(`Editing crop for ${asset.name} · drag the image inside the blue frame`);
       window.requestAnimationFrame(() => {
         stageRef.current?.querySelector<HTMLElement>('.image-crop-editor-overlay')?.focus({ preventScroll: true });
       });
@@ -5949,13 +5969,13 @@ export default function ShaderLabStudio({
   function assertCanvasEditsCommitted() {
     assertShaderTimelineReady();
     if (stageRef.current?.closest('.shader-lab-v2')?.querySelector('[data-canvas-preview-pending="true"]')) {
-      throw new Error('Finish adjusting the control, then save or export again.');
+      throw new Error('Finish adjusting the canvas control before saving or exporting its updated appearance.');
     }
   }
 
   function assertShaderEditsCommitted() {
     if (stageRef.current?.querySelector('[data-shader-frame-editing="true"], [data-live-material-editing="true"]')) {
-      throw new Error('Finish editing the shader, then save or export again.');
+      throw new Error('Finish editing the shader control before saving or exporting its updated appearance.');
     }
   }
 
@@ -7013,7 +7033,7 @@ export default function ShaderLabStudio({
       await waitForCompositionFonts();
       const output = createExportCanvas();
       const context = output.getContext('2d');
-      if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
+      if (!context) throw new Error('Canvas rendering is unavailable.');
       const images = await loadCompositionImages();
       assertFresh();
       const composeCaptured = (
@@ -7112,7 +7132,7 @@ export default function ShaderLabStudio({
 
   function assertMotionIsSeekable(motionMode: DesignMotionMode) {
     if (!compositionCanSeek || (motionMode === 'sequence' && sequenceMaterialIds.some((id) => getShaderMotionCapabilities(id).motionModel === 'stateful'))) {
-      throw new Error('Fluid is a live simulation, so it cannot be exported as a clip. Capture a PNG frame or hide Fluid first.');
+      throw new Error('Fluid motion needs a live recording, not timestamp sampling. Capture a PNG frame or hide Fluid before exporting a sampled clip.');
     }
   }
 
@@ -7126,7 +7146,7 @@ export default function ShaderLabStudio({
     if (exportJobRef.current || frameCapturePendingRef.current) return null;
     exportFailureRef.current = null;
     if (motionMode === 'sequence' && (!sequenceTargetLayer || shaderSequenceTimeline.length === 0)) {
-      setExportError('Add a shader layer before exporting a shader sequence.');
+      setExportError('Add a canvas shader before exporting a shader sequence.');
       return null;
     }
     if (sequencePreviewingRef.current) {
@@ -7153,7 +7173,7 @@ export default function ShaderLabStudio({
       const resolvedDurationMs = motionMode === 'sequence' ? shaderSequenceDuration : durationMs;
       const output = createExportCanvas();
       const context = output.getContext('2d', { willReadFrequently: format === 'gif' });
-      if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
+      if (!context) throw new Error('Canvas rendering is unavailable.');
       const images = await loadCompositionImages();
       const imageEffectPool = createImageEffectProcessorPool();
       disposeImageEffects = () => imageEffectPool.dispose();
@@ -7388,7 +7408,7 @@ export default function ShaderLabStudio({
       const target = request.target === 'canvas' ? DESIGN_CANVAS_ID : request.target;
       if (typeof target !== 'string' || !workspaceArtboards.some(({ id }) => id === target)) throw new TypeError('Choose canvas or an existing artboard id.');
       if (action === 'design.workspace.activate') {
-        if (!await activateSurfaceForApi(target as DesignArtboardId, target !== DESIGN_CANVAS_ID)) throw new Error(`The ${target === DESIGN_CANVAS_ID ? 'canvas' : 'artboard'} could not be opened.`);
+        if (!await activateSurfaceForApi(target as DesignArtboardId, target !== DESIGN_CANVAS_ID)) throw new Error('The editing surface could not be activated.');
         return null;
       }
       if (action !== 'design.workspace.move') throw new TypeError(`Unknown workspace action: ${action}`);
@@ -7577,7 +7597,7 @@ export default function ShaderLabStudio({
               ref={materialLoadMoreRef}
               type='button'
             >
-              <span>Load More Shaders</span>
+              <span>Load more shaders</span>
               <small>{remainingMaterialCount} remaining</small>
             </button>
           ) : null}
@@ -8072,7 +8092,7 @@ export default function ShaderLabStudio({
             addTextLayer('sticker');
             setImageImportOpen(false);
             setImageImportRequest(null);
-            setImageImportState({ message: 'Added a text sticker.', status: 'success' });
+            setImageImportState({ message: 'Added an editable text sticker.', status: 'success' });
           }}
           onDelete={deleteSavedAsset}
           onImport={importAndSaveImages}
@@ -8140,7 +8160,7 @@ export default function ShaderLabStudio({
             <div className='shader-lab-v2-image-drop-overlay' role='status'>
               <span><ImagePlus aria-hidden='true' /></span>
               <strong>Drop images onto the canvas</strong>
-              <small>Each image is centered and fitted at its original aspect ratio.</small>
+              <small>They will be centered, fitted, and kept at their original aspect ratio.</small>
             </div>
           ) : null}
           <DesignLabArtboardToolbar
@@ -8218,7 +8238,13 @@ export default function ShaderLabStudio({
           copyError={copyError}
           cropEditingLayerId={cropEditingLayerId}
           imageEffectStatusStore={imageEffectStatusStore}
-          description={selectedEffectLayer ? 'This layer changes every visible layer beneath it.' : undefined}
+          description={designLabInspectorDescription({
+            hasContent: Boolean(selectedContentLayerId),
+            hasEffect: Boolean(selectedEffectLayer),
+            hasLayerShader: Boolean(selectedLayerShader),
+            hasShader: Boolean(selectedShaderLayer),
+            materialName: material.name,
+          })}
           editingCanvas={editingCanvas}
           editingShader={editingShader}
           identity={identity}

@@ -1,14 +1,14 @@
 ---
 title: Component library
-description: Build 36 product components from the brand tokens, review every state in light and dark mode, then copy their code as React with Tailwind or HTML with CSS.
+description: Build 36 product components from the brand tokens, review every state in light and dark mode, and copy their code as React with Tailwind or HTML with CSS.
 icon: Component
 ---
 
-Component library builds the active brand identity's product interface from its tokens: the semantic color roles, the fonts, the corner radius and a density. Its tool ID is `buttons`. Each component shows a live demo that works with the keyboard, each of its states, light and dark mode, and the code to ship it.
+Component library (tool ID `buttons`) is the Glyphfield Studio tool that builds the active brand identity's product interface from its tokens: the semantic color roles, the fonts, the corner radius and a density. Each component shows a live demo that works with the keyboard, each of its states, light and dark mode, and the code to ship it.
 
 <DocsMediaGrid>
-  <DocsMedia alt='General Translation component library in the dark Studio theme' caption='Dark component sheet' src='/screenshots/studio-gt-components-dark-2026.webp' />
-  <DocsMedia alt='General Translation component library in the light Studio theme' caption='Light component sheet' src='/screenshots/studio-gt-components-light-2026.webp' />
+  <DocsMedia alt='General Translation component library in dark Studio chrome' caption='Dark component sheet' meta='Identity-aware states' src='/screenshots/studio-gt-components-dark-2026.webp' />
+  <DocsMedia alt='General Translation component library in light Studio chrome' caption='Light component sheet' meta='Same component contract' src='/screenshots/studio-gt-components-light-2026.webp' />
 </DocsMediaGrid>
 
 ## Components
@@ -39,12 +39,12 @@ Each component lists the states that apply to it and shows them next to the live
 | Section | Controls |
 | --- | --- |
 | **Content** | **Label** and **Supporting copy** |
-| **System** | **Follow brand defaults**, **Component size** (Small, Default, Large), **Density** (Compact, Comfortable, Spacious), **Surface mode** (Base, or Soft for the muted surface behind components), **Corner radius** (0 to 32 px), **Border width** (0 to 4 px), **Elevation** (None, Soft, Strong) and **Disabled state** |
+| **System** | **Follow brand defaults**, **Component size** (Small, Default, Large), **Density** (Compact, Comfortable, Spacious), **Surface mode** (Base, or Soft for the muted surface behind components), **Corner radius** (0–32 px), **Border width** (0–4 px), **Elevation** (None, Soft, Strong) and **Disabled state** |
 | **Color system** | Ten colors for a custom palette: **Canvas**, **Surface**, **Text**, **Accent**, **Accent text**, **Muted surface**, **Muted text**, **Border**, **Success** and **Danger** |
-| **Typography** | **Font role**, **Font weight** (100 to 550), **Text scale** (70 to 140%) and **Letter spacing** (−6% to 12%) |
-| **Shared media** | **Shared asset** (an identity image, excluding PDF files) and **Asset opacity** (0 to 100) |
+| **Typography** | **Font role**, **Font weight** (100–550), **Text scale** (70–140%) and **Letter spacing** (−6% to 12%) |
+| **Shared media** | **Shared asset** (an identity image, excluding PDF files) and **Asset opacity** (0–100) |
 
-With **Follow brand defaults** on, the density, radius, font and the light and dark colors come from the identity. Changing the density, radius, font or a color turns it off. The theme switch in the canvas toolbar shows light, dark or both. Light and dark use the identity's semantic roles, described in [Color tokens](/docs/studio/colors#semantic-roles). With a custom palette, dark mode inverts it. The **Text** color becomes the canvas and the **Surface** color becomes the text.
+With **Follow brand defaults** on, the density, radius, font and the light and dark colors come from the identity. Changing the density, radius, font or a color turns it off. The theme switch in the canvas toolbar shows light, dark or both. Light and dark use the identity's semantic roles (see [Color tokens](/docs/studio/colors#semantic-roles)). With a custom palette, dark mode inverts it: the **Text** color becomes the canvas and the **Surface** color becomes the text.
 
 Slider changes update the preview's CSS custom properties directly, without re-rendering the components.
 
@@ -57,7 +57,7 @@ The code panel generates two files from the same settings as the preview:
 | React + Tailwind | `<Brand><Component>.tsx` with Tailwind CSS v4 utilities (`bg-primary`, `text-foreground`, `rounded-brand`, and state variants such as `hover:`, `focus-visible:`, `aria-invalid:` and `peer-checked:`), and `theme.css` with the semantic roles for light and dark, the fonts and the radius |
 | HTML + CSS | `<component id>.html` with `gf-*` classes, and `components.css` with the same tokens as CSS custom properties and the component rules for every state. For example, Switches produce `toggles.html` and Modals produce `dialogs.html`. |
 
-The tokens come from the same serializers as the brand kit. Generated code shows the component's default state, and the **Disabled state** setting does not apply to it. The `caution` color always comes from the identity, even with a custom palette. The component root sets `font-kerning: normal` and automatic optical sizing. **Copy Code** in the header copies both files, and each file also has its own copy button.
+The tokens come from the same serializers as the brand kit. Generated code shows the component's default state, and the **Disabled state** setting does not apply to it. The `caution` color always comes from the identity, even with a custom palette. The component root sets `font-kerning: normal` and automatic optical sizing. **Copy code** in the header copies both files, and each file also has its own copy button.
 
 ## Accessibility
 
@@ -73,7 +73,7 @@ State replicas are inert, so keyboard focus stays in the live demo.
 
 ## Browser API
 
-The Browser API at `window.glyphfield.studio` exposes these actions while Component library is the active tool:
+The Browser API (`window.glyphfield.studio`) exposes these actions while Component library is the active tool:
 
 | Action | Input | Output |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ The Browser API at `window.glyphfield.studio` exposes these actions while Compon
 
 ## Source
 
-**File** → **Edit source code** shows version 2 with `pattern`, `family`, `label`, `supportingCopy`, `disabled`, `size`, `density`, `radius`, `borderWidth`, `elevation`, `surface`, `theme`, `codeFormat`, `useBrandDefaults`, `colors`, `typography`, `textScale`, `letterSpacing` and `asset`. `colors` holds the ten custom colors. `typography` holds `role` and `weight`, and `asset` holds `id` and `opacity`. `family` must match the component. Numbers are clamped to these ranges: `borderWidth` 0 to 4, `radius` 0 to 32, `letterSpacing` −6 to 12, `textScale` 70 to 140, `typography.weight` 100 to 900 and `asset.opacity` 0 to 100. The editor displays weights up to 550. Version 1 sources still apply, and `surface: "inverse"` becomes `theme: "dark"`. Settings saved by earlier versions, one draft per field, are migrated the first time the tool opens.
+**File** → **Edit source code** shows version 2 with `pattern`, `family`, `label`, `supportingCopy`, `disabled`, `size`, `density`, `radius`, `borderWidth`, `elevation`, `surface`, `theme`, `codeFormat`, `useBrandDefaults`, `colors` (the ten custom colors), `typography` (`role` and `weight`), `textScale`, `letterSpacing` and `asset` (`id` and `opacity`). `family` must match the component. Numbers are clamped: `borderWidth` to 0–4, `radius` to 0–32, `letterSpacing` to −6 to 12, `textScale` to 70–140, `typography.weight` to 100–900 (displayed up to 550) and `asset.opacity` to 0–100. Version 1 sources still apply, and `surface: "inverse"` becomes `theme: "dark"`. Settings saved by earlier versions, one draft per field, are migrated the first time the tool opens.
 
 ## Related tools
 

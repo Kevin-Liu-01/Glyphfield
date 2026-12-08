@@ -149,7 +149,7 @@ export default function StudioCommandPalette({
             <div className='studio-command-empty'>
               <Search aria-hidden='true' />
               <strong><T>No tool found</T></strong>
-              <span><T>Try “email”, “logo”, “shader” or “slides”.</T></span>
+              <span><T>Try “email,” “logo,” “shader,” or “slides.”</T></span>
             </div>
           ) : null}
         </div>
@@ -157,6 +157,7 @@ export default function StudioCommandPalette({
         <footer className='studio-command-footer'>
           <span><kbd>↑</kbd><kbd>↓</kbd><T>Navigate</T></span>
           <span><kbd>↵</kbd><T>Open tool</T></span>
+          <span className='ml-auto'><T>Search every Studio surface</T></span>
         </footer>
       </section>
     </dialog>

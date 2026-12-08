@@ -95,10 +95,10 @@ describe('SourceCodeDrawer', () => {
       textContent: 'Valid JSON · rich-text spacing cleaned on paste',
     });
     expect(document.body.textContent).not.toContain('Checking JSON');
-    expect(actionButton('Apply Code').disabled).toBe(false);
+    expect(actionButton('Apply code').disabled).toBe(false);
 
     await act(async () => {
-      actionButton('Apply Code').click();
+      actionButton('Apply code').click();
       await new Promise((resolve) => setImmediate(resolve));
     });
     expect(onApply).toHaveBeenCalledWith('{\n  "version": 3\n}');
@@ -111,6 +111,6 @@ describe('SourceCodeDrawer', () => {
     expect(document.querySelector('#source-code-diagnostic')?.textContent).toContain(
       'Line 2, column 3'
     );
-    expect(actionButton('Apply Code').disabled).toBe(true);
+    expect(actionButton('Apply code').disabled).toBe(true);
   });
 });

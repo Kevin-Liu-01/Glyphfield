@@ -807,8 +807,8 @@ export default function MarketingAgentControlLab() {
               lineHeight: values.lineHeight,
             } as React.CSSProperties}
           >
-            <span>Agents use</span>
-            <span>the same controls.</span>
+            <span>One source.</span>
+            <span>Any surface.</span>
           </strong>
         </div>
       </section>

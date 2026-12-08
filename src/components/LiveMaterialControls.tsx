@@ -206,6 +206,7 @@ export default function LiveMaterialControls({
       <div className='flex flex-col gap-3 border-t border-border pt-4'>
         <div>
           <p className='text-sm font-medium'><T>Color system</T></p>
+          <p className='mt-1 text-xs leading-5 text-muted-foreground'><T>Start from the active brand or apply a reusable material palette.</T></p>
         </div>
         <MaterialPalettePresets
           identity={identity}
@@ -253,6 +254,7 @@ export default function LiveMaterialControls({
         <div className='flex flex-col gap-3 border-t border-border pt-4'>
           <div>
             <p className='text-sm font-medium'><T>Center</T></p>
+            <p className='mt-1 text-xs leading-5 text-muted-foreground'><T>Place the material’s focal point on the canvas.</T></p>
           </div>
           <MaterialRange label={gt('Center X')} max={100} min={0} onChange={(value) => update({ centerX: value / 100 })} step={1} unit='%' value={resolvedSettings.centerX * 100} />
           <MaterialRange label={gt('Center Y')} max={100} min={0} onChange={(value) => update({ centerY: value / 100 })} step={1} unit='%' value={resolvedSettings.centerY * 100} />

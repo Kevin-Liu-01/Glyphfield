@@ -203,7 +203,7 @@ export default function ShaderEffectsSurface(props: Props) {
     {failure ? <>
       <AuthenticShaderPreview materialId={materialId} />
       <p role='status' className='absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded bg-background/85 px-2 py-1 text-[10px] leading-4 text-muted-foreground'>
-        {failure === 'unsupported' ? gt('WebGPU is unavailable in this browser, so this is a still preview.') : gt('WebGPU could not render this material, so this is a still preview.')}
+        {failure === 'unsupported' ? gt('WebGPU is unavailable here. Showing a still preview.') : gt('WebGPU could not render this material. Showing a still preview.')}
       </p>
     </> : null}
   </div>;

@@ -285,7 +285,7 @@ export default function BrandBook({ identity, tool }: { identity: BrandIdentity;
         <aside className={styles.navigator}>
           <div className={styles.navigatorIdentity}>
             <div><ThemeAwareBrandMark className={styles.navigatorMark} identity={identity} /></div>
-            <span><strong>{identity.name}</strong></span>
+            <span><strong>{identity.name}</strong><small>Brand book / rev. {identity.revision}</small></span>
           </div>
           <button className={styles.navIntroduction} onClick={() => jumpToSection('intro')} type='button'><span>—</span><strong>Introduction</strong><small>03</small></button>
           <nav aria-label={gt('Brand book sections')}>
@@ -350,7 +350,7 @@ export default function BrandBook({ identity, tool }: { identity: BrandIdentity;
       </div>
       {sourceOpen ? (
         <SourceCodeDrawer
-          format='JSON · brand book sections, pages, layouts, surfaces, images and copy'
+          format='JSON · brand book sections, pages, layouts, surfaces, images, and copy'
           onApply={applySource}
           onClose={() => setSourceOpen(false)}
           source={readSource()}
@@ -445,6 +445,7 @@ function PageInspector({
         ) : null}
       </LabInspectorSection>
       <LabInspectorSection title={<T>Copy</T>}>
+        <p className='text-xs leading-5 text-muted-foreground'><T>Click any text on the page to edit it in place.</T></p>
         {Object.entries(page.copy).map(([slot, value]) => (
           <label className='element-editor-field' key={slot}>
             <span className='capitalize'>{slot}</span>

@@ -217,7 +217,7 @@ function SourceCodeFooter({
       </Button>
       <Button disabled={!diagnosticValid || applying} onClick={onApply} type='button'>
         {applied ? <Check aria-hidden='true' /> : <Code2 aria-hidden='true' />}
-        {applying ? <T>Applying…</T> : applied ? <T>Applied</T> : <T>Apply Code</T>}
+        {applying ? <T>Applying…</T> : applied ? <T>Applied</T> : <T>Apply code</T>}
         <kbd>⌘↵</kbd>
       </Button>
     </footer>
@@ -653,7 +653,7 @@ export default function SourceCodeDrawer({
                   variant='ghost'
                 >
                   <Check aria-hidden='true' />
-                  <T>Clean Paste</T>
+                  <T>Clean paste</T>
                 </Button>
               ) : null}
               <Button

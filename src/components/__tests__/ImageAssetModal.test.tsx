@@ -100,7 +100,7 @@ describe('ImageAssetModal', () => {
       setter?.call(nameInput, 'Homepage hero');
       nameInput?.dispatchEvent(new InputEvent('input', { bubbles: true, data: 'Homepage hero' }));
     });
-    await act(() => buttonWithText('Import & Save').click());
+    await act(() => buttonWithText('Import & save').click());
 
     expect(onImport).toHaveBeenCalledOnce();
     expect(onImport).toHaveBeenCalledWith([
@@ -115,7 +115,7 @@ describe('ImageAssetModal', () => {
 
     expect(onPlace).toHaveBeenCalledWith(SAVED_ASSET);
     expect(onImport).not.toHaveBeenCalled();
-    expect(buttonWithText('Import & Save').disabled).toBe(true);
+    expect(buttonWithText('Import & save').disabled).toBe(true);
   });
 
   it('confirms before deleting a saved asset from the shared library', async () => {
@@ -140,7 +140,7 @@ describe('ImageAssetModal', () => {
     await act(() => removeButton?.click());
 
     expect(document.querySelector('[aria-label="Asset name for homepage.png"]')).toBeNull();
-    expect(buttonWithText('Import & Save').disabled).toBe(true);
+    expect(buttonWithText('Import & save').disabled).toBe(true);
   });
 
   it('offers native text and image sticker sources in sticker mode', async () => {

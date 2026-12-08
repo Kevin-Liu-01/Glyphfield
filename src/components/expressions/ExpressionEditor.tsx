@@ -507,14 +507,14 @@ export default function ExpressionEditor({ identity, kind, tool }: { identity: B
     const id = String(record.id ?? '');
     const to = record.to;
     if (!documentRef.current.elements[id]) throw new RangeError(`Unknown layer ${id}.`);
-    if (!(typeof to === 'number' || (typeof to === 'string' && STACK_TARGETS.has(to)))) throw new TypeError('to must be forward, backward, front, back or an index.');
+    if (!(typeof to === 'number' || (typeof to === 'string' && STACK_TARGETS.has(to)))) throw new TypeError('to must be forward, backward, front, back, or an index.');
     reorder(id, to as StackTarget);
     return null;
   }
 
   function alignLayersAction(record: Record<string, unknown>, input: unknown) {
     const alignment = String(record.alignment ?? '');
-    if (!ALIGNMENT_VALUES.has(alignment)) throw new TypeError('alignment must be left, horizontal-center, right, top, vertical-center or bottom.');
+    if (!ALIGNMENT_VALUES.has(alignment)) throw new TypeError('alignment must be left, horizontal-center, right, top, vertical-center, or bottom.');
     commit((doc) => alignExpressionLayers(doc, inputIds(input), alignment as ExpressionAlignment), { label: gt('Align') });
     return null;
   }
@@ -671,7 +671,7 @@ export default function ExpressionEditor({ identity, kind, tool }: { identity: B
           <StudioActionMenu
             disabled={exporting || !portable.document}
             icon={<FileDown aria-hidden='true' />}
-            label={gt('More Exports')}
+            label={gt('More exports')}
             sections={[{
               items: [
                 { description: gt('Self-contained vector with embedded fonts and images'), icon: <FileDown aria-hidden='true' />, id: 'svg', label: gt('Export SVG'), onSelect: () => void exportPage('svg') },

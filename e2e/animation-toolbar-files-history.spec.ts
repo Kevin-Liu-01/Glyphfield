@@ -136,9 +136,9 @@ test('Animation keeps saving and versions together in the header, with canvas ed
   expect(compactStatus.gap).toBeGreaterThanOrEqual(0);
   expect(compactStatus.gap).toBeLessThanOrEqual(8);
   expect(compactStatus.trailingGap).toBeLessThanOrEqual(1);
-  await expect(versionsGroup.getByRole('button', { name: 'Save Checkpoint', exact: true })).toBeVisible();
+  await expect(versionsGroup.getByRole('button', { name: 'Save checkpoint', exact: true })).toBeVisible();
   await history.click();
-  for (const name of ['Save as Linked Copy', 'Save as Independent Copy']) {
+  for (const name of ['Save as linked copy', 'Save as independent copy']) {
     await expect(page.getByRole('region', { name: 'Animation Studio saved animations', exact: true }).getByRole('button', { name, exact: true })).toBeVisible();
   }
   await page.keyboard.press('Escape');
@@ -171,9 +171,9 @@ test('Animation keeps saving and versions together in the header, with canvas ed
   await expect.poll(() => pixels(studio)).toEqual(edited);
 
   const artboards = studio.getByRole('region', { name: 'Animation artboards', exact: true });
-  await expect(artboards.getByRole('button', { name: 'Save Checkpoint', exact: true })).toHaveCount(0);
-  await versionsGroup.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
-  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
+  await expect(artboards.getByRole('button', { name: 'Save checkpoint', exact: true })).toHaveCount(0);
+  await versionsGroup.getByRole('button', { name: 'Save checkpoint', exact: true }).click();
+  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeDisabled();
   await dock.getByRole('button', { name: 'Action history', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Action history', exact: true })).toBeVisible();
   await history.click();

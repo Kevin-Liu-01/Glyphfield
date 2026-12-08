@@ -85,7 +85,7 @@ export default function AssetConversionLibrary({
       const assets = await library.importFiles([...files], maxDimension);
       const first = assets[0];
       if (first && onSelect) onSelect(first);
-      setFeedback(assets.length === 1 ? gt('Converted 1 file to PNG.') : gt('Converted {count} files to PNG.', { count: assets.length }));
+      setFeedback(gt('Converted {count} file(s) to shader-safe PNG.', { count: assets.length }));
     } catch {
       setFeedback(null);
     }
@@ -122,13 +122,13 @@ export default function AssetConversionLibrary({
         />
       </div>
 
-      {library.busy ? <p className='mt-2 text-[10px] text-muted-foreground'><T>Converting to PNG…</T></p> : null}
+      {library.busy ? <p className='mt-2 text-[10px] text-muted-foreground'><T>Sanitizing and converting to PNG…</T></p> : null}
       {library.error ? <p className='mt-2 text-xs text-status-error'>{library.error}</p> : null}
       {feedback ? <p className='mt-2 text-[10px] text-muted-foreground'>{feedback}</p> : null}
 
       {onSelect && selectedAssetId ? (
         <Button className='mt-2 w-full' onClick={() => onSelect(null)} size='sm' type='button' variant='outline'>
-          <T>Use the Brand Mark</T>
+          <T>Use no converted asset</T>
         </Button>
       ) : null}
 
@@ -239,7 +239,7 @@ export default function AssetConversionLibrary({
       />
       {library.assets.length === 0 && !library.busy ? (
         <p className='mt-3 border border-dashed border-border p-4 text-center text-[10px] leading-4 text-muted-foreground'>
-          <T>Converted assets are saved in this browser. Any Design Lab artboard can use them.</T>
+          <T>Converted assets stay local in this browser and can be reused across every Design Lab artboard.</T>
         </p>
       ) : null}
     </div>

@@ -38,27 +38,27 @@ export const DEFAULT_TEXT_EFFECT: TextEffectSettings = {
 
 export const TEXT_EFFECT_PRESETS: readonly TextEffectPreset[] = [
   {
-    description: 'The text in one solid color.',
+    description: 'Uninterrupted glyph fill.',
     label: 'Solid',
     settings: { ...DEFAULT_TEXT_EFFECT },
   },
   {
-    description: 'The text fades through six bands of ordered dither.',
+    description: 'Six ordered density bands inspired by ProtoTemplate.',
     label: 'Bayer sweep',
     settings: { ...DEFAULT_TEXT_EFFECT, kind: 'dither' },
   },
   {
-    description: 'A dot screen over a second ink color.',
+    description: 'Printed dot screen with a second ink beneath it.',
     label: 'Halftone',
     settings: { ...DEFAULT_TEXT_EFFECT, amount: 86, angle: 0, kind: 'halftone', scale: 15 },
   },
   {
-    description: 'Angled lines inside the letters.',
+    description: 'Directional signal lines clipped inside the type.',
     label: 'Scan lines',
     settings: { ...DEFAULT_TEXT_EFFECT, amount: 82, angle: -12, kind: 'scanline', scale: 10 },
   },
   {
-    description: 'A two-color gradient across the text.',
+    description: 'A two-color directional ink fill.',
     label: 'Gradient ink',
     settings: { ...DEFAULT_TEXT_EFFECT, angle: 24, backgroundColor: '#7BFFD9', kind: 'gradient' },
   },

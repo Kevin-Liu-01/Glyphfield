@@ -239,7 +239,7 @@ export function AnimationSceneTimingControls({
         <span>{overridden ? <T>Custom for this scene</T> : <><T>Follows sequence</T> · {formatSeconds(defaultHoldMs)}</>}</span>
         {overridden ? (
           <Button className='h-7 px-2 text-xs' onClick={() => onTimingChange({ holdMs: null })} size='sm' type='button' variant='ghost'>
-            <RotateCcw aria-hidden='true' /><T>Use Sequence Duration</T>
+            <RotateCcw aria-hidden='true' /><T>Use sequence duration</T>
           </Button>
         ) : null}
       </div>
@@ -340,14 +340,14 @@ export function AnimationKeyframeControls({
       </div>
       <div className='grid grid-cols-[minmax(0,1fr)_auto] gap-1.5'>
         <Button aria-label={gt('Add keyframe at playhead')} className='h-8' disabled={count >= MAX_SCENE_KEYFRAMES} onClick={onAddKeyframe} size='sm' type='button' variant='outline'>
-          <Plus aria-hidden='true' /><T>Add Keyframe</T>
+          <Plus aria-hidden='true' /><T>Add keyframe</T>
         </Button>
         <Button aria-label={gt('Clear keyframes')} className='h-8' disabled={count === 0} onClick={onClearKeyframes} size='sm' type='button' variant='ghost'>
           <T>Clear</T>
         </Button>
       </div>
       {count === 0 ? (
-        <p className='text-xs leading-5 text-muted-foreground'><T>The layer keeps one pose for the whole scene. To animate it, add a keyframe, move the playhead and then move the layer.</T></p>
+        <p className='text-xs leading-5 text-muted-foreground'><T>Static pose. Add a keyframe, move the playhead, then move the layer to animate it across this scene.</T></p>
       ) : (
         <ol aria-label={gt('Layer keyframes')} className='flex flex-col divide-y divide-border border-y border-border'>
           {keyframes!.map((keyframe, index) => {

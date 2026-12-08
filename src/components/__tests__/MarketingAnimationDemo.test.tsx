@@ -121,14 +121,14 @@ describe('landing Animation editor loading and visibility', () => {
     const html = renderServerHtml(<MarketingAnimationDemo eager />);
     expect(html).toContain('data-editor');
     expect(html).toContain('Toggle playback');
-    expect(html).not.toContain('Loading the Animation editor');
+    expect(html).not.toContain('Loading live Animation Studio');
     expect(html).toContain('data-studio-interactive="false"');
     expect(lifecycle.mount).not.toHaveBeenCalled();
   });
 
   it('keeps an uneager editor out of server HTML until its near-viewport admission', () => {
     const html = renderServerHtml(<MarketingAnimationDemo />);
-    expect(html).toContain('Loading the Animation editor');
+    expect(html).toContain('Loading live Animation Studio');
     expect(html).not.toContain('data-editor');
     expect(lifecycle.mount).not.toHaveBeenCalled();
   });

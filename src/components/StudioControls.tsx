@@ -307,7 +307,7 @@ const AnimationSequenceSceneRow = memo(function AnimationSequenceSceneRow({
               <span className='animation-background-preview' style={animationBackgroundPreviewStyle(source.background)} />
               <span className='animation-scene-background-copy'>
                 <strong><T>Background</T></strong>
-                <small>{hasBackgroundOverride ? <T>Custom for this scene</T> : <T>Uses base</T>}</small>
+                <small>{hasBackgroundOverride ? <T>Custom for this scene</T> : <T>Inherits base</T>}</small>
               </span>
             </button>
           </StudioPreviewTooltip>
@@ -359,7 +359,7 @@ function AnimationStarterGallery({
   const gt = useMotionGT();
   return (
     <div className='flex flex-col gap-2'>
-      <p className='text-xs leading-5 text-muted-foreground'><T>Each starter uses</T> {identityName}<T>'s type, colors, timing and graphic device. Applying one replaces this artboard. Undo brings it back.</T></p>
+      <p className='text-xs leading-5 text-muted-foreground'><T>Composed in</T> {identityName}<T>'s type, colour, cadence, and graphic device. Applying replaces this artboard; undo restores it.</T></p>
       <ul aria-label={gt('Brand starters')} className='flex flex-col divide-y divide-border border-y border-border'>
         {starters.map((starter) => (
           <li className='grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2' key={starter.id}>
@@ -440,7 +440,7 @@ function AnimationSequenceLayerControls({ controls }: { controls: StudioControls
 
       <div className='animation-sequence-stack-heading'>
         <span><T>Scene stack</T></span>
-        <small>{sources.length} {sources.length === 1 ? <T>scene</T> : <T>scenes</T>}</small>
+        <small>{sources.length} <T>scenes</T> · <T>in order</T></small>
       </div>
 
       <div aria-label={gt('Animation sequence layers')} className='animation-sequence-stack' role='list'>
@@ -524,7 +524,8 @@ function AnimationBackgroundControls({
               <small><T>Zoom and position</T></small>
             </summary>
             <div className='animation-shader-controls-body'>
-              <div className='flex items-start justify-end gap-3'>
+              <div className='flex items-start justify-between gap-3'>
+                <p className='mt-1 text-[10px] leading-4 text-muted-foreground'><T>Frame the background here. Motion and texture are below.</T></p>
                 <Button
                   className='h-7 shrink-0 px-2 text-[10px]'
                   onClick={() => onBackgroundChange({
@@ -542,7 +543,7 @@ function AnimationBackgroundControls({
               <RangeControl ariaLabel={gt('Horizontal shader position')} label={<T>Horizontal position</T>} max={100} min={0} onChange={(centerX) => onBackgroundChange({ materialSettings: { ...frameMaterialSettings, centerX: centerX / 100 } })} step={1} unit='%' value={frameMaterialSettings.centerX * 100} />
               <RangeControl ariaLabel={gt('Vertical shader position')} label={<T>Vertical position</T>} max={100} min={0} onChange={(centerY) => onBackgroundChange({ materialSettings: { ...frameMaterialSettings, centerY: centerY / 100 } })} step={1} unit='%' value={frameMaterialSettings.centerY * 100} />
               <details className='border-t border-border pt-2'>
-                <summary className='cursor-pointer select-none text-[10px] font-semibold text-muted-foreground'><T>Motion and texture</T></summary>
+                <summary className='cursor-pointer select-none text-[10px] font-semibold uppercase tracking-wide text-muted-foreground'><T>Motion and texture</T></summary>
                 <div className='mt-3 flex flex-col gap-3'>
                   <RangeControl ariaLabel={gt('Shader speed')} label={<T>Shader speed</T>} max={1.5} min={0} onChange={(speed) => onBackgroundChange({ materialSettings: { ...frameMaterialSettings, speed } })} step={0.01} unit='×' value={frameMaterialSettings.speed} />
                   <RangeControl ariaLabel={gt('Shader frequency')} label={<T>Frequency</T>} max={12} min={0.2} onChange={(frequency) => onBackgroundChange({ materialSettings: { ...frameMaterialSettings, frequency } })} step={0.1} value={frameMaterialSettings.frequency} />
@@ -625,7 +626,7 @@ function SelectedFrameMotionControls({
   const holdMs = playhead.layout.holds[sceneIndex] ?? settings.holdMs;
   return (
     <>
-      <InspectorGroup description={<T>You can also drag the scene's right edge in the storyboard.</T>} title={<T>Timing</T>}>
+      <InspectorGroup description={<T>Scene length on the master timeline. Drag a scene's right edge in the storyboard to trim it too.</T>} title={<T>Timing</T>}>
         <AnimationSceneTimingControls
           defaultHoldMs={settings.holdMs}
           holdMs={holdMs}
@@ -634,14 +635,14 @@ function SelectedFrameMotionControls({
         />
       </InspectorGroup>
       {selectedSource.kind === 'text' ? (
-        <InspectorGroup description={<T>The text animates in when the scene starts.</T>} title={<T>Text entrance</T>}>
+        <InspectorGroup description={<T>Plays at the start of the scene in the brand display face.</T>} title={<T>Text entrance</T>}>
           <AnimationTextEntranceControls
             onChange={(next) => motion.onTextAnimationChange(selectedSource.id, next)}
             textAnimation={frameSettings.textAnimation}
           />
         </InspectorGroup>
       ) : null}
-      <InspectorGroup description={<T>Animate position, scale, rotation and opacity across this scene.</T>} title={<T>Keyframes</T>}>
+      <InspectorGroup description={<T>Animate position, scale, rotation, and opacity across this scene.</T>} title={<T>Keyframes</T>}>
         <AnimationKeyframeControls
           holdMs={holdMs}
           keyframes={frameSettings.keyframes}
@@ -681,7 +682,7 @@ function SelectedFrameContentControls({
             <StudioSelect
               ariaLabel={gt('Text anchor')}
               onValueChange={(value) => onFrameSettingsChange({ textAnchor: value === 'start' ? 'start' : undefined })}
-              options={[{ label: gt('Center'), value: 'center' }, { label: gt('Leading edge'), value: 'start' }]}
+              options={[{ label: gt('Centre'), value: 'center' }, { label: gt('Leading edge'), value: 'start' }]}
               value={frameSettings.textAnchor ?? 'center'}
             />
           </div>
@@ -696,14 +697,14 @@ function SelectedFrameContentControls({
         </div>
       )}
       {isText ? (
-        <InspectorGroup description={<T>Adds a short line of text to one corner of the scene.</T>} title={<T>Caption</T>}>
+        <InspectorGroup description={<T>One small line of scene metadata in the brand's Code face, fixed to a corner of the safe area.</T>} title={<T>Caption</T>}>
           <label className='animation-layer-text-field'>
             <span><T>Caption text</T></span>
             <input
               aria-label={gt('Scene caption')}
               maxLength={120}
               onChange={(event) => onFrameSettingsChange({ caption: event.target.value ? { position: frameSettings.caption?.position ?? 'top-left', text: event.target.value } : undefined })}
-              placeholder={gt('Optional')}
+              placeholder={gt('Optional metadata line')}
               spellCheck={false}
               type='text'
               value={frameSettings.caption?.text ?? ''}
@@ -726,6 +727,7 @@ function SelectedFrameContentControls({
     <div className='border-t border-border pt-4'>
       <div className='mb-3'>
         <p className='text-sm font-semibold'>{selectedSource.kind === 'text' ? <T>Text effects</T> : <T>Artwork effects</T>}</p>
+        <p className='mt-1 text-xs leading-5 text-muted-foreground'><T>Shadows, outlines, glass, and reflections render in preview and GIF export.</T></p>
       </div>
       <MaterialFinishControls onChange={(finish) => onFrameSettingsChange({ finish })} settings={frameSettings.finish} />
     </div>
@@ -819,11 +821,11 @@ function SelectedFrameBackgroundControls({
     <>
       <div className='animation-layer-scope-note'>
         <Palette aria-hidden='true' />
-        <span><strong><T>Scene background</T></strong><small>{hasSelectedBackgroundOverride ? <T>Custom for this scene</T> : <T>Uses base background</T>}</small></span>
+        <span><strong><T>Scene background</T></strong><small>{hasSelectedBackgroundOverride ? <T>Custom for this scene</T> : <T>Inherits base background</T>}</small></span>
       </div>
       {hasSelectedBackgroundOverride ? (
         <Button className='w-full' onClick={onResetSelectedBackgroundOverride} size='sm' type='button' variant='outline'>
-          <T>Use Base Background</T>
+          <T>Use base background</T>
         </Button>
       ) : null}
       <div className='flex flex-col gap-1 text-xs text-muted-foreground'>
@@ -870,6 +872,7 @@ function SelectedFrameBackgroundControls({
       <div className='border-t border-border pt-4'>
         <div className='mb-3'>
           <p className='text-sm font-semibold'><T>Background effects</T></p>
+          <p className='mt-1 text-xs leading-5 text-muted-foreground'><T>Add edge light, glass, reflection, or depth to the scene background.</T></p>
         </div>
         <MaterialFinishControls onChange={(finish) => onBackgroundChange({ finish })} settings={normalizeMaterialFinish(editableBackground.finish)} />
       </div>
@@ -921,6 +924,7 @@ function SelectedFrameControls({
         </div>
         <div className='animation-selected-layer-preview__footer'>
           <div className='min-w-0'>
+            <small>{selectedEffectTarget === 'content' ? <T>Selected layer</T> : <T>Selected scene</T>}</small>
             <strong><T>Scene</T> {String(selectedIndex + 1).padStart(2, '0')} · {selectedSource.kind === 'text' ? <T>Text</T> : <T>Image</T>}</strong>
           </div>
           {selectedEffectTarget === 'content' ? (
@@ -999,12 +1003,18 @@ function AnimationPanelHeading({
   } = controls;
   if (panel === 'source') {
     return (
-      <LabPanelHeading title={<T>Sequence layers</T>} />
+      <LabPanelHeading
+        description={<T>Arrange scenes, their backgrounds, and the cuts between them.</T>}
+        title={<T>Sequence layers</T>}
+      />
     );
   }
   if (selectedTransitionIndex !== null) {
     return (
-      <LabPanelHeading title={<><T>Transition</T> {String(selectedTransitionIndex + 1).padStart(2, '0')}</>} />
+      <LabPanelHeading
+        description={<T>Control content motion and background blend for this cut.</T>}
+        title={<><T>Transition</T> {String(selectedTransitionIndex + 1).padStart(2, '0')}</>}
+      />
     );
   }
   if (!selectedSource && selectedEffectTarget === 'background' && backgroundScope === 'sequence') {
@@ -1018,13 +1028,23 @@ function AnimationPanelHeading({
   if (selectedSource && selectedEffectTarget === 'background' && backgroundScope === 'frame') {
     const sourceName = selectedSource.kind === 'text' ? selectedSource.text : selectedSource.name;
     return (
-      <LabPanelHeading title={<><T>Background</T> · {sourceName}</>} />
+      <LabPanelHeading
+        description={<T>Edit this scene's background or return it to the base layer.</T>}
+        title={<><T>Background</T> · {sourceName}</>}
+      />
     );
   }
   const title = selectedSource?.kind === 'text'
     ? selectedSource.text
     : selectedSource?.name ?? <T>Layer inspector</T>;
-  return <LabPanelHeading title={title} />;
+  return (
+    <LabPanelHeading
+      description={selectedSource
+        ? <T>Edit only the selected content layer.</T>
+        : <T>Select a content, transition, or background row to edit it.</T>}
+      title={title}
+    />
+  );
 }
 
 function AnimationTransitionControls({ controls }: { controls: StudioControlsProps }) {
@@ -1050,11 +1070,12 @@ function AnimationTransitionControls({ controls }: { controls: StudioControlsPro
     <>
       <div className='animation-transition-selection'>
         <Film aria-hidden='true' />
-        <span><strong>{sourceName} → {nextName}</strong><small>{hasSelectedTransitionOverride ? <T>Custom transition</T> : <T>Uses sequence default</T>}</small></span>
+        <span><strong>{sourceName} → {nextName}</strong><small>{hasSelectedTransitionOverride ? <T>Custom cut</T> : <T>Uses sequence default</T>}</small></span>
       </div>
       <div className='animation-transition-channel-heading' data-channel='background'>
         <span aria-hidden='true' />
         <strong><T>Background blend</T></strong>
+        <small><T>How these scene backgrounds exchange</T></small>
       </div>
       <StudioSelect
         ariaLabel={gt('Background blend')}
@@ -1071,6 +1092,7 @@ function AnimationTransitionControls({ controls }: { controls: StudioControlsPro
       <div className='animation-transition-channel-heading'>
         <span aria-hidden='true' />
         <strong><T>Content motion</T></strong>
+        <small><T>How the visible layers exchange</T></small>
       </div>
       {motion && playhead && selectedTransitionIndex !== null ? (
         <div className='flex flex-col gap-2'>
@@ -1086,7 +1108,7 @@ function AnimationTransitionControls({ controls }: { controls: StudioControlsPro
           />
           {(playhead.layout.transitions[selectedTransitionIndex] ?? settings.transitionMs) !== settings.transitionMs ? (
             <Button className='h-7 self-end px-2 text-xs' onClick={() => motion.onTransitionTimingChange(null)} size='sm' type='button' variant='ghost'>
-              <RotateCcw aria-hidden='true' /><T>Use Sequence Duration</T>
+              <RotateCcw aria-hidden='true' /><T>Use sequence duration</T>
             </Button>
           ) : null}
         </div>
@@ -1118,7 +1140,7 @@ function AnimationTransitionControls({ controls }: { controls: StudioControlsPro
       {hasSelectedTransitionOverride ? (
         <Button className='w-full' onClick={onResetSelectedTransition} size='sm' type='button' variant='outline'>
           <RotateCcw aria-hidden='true' />
-          <T>Use Sequence Transition</T>
+          <T>Use sequence transition</T>
         </Button>
       ) : null}
     </>
@@ -1292,7 +1314,7 @@ function AnimationControlPanelContent({
   }
   return (
     <InspectorSection index='01' title={<T>Nothing selected</T>}>
-      <p className='text-sm leading-5 text-muted-foreground'><T>Select a layer, background or transition in the left sidebar.</T></p>
+      <p className='text-sm leading-5 text-muted-foreground'><T>Select a content, transition, or background row in the left sidebar.</T></p>
     </InspectorSection>
   );
 }

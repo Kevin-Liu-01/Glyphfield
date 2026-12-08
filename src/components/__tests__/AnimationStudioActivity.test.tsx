@@ -623,7 +623,7 @@ describe('Animation Studio viewport playback lifecycle', () => {
     expect(notice()).toBe('Audio clips must be at least 100ms long.');
     context.decodeAudioData.mockRejectedValueOnce(new DOMException('Unable to decode audio data.', 'EncodingError'));
     await chooseAudioFile();
-    expect(notice()).toBe('One or more audio files could not be decoded. Try MP3 or WAV files.');
+    expect(notice()).toBe('One or more audio files could not be decoded.');
     expect(container.querySelector('output')?.getAttribute('data-clip-count')).toBe('0');
   });
 

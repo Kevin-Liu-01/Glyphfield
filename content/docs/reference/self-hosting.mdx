@@ -1,12 +1,12 @@
 ---
 title: Self-hosting
-description: Install, build and deploy your own Glyphfield server with the pinned Node and pnpm versions, then check that its dynamic routes work.
+description: Install, build and deploy your own Glyphfield server with the right Node and pnpm versions, keep its dynamic routes working, and verify the deployment.
 icon: MonitorCog
 ---
 
 Glyphfield is a Next.js application with dynamic API, social image, Markdown and full-documentation routes. It is not a static export. A complete deployment runs the Next.js server and lets the browser use Canvas, WebGL, storage, files and downloads normally.
 
-<DocsMedia alt='Glyphfield Studio in dark mode showing the General Translation identity overview' caption='The Studio open to the General Translation identity' src='/screenshots/studio-gt-identity-dark-2026.webp' />
+<DocsMedia alt='Glyphfield documentation and Studio system represented by the General Translation identity workspace' caption='One deployment serves docs, discovery, API, and Studio' meta='Next.js · local-first browser state' src='/screenshots/studio-gt-identity-dark-2026.webp' />
 
 ## Requirements
 
@@ -58,7 +58,7 @@ Set `NEXT_PUBLIC_STUDIO_URL` before `pnpm build`, because Next.js reads `NEXT_PU
 | `/llms.txt` | Short router for agents | Static public file |
 | `/llms-full.txt` | Complete processed documentation | Generated on each request from the current docs source |
 | `/api/agent`, `/api/catalog`, `/api/labs`, `/api/materials`, `/api/identities`, `/api/elements` | Agent discovery | JSON. Cache only as the response headers allow |
-| `/api/generate`, `/api/brand/validate`, `/api/brand/kit` | Generation and brand validation | Public POST, validated and processed in memory, `no-store` |
+| `/api/generate`, `/api/brand/validate`, `/api/brand/kit` | Deterministic generation and brand validation | Public POST, validated and processed in memory, `no-store` |
 | `/openapi.json` | OpenAPI 3.1 contract | JSON with `max-age=300` |
 | `/og/**`, `/api/og`, `/api/og-home` | Social images | Images rendered by the server |
 | `/api/surface-textures/**` | Allowlisted surface texture maps | Serves only known assets and maps |
@@ -67,7 +67,7 @@ Do not configure a CDN to turn the dynamic API, Markdown, social image or full-d
 
 ## Local-first storage
 
-Projects and tool state are stored in each visitor's browser, and there is no server database. This has three consequences for operators:
+Projects and tool state live in each visitor's browser, and there is no server database. This has three consequences for operators:
 
 1. Deploying a new server does not move anyone's browser projects.
 2. A change of hostname, scheme or port creates a separate browser storage origin.
@@ -82,7 +82,7 @@ Before changing a production origin, ask users to follow [Backup and restore](/d
 - Accept request bodies up to 5,250,000 bytes, the application's limit, so the application can return its own `413` error.
 - Do not rewrite raw SVG responses from `/api/generate` as HTML.
 - After any change to security headers, including cross-origin isolation, test Canvas, fonts, local files, downloads and WebGL.
-- Serve production over HTTPS. The clipboard and the EyeDropper API behind **Pick screen color** work only in a secure context.
+- Serve production over HTTPS. The clipboard and the EyeDropper API (**Pick screen color**) work only in a secure context.
 
 ## Health checks
 

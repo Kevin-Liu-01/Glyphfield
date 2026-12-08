@@ -148,7 +148,7 @@ function ColorSystemSection({ identity, store }: { identity: BrandIdentity; stor
   return (
     <ControlSection title={<T>Color system</T>}>
       <p className='lab-section-description'>
-        {useBrandDefaults ? <T>These colors follow the brand&apos;s semantic roles in light and dark. Edit a color to override them.</T> : <T>This custom palette sets light mode. Dark mode inverts it.</T>}
+        {useBrandDefaults ? <T>Following the brand&apos;s semantic roles in light and dark. Edit a color to override them here.</T> : <T>Custom palette for light; dark inverts it.</T>}
       </p>
       {COMPONENT_PALETTE_KEYS.map((key) => (
         <ColorControl ariaLabel={gt(PALETTE_LABELS[key].aria)} key={key} label={gt(PALETTE_LABELS[key].label)} onChange={(value) => update(key, value)} onPreview={(value) => update(key, value)} value={palette[key]} />
@@ -356,6 +356,7 @@ function ComponentLibraryTool({ identity, tool }: { identity: BrandIdentity; too
   const inspector = (
     <>
       <LabPanelHeading
+        description={<T>Settings drive the live preview, every state and the generated code.</T>}
         title={<span className='component-library-inspector-title'><ComponentPatternIcon pattern={config.id} />{gt(config.label)}</span>}
       />
       <ContentSection store={store} />
@@ -371,7 +372,7 @@ function ComponentLibraryTool({ identity, tool }: { identity: BrandIdentity; too
       actions={(
         <Button onClick={() => { const text = codeText(componentCode(identityRef.current, store.get())); void copyText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1200); }); }} type='button' variant='outline'>
           {copied ? <Check aria-hidden='true' /> : <Copy aria-hidden='true' />}
-          {copied ? <T>Copied</T> : <T>Copy Code</T>}
+          {copied ? <T>Copied</T> : <T>Copy code</T>}
         </Button>
       )}
       automation={{ actions: studioToolActionNames('buttons'), invoke: (action, input) => {

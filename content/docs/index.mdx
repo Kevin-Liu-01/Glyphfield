@@ -6,43 +6,44 @@ icon: BookOpen
 
 Glyphfield is a free, open-source brand design studio released under the MIT License. It runs in the browser and stores your work in that browser. A brand identity in Glyphfield is one record of a brand's strategy, voice, logos, colors, typography, pictures and layout rules. Every tool in the Studio reads that record, so a change to a color or a typeface appears in every design that uses it. The Studio is the visual workspace at [`/studio`](/studio).
 
-Studio tools cover brand applications, moodboards, a brand book, animation, Lottie files, layered compositions with live shaders, color and type tokens, social images, code cards, partner lockups, blog covers, slides and interface components. Each tool keeps its work as a JSON source document and exports files that the browser renders. Coding agents can operate the same tools through the Browser API at `window.glyphfield.studio`. They can also generate templates, backgrounds and briefs through an HTTP API that keeps no state between requests.
+Studio tools cover brand applications, moodboards, a brand book, animation, Lottie files, layered compositions with live shaders, color and type tokens, social images, code cards, partner lockups, blog covers, slides and interface components. Each tool keeps its work as a JSON source document and exports files that the browser renders. Coding agents can operate the same tools through the Browser API (`window.glyphfield.studio`). They can also generate templates, backgrounds and briefs through an HTTP API that keeps no state between requests.
 
 <DocsMedia
   alt='Glyphfield Brand identity workspace for General Translation'
-  caption='The General Translation identity in the Brand identity tool'
+  caption='One identity feeds every visual and programmatic surface'
+  meta='Local-first brand system'
   src='/screenshots/studio-gt-identity-dark-2026.webp'
 />
 
 ## Starting points
 
 <DocsPathGrid>
-  <DocsPathCard href='/docs/getting-started' icon='start' title='Make your first design'>Create or duplicate a project, edit the identity, choose a tool and export a file.</DocsPathCard>
-  <DocsPathCard href='/docs/studio/design-lab' icon='design' title='Compose in Design Lab'>Layer type, marks, images, stickers, live shaders and effects on artboards, then export PNG, JPG, GIF or MP4.</DocsPathCard>
-  <DocsPathCard href='/docs/studio/animation' icon='motion' title='Make an animation'>Sequence scenes with keyframes, text entrances, transitions, live backgrounds and audio, then export GIF or MP4.</DocsPathCard>
-  <DocsPathCard href='/docs/studio/brand-settings' icon='identity' title='Set up the identity'>Fill the identity by hand or with a coding agent, check its health score and download the brand kit.</DocsPathCard>
-  <DocsPathCard href='/docs/agents/choose-interface' icon='agent' title='Connect an agent'>Choose between HTTP generation, the Studio Browser API and the Markdown docs for an agent task.</DocsPathCard>
-  <DocsPathCard href='/docs/artifacts' icon='artifact' title='Export files'>Choose among PNG, JPG, SVG, GIF, MP4, PDF, Lottie and JSON, then check the file before you use it.</DocsPathCard>
-  <DocsPathCard href='/docs/reference/capability-matrix' icon='table' title='Compare tool capabilities'>See the source document, Browser API actions, HTTP routes and export formats of every Studio tool.</DocsPathCard>
-  <DocsPathCard href='/docs/reference' icon='reference' title='Read the reference'>Look up endpoints, Browser API methods, source formats, keyboard shortcuts, limits and licensing.</DocsPathCard>
+  <DocsPathCard href='/docs/getting-started' icon='start' index='01' title='Build your first artifact'>Create or duplicate a project, edit the identity, choose a tool and export a file.</DocsPathCard>
+  <DocsPathCard href='/docs/studio/design-lab' icon='design' index='02' title='Compose in Design Lab'>Layer type, marks, images, stickers, live shaders and effects on artboards, then export PNG, JPG, GIF or MP4.</DocsPathCard>
+  <DocsPathCard href='/docs/studio/animation' icon='motion' index='03' title='Create motion'>Sequence scenes with keyframes, text entrances, transitions, live backgrounds and audio, then export GIF or MP4.</DocsPathCard>
+  <DocsPathCard href='/docs/studio/brand-settings' icon='identity' index='04' title='Set up the identity'>Fill the identity by hand or with a coding agent, check its health score and download the brand kit.</DocsPathCard>
+  <DocsPathCard href='/docs/agents/choose-interface' icon='agent' index='05' title='Connect an agent'>Choose between HTTP generation, the Studio Browser API and the Markdown docs for an agent task.</DocsPathCard>
+  <DocsPathCard href='/docs/artifacts' icon='artifact' index='06' title='Ship artifacts'>Pick the right format among PNG, JPG, SVG, GIF, MP4, PDF, Lottie and JSON, and check the file before you use it.</DocsPathCard>
+  <DocsPathCard href='/docs/reference/capability-matrix' icon='table' index='07' title='Check parity'>See the source document, Browser API actions, HTTP routes and export formats of every Studio tool.</DocsPathCard>
+  <DocsPathCard href='/docs/reference' icon='reference' index='08' title='Read the reference'>Look up endpoints, Browser API methods, source formats, keyboard shortcuts, limits and licensing.</DocsPathCard>
 </DocsPathGrid>
 
 ## Connected systems
 
 <DocsSystemGrid>
-  <DocsSystemItem icon='identity' title='Identity foundations'>The identity holds strategy, art direction, logos, licensed assets, colors, typography, voice, applications and system defaults.</DocsSystemItem>
-  <DocsSystemItem icon='studio' title='Visual editors'>Studio tools apply the identity to brand elements, moodboards, the brand book, Design Lab, Animation, Lottie, expression templates, tokens and components.</DocsSystemItem>
-  <DocsSystemItem icon='document' title='JSON source'>Each tool exposes its exact JSON source. Design Lab and Animation also keep saved checkpoints, autosave recovery and layer history.</DocsSystemItem>
-  <DocsSystemItem icon='api' title='Agent interfaces'>Agents read versioned discovery routes, generate files over HTTP, read the docs as Markdown and drive the Studio through the Browser API.</DocsSystemItem>
+  <DocsSystemItem icon='identity' index='01' title='Identity foundations'>The identity holds strategy, art direction, logos, licensed assets, colors, typography, voice, applications and system defaults.</DocsSystemItem>
+  <DocsSystemItem icon='studio' index='02' title='Visual editors'>Studio tools apply the identity to brand elements, moodboards, the brand book, Design Lab, Animation, Lottie, expression templates, tokens and components.</DocsSystemItem>
+  <DocsSystemItem icon='document' index='03' title='Portable documents'>Each tool exposes its exact JSON source. Design Lab and Animation also keep saved checkpoints, autosave recovery and layer history.</DocsSystemItem>
+  <DocsSystemItem icon='api' index='04' title='Agent interfaces'>Agents read versioned discovery routes, call deterministic HTTP generation, read processed Markdown and drive the Studio through the Browser API.</DocsSystemItem>
 </DocsSystemGrid>
 
 ## Studio screenshots
 
 <DocsMediaGrid>
-  <DocsMedia alt='General Translation Design Lab composition' caption='Design Lab' src='/screenshots/studio-gt-design-lab-light-2026.webp' />
-  <DocsMedia alt='General Translation Animation sequence' caption='Animation' src='/screenshots/studio-gt-animation-light-2026.webp' />
-  <DocsMedia alt='General Translation brand book overview' caption='Brand book' src='/screenshots/studio-gt-brand-book-light-2026.webp' />
-  <DocsMedia alt='General Translation Moodboard' caption='Moodboard' src='/screenshots/studio-gt-moodboard-light-2026.webp' />
+  <DocsMedia alt='General Translation Design Lab composition' caption='Design Lab' meta='Layers · shaders · output' src='/screenshots/studio-gt-design-lab-light-2026.webp' />
+  <DocsMedia alt='General Translation Animation sequence' caption='Animation' meta='Frames · timing · materials' src='/screenshots/studio-gt-animation-light-2026.webp' />
+  <DocsMedia alt='General Translation Brand Book overview' caption='Brand book' meta='Generated standards' src='/screenshots/studio-gt-brand-book-light-2026.webp' />
+  <DocsMedia alt='General Translation Moodboard' caption='Moodboard' meta='Identity applications' src='/screenshots/studio-gt-moodboard-light-2026.webp' />
 </DocsMediaGrid>
 
 ## Agent interfaces
@@ -52,7 +53,7 @@ The visual Studio and the agent interfaces read the same catalogs and validators
 - `/api/agent`, `/api/catalog`, `/api/labs`, `/api/materials`, `/api/identities` and `/api/elements` publish the current capabilities.
 - `POST /api/generate` validates and runs template, background, element-brief and Design Lab sequence requests. `/api/brand/validate` checks an identity, and `/api/brand/kit` renders brand kit files.
 - `window.glyphfield.studio` operates the active Studio tool. It covers local files, exact source, Canvas, WebGL, GIF and MP4.
-- Every documentation page is available as processed Markdown at its URL with `.md` appended. **Copy Page** at the top of each page copies that Markdown. The menu beside it offers **View as Markdown**, **Open in GitHub**, **Open in ChatGPT**, **Open in Claude**, **Open in Cursor** and **Open in Scira AI**.
+- Every documentation page is available as processed Markdown at its URL with `.md` appended. **Copy page** at the top of each page copies that Markdown. The menu beside it offers **View as Markdown**, **Open in GitHub**, **Open in ChatGPT**, **Open in Claude**, **Open in Cursor** and **Open in Scira AI**.
 - `/llms.txt` is a short guide for agents. `/llms-full.txt` contains the complete documentation as one text file.
 
 An agent reads the discovery routes first and then chooses HTTP generation or the Browser API. It applies the smallest source change that does the job and checks browser-rendered work visually. It reports success only after it confirms that the returned or downloaded file is not empty.
@@ -64,10 +65,10 @@ Projects, saved designs, uploaded files, fonts and drafts stay in the current br
 ## Operations and contribution
 
 <DocsFeatureGrid>
-  <DocsFeature icon='document' label='Back up' title='Back up a project'>Keep the identity, tool source, original assets and rendered proofs in files outside the browser.</DocsFeature>
-  <DocsFeature icon='verify' label='Diagnose' title='Diagnose failures'>Find whether a failure comes from source, storage, Canvas, WebGL, a codec or the download, without clearing the active project.</DocsFeature>
-  <DocsFeature icon='reference' label='Host' title='Host Glyphfield'>Serve the docs, discovery, generation, OpenGraph and Studio routes from your own deployment.</DocsFeature>
-  <DocsFeature icon='studio' label='Contribute' title='Contribute a change'>Update the catalog, state, source, Browser API, HTTP API, docs, exports and tests in one change.</DocsFeature>
+  <DocsFeature icon='document' label='Preserve' title='Back up editable work'>Keep the identity, tool source, original assets and rendered proofs in files outside the browser.</DocsFeature>
+  <DocsFeature icon='verify' label='Recover' title='Diagnose failures'>Find whether a failure comes from source, storage, Canvas, WebGL, a codec or the download, without clearing the active project.</DocsFeature>
+  <DocsFeature icon='reference' label='Deploy' title='Host Glyphfield'>Serve the docs, discovery, generation, OpenGraph and Studio routes from your own deployment.</DocsFeature>
+  <DocsFeature icon='studio' label='Contribute' title='Keep every interface aligned'>Update the catalog, state, source, Browser API, HTTP API, docs, exports and tests in one change.</DocsFeature>
 </DocsFeatureGrid>
 
 - [Back up and restore a project](/docs/artifacts/backup-and-restore)

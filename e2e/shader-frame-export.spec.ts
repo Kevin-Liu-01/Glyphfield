@@ -418,8 +418,8 @@ test('explicit shader capture survives named save and reload with identical PNG 
   await expect.poll(async () => (await pixels(page, shaderId)).frozenImage).toBe(true);
   const captured = await state(page, shaderId);
   const first = await pixels(page, shaderId);
-  await page.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Save checkpoint', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('slider', { name: 'Explore shader time', exact: true })).toBeVisible();
   await expect(page.locator(`[data-shader-instance="canvas-${shaderId}"] [data-shader-frame-ready="true"] [data-shader-frame-image]`)).toBeVisible();
@@ -817,7 +817,7 @@ test('paused stacked effects repaint from an uncommitted image-crop preview', as
   await prepareShader(page, { materialId: 'paper-dithering', grain: 60, paused: true });
   await page.getByRole('button', { name: 'Add image layer', exact: true }).click();
   await page.getByLabel('Choose new images').setInputFiles('public/brands/gt/library/rosetta-stone.png');
-  await page.getByRole('button', { name: /Import & Save 1/ }).click();
+  await page.getByRole('button', { name: /Import & save 1/ }).click();
   await expect(page.getByRole('dialog', { name: 'Add image assets' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Add effect layer', exact: true }).click();
   const effectCanvas = page.locator('[data-testid="shader-lab-live-stage"] canvas[data-effect-kind="bayer"]');
@@ -1083,8 +1083,8 @@ for (const materialId of ['glyphfield-glyph-field', 'shadergradient-prismatic-sp
     const frozen = await pixels(page, shaderId);
     expect(frozen.hash).toBe(paused.hash);
     expect(captured.asset).toMatch(/^data:image\/png;base64,/);
-    await page.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Save checkpoint', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeVisible();
     await page.reload();
     await expect(page.locator(`[data-shader-instance="canvas-${shaderId}"] [data-shader-frame-ready="true"] [data-shader-frame-image]`)).toBeVisible();
     const reopened = await state(page, shaderId);
@@ -1107,7 +1107,7 @@ test('Fluid motion export is rejected without changing the current paused appear
       catch (error) { return { error: String(error), alerts: Array.from(document.querySelectorAll('[role="alert"]'), (node) => node.textContent) }; }
     }, format);
     expect(failure).not.toBeNull();
-    expect(`${failure!.error} ${failure!.alerts}`).toMatch(/Fluid is a live simulation/);
+    expect(`${failure!.error} ${failure!.alerts}`).toMatch(/Fluid motion needs a live recording/);
     expect((await state(page, shaderId)).motion).toEqual(before.motion);
     expect(await pixels(page, shaderId)).toEqual(beforePixels);
   }

@@ -19,7 +19,7 @@ function AnimationStudioPlaceholder() {
   return (
     <div className='marketing-animation-placeholder'>
       <i aria-hidden='true' />
-      <span>Loading the Animation editor…</span>
+      <span>Loading live Animation Studio…</span>
     </div>
   );
 }

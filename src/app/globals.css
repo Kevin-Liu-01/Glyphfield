@@ -1982,7 +1982,8 @@ html.dark .shader-export-media {
   white-space: nowrap;
 }
 
-.marketing-mini-identity-brand p small {
+.marketing-mini-identity-brand p small,
+.marketing-mini-book-body > nav p small {
   margin-top: 0.15rem;
   overflow: hidden;
   color: var(--live-demo-muted);
@@ -2936,6 +2937,13 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
   text-wrap: balance;
 }
 
+.marketing-v10-faq header p {
+  max-width: 520px;
+  margin: 1.5rem 0 0;
+  color: var(--marketing-v5-muted);
+  line-height: 1.65;
+}
+
 .marketing-v10-faq dl {
   margin: 0;
   border-top: 1px solid var(--marketing-v5-line);
@@ -2946,9 +2954,20 @@ input.studio-range.color-hue-range[data-studio-range='true']::-webkit-slider-thu
 }
 
 .marketing-v10-faq dt {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.75rem;
   font-size: clamp(1.15rem, 1.7vw, 1.45rem);
   font-weight: 520;
   letter-spacing: -0.025em;
+}
+
+.marketing-v10-faq dt span {
+  padding-top: 0.2rem;
+  color: var(--marketing-v5-purple);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
 }
 
 .marketing-v10-faq dd {
@@ -6778,6 +6797,14 @@ html.dark .studio-app[data-studio-contrast='high'] {
   gap: 2px;
 }
 
+.animation-selected-layer-preview__footer small {
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono), monospace;
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .animation-selected-layer-preview__footer strong {
   overflow: hidden;
   font-size: 10px;
@@ -9385,6 +9412,11 @@ html.dark .marketing-page-v5 .marketing-v5-theme-shot--dark {
   font-size: 0.58rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.docs-theme-gallery figcaption small {
+  color: var(--docs-muted);
+  font: inherit;
 }
 
 .docs-theme-gallery img {

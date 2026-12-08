@@ -1,34 +1,35 @@
 ---
 title: Design Lab
-description: Compose layered brand graphics from text, marks, images and live shaders on an open canvas with artboards, then export images, video or a project file.
+description: Compose layered brand graphics from text, marks, images, and live shaders on an open canvas with artboards, then export images, video, or a project file.
 icon: Blocks
 ---
 
-Design Lab is Glyphfield's layered composition tool. Its public tool ID is `material`. It combines the shared [shader library](/docs/studio/shader-library) with a layer document, direct canvas editing and saved checkpoints. It exports still images and encodes GIF and MP4 files in the browser. The layer document is a CanvasDocument schema 2 with Design Lab metadata source version 4.
+Design Lab is Glyphfield's layered composition tool. Its public tool ID is `material`. It combines the shared [Shader Library](/docs/studio/shader-library) with a portable layer document (CanvasDocument schema 2 with Design Lab metadata source version 4), direct canvas editing, saved checkpoints, still export, and GIF and MP4 export encoded in the browser.
 
 Use it for posters, social images, key visuals, stickers, and short shader clips. [Animation](/docs/studio/animation) is the tool for sequences of scenes on a timeline. The [expression tools](/docs/studio/templates) produce fixed-format social images and slides.
 
 <DocsMedia
-  alt='Glyphfield Design Lab with the shader library, an artboard over a live shader, the inspector and the layer dock'
+  alt='Glyphfield Design Lab with the Shader Library, an artboard over a live shader, the inspector, and the layer dock'
   caption='Design Lab with the General Translation identity'
+  meta='Library · artboard · inspector · layer dock'
   src='/screenshots/studio-gt-design-lab-dark-2026.webp'
 />
 
-Every layer kind and editing tool is described in [Layers and editing](/docs/studio/design-lab/layers). Converters and image effects are in [Effect layers](/docs/studio/design-lab/effects). Shader layers, preview quality, shader time and shader sequences are in [Shaders and time](/docs/studio/design-lab/shaders). The export settings, saved designs, project files and the source document are in [Export, saving and source](/docs/studio/design-lab/export).
+Every layer kind and editing tool is described in [Layers and editing](/docs/studio/design-lab/layers). Converters and image effects are in [Effect layers](/docs/studio/design-lab/effects). Shader layers, preview quality, shader time, and shader sequences are in [Shaders and time](/docs/studio/design-lab/shaders). The export settings, saved designs, project files, and the source document are in [Export, saving, and source](/docs/studio/design-lab/export).
 
 ## Layout
 
 | Region | Contents |
 | --- | --- |
-| Tool header | **Save Checkpoint**, the **Saved designs** picker, the save status, **File**, **Export size preset**, and **Export** |
-| Artboard bar | The active artboard picker, **Artboard setup** (name and size), **Add**, **Duplicate active artboard**, **Delete active artboard**, **Frame Selection** (when loose layers are selected), **Canvas**, and **Artboard tutorial** |
+| Tool header | **Save checkpoint**, the **Saved designs** picker, the save status, **File**, **Export size preset**, and **Export** |
+| Artboard bar | The active artboard picker, **Artboard setup** (name and size), **Add**, **Duplicate active artboard**, **Delete active artboard**, **Frame selection** (when loose layers are selected), **Canvas**, and **Artboard tutorial** |
 | Canvas toolbar | Zoom out, the zoom slider, the zoom percentage (**Reset to 100%**), zoom in, **Reset view**, **Fit canvas**, **Live shader preview quality**, **Keyboard shortcuts**, Undo, Redo, and **Action history** |
-| Left sidebar | The shader library: random pick, search, look buttons with counts, the source filter, the kind filter and material cards |
+| Left sidebar | The Shader Library: random pick, search, look buttons with counts, the source filter, the kind filter, and material cards |
 | Canvas | Artboards, loose layers, selection handles, the **Artboard map**, and the shader time strip below the canvas |
 | Right inspector | With nothing selected: **Composition**, **Artboards**, **Layers**, and **Developer handoff**. With a layer selected: that layer's controls |
 | Layer dock | Add buttons (Text, Shader, Effect, Mark, Sticker, Image) and one card per layer, front to back |
 
-Both sidebars collapse from their edge handles and resize when their edge is dragged. A focused resize handle also accepts the arrow keys. Widths and the collapsed state are stored in this browser. On narrow screens the panels stack. The collapse buttons are labeled **Collapse Shader library** and **Collapse Design Lab controls**, and they become **Expand Shader library** and **Expand Design Lab controls** when collapsed.
+Both sidebars collapse from their edge handles and resize when their edge is dragged. A focused resize handle also accepts the arrow keys. Widths and the collapsed state are stored in this browser. On narrow screens the panels stack. The collapse buttons are labelled **Collapse Shader library** and **Collapse Design Lab controls**, and they become **Expand Shader library** and **Expand Design Lab controls** when collapsed.
 
 The save status shows one of Opening, Saving, Saving name, Unsaved changes, Saved, Autosave failed, Loading autosave, Preparing assets, Autosaved, Autosaving, or Save failed. **File** contains **Open project file**, **Download project file**, and **Edit source code**. A failed file or export action shows an **Error** button that opens the full message.
 
@@ -38,7 +39,7 @@ The canvas is an open workspace. It holds loose layers anywhere, including at ne
 
 - Choose **Canvas** in the artboard bar, or click empty canvas, to add loose layers. Loose layers have the same controls as artboard layers.
 - Drag a layer out of an artboard to make it loose. Drop a layer with its center inside an artboard to move it into that artboard. The layer menu also offers **Move to canvas** and a destination for each named artboard.
-- Select loose layers and choose **Frame Selection** to create an artboard around them. The new artboard keeps the layers' size on the canvas and adds 48 px of padding.
+- Select loose layers and choose **Frame selection** to create an artboard around them. The new artboard keeps the layers' size on the canvas and adds 48 px of padding.
 - Effect layers belong to an artboard. They cannot be added to the loose canvas.
 - Saved designs and project files keep the loose canvas and every artboard.
 
@@ -62,11 +63,11 @@ The canvas is an open workspace. It holds loose layers anywhere, including at ne
 
 - Scroll to zoom around the pointer. Zoom ranges from 5% to 800% and opens at 40%.
 - Drag empty canvas to pan. Hold Space and drag, or drag with the middle mouse button, to pan over content.
-- Click an inactive artboard to select it, or drag it to move it. Double-click a layer on an inactive artboard to enter that artboard with the layer selected. Any artboard can be dragged by its name label, and a focused label moves with the arrow keys.
+- Click an inactive artboard to select it, or drag its surface to move it. Double-click a layer on an inactive artboard to enter that artboard with the layer selected. Any artboard can be dragged by its name label, and a focused label moves with the arrow keys.
 - **Fit canvas** fits every artboard and loose layer. **Reset view** returns to the starting view. The percentage button resets the zoom to 100%.
 - Inactive artboards and loose-layer previews that are off screen release their shader renderers. Selection, editing, and export keep the active renderers.
 
-The **Artboard map** is a minimap in a bottom corner of the canvas. Click or drag inside it to pan. Its action row has **Fit All**, **Center** and **Tidy**. **Center** centers the selected artboard at the current zoom, and **Tidy** arranges the artboards in a grid and fits them. Drag the map's header to move it, and it docks in the nearest bottom corner on release. With the header focused, the left and right arrow keys dock it, and Escape cancels a drag. **Hide artboard map** collapses it.
+The **Artboard map** is a minimap in a bottom corner of the canvas. Click or drag inside it to pan. Its action row has **Fit all**, **Center** (centers the selected artboard at the current zoom), and **Tidy** (arranges the artboards in a grid and fits them). Drag the map's header to move it, and it docks in the nearest bottom corner on release. With the header focused, the left and right arrow keys dock it, and Escape cancels a drag. **Hide artboard map** collapses it.
 
 ## Keyboard shortcuts
 
@@ -77,7 +78,7 @@ Press **?** or choose **Keyboard shortcuts** in the canvas toolbar to open the s
 | T, S, M, I, K, E | Add a text layer, shader layer, brand mark, image, sticker, or Effect layer |
 | ⌘/Ctrl + Z, Shift + ⌘/Ctrl + Z | Undo, redo |
 | ⌘/Ctrl + C, ⌘/Ctrl + X, ⌘/Ctrl + V | Copy, cut, and paste layers |
-| ⌘/Ctrl + A | Select every unlocked layer on the active canvas or artboard |
+| ⌘/Ctrl + A | Select every unlocked layer on the active surface |
 | Option/Alt + ⌘/Ctrl + C, Option/Alt + ⌘/Ctrl + V | Copy style, paste style |
 | ⌘/Ctrl + D | Duplicate the selection |
 | Delete or Backspace | Delete the selection |
@@ -104,7 +105,7 @@ Option/Alt shortcuts and the ⌘/Ctrl chords read the physical key, so they work
 
 ## Browser API
 
-The Browser API at `window.glyphfield.studio` exposes these Design Lab actions while Design Lab is the active tool, in addition to the standard source and control actions. `describe()` returns the current action list and contracts.
+The Browser API (`window.glyphfield.studio`) exposes these Design Lab actions while Design Lab is the active tool, in addition to the standard source and control actions. `describe()` returns the current action list and contracts.
 
 | Group | Actions |
 | --- | --- |
@@ -125,13 +126,13 @@ Each Design Lab page lists the inputs and outputs of its actions. The [Studio Br
 
 | Item | Limit |
 | --- | --- |
-| Artboard size | 120 to 4096 px per side |
-| Export width | 320 to 3840 px, even numbers. The height follows the artboard ratio |
+| Artboard size | 120–4096 px per side |
+| Export width | 320–3840 px, even numbers. The height follows the artboard ratio |
 | Motion export | 1.2, 1.6, 2.4, or 4 seconds at 12, 15, 24, 30, or 60 FPS |
-| Imported image | 4,000,000 bytes. PNG, JPG, WebP, AVIF, GIF, BMP or SVG |
+| Imported image | 4,000,000 bytes. PNG, JPG, WebP, AVIF, GIF, BMP, or SVG |
 | Captured shader frame | A PNG smaller than 25 MB |
 | Project file | 128 MiB (134,217,728 bytes) |
-| Text size | 1 to 2048 px |
+| Text size | 1–2048 px |
 | Live shaders | WebGL2 for Paper, Glyphfield, Fluid, and ShaderGradient materials. WebGPU for Shaders.com materials |
 | Image effects | WebGPU. Exports stop with an error when it is unavailable |
 | MP4 | A browser video encoder. H.264 is preferred |

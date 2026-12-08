@@ -161,7 +161,7 @@ function HealthSummary({ onNavigate, report }: { onNavigate: (section: BrandIden
         })}
       </p>
       <Button onClick={() => onNavigate('health')} size='sm' type='button' variant='outline'>
-        <ShieldCheck aria-hidden='true' /><T>Review Findings</T>
+        <ShieldCheck aria-hidden='true' /><T>Review findings</T>
       </Button>
     </section>
   );
@@ -185,14 +185,14 @@ function QuickActions({
     <section aria-label={gt('Quick actions')} className={styles.quickActions}>
       <button className={styles.primaryAction} onClick={() => onNavigate('agent')} type='button'>
         <Bot aria-hidden='true' />
-        <span><strong><T>Set up with your agent</T></strong><small><T>Claude Code, Codex or Cursor researches the brand and fills it in.</T></small></span>
+        <span><strong><T>Set up with your agent</T></strong><small><T>Claude Code, Codex or Cursor researches and fills the brand</T></small></span>
       </button>
       <div className={styles.secondaryActions}>
-        <Button onClick={onExportKit} size='sm' type='button' variant='outline'><Download aria-hidden='true' /><T>Download Brand Kit</T></Button>
-        <Button onClick={onOpenSource} size='sm' type='button' variant='outline'><Code2 aria-hidden='true' /><T>Edit Source</T></Button>
+        <Button onClick={onExportKit} size='sm' type='button' variant='outline'><Download aria-hidden='true' /><T>Download brand kit</T></Button>
+        <Button onClick={onOpenSource} size='sm' type='button' variant='outline'><Code2 aria-hidden='true' /><T>Edit source</T></Button>
         {edited ? (
           <Button onClick={onRestore} size='sm' title={gt('Replace your edits with the shipped version of this built-in identity')} type='button' variant='ghost'>
-            <RotateCcw aria-hidden='true' /><T>Restore the Shipped Version</T>
+            <RotateCcw aria-hidden='true' /><T>Restore the shipped version</T>
           </Button>
         ) : null}
       </div>
@@ -207,6 +207,7 @@ function DefinedMap({ onNavigate, report }: { onNavigate: (section: BrandIdentit
     <section aria-label={gt('What is defined')} className={styles.definedMap}>
       <header className={styles.rowHeader}>
         <h2><T>What is defined</T></h2>
+        <span><T>Completeness by section</T></span>
       </header>
       <ol>
         {report.sections.map((section) => (
@@ -291,7 +292,7 @@ export default function BrandIdentityFrontPage({
       </div>
       <DefinedMap onNavigate={onNavigate} report={report} />
       <SystemGlance identity={identity} />
-      <Panel description={<T>Every design in the Studio starts from these facts.</T>} id='brand-identity-essentials' title={<T>Identity essentials</T>}>
+      <Panel description={<T>The durable facts every generated design starts from.</T>} id='brand-identity-essentials' title={<T>Identity essentials</T>}>
         <div className={styles.formGrid}>
           <TextField label={<T>Brand name</T>} onChange={(name) => update({ name })} value={identity.name} />
           <TextField label={<T>Short name</T>} maxLength={8} onChange={(shortName) => update({ shortName: shortName.trim() })} value={identity.shortName} />
@@ -306,7 +307,7 @@ export default function BrandIdentityFrontPage({
           <TextAreaField label={<T>Description</T>} onChange={(description) => update({ description })} value={identity.description} />
         </div>
       </Panel>
-      <Panel title={<T>Identity preview</T>}>
+      <Panel description={<T>The identity applied to its own art-directed composition.</T>} title={<T>Identity preview</T>}>
         <div className={`brand-overview-preview ${styles.previewFrame}`}>
           <BrandIdentityPreview darkMark={brandAssetPath(identity, 'mark-dark')} identity={identity} lightMark={brandAssetPath(identity, 'mark-light')} />
         </div>

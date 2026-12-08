@@ -4,23 +4,23 @@ description: Decide whether an agent task belongs to the HTTP generation API, th
 icon: GitBranch
 ---
 
-Glyphfield offers agents three interfaces: the HTTP routes, the Studio Browser API and the documentation as Markdown. The Browser API is `window.glyphfield.studio`, and it exists only in an open `/studio` page. Choose the interface before you write a request.
+Glyphfield offers agents three interfaces: the HTTP routes, the Studio Browser API (`window.glyphfield.studio`, available in an open `/studio` page) and the documentation as Markdown. Choose the interface before writing a request.
 
 ## Routing table
 
 | Task | Interface | Reason |
 | --- | --- | --- |
 | Find tool, identity, shader, surface or element IDs, schemas or policies | HTTP discovery routes such as `/api/agent` and `/api/materials` | Structured, versioned JSON |
-| Generate a slide, blog cover, OpenGraph image, terminal card, partnership lockup, background, element brief or Design Lab document | `POST /api/generate` | Validates the input and needs no browser |
+| Generate a slide, blog cover, OpenGraph image, terminal card, partnership lockup, background, element brief or Design Lab document | `POST /api/generate` | Validated input and a portable response without a browser |
 | Render Canvas or WebGL output, use local fonts or files, place layers visually, or export PNG, JPG, GIF, MP4 or Lottie | `window.glyphfield.studio` | Uses the Studio renderer and the open project |
 | Read one topic | `/docs/<path>.md` | One processed Markdown page |
 | Load all documentation | `/llms-full.txt` | Every page in one file |
 | Find an unknown topic or capability | `/api/search?query=<text>` or `/api/catalog` | Ranked documentation results or structured capabilities |
 
 <DocsFeatureGrid>
-  <DocsFeature icon='api' label='HTTP' title='Plan and generate'>HTTP returns SVG files, JSON briefs and starting documents for Design Lab. The same request always returns the same result.</DocsFeature>
-  <DocsFeature icon='render' label='Browser API' title='Operate and render'>The Browser API handles work that depends on the open canvas, WebGL, browser codecs, local files or a visual check.</DocsFeature>
-  <DocsFeature icon='document' label='Markdown' title='Learn the contract'>The docs cover workflows, examples, edge cases and the exact source formats.</DocsFeature>
+  <DocsFeature icon='api' label='HTTP' title='Plan and generate'>Source-controlled SVG, JSON briefs, repeatable requests and starting documents for Design Lab.</DocsFeature>
+  <DocsFeature icon='render' label='Browser API' title='Operate and render'>Work that depends on the open canvas, WebGL, browser codecs, local files or a visual check.</DocsFeature>
+  <DocsFeature icon='document' label='Markdown' title='Learn the contract'>Instructions, workflows, examples, edge cases and exact source formats.</DocsFeature>
   <DocsFeature icon='verify' label='Studio UI' title='Check the artifact'>The visible workspace shows placement, contrast, clipping, timing and motion.</DocsFeature>
 </DocsFeatureGrid>
 

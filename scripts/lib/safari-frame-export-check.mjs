@@ -235,8 +235,8 @@ export async function checkSafariFrameExport(harness, mode) {
     assert(captured.timeline.paused, 'Explicit frame capture must freeze motion');
     assert(captured.asset?.startsWith('data:image/png;base64,'), 'Capture must embed the actual PNG');
     assertPaperClock(captured);
-    await click('button[aria-label="Save Checkpoint"]');
-    await waitFor(() => Boolean(document.querySelector('button[aria-label="Checkpoint Saved"]')), 'named frame save');
+    await click('button[aria-label="Save checkpoint"]');
+    await waitFor(() => Boolean(document.querySelector('button[aria-label="Checkpoint saved"]')), 'named frame save');
     await command('POST', '/refresh', {});
     await waitFor((id) => {
       try {

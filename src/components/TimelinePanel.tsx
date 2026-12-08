@@ -591,7 +591,7 @@ function TimelinePanel({
 
       <StudioContextMenu
         detail={timelineMenu
-          ? `${formatTime(timelineMenu.kind === 'frame' ? sceneStart(timelineMenu.index) : transitionStart(timelineMenu.index))} on the timeline`
+          ? `${formatTime(timelineMenu.kind === 'frame' ? sceneStart(timelineMenu.index) : transitionStart(timelineMenu.index))} on master timeline`
           : undefined}
         label={timelineMenu
           ? timelineMenu.kind === 'frame'

@@ -396,14 +396,14 @@ const PATTERNS: Record<StringFormat, RegExp> = {
 };
 
 const FORMAT_HINTS: Record<StringFormat, string> = {
-  'color-id': 'a token-safe ID such as "ink" or "brand-lime" that starts with a letter and uses only lowercase letters, digits and hyphens',
+  'color-id': 'a token-safe ID such as "ink" or "brand-lime" (lowercase letters, digits and hyphens, starting with a letter)',
   'color-ref': 'a colors[].id such as "ink" or one of its scale steps such as "ink.700"',
   email: 'an email address or an empty string',
   hex: 'a six-digit HEX color such as "#1A2B3C"',
   'local-file': 'a data: URL or a root-relative path such as "/brands/acme/logo.svg"',
   'record-id': 'an ID of letters, digits, ".", "_", ":" or "-" that starts with a letter or digit',
   'social-handle': 'an empty string or a handle that starts with "@"',
-  'web-url': 'an http or https URL, a bare domain such as "acme.com" or an empty string',
+  'web-url': 'an http(s) URL, a bare domain such as "acme.com", or an empty string',
 };
 
 export type BrandSourceIssueCode =
@@ -482,11 +482,11 @@ function recordLabel(record: unknown, mergeKey?: 'id' | 'pair' | 'role'): string
 
 function validateString(spec: Extract<FieldSpec, { kind: 'string' }>, value: unknown, path: string, issues: BrandSourceIssue[]) {
   if (typeof value !== 'string') {
-    issue(issues, 'type', path, `${path} must be a string. Glyphfield received ${describeValue(value)}.`);
+    issue(issues, 'type', path, `${path} must be a string; received ${describeValue(value)}.`);
     return;
   }
   if (spec.enum && !spec.enum.includes(value)) {
-    issue(issues, 'enum', path, `${path} must be one of ${spec.enum.join(', ')}. Glyphfield received ${describeValue(value)}.`);
+    issue(issues, 'enum', path, `${path} must be one of ${spec.enum.join(', ')}; received ${describeValue(value)}.`);
     return;
   }
   if ((spec.minLength ?? 0) > 0 && !value.trim()) {
@@ -494,12 +494,12 @@ function validateString(spec: Extract<FieldSpec, { kind: 'string' }>, value: unk
     return;
   }
   if (value.length > spec.maxLength) {
-    issue(issues, 'length', path, `${path} must be at most ${spec.maxLength} characters. It has ${value.length}.`);
+    issue(issues, 'length', path, `${path} must be at most ${spec.maxLength} characters; received ${value.length}.`);
     return;
   }
   if (!spec.format || (!value && !spec.minLength)) return;
   if (spec.format === 'local-file' && /^(?:https?:)?\/\//i.test(value)) {
-    issue(issues, 'remote_url', path, `${path} must be ${FORMAT_HINTS['local-file']}. Glyphfield never fetches remote URLs. Add the file from its bytes with identity.asset.add or identity.font.add.`);
+    issue(issues, 'remote_url', path, `${path} must be ${FORMAT_HINTS['local-file']}; remote URLs are never fetched. Add the file from its bytes with identity.asset.add or identity.font.add.`);
     return;
   }
   if (spec.format === 'local-file' && (value.includes('..') && !value.startsWith('data:'))) {
@@ -507,17 +507,17 @@ function validateString(spec: Extract<FieldSpec, { kind: 'string' }>, value: unk
     return;
   }
   if (!PATTERNS[spec.format].test(value)) {
-    issue(issues, 'format', path, `${path} must be ${FORMAT_HINTS[spec.format]}. Glyphfield received ${describeValue(value)}.`);
+    issue(issues, 'format', path, `${path} must be ${FORMAT_HINTS[spec.format]}; received ${describeValue(value)}.`);
   }
 }
 
 function validateNumber(spec: Extract<FieldSpec, { kind: 'number' }>, value: unknown, path: string, issues: BrandSourceIssue[]) {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
-    issue(issues, 'type', path, `${path} must be a finite number. Glyphfield received ${describeValue(value)}.`);
+    issue(issues, 'type', path, `${path} must be a finite number; received ${describeValue(value)}.`);
     return;
   }
   if (value < spec.minimum || value > spec.maximum || (spec.integer && !Number.isInteger(value))) {
-    issue(issues, 'range', path, `${path} must be ${spec.integer ? 'an integer' : 'a number'} from ${spec.minimum} to ${spec.maximum}. Glyphfield received ${value}.`);
+    issue(issues, 'range', path, `${path} must be ${spec.integer ? 'an integer' : 'a number'} from ${spec.minimum} to ${spec.maximum}; received ${value}.`);
   }
 }
 
@@ -529,18 +529,18 @@ function validateArray(
   mode: BrandSourceMode
 ) {
   if (!Array.isArray(value)) {
-    issue(issues, 'type', path, `${path} must be an array. Glyphfield received ${describeValue(value)}.`);
+    issue(issues, 'type', path, `${path} must be an array; received ${describeValue(value)}.`);
     return;
   }
   if (value.length > spec.maxItems) {
-    issue(issues, 'too_many', path, `${path} may contain at most ${spec.maxItems} items. It has ${value.length}.`);
+    issue(issues, 'too_many', path, `${path} may contain at most ${spec.maxItems} items; received ${value.length}.`);
   }
   value.forEach((item, index) => {
     const itemPath = joinPath(path, index);
     // A patch record only needs its merge key; the merged result is validated in full.
     const recordMode = mode === 'patch' && spec.mergeKey ? 'patch' : 'full';
     if (mode === 'patch' && spec.mergeKey === 'id' && isRecord(item) && typeof item.id !== 'string') {
-      issue(issues, 'required', `${itemPath}.id`, `${itemPath}.id is required to merge the record. Use an existing id to update it or a new id to add it.`);
+      issue(issues, 'required', `${itemPath}.id`, `${itemPath}.id is required so the record can be merged; use an existing id to update it or a new id to add it.`);
     }
     if (mode === 'patch' && spec.mergeKey === 'role' && isRecord(item) && typeof item.role !== 'string') {
       issue(issues, 'required', `${itemPath}.role`, `${itemPath}.role is required so the typography role can be merged.`);
@@ -558,7 +558,7 @@ function validateObject(
   label = ''
 ) {
   if (!isRecord(value)) {
-    issue(issues, 'type', path, `${path || 'The identity'} must be an object. Glyphfield received ${describeValue(value)}.`);
+    issue(issues, 'type', path, `${path || 'The identity'} must be an object; received ${describeValue(value)}.`);
     return;
   }
   if (mode === 'full') {
@@ -592,7 +592,7 @@ function validateField(
   if (spec.kind === 'string') validateString(spec, value, path, issues);
   else if (spec.kind === 'number') validateNumber(spec, value, path, issues);
   else if (spec.kind === 'boolean') {
-    if (typeof value !== 'boolean') issue(issues, 'type', path, `${path} must be true or false. Glyphfield received ${describeValue(value)}.`);
+    if (typeof value !== 'boolean') issue(issues, 'type', path, `${path} must be true or false; received ${describeValue(value)}.`);
   } else if (spec.kind === 'array') validateArray(spec, value, path, issues, mode);
   else validateObject(spec, value, path, issues, mode, label);
 }
@@ -604,7 +604,7 @@ function duplicateIds(items: unknown, key: string, path: string, issues: BrandSo
     const value = item[key] as string;
     const itemPath = `${path}[${index}].${key}`;
     const previous = seen.get(value);
-    if (previous) issue(issues, 'duplicate', itemPath, `${itemPath} "${value}" is already used by ${previous}. Each ${key} must be unique.`);
+    if (previous) issue(issues, 'duplicate', itemPath, `${itemPath} "${value}" is already used by ${previous}; ${key}s must be unique.`);
     else seen.set(value, `${path}[${index}]`);
   });
   return seen;
@@ -613,13 +613,13 @@ function duplicateIds(items: unknown, key: string, path: string, issues: BrandSo
 /** Role refs and scale ids in colorSystem must name colors[].id values. */
 function colorSystemReferences(system: unknown, colorIds: ReadonlySet<string>, issues: BrandSourceIssue[]) {
   if (!isRecord(system)) return;
-  const known = [...colorIds].join(', ') || 'none';
+  const known = [...colorIds].join(', ') || 'none defined';
   for (const mode of ['light', 'dark'] as const) {
     const roles = system[mode];
     if (!isRecord(roles)) continue;
     for (const [role, ref] of Object.entries(roles)) {
       const id = typeof ref === 'string' ? parseColorRef(ref)?.id : undefined;
-      if (id && !colorIds.has(id)) issue(issues, 'reference', `colorSystem.${mode}.${role}`, `colorSystem.${mode}.${role} "${String(ref)}" does not match any colors[].id. Known ids: ${known}.`);
+      if (id && !colorIds.has(id)) issue(issues, 'reference', `colorSystem.${mode}.${role}`, `colorSystem.${mode}.${role} "${String(ref)}" does not match any colors[].id (${known}).`);
     }
   }
   if (!Array.isArray(system.scales)) return;
@@ -648,7 +648,7 @@ function crossReferences(identity: Record<string, unknown>, issues: BrandSourceI
       for (const side of ['foreground', 'background'] as const) {
         const value = pairing[side];
         if (typeof value === 'string' && !colorIds.has(value)) {
-          issue(issues, 'reference', `colorPairings[${index}].${side}`, `colorPairings[${index}].${side} "${value}" does not match any colors[].id. Known ids: ${[...colorIds].join(', ') || 'none'}.`);
+          issue(issues, 'reference', `colorPairings[${index}].${side}`, `colorPairings[${index}].${side} "${value}" does not match any colors[].id (${[...colorIds].join(', ') || 'none defined'}).`);
         }
       }
     });
@@ -661,20 +661,20 @@ function crossReferences(identity: Record<string, unknown>, issues: BrandSourceI
   if (Array.isArray(identity.typography) && fontIds.size > 0) {
     identity.typography.forEach((role, index) => {
       if (isRecord(role) && typeof role.fontId === 'string' && !fontIds.has(role.fontId)) {
-        issue(issues, 'reference', `typography[${index}].fontId`, `typography[${index}].fontId "${role.fontId}" does not match any fonts[].id. Known ids: ${[...fontIds].join(', ') || 'none'}. Add the file with identity.font.add or pick an existing font.`);
+        issue(issues, 'reference', `typography[${index}].fontId`, `typography[${index}].fontId "${role.fontId}" does not match any fonts[].id (${[...fontIds].join(', ')}). Add the file with identity.font.add or pick an existing font.`);
       }
     });
   }
   fonts.forEach((font, index) => {
     const { weight, weightMax, weightMin } = font;
     if (typeof weightMin === 'number' && typeof weightMax === 'number' && weightMin > weightMax) {
-      issue(issues, 'range', `fonts[${index}].weightMin`, `fonts[${index}].weightMin is ${weightMin} and weightMax is ${weightMax}. weightMin must not exceed weightMax.`);
+      issue(issues, 'range', `fonts[${index}].weightMin`, `fonts[${index}].weightMin (${weightMin}) must not exceed weightMax (${weightMax}).`);
     }
     if ((typeof weightMin === 'number') !== (typeof weightMax === 'number')) {
       issue(issues, 'required', `fonts[${index}]`, `fonts[${index}] must set both weightMin and weightMax for a variable font, or neither for a static font.`);
     }
     if (typeof weight === 'number' && typeof weightMin === 'number' && typeof weightMax === 'number' && (weight < weightMin || weight > weightMax)) {
-      issue(issues, 'range', `fonts[${index}].weight`, `fonts[${index}].weight must be from weightMin ${weightMin} to weightMax ${weightMax}. Glyphfield received ${weight}.`);
+      issue(issues, 'range', `fonts[${index}].weight`, `fonts[${index}].weight (${weight}) must sit within weightMin–weightMax (${weightMin}–${weightMax}).`);
     }
   });
 
@@ -765,12 +765,12 @@ const REPLACEABLE_COLLECTIONS = Object.entries(IDENTITY_SPEC.fields)
 function validateReplace(replace: unknown, issues: BrandSourceIssue[]): Set<string> {
   if (replace === undefined) return new Set();
   if (!Array.isArray(replace) || !replace.every((key) => typeof key === 'string')) {
-    issue(issues, 'type', 'replace', `replace must be an array of collection names such as ["colors", "colorPairings"]. Glyphfield received ${describeValue(replace)}.`);
+    issue(issues, 'type', 'replace', `replace must be an array of collection names such as ["colors", "colorPairings"]; received ${describeValue(replace)}.`);
     return new Set();
   }
   for (const key of replace) {
     if (!REPLACEABLE_COLLECTIONS.includes(key)) {
-      issue(issues, 'enum', 'replace', `replace "${key}" is not a record collection. Use one of ${REPLACEABLE_COLLECTIONS.join(', ')}.`);
+      issue(issues, 'enum', 'replace', `replace "${key}" is not a record collection; use ${REPLACEABLE_COLLECTIONS.join(', ')}.`);
     }
   }
   return new Set(replace);
@@ -779,13 +779,13 @@ function validateReplace(replace: unknown, issues: BrandSourceIssue[]): Set<stri
 function validateRemoval(remove: unknown, issues: BrandSourceIssue[]): BrandSourceRemoval {
   if (remove === undefined) return {};
   if (!isRecord(remove)) {
-    issue(issues, 'type', 'remove', `remove must be an object such as { assets: ["old-logo"] }. Glyphfield received ${describeValue(remove)}.`);
+    issue(issues, 'type', 'remove', `remove must be an object such as { assets: ["old-logo"] }; received ${describeValue(remove)}.`);
     return {};
   }
   const output: BrandSourceRemoval = {};
   for (const [key, ids] of Object.entries(remove)) {
     if (!(REMOVABLE_COLLECTIONS as readonly string[]).includes(key)) {
-      issue(issues, 'enum', `remove.${key}`, `remove.${key} is not removable. Use one of ${REMOVABLE_COLLECTIONS.join(', ')}.`);
+      issue(issues, 'enum', `remove.${key}`, `remove.${key} is not removable; use one of ${REMOVABLE_COLLECTIONS.join(', ')}.`);
       continue;
     }
     if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string')) {
@@ -802,7 +802,7 @@ function lockedFieldWarnings(current: BrandIdentity, candidate: Record<string, u
     const value = candidate[field];
     const currentValue = current[field];
     if (value !== undefined && value !== currentValue) {
-      issue(issues, 'locked', field, currentValue === undefined ? `${field} is managed by Glyphfield and stays unset.` : `${field} is managed by Glyphfield and stays ${describeValue(currentValue)}.`, 'warning');
+      issue(issues, 'locked', field, `${field} is managed by Glyphfield; kept ${describeValue(currentValue)}.`, 'warning');
     }
   }
 }
@@ -846,7 +846,7 @@ export function applyBrandIdentitySource(
   const mode = options.mode ?? 'merge';
   const issues: BrandSourceIssue[] = [];
   if (mode !== 'merge' && mode !== 'replace') {
-    issue(issues, 'enum', 'mode', `mode must be merge or replace. Glyphfield received ${describeValue(mode)}.`);
+    issue(issues, 'enum', 'mode', `mode must be merge or replace; received ${describeValue(mode)}.`);
   }
   const removal = validateRemoval(options.remove, issues);
   const replaced = validateReplace(options.replace, issues);

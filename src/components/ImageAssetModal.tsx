@@ -1,6 +1,6 @@
 'use client';
 
-import { ImagePlus, Sticker, Trash2, Type, Upload, X } from '@/components/ui/SolidIcons';
+import { Check, ImagePlus, Sticker, Trash2, Type, Upload, X } from '@/components/ui/SolidIcons';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -26,18 +26,20 @@ const IMAGE_ASSET_MODE_COPY = {
   image: {
     closeLabel: 'Close image library',
     dialogLabel: 'Add image assets',
-    libraryDescription: undefined,
+    libraryDescription: 'Place an existing asset without making another copy.',
     libraryTitle: 'Brand assets',
-    sourceDescription: 'Drop, browse or paste images. Imports are saved to this brand’s Asset library.',
+    metadata: 'Upload once, reuse everywhere, and keep the source embedded in saved composition code.',
+    sourceDescription: 'Browse, drop, or paste an image. Confirming saves it to this brand’s Asset library and places it on the canvas.',
     sourceTitle: 'Upload new',
     title: 'Add image',
   },
   sticker: {
     closeLabel: 'Close sticker library',
     dialogLabel: 'Add sticker artwork',
-    libraryDescription: 'Turn a saved mark or image into a sticker.',
+    libraryDescription: 'Choose any saved mark or image and apply the sticker treatment without changing its source.',
     libraryTitle: 'Sticker artwork',
-    sourceDescription: 'Start from text or upload artwork. Uploads are saved to this brand’s Asset library.',
+    metadata: 'Place text or artwork with an editable die-cut edge and shadow. The result remains a native Design Lab layer.',
+    sourceDescription: 'Use editable text or choose artwork. Image sources are saved to the brand Asset library before being placed with the sticker treatment.',
     sourceTitle: 'Sticker source',
     title: 'Add sticker',
   },
@@ -158,6 +160,7 @@ export default function ImageAssetModal({
           actions={<Button aria-label={modeCopy.closeLabel} disabled={busy} onClick={onClose} size='icon-sm' type='button' variant='ghost'><X aria-hidden='true' /></Button>}
           headingLevel={2}
           icon={addingSticker ? <Sticker aria-hidden='true' /> : <ImagePlus aria-hidden='true' />}
+          metadata={modeCopy.metadata}
           title={modeCopy.title}
         />
 
@@ -170,7 +173,7 @@ export default function ImageAssetModal({
             {addingSticker && onCreateTextSticker ? (
               <button className='image-asset-sticker-shortcut' disabled={busy} onClick={onCreateTextSticker} type='button'>
                 <span><Type aria-hidden='true' /></span>
-                <span><strong>Create text sticker</strong><small>A text layer with a die-cut edge and shadow.</small></span>
+                <span><strong>Create text sticker</strong><small>Add editable type with a die-cut edge and shadow.</small></span>
               </button>
             ) : null}
             <div
@@ -182,8 +185,8 @@ export default function ImageAssetModal({
               onDrop={handleDrop}
             >
               <Upload aria-hidden='true' />
-              <div><strong>Drop images here</strong><span>PNG, JPG, WebP, AVIF, GIF, BMP or SVG · 4 MB each</span></div>
-              <Button onClick={() => fileInputRef.current?.click()} size='sm' type='button' variant='outline'>Browse Files</Button>
+              <div><strong>Drop images here</strong><span>PNG, JPG, WebP, AVIF, GIF, BMP, or SVG · 4 MB each</span></div>
+              <Button onClick={() => fileInputRef.current?.click()} size='sm' type='button' variant='outline'>Browse files</Button>
               <input
                 accept='image/*,.svg,.avif,.bmp'
                 aria-label='Choose new images'
@@ -209,7 +212,7 @@ export default function ImageAssetModal({
                         )))}
                         value={item.label}
                       />
-                      <small>{fileSize(item.file.size)}</small>
+                      <small>{fileSize(item.file.size)} · encoding verified on import</small>
                     </label>
                     <Button aria-label={`Remove ${item.file.name}`} onClick={() => setPending((current) => current.filter((_, candidateIndex) => candidateIndex !== index))} size='icon-sm' type='button' variant='ghost'><X aria-hidden='true' /></Button>
                   </article>
@@ -220,8 +223,8 @@ export default function ImageAssetModal({
 
           <section className='image-asset-library'>
             <div className='image-asset-section-heading'>
-              <div><h3>{modeCopy.libraryTitle}</h3>{modeCopy.libraryDescription ? <p>{modeCopy.libraryDescription}</p> : null}</div>
-              <span>{reusableAssets.length} saved{reusableEmbeddedBytes > 0 ? ` · ${fileSize(reusableEmbeddedBytes)}` : ''}</span>
+              <div><h3>{modeCopy.libraryTitle}</h3><p>{modeCopy.libraryDescription}</p></div>
+              <span>{reusableAssets.length} saved{reusableEmbeddedBytes > 0 ? ` · ${fileSize(reusableEmbeddedBytes)} embedded` : ''}</span>
             </div>
             {reusableAssets.length > 0 ? (
               <div aria-label='Reusable brand assets' className='image-asset-library-grid' role='group'>
@@ -263,18 +266,18 @@ export default function ImageAssetModal({
                 })}
               </div>
             ) : (
-              <div className='image-asset-library-empty'>Uploaded images appear here.</div>
+              <div className='image-asset-library-empty'>Your first upload will appear here for reuse.</div>
             )}
           </section>
         </div>
 
         <footer className='image-asset-dialog__footer'>
           <div aria-live='polite'>
-            {error ? <span data-state='error'>{error}</span> : null}
+            {error ? <span data-state='error'>{error}</span> : <span><Check aria-hidden='true' />Original bytes remain embedded in Assets, autosave, code, and export.</span>}
           </div>
           <Button disabled={busy} onClick={onClose} type='button' variant='outline'>Cancel</Button>
           <Button disabled={pending.length === 0 || busy} loading={busy} onClick={() => void onImport(pending)} type='button'>
-            <Upload aria-hidden='true' />Import &amp; Save{pending.length > 0 ? ` ${pending.length}` : ''}
+            <Upload aria-hidden='true' />Import &amp; save{pending.length > 0 ? ` ${pending.length}` : ''}
           </Button>
         </footer>
       </section>

@@ -101,15 +101,15 @@ function VoiceExamples({ identity, update }: { identity: BrandIdentity; update: 
   const change = (index: number, patch: Partial<BrandVoiceExample>) => setExamples(examples.map((example, itemIndex) => (itemIndex === index ? { ...example, ...patch } : example)));
   return (
     <Panel
-      actions={<Button onClick={() => setExamples([...examples, { avoid: '', context: '', write: '' }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Example</T></Button>}
-      description={<T>Each example shows a line the brand writes in one place and the version it avoids.</T>}
+      actions={<Button onClick={() => setExamples([...examples, { avoid: '', context: '', write: '' }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add example</T></Button>}
+      description={<T>Real places the brand writes, each with the on-brand line and the version to avoid.</T>}
       title={<T>Voice examples</T>}
     >
-      {examples.length === 0 ? <p className={styles.emptyState}><T>Add three examples: a homepage line, an error message and a release note.</T></p> : null}
+      {examples.length === 0 ? <p className={styles.emptyState}><T>No examples yet. Add three from the homepage, an error message and a release note.</T></p> : null}
       <ol className={styles.exampleList}>
         {examples.map((example, index) => (
           <li key={index}>
-            <input aria-label={gt('Example {number} context', { number: index + 1 })} className={INPUT_CLASS} onChange={(event) => change(index, { context: event.target.value })} placeholder={gt('Context, such as an error message')} value={example.context} />
+            <input aria-label={gt('Example {number} context', { number: index + 1 })} className={INPUT_CLASS} onChange={(event) => change(index, { context: event.target.value })} placeholder={gt('Context, such as Error message')} value={example.context} />
             <textarea aria-label={gt('Example {number} write', { number: index + 1 })} className={TEXTAREA_CLASS} onChange={(event) => change(index, { write: event.target.value })} placeholder={gt('Write')} value={example.write} />
             <textarea aria-label={gt('Example {number} avoid', { number: index + 1 })} className={TEXTAREA_CLASS} onChange={(event) => change(index, { avoid: event.target.value })} placeholder={gt('Avoid')} value={example.avoid} />
             <Button aria-label={gt('Remove example {number}', { number: index + 1 })} onClick={() => setExamples(examples.filter((_, itemIndex) => itemIndex !== index))} size='icon-xs' type='button' variant='ghost'><Trash2 aria-hidden='true' /></Button>
@@ -126,7 +126,7 @@ export function StrategyVoiceSection({ identity, update }: { identity: BrandIden
   return (
     <div className={styles.sectionStack}>
       <div className={styles.twoColumn}>
-        <Panel title={<T>Strategy</T>}>
+        <Panel description={<T>The idea and promise beneath the visual system.</T>} title={<T>Strategy</T>}>
           <TextAreaField label={<T>Challenge</T>} onChange={(challenge) => strategy({ challenge })} value={identity.strategy.challenge} />
           <TextAreaField label={<T>Central concept</T>} onChange={(concept) => strategy({ concept })} value={identity.strategy.concept} />
           <TextAreaField label={<T>Brand promise</T>} onChange={(promise) => strategy({ promise })} value={identity.strategy.promise} />
@@ -134,7 +134,7 @@ export function StrategyVoiceSection({ identity, update }: { identity: BrandIden
           <ListField label={<T>Strategic pillars · one per line</T>} onChange={(pillars) => strategy({ pillars })} values={identity.strategy.pillars} />
           <ListField label={<T>Personality traits · one per line</T>} onChange={(personality) => strategy({ personality })} values={identity.strategy.personality} />
         </Panel>
-        <Panel description={<T>Every template can use these principles, phrases and greetings.</T>} title={<T>Voice</T>}>
+        <Panel description={<T>Words, principles, and language available to every template.</T>} title={<T>Voice</T>}>
           <ListField label={<T>Voice principles · one per line</T>} onChange={(principles) => voice({ principles })} values={identity.voice.principles} />
           <ListField label={<T>Approved phrases · one per line</T>} onChange={(phrases) => voice({ phrases })} values={identity.voice.phrases} />
           <ListField label={<T>Avoid · one per line</T>} onChange={(avoid) => voice({ avoid })} values={identity.voice.avoid} />
@@ -142,7 +142,7 @@ export function StrategyVoiceSection({ identity, update }: { identity: BrandIden
         </Panel>
       </div>
       <VoiceExamples identity={identity} update={update} />
-      <Panel title={<T>Audience, products and proof</T>}>
+      <Panel description={<T>Who the brand serves, what it sells, and the proof it can cite.</T>} title={<T>Audience, products and proof</T>}>
         <div className={styles.formGrid}>
           <ListField label={<T>Audiences · one per line</T>} onChange={(audiences) => update({ audiences })} values={identity.audiences} />
           <ListField label={<T>Brand values · one per line</T>} onChange={(values) => update({ values })} values={identity.values} />
@@ -178,7 +178,7 @@ function TemplateSamples({ identity, update }: { identity: BrandIdentity; update
   const release = samples.release ?? { items: [], title: '' };
   const set = (patch: Partial<NonNullable<BrandIdentity['samples']>>) => update({ samples: { ...samples, ...patch } });
   return (
-    <Panel description={<T>Brand elements, boards and the brand book print this sample content in place of placeholders. To edit pricing plans, open the source code.</T>} title={<T>Template samples</T>}>
+    <Panel description={<T>Sample content for brand elements, boards and the book: a person, an event and real product actions. Plans are edited in the source.</T>} title={<T>Template samples</T>}>
       <div className={styles.formGrid}>
         <TextField label={<T>Sample person</T>} onChange={(name) => set({ person: { ...person, name } })} value={person.name} />
         <TextField label={<T>Role</T>} onChange={(role) => set({ person: { ...person, role } })} value={person.role} />
@@ -203,7 +203,7 @@ function TemplateSamples({ identity, update }: { identity: BrandIdentity; update
 function LogoSlots({ identity, onAddLogo }: { identity: BrandIdentity; onAddLogo: (file: File, slot: BrandLogoSlot) => void }) {
   const gt = useGT();
   return (
-    <Panel description={<T>Upload one file per slot. Glyphfield picks the variant that fits each surface, export and agent brief.</T>} title={<T>Logo family</T>}>
+    <Panel description={<T>One file per slot. Glyphfield picks the right variant for every surface, export and agent brief.</T>} title={<T>Logo family</T>}>
       <ul className={styles.logoSlots}>
         {BRAND_LOGO_SLOTS.map((slot) => {
           const asset = identity.assets.find(({ id }) => id === slot.id);
@@ -241,7 +241,7 @@ function AssetCard({ asset, onRemove, onUpdate }: { asset: BrandAsset; onRemove:
         <input aria-label={gt('Asset label')} className={INPUT_CLASS} onChange={(event) => onUpdate({ label: event.target.value })} value={asset.label} />
         <input aria-label={gt('Asset usage')} className={INPUT_CLASS} onChange={(event) => onUpdate({ usage: event.target.value })} placeholder={gt('Where should this asset be used?')} value={asset.usage ?? ''} />
         <details className='brand-asset-metadata'>
-          <summary><T>Source and license</T></summary>
+          <summary><T>Provenance and treatment</T></summary>
           <div>
             <input aria-label={gt('Asset alt text')} className={INPUT_CLASS} onChange={(event) => onUpdate({ alt: event.target.value })} placeholder={gt('Alt text')} value={asset.alt ?? ''} />
             <StudioSelect ariaLabel={gt('Redistribution status')} onValueChange={(redistribution) => onUpdate({ redistribution: redistribution as NonNullable<BrandAsset['redistribution']> })} options={[
@@ -257,7 +257,7 @@ function AssetCard({ asset, onRemove, onUpdate }: { asset: BrandAsset; onRemove:
           </div>
         </details>
         <div>
-          <code>{asset.path.startsWith('data:') ? gt('Stored in this identity') : asset.path}</code>
+          <code>{asset.path.startsWith('data:') ? 'LOCAL / EMBEDDED' : asset.path}</code>
           <Button aria-label={gt('Remove {name}', { name: asset.label })} onClick={onRemove} size='icon-xs' title={gt('Remove asset')} type='button' variant='ghost'><Trash2 aria-hidden='true' /></Button>
         </div>
       </div>
@@ -287,12 +287,12 @@ export function AssetsSection({
   return (
     <div className={styles.sectionStack}>
       <LogoSlots identity={identity} onAddLogo={onAddLogo} />
-      <Panel description={<T>Upload a file once and use it in email, cards, headers, banners, backgrounds, slides, social posts and exports.</T>} title={<T>Asset library</T>}>
+      <Panel description={<T>Upload once, then use the same file in email, cards, headers, banners, backgrounds, slides, social, and exports.</T>} title={<T>Asset library</T>}>
         <div className='brand-asset-upload-row'>
           <StudioSelect ariaLabel={gt('Asset type')} onValueChange={(value) => setAssetType(value as BrandAsset['type'])} options={ASSET_TYPES.map((type) => ({ label: gt(type), value: type }))} value={assetType} />
           <label className='brand-asset-upload'>
             <Upload aria-hidden='true' />
-            <span><strong><T>Add asset</T></strong><small><T>SVG, PNG, JPG, WebP or GIF</T></small></span>
+            <span><strong><T>Add asset</T></strong><small><T>SVG, PNG, JPG, WebP, or GIF</T></small></span>
             <input accept='image/*,.svg' className='sr-only' onChange={(event) => { const file = event.target.files?.[0]; if (file) onAddAsset(file); event.target.value = ''; }} type='file' />
           </label>
         </div>
@@ -310,7 +310,7 @@ export function AssetsSection({
           })}
         </div>
       </Panel>
-      <Panel description={<T>Convert SVG, PNG, JPG, WebP, GIF, AVIF or BMP files into transparent PNG copies that shaders can use. Glyphfield keeps the originals.</T>} title={<T>Conversion library</T>}>
+      <Panel description={<T>Sanitize SVGs and normalize PNG, JPG, WebP, GIF, AVIF, or BMP files into transparent, shader-safe PNG working copies. Originals remain available locally.</T>} title={<T>Conversion library</T>}>
         <AssetConversionLibrary library={convertedAssetLibrary} />
       </Panel>
     </div>
@@ -342,8 +342,8 @@ function ColorPairs({ identity, update }: { identity: BrandIdentity; update: Bra
   const setPairs = (next: NonNullable<BrandIdentity['colorPairings']>) => update({ colorPairings: next });
   return (
     <Panel
-      actions={<Button onClick={() => setPairs([...(declared.length ? declared : results.map(({ background, foreground, level, usage }) => ({ background, foreground, level, usage }))), { background: 'paper', foreground: 'ink', level: 'AA', usage: gt('Text') }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Pair</T></Button>}
-      description={declared.length ? <T>The brand allows these text and background pairs. The audit checks each pair against WCAG AA.</T> : <T>No pairs are declared, so the audit checks ink on paper, ink on muted and text on the accent.</T>}
+      actions={<Button onClick={() => setPairs([...(declared.length ? declared : results.map(({ background, foreground, level, usage }) => ({ background, foreground, level, usage }))), { background: 'paper', foreground: 'ink', level: 'AA', usage: gt('Text') }])} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add pair</T></Button>}
+      description={declared.length ? <T>Text pairs the brand allows. Each is checked against WCAG AA.</T> : <T>No pairs declared, so the audit checks ink on paper, ink on muted and text on the accent.</T>}
       title={<T>Text pairs</T>}
     >
       <ul className={styles.pairList}>
@@ -375,8 +375,8 @@ export function ColorSection({ identity, update }: { identity: BrandIdentity; up
   return (
     <div className={styles.sectionStack}>
       <Panel
-        actions={<Button onClick={() => update({ colors: [...identity.colors, { hex: '#808080', id: tokenId('New color', new Set(identity.colors.map(({ id }) => id))), name: gt('New color'), proportion: 0, role: gt('Describe what this color is for') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Color</T></Button>}
-        description={gt('Shares add up to {total}%. Aim for about 60% main color, 30% secondary color and 10% accent.', { total })}
+        actions={<Button onClick={() => update({ colors: [...identity.colors, { hex: '#808080', id: tokenId('New color', new Set(identity.colors.map(({ id }) => id))), name: gt('New color'), proportion: 0, role: gt('Describe what this color is for') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add color</T></Button>}
+        description={gt('Semantic colors stay editable in HEX and visible in OKLCH. Shares add up to {total}%; aim for about 60 / 30 / 10.', { total })}
         title={<T>Palette</T>}
       >
         <div className='brand-color-grid'>
@@ -401,7 +401,7 @@ export function ColorSection({ identity, update }: { identity: BrandIdentity; up
           })}
         </div>
       </Panel>
-      <Panel description={<T>Replace the eight role colors with a preset palette. Colors you added stay. Declared text pairs change to the preset's pairs.</T>} title={<T>Palette presets</T>}>
+      <Panel description={<T>Swap the eight role colors for a tested palette. Colors you added stay, and declared text pairs switch to the pairs the palette is tested for.</T>} title={<T>Palette presets</T>}>
         <PalettePicker identity={identity} update={update} />
       </Panel>
       <ColorPairs identity={identity} update={update} />
@@ -425,10 +425,10 @@ function FontFiles({ fonts, identity, onAddFont, update }: { fonts: BrandFontAss
     });
   };
   return (
-    <Panel description={<T>Upload a font file, then assign it to one or more typography roles.</T>} title={<T>Font files</T>}>
+    <Panel description={<T>Every face is a real file record. Upload a TTF or other web font, then assign it to one or more roles.</T>} title={<T>Font files</T>}>
       <label className='brand-font-upload'>
         <Type aria-hidden='true' />
-        <span><strong><T>Upload font file</T></strong><small><T>TTF, OTF, WOFF or WOFF2</T></small></span>
+        <span><strong><T>Upload font file</T></strong><small><T>TTF, OTF, WOFF, or WOFF2 · stored with this identity</T></small></span>
         <input accept='.ttf,.otf,.woff,.woff2,font/*' className='sr-only' onChange={(event) => { const file = event.target.files?.[0]; if (file) onAddFont(file); event.target.value = ''; }} type='file' />
       </label>
       {bundled.length ? (
@@ -452,7 +452,7 @@ function FontFiles({ fonts, identity, onAddFont, update }: { fonts: BrandFontAss
               <small>{font.family} · {font.format.toLocaleUpperCase()}</small>
               <input aria-label={gt('{name} license', { name: font.label })} className={`${INPUT_CLASS} ${styles.compactInput}`} onChange={(event) => update({ fonts: fonts.map((candidate) => (candidate.id === font.id ? { ...candidate, license: event.target.value } : candidate)) })} placeholder={gt('License, such as OFL-1.1')} value={font.license ?? ''} />
             </span>
-            <code>{font.weightMin ?? font.weight}{font.weightMax ? ` to ${font.weightMax}` : ''}</code>
+            <code>{font.weightMin ?? font.weight}{font.weightMax ? `–${font.weightMax}` : ''}</code>
             <Button aria-label={gt('Remove {name}', { name: font.label })} disabled={fonts.length <= 1} onClick={() => removeFont(font.id)} size='icon-xs' type='button' variant='ghost'><Trash2 aria-hidden='true' /></Button>
           </div>
         ))}
@@ -467,7 +467,7 @@ function TypeScale({ identity, update }: { identity: BrandIdentity; update: Bran
   const steps = brandTypeScale({ typeScale: scale });
   const display = brandTypographyRole(identity, 'Display');
   return (
-    <Panel description={<T>Every size comes from one base size and one ratio. Layouts and exported tokens use the same scale.</T>} title={<T>Type scale</T>}>
+    <Panel description={<T>Every size comes from one base and one ratio, so hierarchy stays consistent across layouts and exported tokens.</T>} title={<T>Type scale</T>}>
       <div className={styles.formGrid}>
         <RangeField label={<T>Base size</T>} max={24} min={12} onChange={(basePx) => update({ typeScale: { ...scale, basePx } })} suffix='px' value={scale.basePx} />
         <Field label={<T>Scale ratio</T>}>
@@ -504,7 +504,7 @@ function TypeRoles({ fonts, identity, update }: { fonts: BrandFontAsset[]; ident
     });
   };
   return (
-    <Panel description={<T>Brand elements, slides, templates, previews and exported graphics use these roles.</T>} title={<T>Typography roles</T>}>
+    <Panel description={<T>These role controls flow into brand elements, slides, templates, previews, and exported graphics.</T>} title={<T>Typography roles</T>}>
       <div className='brand-type-role-grid'>
         {TYPOGRAPHY_ROLES.map((role) => {
           const typography = brandTypographyRole(identity, role);
@@ -552,14 +552,14 @@ export function SystemSection({ identity, update }: { identity: BrandIdentity; u
   const graphic = (patch: Partial<BrandIdentity['graphicSystem']>) => update({ graphicSystem: { ...identity.graphicSystem, ...patch } });
   return (
     <div className={styles.twoColumn}>
-      <Panel description={<T>Every artifact uses these layout and image settings.</T>} title={<T>Visual defaults</T>}>
+      <Panel description={<T>Shared layout and image behavior for every artifact.</T>} title={<T>Visual defaults</T>}>
         <Field label={<T>Interface density</T>}><StudioSelect ariaLabel={gt('Interface density')} onValueChange={(density) => style({ density: density as BrandIdentity['style']['density'] })} options={[{ label: gt('Compact'), value: 'compact' }, { label: gt('Comfortable'), value: 'comfortable' }, { label: gt('Spacious'), value: 'spacious' }]} value={identity.style.density} /></Field>
         <Field label={<T>Image treatment</T>}><StudioSelect ariaLabel={gt('Image treatment')} onValueChange={(imageTreatment) => style({ imageTreatment: imageTreatment as BrandIdentity['style']['imageTreatment'] })} options={[{ label: gt('Natural'), value: 'natural' }, { label: gt('Monochrome'), value: 'monochrome' }, { label: gt('Duotone'), value: 'duotone' }]} value={identity.style.imageTreatment} /></Field>
-        <Field label={<T>Construction grid</T>}><StudioSelect ariaLabel={gt('Construction grid')} onValueChange={(grid) => style({ grid: grid as BrandIdentity['style']['grid'] })} options={[{ label: gt('None'), value: 'none' }, { label: gt('Dots'), value: 'dots' }, { label: gt('Lines'), value: 'lines' }]} value={identity.style.grid} /></Field>
+        <Field label={<T>Construction field</T>}><StudioSelect ariaLabel={gt('Construction field')} onValueChange={(grid) => style({ grid: grid as BrandIdentity['style']['grid'] })} options={[{ label: gt('None'), value: 'none' }, { label: gt('Dots'), value: 'dots' }, { label: gt('Lines'), value: 'lines' }]} value={identity.style.grid} /></Field>
         <RangeField label={<T>Corner radius</T>} max={32} min={0} onChange={(borderRadius) => style({ borderRadius })} suffix='px' value={identity.style.borderRadius} />
         <RangeField label={<T>Default logo scale</T>} max={160} min={40} onChange={(logoScale) => style({ logoScale })} suffix='%' value={identity.style.logoScale} />
       </Panel>
-      <Panel description={<T>One recognizable device and its rules make every application look like the same brand.</T>} title={<T>Graphic system</T>}>
+      <Panel description={<T>The recognizable device and rules that keep applications related.</T>} title={<T>Graphic system</T>}>
         <Field label={<T>Recognizable device</T>}><input className={INPUT_CLASS} onChange={(event) => graphic({ device: event.target.value })} value={identity.graphicSystem.device} /></Field>
         <div aria-label={gt('Device drawing')} className='brand-identity-field' role='group'>
           <span><T>Device drawing</T></span>
@@ -582,8 +582,8 @@ function ApplicationsEditor({ identity, update }: { identity: BrandIdentity; upd
   const categories: BrandApplication['category'][] = ['foundation', 'product', 'marketing', 'editorial', 'social', 'developer', 'event', 'physical'];
   return (
     <Panel
-      actions={<Button onClick={() => update({ applications: [...identity.applications, { category: 'marketing', description: '', format: '1:1', id: `application-${Date.now().toString(36)}`, name: gt('New application') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Application</T></Button>}
-      description={<T>List the places the identity must work. Moodboards and brand books build their application pages from this list.</T>}
+      actions={<Button onClick={() => update({ applications: [...identity.applications, { category: 'marketing', description: '', format: '1:1', id: `application-${Date.now().toString(36)}`, name: gt('New application') }] })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add application</T></Button>}
+      description={<T>The real places the identity must work. Moodboards and brand books build their application pages from this list.</T>}
       title={<T>Applications</T>}
     >
       <ol className={styles.applicationList}>
@@ -608,7 +608,7 @@ function ReferenceSheet({ identity, update }: { identity: BrandIdentity; update:
     references: identity.references.map((reference) => (reference.id === referenceId ? { ...reference, ...patch } : reference)),
   });
   return (
-    <Panel description={<T>Each reference records a source, its owner and how the brand uses it. A capture stays research only until its redistribution status allows bundling.</T>} title={<T>Reference contact sheet</T>}>
+    <Panel description={<T>Categorized research records define the visual world. Captures remain research-only unless their redistribution status explicitly permits bundling.</T>} title={<T>Reference contact sheet</T>}>
       <div className='brand-reference-summary'>
         {(['official', 'campaign', 'concept', 'material', 'motion'] as const).map((category) => <span key={category}><strong>{identity.references.filter((reference) => reference.category === category).length}</strong>{gt(category)}</span>)}
       </div>
@@ -664,15 +664,15 @@ export function DirectionSection({ identity, update }: { identity: BrandIdentity
           {primaryReference ? <img alt={primaryReference.alt ?? primaryReference.label} src={primaryReference.path} /> : <span>{identity.shortName}</span>}
         </div>
         <dl>
-          <div><dt><T>Imagery</T></dt><dd>{identity.dossier.imagery}</dd></div>
+          <div><dt><T>Image world</T></dt><dd>{identity.dossier.imagery}</dd></div>
           <div><dt><T>Composition</T></dt><dd>{identity.dossier.layout}</dd></div>
           <div><dt><T>Signature device</T></dt><dd>{identity.dossier.graphicDevice}</dd></div>
         </dl>
       </section>
-      <Panel description={<T>This diagram shows how the product or practice turns inputs into outcomes. Slides, explainers and product stories start from it.</T>} title={<T>System diagram</T>}>
+      <Panel description={<T>A reusable, brand-native model of how the product or practice turns inputs into outcomes. This diagram is the basis for slides, explainers, and product stories.</T>} title={<T>System diagram</T>}>
         <BrandSystemDiagram identity={identity} />
       </Panel>
-      <Panel description={<T>These notes set the art direction for each part of this identity.</T>} title={<T>Brand dossier</T>}>
+      <Panel description={<T>The strategic and visual guidance used to art-direct this identity instead of swapping tokens into a universal template.</T>} title={<T>Brand dossier</T>}>
         <div className='brand-dossier-grid'>
           {DOSSIER_FIELDS.map((field) => (
             <Field key={field.id} label={gt(field.label)}>
@@ -681,7 +681,7 @@ export function DirectionSection({ identity, update }: { identity: BrandIdentity
           ))}
           <ListField label={<T>Application recipes · one per line</T>} onChange={(applications) => dossier({ applications })} values={identity.dossier.applications} />
           <ListField label={<T>Rendering recipe · one step per line</T>} onChange={(renderingRecipe) => dossier({ renderingRecipe })} values={identity.dossier.renderingRecipe} />
-          <ListField label={<T>Prohibited · one per line</T>} onChange={(prohibited) => dossier({ prohibited })} values={identity.dossier.prohibited} />
+          <ListField label={<T>Do not rules · one per line</T>} onChange={(prohibited) => dossier({ prohibited })} values={identity.dossier.prohibited} />
         </div>
       </Panel>
       <ApplicationsEditor identity={identity} update={update} />

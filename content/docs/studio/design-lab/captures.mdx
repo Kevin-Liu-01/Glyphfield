@@ -1,14 +1,14 @@
 ---
 title: UI captures
-description: Place a screenshot or a browser tab at 16:9 on a shader background as a new artboard, from a preset or any material, then export it like any other artboard.
+description: Set a product screenshot or a browser tab at 16:9 on a shader ground as a new artboard, from a preset or any material, then export it like any other artboard.
 icon: MonitorCog
 ---
 
-A UI capture is a Design Lab artboard with two layers: a full-bleed shader background and the screenshot centered on it. The screenshot's corners are rounded in its own pixels, so its shadow and border follow the corners. Both layers stay editable. Change the background in the shader library, or move, resize and restyle the screenshot like any image layer.
+A UI capture is a Design Lab artboard with two layers: a full-bleed shader ground and the screenshot centered on it. The screenshot's corners are rounded in its own pixels, so its shadow and border follow the corners. Both layers stay editable: change the ground in the Shader Library, or move, resize and restyle the screenshot like any image layer.
 
 ## Add a capture
 
-Click **Capture** in the artboard bar, choose **Screenshot file…** and pick a PNG, JPEG or WebP screenshot. Design Lab adds a 1600 × 900 artboard named after the file, with the **Brand grain** background, an inset of 10% of the height on every side, a 20 px corner radius and a soft shadow. On a dark background the capture also gets a faint light edge, because a shadow cannot separate it there. The capture fits inside the inset at its own aspect ratio, and the artboard keeps at most twice the pixels it shows, so a 2x export stays sharp.
+Click **Capture** in the artboard bar, choose **Screenshot file…** and pick a PNG, JPEG or WebP screenshot. Design Lab adds a 1600 × 900 artboard named after the file, with the **Brand grain** ground, an inset of 10% of the height on every side, a 20 px corner radius and a soft shadow. On a dark ground the capture also gets a faint light edge, because a shadow cannot separate it there. The capture fits inside the inset at its own aspect ratio, and the artboard keeps at most twice the pixels it shows, so a 2x export stays sharp.
 
 ## Capture a browser tab
 
@@ -16,20 +16,20 @@ To frame a live page without taking a screenshot first, open it in another tab, 
 
 The still is the tab as the screen shows it:
 
-- It has the tab's size in screen pixels. A 1440 × 900 tab on a 2x display gives a 2880 × 1800 still. Make the tab the size you want framed before you capture.
+- It has the tab's size in screen pixels: a 1440 × 900 tab on a 2x display gives a 2880 × 1800 still. Make the tab the size you want framed before you capture.
 - It includes whatever the page shows: cookie banners, chat bubbles, hover states and half-run animations. Close them first.
-- It shows only the visible part of the page.
+- It shows the visible part of the page only, not the whole scrolling page.
 - Black bars that the browser adds around a tab of another shape are cropped. A page's own black margins are kept.
 
-Tab capture uses the browser's Screen Capture API and runs entirely in the page. Nothing is uploaded. It works in desktop Chrome and Edge. Firefox and Safari can share only a window or a screen, and phones cannot share at all. In those browsers the menu item is disabled and shows the reason. If macOS blocks the share, allow screen recording for the browser in System Settings → Privacy & Security.
+Tab capture uses the browser's Screen Capture API and runs entirely in the page; nothing is uploaded. It works in desktop Chrome and Edge. Firefox and Safari share a window or a screen rather than a single tab, and phones cannot share at all, so the menu item is disabled with the reason where the browser lacks it. If macOS blocks the share, allow screen recording for the browser in System Settings → Privacy & Security.
 
 For a sharper still than the display gives, such as a 3x capture for a blog post, take the screenshot with a browser you control and use **Screenshot file…**.
 
-Export it from the tool header like any artboard. [Export, saving and source](/docs/studio/design-lab/export) covers formats and sizes.
+Export it from the tool header like any artboard. [Export, saving, and source](/docs/studio/design-lab/export) covers formats and sizes.
 
 ## Presets
 
-A preset names the background: a material, a palette and settings. Brand presets build the background around the active identity's accent color: the accent, a tint toward its highlight and a shade toward its ink. They read the identity when the capture is made.
+A preset names the ground: a material, a palette and settings. Brand presets build the ground around the active identity's accent color: the accent, a tint toward its highlight and a shade toward its ink. They read the identity when the capture is made.
 
 | Preset | Material | Palette |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ A preset names the background: a material, a palette and settings. Brand presets
 | `brand-warp` | Paper Warp | Brand |
 | `brand-dither` | Paper Dithering | Brand |
 
-Any material from [`/api/materials`](/api/materials) can be a background through the Browser API.
+Any material from [`/api/materials`](/api/materials) can be a ground through the Browser API.
 
 ## Browser API
 
@@ -62,14 +62,14 @@ const artifact = await studio.invoke('design.export', { format: 'png', download:
 | `image` | Required. A PNG, JPEG or WebP `Blob`, or a base64 data URL of one, under 24 MB |
 | `preset` | A preset id. Defaults to `brand-grain` unless `materialId` is set |
 | `materialId` | Any material id from `/api/materials`. Overrides the preset's material |
-| `palette` | `'brand'` or three `#RRGGBB` colors. The first is the background's base. Overrides the preset's palette |
-| `settings` | Numeric background settings: `amplitude`, `brightness`, `centerX`, `centerY`, `density`, `detail`, `frequency`, `grain`, `rotationX`, `rotationY`, `rotationZ`, `speed`, `strength`. Merged over the preset's |
-| `width` | 960 to 3840, rounded to a multiple of 32. Defaults to 1600. The height is always width × 9 / 16, a whole, even number. It also sets the export width, so the next export is this size |
-| `padding` | 0 to 0.3 of the height on every side. Defaults to 0.1 |
-| `radius` | 0 to 96 artboard pixels. Defaults to 20 |
+| `palette` | `'brand'` or three `#RRGGBB` colors. The first is the ground's base. Overrides the preset's palette |
+| `settings` | Numeric ground settings: `amplitude`, `brightness`, `centerX`, `centerY`, `density`, `detail`, `frequency`, `grain`, `rotationX`, `rotationY`, `rotationZ`, `speed`, `strength`. Merged over the preset's |
+| `width` | 960–3840, rounded to a multiple of 32. Defaults to 1600. The height is always width × 9 / 16, a whole, even number. It also sets the export width, so the next export is this size |
+| `padding` | 0–0.3 of the height on every side. Defaults to 0.1 |
+| `radius` | 0–96 artboard pixels. Defaults to 20 |
 | `shadow` | Defaults to `true` |
 | `name` | The artboard and layer name. Defaults to "UI capture" |
 
-The action rejects unknown fields, a `height`, an unknown preset or material, and malformed colors. It resolves `{ artboardId, width, height, materialId, preset }` once the artboard is shown. The background renders live, so wait for the shader to be ready before a final export, as with any shader artboard.
+The action rejects unknown fields, a `height`, an unknown preset or material, and malformed colors. It resolves `{ artboardId, width, height, materialId, preset }` once the artboard is shown. The ground renders live, so wait for the shader to be ready before a final export, as with any shader artboard.
 
-Design Lab cannot load a URL itself, and the Browser API has no tab capture, because sharing a tab needs a person to pick it in the browser's own dialog. To frame a live page from a script, capture it with a browser you control, such as Playwright's `page.screenshot()`, then pass the bytes as `image`.
+Design Lab cannot load a URL itself, and the Browser API has no tab capture: sharing a tab needs a person to pick it in the browser's own dialog. To frame a live page from a script, capture it with a browser you control (for example Playwright's `page.screenshot()`), then pass the bytes as `image`.

@@ -35,7 +35,7 @@ describe('bug ccb3472: a catalog pixel size with the artboard proportions is the
       .tuple(fc.integer({ max: 9_999, min: 1 }), fc.integer({ max: 9_999, min: 1 }), fc.constantFrom('mm', 'in', 'ft', 'cm', 'pt'), gapArb)
       .map(([w, h, unit, gap]) => `${w} × ${h}${gap}${unit}`);
     const freeFormArb = fc.constantFrom('Responsive', '16:9', '16:9 / large format', '640 px / responsive', '240 px / responsive',
-      'A4 / US Letter', 'A5', '420 × auto', '16 to 512 px', '80 columns', 'Multi-format', '3 to 6 cards', '');
+      'A4 / US Letter', 'A5', '420 × auto', '16–512 px', '80 columns', 'Multi-format', '3–6 cards', '');
     const notLargerArb = artboardArb.chain(({ height, width }) => fc.record({
       dimensions: fc.integer({ max: width, min: 1 }).map((target) => `${target} × ${Math.max(1, Math.round(target * height / width))}`),
       height: fc.constant(height),

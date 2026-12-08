@@ -50,7 +50,7 @@ describe('ImageCropEditorOverlay', () => {
       naturalWidth: { configurable: true, value: 1_600 },
     });
     await act(() => measure.dispatchEvent(new Event('load')));
-    expect(editor.getAttribute('aria-label')).toContain('inside the frame');
+    expect(editor.getAttribute('aria-label')).toContain('inside the blue frame');
     const source = container.querySelector<HTMLElement>('.image-crop-editor-overlay__source')!;
     expect(source.hasAttribute('data-image-crop-source')).toBe(true);
     expect(source.querySelector('[data-testid="formatted-source"]')).not.toBeNull();

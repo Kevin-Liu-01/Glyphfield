@@ -112,6 +112,7 @@ export default function ComponentLibraryCatalog({
     <>
       <LabPanelHeading
         action={<span className='component-library-catalog-count'>{COMPONENT_PATTERNS.length}</span>}
+        description={<T>Choose a component here, then configure it on the right.</T>}
         title={<T>Components</T>}
       />
       <nav aria-label={gt('Component catalog')} className='component-library-catalog'>

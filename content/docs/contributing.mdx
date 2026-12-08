@@ -1,14 +1,14 @@
 ---
 title: Contributing
-description: Set up the Glyphfield repository, then change a Studio tool, source schema, export or doc page so the Studio, the APIs, the docs and the tests agree.
+description: Set up the Glyphfield repository, then change a Studio tool, source schema, export or doc page so the Studio, the APIs, the docs and the tests stay in step.
 icon: GitBranch
 ---
 
 Glyphfield is an open-source brand design studio that stores its work in the browser. A complete contribution changes the user-facing behavior and every public contract that describes it. Preview, source, persistence, Browser API automation, documentation and export must all read the same state after the change.
 
 <DocsMediaGrid>
-  <DocsMedia alt='Glyphfield Design Lab showing its shader library, canvas, inspector and layer dock' caption='Design Lab' src='/screenshots/studio-gt-design-lab-light-2026.webp' />
-  <DocsMedia alt='Glyphfield Component library showing components in the brand colors and type' caption='Component library' src='/screenshots/studio-gt-components-light-2026.webp' />
+  <DocsMedia alt='Glyphfield Design Lab showing its material library, canvas, inspector, and layer dock' caption='Editor systems compose into tools' meta='Library · canvas · source · export' src='/screenshots/studio-gt-design-lab-light-2026.webp' />
+  <DocsMedia alt='Glyphfield Components workspace showing reusable brand-aware component output' caption='Build reusable surfaces' meta='Identity-aware · documented · testable' src='/screenshots/studio-gt-components-light-2026.webp' />
 </DocsMediaGrid>
 
 ## Development setup
@@ -32,7 +32,7 @@ pnpm lint
 pnpm build
 ```
 
-`pnpm typecheck` also regenerates the Fumadocs index, so a documentation-only change still needs it and the focused documentation tests. Inspect a visual change in a browser at desktop and mobile widths.
+`pnpm typecheck` also regenerates the Fumadocs index, so a documentation-only change still needs it and the focused documentation tests. Inspect a visual change in a real browser at desktop and mobile widths.
 
 ## Architecture map
 
@@ -42,7 +42,7 @@ pnpm build
 | Public Studio tool catalog | `src/lib/studioCatalog.ts` |
 | Tool-to-editor rendering | `src/components/StudioToolWorkspace.tsx` |
 | Design Lab composition and export | `src/components/ShaderLabStudio.tsx` |
-| Canvas scene graph | `src/lib/canvasDocument.ts` |
+| Portable canvas scene graph | `src/lib/canvasDocument.ts` |
 | Design Lab source adapter | `src/lib/designLabDocument.ts` |
 | Shared persistent editor state | `src/hooks/` and `src/lib/savedDesigns.ts` |
 | Browser automation | `src/lib/studioAutomation.ts` and each tool adapter |
@@ -64,7 +64,7 @@ Read the repository's `AGENTS.md`, the root `SKILL.md` and the nearest directory
 - Browser exports run one at a time and return a non-empty Blob with a matching file name and MIME type.
 - A GIF's repeat setting and the visual closure of its loop are separate checks.
 - An MP4 codec failure is reported to the user. The export does not switch to another format.
-- Shader and tool counts come from the live catalogs at `/api/materials` and `/api/labs`.
+- Shader and tool counts come from the live catalogs (`/api/materials` and `/api/labs`).
 - A contribution keeps unrelated work in a checkout that already has uncommitted changes.
 
 ## Add or change a Studio tool
@@ -77,7 +77,7 @@ Follow these steps in order:
 4. Preview: render from that state with the shared canvas, color, select and layer systems.
 5. Source: serialize and validate every editable field.
 6. Browser API: expose accessible controls, source support and tool-specific actions.
-7. HTTP: update HTTP generation only when the feature works without a browser.
+7. HTTP: update deterministic generation only when the feature works without a browser.
 8. Export: render from the same source and validate the returned bytes.
 9. Documentation: update the tool guide, the capability matrix, agent guidance, examples and the processed Markdown.
 10. Tests: cover catalog visibility, the source round trip, persistence, automation and output.
@@ -96,7 +96,7 @@ Use a shared component before you write a new control:
 | `SourceCodeDrawer` | Validated source that matches the visual state |
 | `StudioSelect` | Accessible selection with one look across tools |
 | `LogoAppearanceControls` | Color inversion, die-cut outline, dither and shadow for logos and images |
-| `usePortableCanvasWorkspace` | Canvas document source with autosave |
+| `usePortableCanvasWorkspace` | Portable source with autosave |
 | `window.glyphfield.studio` adapters | Labels and actions that agents can see |
 
 Read [Shared editor components](/docs/studio/editor-systems) before you add a new primitive.
@@ -144,7 +144,7 @@ Update the documentation in the same change as the behavior:
 - Confirm that the processed `.md` route and `/llms-full.txt` contain the new guidance.
 - Update `public/llms.txt` only for short, high-value agent routing.
 
-Use the existing MDX components for cards, grids and media: `DocsPathGrid`, `DocsFeatureGrid`, `DocsSystemGrid`, `DocsMedia` and `DocsMediaGrid`.
+Use the existing MDX components (`DocsPathGrid`, `DocsFeatureGrid`, `DocsSystemGrid`, `DocsMedia` and `DocsMediaGrid`) for cards, grids and media.
 
 ## Tests and review
 

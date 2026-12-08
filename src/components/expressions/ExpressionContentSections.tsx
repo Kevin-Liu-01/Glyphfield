@@ -185,9 +185,9 @@ function OpenGraphContent(props: SectionProps) {
             <UploadField accept='image/*' fileName={media.kind === 'image' && !dataString(media, 'libraryAssetId') ? media.name : undefined} label='Add supporting image' onFile={(file) => {
               void readFileAsAsset(file).then(({ name, url }) => commit((doc) => setMediaSource(doc, pageId, { name, type: 'upload', url }, identity), { label: gt('Supporting image') }));
             }} />
-            <Field label={<T>Supporting image</T>}>
+            <Field label={<T>Identity evidence</T>}>
               <StudioSelect
-                ariaLabel='Supporting image'
+                ariaLabel='Identity evidence'
                 onValueChange={(value) => commit((doc) => setMediaSource(doc, pageId, value === 'none' ? { device: defaultMediaDevice(identity), type: 'device' } : { assetId: value, type: 'library' }, identity), { label: gt('Supporting image') })}
                 options={[{ label: gt('Brand device'), value: 'none' }, ...library.map((asset) => ({ label: asset.label, value: asset.id })), ...(mediaSourceValue(document, pageId) === 'upload' ? [{ label: gt('Uploaded image'), value: 'upload' }] : [])]}
                 value={mediaSourceValue(document, pageId)}
@@ -421,7 +421,7 @@ function PartnershipContent(props: SectionProps) {
               }} />
               <RangeField label={<T>Partner headline weight</T>} max={MAX_VISIBLE_FONT_WEIGHT} min={100} onChange={(value) => commit((doc) => updateExpressionLayer(doc, headline.id, { data: { partnerFontWeight: value } }, identity), { coalesce: `${headline.id}:partner-weight`, label: gt('Partner weight') })} step={50} value={partnerFontWeight} />
               <p className='text-xs leading-5 text-muted-foreground'>
-                <T>This font and weight apply to the partner name in the headline and in a written lockup.</T>
+                <T>Styles the partner name in the headline and in text-based lockups.</T>
               </p>
             </>
           ) : null}
@@ -434,8 +434,8 @@ function PartnershipContent(props: SectionProps) {
             <PartnerRow commit={commit} identity={identity} index={index + 2} key={partner.id} lockup={lockup} partner={partner} />
           ))}
           <div className={styles.iconRow}>
-            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Partner</T></Button>
-            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity, { kind: 'text', label: 'Partner' }).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add Written Partner</T></Button>
+            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add partner</T></Button>
+            <Button onClick={() => commit((doc) => addLockupPartner(doc, lockup.id, identity, { kind: 'text', label: 'Partner' }).document, { label: gt('Add partner') })} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add written partner</T></Button>
           </div>
           <div className='grid grid-cols-2 gap-2'>
             <Field label={<T>Separator</T>}>
@@ -552,7 +552,7 @@ export function CanvasSection(props: SectionProps) {
         <StudioSelect ariaLabel='Page surface' onValueChange={(value) => { if (value !== 'custom') commit((doc) => setPageSurface(doc, pageId, value, identity), { label: gt('Surface') }); }} options={colorRoleOptions(identity, { custom: settings.surface.startsWith('#') ? settings.surface : undefined }).filter(({ value }) => value !== 'custom')} value={settings.surface} />
       </Field>
       <Button onClick={props.onResetTemplate} size='sm' type='button' variant='outline'>
-        <T>Reset to Brand Template</T>
+        <T>Reset to brand template</T>
       </Button>
     </ControlSection>
   );

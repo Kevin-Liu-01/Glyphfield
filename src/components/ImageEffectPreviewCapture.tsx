@@ -25,7 +25,7 @@ declare global {
 
 function canvasContext(canvas: HTMLCanvasElement | null): CanvasRenderingContext2D {
   const context = canvas?.getContext('2d');
-  if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
+  if (!context) throw new Error('Canvas rendering is unavailable.');
   return context;
 }
 

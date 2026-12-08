@@ -1,14 +1,15 @@
 ---
 title: Animation
-description: Build a sequence of text, logo and image scenes with keyframes, entrances, transitions and audio, then export GIF, MP4, a PNG poster or a project file.
+description: Sequence text, logo, and image scenes with keyframes, text entrances, and transitions, add audio, and export GIF, MP4, a PNG poster, or a project file.
 icon: Orbit
 ---
 
-Animation is a sequence editor for brand motion. Its tool ID is `animation`. Each scene holds one text, brand mark or image layer over a background. Each scene has its own hold duration, outgoing transition, pose and keyframes, and an optional text entrance and caption. Scenes share the base background unless a scene has its own.
+Animation (tool ID `animation`) is a sequence editor for brand motion. Each scene holds one layer (text, the brand mark, or an image) over a background. Each scene has its own hold duration, outgoing transition, pose and keyframes, and an optional text entrance and caption. Scenes share the base background unless a scene has its own.
 
 <DocsMedia
-  alt='Glyphfield Animation editor with scenes, the canvas, the storyboard and the scene inspector'
+  alt='Glyphfield Animation editor with scenes, the canvas, the storyboard, and the scene inspector'
   caption='Animation with the General Translation brand intro'
+  meta='Scenes · storyboard · inspector'
   src='/screenshots/studio-gt-animation-dark-2026.webp'
 />
 
@@ -16,8 +17,8 @@ Animation is a sequence editor for brand motion. Its tool ID is `animation`. Eac
 
 | Region | Contents |
 | --- | --- |
-| Tool header | **Save Checkpoint**, **Saved animations**, the save status, **File** (**Edit source code**, **Open project file**, **Download project file**, **Export poster frame**), **GIF**, and **Export MP4** |
-| Left sidebar | **Scenes and layers**, **Sequence defaults**, **Output** and **Brand starters** |
+| Tool header | **Save checkpoint**, **Saved animations**, the save status, **File** (**Edit source code**, **Open project file**, **Download project file**, **Export poster frame**), **GIF**, and **Export MP4** |
+| Left sidebar | 01 **Scenes and layers**, 02 **Sequence defaults**, 03 **Output**, 04 **Brand starters** |
 | Center | The artboard bar, the canvas with size handles, the transport and storyboard, and the audio track |
 | Right inspector | The selected scene, transition, or background, or "Nothing selected" |
 
@@ -31,11 +32,11 @@ A first visit opens on the identity's **Brand intro**. **Brand starters** offers
 | Product reel | `product-reel` | Up to four products, then the mark |
 | Proof points | `proof-points` | Up to three proof points, then the mark |
 
-Each identity keeps its own background, type, accent, cadence and captions. The General Translation intro holds each scene for 1.25 seconds, morphs between centered words on black, and names each language in the corner. Display weight and tracking come from the identity's Display role, and captions use its Code face. Applying a starter replaces the active artboard, clears imported images, and resizes the artboard to 1280 × 720. **Undo** restores the previous sequence. Loading a starter does not replace saved drafts.
+Each identity keeps its own field, type, accent, cadence, and captions. The General Translation intro holds each scene for 1.25 seconds, morphs between centered words on black, and names each language in the corner. Display weight and tracking come from the identity's Display role, and captions use its Code face. Applying a starter replaces the active artboard, clears imported images, and resizes the artboard to 1280 × 720. **Undo** restores the previous sequence. Loading a starter does not replace saved drafts.
 
 ## Scenes and layers
 
-**Add animation layer** has **Text**, **Image**, **Base** and **Transition**. **Image** adds one or more local image files, and **Base** selects the base background. The **Brand mark** checkbox includes or removes the mark scene. Each scene row has `Move <scene> up`, `Move <scene> down`, and `Remove <scene>`. Rows labeled `Transition NN · <package>` sit between scenes. Source order, timeline order, preview, and export stay in sync.
+**Add animation layer** has **Text**, **Image** (one or more local image files), **Base** (the base background), and **Transition**. The **Brand mark** checkbox includes or removes the mark scene. Each scene row has `Move <scene> up`, `Move <scene> down`, and `Remove <scene>`. Rows labelled `Transition NN · <package>` sit between scenes. Source order, timeline order, preview, and export stay in sync.
 
 New text scenes start black in light mode and white in dark mode, including scenes added through the Browser API. The color is saved on the scene, so changing the Studio theme does not recolor existing scenes, images, or backgrounds.
 
@@ -43,14 +44,14 @@ New text scenes start black in light mode and white in dark mode, including scen
 
 | Control | Range or values |
 | --- | --- |
-| **Frame duration** | 100 to 3000 ms, with buttons for 0.75, 1.0, 1.25, 1.5 and 1.75 s |
+| **Frame duration** | 100–3000 ms, with buttons for 0.75, 1.0, 1.25, 1.5, and 1.75 s |
 | **Default transition** | One of the 12 transition packages. Type / delete is hidden while the sequence has an image scene |
 | **Default background blend** | Crossfade, Directional wipe, Radial reveal |
-| **Transition duration** | 40 to 1200 ms |
+| **Transition duration** | 40–1200 ms |
 | **Horizontal anchor**, **Vertical anchor** | −1 to 1 |
-| **Scale** | 0.2 to 1.5 |
-| **Morph blur** | 0 to 32 px |
-| **Text size** | 16 to 240 px |
+| **Scale** | 0.2–1.5 |
+| **Morph blur** | 0–32 px |
+| **Text size** | 16–240 px |
 | **Default foreground** | Color |
 | **Frame rate** (Output) | 10, 15, 20, 24, or 30 FPS |
 | **Palette** (Output) | 32, 64, 128, or 256 GIF colors |
@@ -65,12 +66,12 @@ Select a scene on the storyboard or in the scene list. Selecting a scene pauses 
 | Section | Controls |
 | --- | --- |
 | Content | Text, or **Image fit** (Contain or Cover) for images. **Reset selected frame** and **Remove selected layer** |
-| Pose | **Horizontal** and **Vertical** −1 to 1, **Scale** 0.1 to 2.5, **Rotation** −180° to 180°, **Opacity** 0 to 100% |
+| Pose | **Horizontal** and **Vertical** −1 to 1, **Scale** 0.1–2.5, **Rotation** −180° to 180°, **Opacity** 0–100% |
 | Align | **Align layer left**, **Align layer to horizontal center**, **Align layer right**, **Align layer top**, **Align layer to vertical middle**, **Align layer bottom** (to the safe area, 8% of the shorter side), and **Show layout guides** |
-| Type | **Anchor** (Center or Leading edge), **Text size**, **Weight** 100 to 550, **Text color** |
+| Type | **Anchor** (Centre or Leading edge), **Text size**, **Weight** 100–550, **Text color** |
 | Caption | Text scenes: up to 120 characters at the top-left, top-right, bottom-left, or bottom-right |
-| Timing | **Scene duration** 100 to 10,000 ms |
-| Text entrance | Text scenes: a preset, **Entrance duration** 100 to 3000 ms, **Stagger** 0 to 300 ms (0 is Auto, shown for Word rise and Glyph stagger) and **Entrance easing** (hidden for Type on) |
+| Timing | **Scene duration** 100–10,000 ms |
+| Text entrance | Text scenes: a preset, **Entrance duration** 100–3000 ms, **Stagger** 0–300 ms (0 is Auto, shown for Word rise and Glyph stagger), and **Entrance easing** (hidden for Type on) |
 | Keyframes | **Motion presets**, **Add keyframe at playhead**, **Clear keyframes**, and one row per keyframe with its time, easing, **Go to keyframe N**, and **Remove keyframe N** |
 | Effects | **Text effects** for text scenes, or **Artwork effects** for image and mark scenes |
 
@@ -80,7 +81,7 @@ On the canvas:
 - Drag the round handle above the layer to rotate. Shift snaps to 15°. With the handle focused, ← and → rotate by 1°, or 15° with Shift.
 - **Show layout guides** shows the thirds and the safe area. Guides do not appear in exports.
 - **Anchor** sets whether text hangs from its center or its leading edge. A leading-edge anchor keeps a left-aligned headline on its margin when the words change.
-- A caption is a short line of text, such as an index, a language name or a command. It is set in the Code face at a corner of the safe area. Captions stay in place and cross-fade during transitions.
+- A caption is one small line of scene metadata, such as an index, a language name, or a command. It is set in the Code face at a corner of the safe area. Captions stay in place and exchange by opacity during transitions.
 
 Dragging, scaling, and rotating on the canvas update the same scene data as the inspector. The layer follows a drag live and commits once on release.
 
@@ -108,11 +109,11 @@ Keyframes appear as diamonds on the storyboard. Drag a diamond to retime it. A f
 
 | Entrance | Behavior |
 | --- | --- |
-| Type on | Characters appear one at a time, with no cursor |
+| Type on | Graphemes appear one at a time, without a cursor |
 | Word rise | Words fade and rise one after another |
-| Line reveal | The whole line slides up into view |
-| Glyph stagger | Each character rises into place, one after another |
-| Tracking in | The letters start wide apart and close in to normal spacing |
+| Line reveal | The line rises out of a baseline mask |
+| Glyph stagger | Each glyph settles from below in sequence |
+| Tracking in | Wide letterspacing closes to the set width |
 
 Entrances use the scene's display face and metrics. The default is 640 ms with ease out. Entrances and keyframes render the same in the preview, the GIF, the MP4, and the poster frame.
 
@@ -121,12 +122,12 @@ Entrances use the scene's display face and metrics. The default is 640 ms with e
 Select a transition on the storyboard to edit the cut out of a scene:
 
 - **Background blend**: Crossfade, Directional wipe, or Radial reveal.
-- **Cut duration**: 0 to 2000 ms. **Use Sequence Duration** removes the override.
-- A package from the gallery: Morph fade, Type / delete, Crossfade, Scale fade, Slide fade, Rise fade, Zoom through, Blur swipe, Flip fade, Spring pop, Rotate fade or Drift fade. Type / delete works on text scenes only.
-- Easing: material, snappy, soft or dramatic, or a cubic Bézier curve with X1, Y1, X2 and Y2 fields. X runs from 0 to 1 and Y from −1 to 2.
-- **Use Sequence Transition** removes the override.
+- **Cut duration**: 0–2000 ms. **Use sequence duration** removes the override.
+- A package from the gallery: Morph fade, Type / delete (text only), Crossfade, Scale fade, Slide fade, Rise fade, Zoom through, Blur swipe, Flip fade, Spring pop, Rotate fade, Drift fade.
+- Easing: material, snappy, soft, or dramatic, or a cubic Bézier curve with X1, Y1, X2, and Y2 fields (X 0–1, Y −1 to 2).
+- **Use sequence transition** removes the override.
 
-These settings are stored on that scene's outgoing transition. Type / delete reveals and removes characters without a cursor. Morph fade uses blur, opacity, and scale, and works between text and image scenes in any combination. Selecting a transition moves the playhead to its midpoint.
+These settings are stored on that scene's outgoing transition. Type / delete reveals and removes real characters without a cursor. Morph fade uses blur, opacity, and scale, and works between text and image scenes in any combination. Selecting a transition moves the playhead to its midpoint.
 
 ## Storyboard
 
@@ -135,7 +136,7 @@ These settings are stored on that scene's outgoing transition. Type / delete rev
 | **Play preview** or **Pause preview**, **Restart preview** | Transport |
 | **Previous frame**, **Next frame** | Step one output frame |
 | **Timeline playhead** | Scrub. With the storyboard playhead focused: Home, End, ← and → (one frame), Shift + ← and → (1 second) |
-| **Zoom timeline out**, **Zoom timeline in**, **Fit timeline to view** | 40 to 800 px per second, 1.25× per step or ⌘/Ctrl + scroll |
+| **Zoom timeline out**, **Zoom timeline in**, **Fit timeline to view** | 40–800 px per second, 1.25× per step, or ⌘/Ctrl + scroll |
 | **Playback rate** | 0.1×, 0.25×, 0.5×, 1×, 2×, 4× |
 | `Scene N duration` handle | Drag the end of a hold to trim it. By default the next scene absorbs the change (roll), and Alt shifts the later scenes (ripple). The last scene always ripples. ← and → move the handle one frame, or ten frames with Shift. Trims snap to output frames, and the minimum hold is 100 ms |
 
@@ -143,23 +144,23 @@ Right-click the storyboard for **Edit frame**, **Jump to frame start**, **Play f
 
 ## Backgrounds
 
-The **Base background** row sets the background behind every scene: **Solid color**, **Gradient** or **Live shader**. **Gradient** has two colors and a **Gradient angle**. A live shader comes from a compact [shader library](/docs/studio/shader-library) browser. **Shader framing** sets **Shader zoom**, **Horizontal position**, and **Vertical position**. **Motion and texture** sets **Shader speed** 0 to 1.5, **Frequency** 0.2 to 12, **Detail** 0.5 to 8, **Intensity** 0 to 1, **Grain** 0 to 100% and **Rotation** −180° to 180°.
+The **Base background** row ("Behind every scene") sets the background behind every scene: **Solid color**, **Gradient** (two colors and **Gradient angle**), or **Live shader**. A live shader comes from a compact [Shader Library](/docs/studio/shader-library) browser. **Shader framing** sets **Shader zoom**, **Horizontal position**, and **Vertical position**. **Motion and texture** sets **Shader speed** 0–1.5, **Frequency** 0.2–12, **Detail** 0.5–8, **Intensity** 0–1, **Grain** 0–100%, and **Rotation** −180° to 180°.
 
-Each scene row has a **Background** button that shows **Uses base** or **Custom for this scene**. Select it and edit the background to give that scene its own: Solid, Gradient, or Live shader with the full live material controls, plus **Background effects**. **Use Base Background** in the inspector, or the row's `Use base background for <scene>` button, removes that scene's override.
+Each scene row has a **Background** button that shows **Inherits base** or **Custom for this scene**. Select it and edit the background to give that scene its own: Solid, Gradient, or Live shader with the full live material controls, plus **Background effects**. **Use base background** in the inspector, or the row's `Use base background for <scene>` button, removes that scene's override.
 
-Shader time follows the animation playhead, so scrubbing shows the material frame that export captures. Pausing the sequence pauses the material. Shader zoom uses the same 0.1× to 10× logarithmic scale as Design Lab.
+Shader time follows the animation playhead, so scrubbing shows the material frame that export captures. Pausing the sequence pauses the material. Shader zoom uses the same 0.1×–10× logarithmic scale as Design Lab.
 
 ## Audio
 
-**Add Audio** imports audio files the browser can decode, and files can also be dropped on the track. Clips sit on the audio track below the storyboard. Each clip has **Timeline**, **In** and **Out** positions in seconds, a clip level, **Split** and **Delete selected audio clip**. **Split** cuts the clip at the playhead. Drag a clip to move it, or drag its edges to trim it. **Mute audio** and **Master audio volume** apply to the whole track. Clips must be at least 100 ms long. The waveform is decoded locally. MP4 export mixes overlapping clips unless the track is muted. GIF has no audio.
+**Add audio** imports audio files the browser can decode, and files can also be dropped on the track. Clips sit on the audio track below the storyboard. Each clip has **Timeline**, **In**, and **Out** positions in seconds, **Split** (at the playhead), a clip level, and **Delete selected audio clip**. Drag a clip to move it, or drag its edges to trim it. **Mute audio** and **Master audio volume** apply to the whole track. Clips must be at least 100 ms long. The waveform is decoded locally. MP4 export mixes overlapping clips unless the track is muted. GIF has no audio.
 
 ## Artboards
 
-The artboard bar has the active artboard picker, the size button, **Add animation artboard**, **Duplicate animation artboard** and **Delete animation artboard**. The size button opens **Artboard setup**, which sets the artboard name and a size from the Design Lab presets or a custom size from 120 to 4096 px. Right-click the bar, or press Shift + F10, for **Duplicate artboard**, **New artboard**, and **Delete artboard**. The stage's edge and corner handles resize the output from 120 × 120 up to 3200 × 2400 in 10 px steps. Zoom changes only the view.
+The artboard bar has the active artboard picker, the size button that opens **Artboard setup** (the artboard name, the Design Lab presets, and custom sizes from 120 to 4096 px), **Add animation artboard**, **Duplicate animation artboard**, and **Delete animation artboard**. Right-click the bar, or press Shift + F10, for **Duplicate artboard**, **New artboard**, and **Delete artboard**. The stage's edge and corner handles resize the output from 120 × 120 up to 3200 × 2400 in 10 px steps. Zoom changes only the view.
 
 ## Saving
 
-Working drafts autosave. **Save Checkpoint** creates a named checkpoint, and **Save Changes** updates it. **Saved animations** lists checkpoints and marks the **Current** one. It offers **New Blank Animation**, **Save as Independent Copy**, **Save as Linked Copy**, **Rename** and **Delete** with confirmation. Undo and Redo cover sequence edits, scene settings, images, and artboards. Checkpoints stay in this browser. Use a [project file](/docs/studio/project-files) to share or back them up.
+Working drafts autosave. **Save checkpoint** creates a named checkpoint, and **Save changes** updates it. **Saved animations** lists checkpoints and marks the **Current** one. It offers **New blank animation**, **Save as independent copy** (Clone), **Save as linked copy** (Fork), **Rename**, and **Delete** with confirmation. Undo and Redo cover sequence edits, scene settings, images, and artboards. Checkpoints stay in this browser. Use a [project file](/docs/studio/project-files) to share or back them up.
 
 ## Export
 
@@ -173,17 +174,17 @@ Working drafts autosave. **Save Checkpoint** creates a named checkpoint, and **S
 Files are named `studio-<package>.gif`, `studio-<package>.mp4`, and `studio-<package>-<ms>ms.png`. Export is refused when the background is a stateful material, such as Fluid Energy, because its frames cannot be reproduced from a time value. Larger sizes, more frames, and live materials make exports take longer.
 
 <DocsMediaGrid>
-  <DocsMedia alt='General Translation animation in the light Studio theme' caption='Light Studio theme' src='/screenshots/studio-gt-animation-light-2026.webp' />
-  <DocsMedia alt='General Translation animation in the dark Studio theme' caption='Dark Studio theme' src='/screenshots/studio-gt-animation-dark-2026.webp' />
+  <DocsMedia alt='General Translation animation in light Studio chrome' caption='Light Studio theme' meta='Exported colors are unchanged' src='/screenshots/studio-gt-animation-light-2026.webp' />
+  <DocsMedia alt='General Translation animation in dark Studio chrome' caption='Dark Studio theme' meta='Exported colors are unchanged' src='/screenshots/studio-gt-animation-dark-2026.webp' />
 </DocsMediaGrid>
 
 ## Source format
 
-The source is a CanvasDocument schema 2 with `metadata.tool: "animation-studio"`. `metadata.animation` holds `mode`, `textFrames`, `includeBrandLogo`, `sequenceOrder`, `settings`, `frameSettings`, `sequenceBackground`, `backgroundOverrides`, `playbackRate`, `audio`, `artboards`, `activeArtboardId` and an optional `identity` typography snapshot. `playbackRate` is greater than 0 and at most 4. Each `frameSettings` entry holds one scene's `holdMs`, `transitionMs`, `transition`, `keyframes`, `textAnimation`, `caption`, `textAnchor`, `tracking`, pose, and background override. Validation rejects malformed motion fields with their path, for example `frameSettings.text-0.keyframes[1].atMs must be a finite number.`
+The source is a CanvasDocument schema 2 with `metadata.tool: "animation-studio"`. `metadata.animation` holds `mode`, `textFrames`, `includeBrandLogo`, `sequenceOrder`, `settings`, `frameSettings`, `sequenceBackground`, `backgroundOverrides`, `playbackRate` (greater than 0, at most 4), `audio`, `artboards`, `activeArtboardId`, and an optional `identity` typography snapshot. Each `frameSettings` entry holds one scene's `holdMs`, `transitionMs`, `transition`, `keyframes`, `textAnimation`, `caption`, `textAnchor`, `tracking`, pose, and background override. Validation rejects malformed motion fields with their path, for example `frameSettings.text-0.keyframes[1].atMs must be a finite number.`
 
 ## Browser API
 
-The Browser API at `window.glyphfield.studio` has these Animation actions:
+The Browser API (`window.glyphfield.studio`) has these Animation actions:
 
 | Action | Input | Output |
 | --- | --- | --- |
@@ -197,7 +198,7 @@ The Browser API at `window.glyphfield.studio` has these Animation actions:
 | `animation.export` | `{ format: 'gif' \| 'mp4' \| 'png', download? }` | An export artifact |
 | `animation.export.gif`, `.mp4`, `.png`, `.project` | None | An export artifact |
 
-`textAnimation.preset` is `none`, `type-on`, `word-rise`, `line-reveal`, `glyph-stagger`, or `tracking-in`. Pose fields are `alignX`, `alignY`, `scale`, `rotation`, and `opacity`. Each must be a finite number and is clamped to the range that saved keyframes use: `alignX` and `alignY` −1.5 to 1.5, `scale` 0.05 to 8, `rotation` −720° to 720° and `opacity` 0 to 1. An `alignX` or `alignY` of ±1 is the canvas edge. When a scene already has keyframes, `animation.scene.update` with a `pose` writes the keyframe at the playhead or inserts one there.
+`textAnimation.preset` is `none`, `type-on`, `word-rise`, `line-reveal`, `glyph-stagger`, or `tracking-in`. Pose fields are `alignX`, `alignY`, `scale`, `rotation`, and `opacity`. Each must be a finite number and is clamped to the range that saved keyframes use: `alignX` and `alignY` −1.5 to 1.5 (±1 is the canvas edge), `scale` 0.05 to 8, `rotation` −720° to 720°, and `opacity` 0 to 1. When a scene already has keyframes, `animation.scene.update` with a `pose` writes the keyframe at the playhead or inserts one there.
 
 ```js
 const studio = window.glyphfield.studio;
@@ -225,9 +226,9 @@ Animation has no HTTP generation route. Identity colors and fonts come from the 
 | Item | Limit |
 | --- | --- |
 | Keyframes | 32 per scene |
-| Scene hold | 100 ms to 10 s in the inspector, and up to 60 s in source |
+| Scene hold | 100 ms–10 s in the inspector, and up to 60 s in source |
 | Caption | 120 characters |
-| Artboard | 120 to 4096 px per side in **Artboard setup**. The stage handles reach 3200 × 2400 |
+| Artboard | 120–4096 px per side in **Artboard setup**. The stage handles reach 3200 × 2400 |
 | Frame rate | 10, 15, 20, 24, 30 FPS |
 | Audio clip | At least 100 ms |
 | Project file | 128 MiB |

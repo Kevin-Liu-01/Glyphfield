@@ -36,7 +36,7 @@ export async function prepareUiCaptureImage(
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext('2d');
-  if (!context) throw new Error('The capture could not be prepared. Canvas rendering is unavailable in this browser.');
+  if (!context) throw new Error('The capture could not be prepared: no 2D canvas.');
   context.beginPath();
   context.roundRect(0, 0, width, height, uiCaptureImageRadius(request.radius, { width }, box.width));
   context.clip();

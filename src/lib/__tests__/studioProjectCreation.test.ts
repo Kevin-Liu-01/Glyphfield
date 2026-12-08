@@ -67,7 +67,7 @@ describe('Studio project creation', () => {
 
   it('checks the size before reading local bytes', async () => {
     const text = vi.fn();
-    await expect(importStudioProject({ name: 'Huge.json', size: 129 * 1024 * 1024, text })).rejects.toThrow('128 MiB');
+    await expect(importStudioProject({ name: 'Huge.json', size: 129 * 1024 * 1024, text })).rejects.toThrow('128 MB');
     expect(text).not.toHaveBeenCalled();
     expect(saveAutosavedDesign).not.toHaveBeenCalled();
   });

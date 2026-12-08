@@ -60,7 +60,7 @@ function ExportPreviewMedia({
       <div>
         <p className='text-sm font-medium'>{downloadFileName}</p>
         <p className='mt-1 text-xs leading-5 text-muted-foreground'>
-          {asset.description ?? 'There is no preview for this file type.'}
+          {asset.description ?? 'This file is ready. Review its name, format, and size before saving it.'}
         </p>
       </div>
     </div>
@@ -68,16 +68,22 @@ function ExportPreviewMedia({
 }
 
 function ExportPreviewContext({
+  kind,
   needsRefresh,
   refreshing,
 }: {
+  kind: ExportPreviewKind;
   needsRefresh: boolean;
   refreshing: boolean;
 }) {
-  if (!needsRefresh && !refreshing) return null;
+  if (!needsRefresh && !refreshing && kind !== 'text' && kind !== 'file') return null;
   const message = refreshing
-    ? 'Rendering the preview with the new settings.'
-    : 'The settings changed. The preview will update in a moment.';
+    ? 'Rendering the updated preview with these export settings.'
+    : needsRefresh
+      ? 'Export settings changed. The preview will update automatically.'
+    : kind === 'text'
+      ? 'Review the generated contents here. Nothing is saved until you confirm the download.'
+      : 'Confirm the file name, format, and size here. Nothing is saved until you confirm the download.';
   return <p aria-live='polite' className='text-sm leading-6 text-muted-foreground'>{message}</p>;
 }
 
@@ -121,7 +127,7 @@ function exportDimensions(asset: ExportPreviewAsset): string | null {
 }
 
 function exportPreviewTriggerLabel(asset: ExportPreviewAsset, triggerLabel?: string): string {
-  return triggerLabel || `${asset.format} Preview`;
+  return triggerLabel || `${asset.format} preview`;
 }
 
 function exportFileMetadata(dimensions: string | null, asset: ExportPreviewAsset): string {
@@ -134,6 +140,7 @@ function ExportPreviewConfiguration({ children }: { children?: ReactNode }) {
     <section className='shader-export-settings'>
       <div className='shader-export-section-heading'>
         <strong>Export settings</strong>
+        <small>Configure the file before rendering</small>
       </div>
       {children}
     </section>
@@ -202,7 +209,7 @@ function ExportPreviewActions({
   let label = `Download ${format}`;
   if (needsRefresh) {
     icon = <RefreshCw aria-hidden='true' />;
-    label = 'Updating Preview…';
+    label = 'Updating preview…';
   } else if (downloaded) {
     icon = <CheckCircle2 aria-hidden='true' />;
     label = 'Downloaded';
@@ -375,6 +382,7 @@ export default function ExportPreview({
               </Button>}
               headingLevel={2}
               icon={<Eye aria-hidden='true' />}
+              metadata={`Preview the completed ${asset.format} before saving it.`}
               title='Review export'
             />
 
@@ -392,6 +400,9 @@ export default function ExportPreview({
                     <strong>File</strong>
                     <small>{fileMetadata}</small>
                   </div>
+                  <p className='text-xs font-semibold uppercase tracking-wide text-muted-foreground'>
+                    {asset.format} export
+                  </p>
                   <label>
                     <span>File name</span>
                     <span className='shader-export-name-field'>
@@ -419,15 +430,15 @@ export default function ExportPreview({
                   </p>
                 </section>
 
-                <ExportPreviewContext needsRefresh={needsRefresh} refreshing={refreshing} />
+                <ExportPreviewContext kind={previewKind} needsRefresh={needsRefresh} refreshing={refreshing} />
 
                 {asset.loopReport ? (
                   <div className='shader-export-loop-proof' role='status'>
                     <CheckCircle2 aria-hidden='true' />
                     <span>
-                      <strong>{asset.loopReport.verified ? 'The loop closes exactly' : 'The loop seam needs review'}</strong>
+                      <strong>{asset.loopReport.verified ? 'Pixel-perfect loop verified' : 'Loop boundary needs review'}</strong>
                       <small>
-                        {asset.loopReport.closureMismatchPixels} pixels differ at the seam · {asset.loopReport.overlapFrames} frames blend across it
+                        {asset.loopReport.closureMismatchPixels} pixels differ from the captured seam · {asset.loopReport.overlapFrames}-frame temporal overlap
                       </small>
                     </span>
                   </div>

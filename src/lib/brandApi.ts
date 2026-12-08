@@ -89,7 +89,7 @@ function record(value: unknown, field: string): Record<string, unknown> {
 
 function assertFields(body: Record<string, unknown>, allowed: readonly string[]) {
   const unknown = Object.keys(body).filter((key) => !allowed.includes(key)).sort()[0];
-  if (unknown) throw new BrandApiError(`${unknown} is not part of this request. Send only these fields: ${allowed.join(', ')}.`, unknown, 'unknown_field');
+  if (unknown) throw new BrandApiError(`${unknown} is not part of this request; send ${allowed.join(', ')}.`, unknown, 'unknown_field');
 }
 
 export type BrandValidationResponse = {

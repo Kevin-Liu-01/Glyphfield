@@ -485,7 +485,7 @@ const ElementCatalogList = memo(function ElementCatalogList({ elements, onSelect
         <div className='flex flex-col items-center gap-3 px-5 py-12 text-center'>
           <FileText className='size-5 text-muted-foreground' aria-hidden='true' />
           <p className='text-sm font-medium'><T>No elements found</T></p>
-          <p className='text-xs leading-5 text-muted-foreground'><T>Search by medium, format or application.</T></p>
+          <p className='text-xs leading-5 text-muted-foreground'><T>Try a medium, format, or application.</T></p>
         </div>
       ) : null}
     </div>
@@ -611,7 +611,7 @@ export default function BrandElementsStudio({
     const { assetOrigin, download, elementId } = exportInput(input);
     const element = elementId === undefined ? selectedElement : identityElements.find(({ id }) => id === elementId);
     if (!element) throw new RangeError('elementId must reference an ID returned by /api/elements.');
-    if (!brandElementHasEmailHtml(element)) throw new RangeError(`${element.name} is not an email. Use brand-element.export.png.`);
+    if (!brandElementHasEmailHtml(element)) throw new RangeError(`${element.name} is not an email; use brand-element.export.png.`);
     const asset = await renderElementHtml(identity, element, settingsFor(element), assetOrigin ?? window.location.origin);
     setLastExport(asset);
     if (download) downloadBlob(asset.blob, asset.fileName);
@@ -651,8 +651,8 @@ export default function BrandElementsStudio({
           <>
           <StudioFileMenu onSource={() => setSourceOpen(true)} sections={[
             { label: gt('Export'), items: [
-              { id: 'png-2x', label: gt('Export PNG at 2×'), description: gt("Twice the artboard's pixel size, for high-density screens."), icon: <FileImage />, onSelect: () => { void exportPng({ scale: 2, download: true }); } },
-              { id: 'html', label: gt('Export HTML email'), description: gt('Table-based HTML with inline styles for email clients.'), disabled: !brandElementHasEmailHtml(selectedElement), icon: <Mail />, onSelect: () => { void exportHtml({ download: true }); } },
+              { id: 'png-2x', label: gt('Export PNG at 2×'), description: gt('Twice the real pixel size, for retina screens.'), icon: <FileImage />, onSelect: () => { void exportPng({ scale: 2, download: true }); } },
+              { id: 'html', label: gt('Export HTML email'), description: gt('Send-ready table layout with inlined styles.'), disabled: !brandElementHasEmailHtml(selectedElement), icon: <Mail />, onSelect: () => { void exportHtml({ download: true }); } },
               { id: 'brief', label: gt('Download element brief'), description: gt('JSON with the element, its settings and the identity.'), icon: <FileJson />, onSelect: exportBrief },
             ] },
           ]} />
@@ -706,6 +706,7 @@ export default function BrandElementsStudio({
               <MobileElementSelect elements={identityElements} onSelect={selectElement} value={selectedElement.id} />
               <div>
                 <p className='text-sm font-semibold'>{selectedElement.name}</p>
+                <p className='text-xs text-muted-foreground'><T>Click any text on the artboard to edit it in place.</T></p>
               </div>
               <div className='flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground'>
                 <span className='rounded-md border border-border px-2 py-1'>{selectedElement.dimensions}</span>
@@ -738,7 +739,7 @@ export default function BrandElementsStudio({
       </div>
       {sourceOpen ? (
         <SourceCodeDrawer
-          format='JSON · selected element settings and elementId'
+          format='JSON · selected element settings (version 2, with elementId)'
           onApply={applySource}
           onClose={() => setSourceOpen(false)}
           source={readSource()}

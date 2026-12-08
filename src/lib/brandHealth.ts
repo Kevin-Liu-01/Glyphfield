@@ -170,7 +170,7 @@ export function brandContrastResults(identity: BrandIdentity): BrandContrastResu
 
 function essentialsChecks(identity: BrandIdentity): Check[] {
   const field = (id: string, label: string, value: string, severity: BrandHealthSeverity, hint: string): Check => ({
-    detail: filled(value) ? `${label} is set.` : `${label} is empty or still holds the starter text.`,
+    detail: filled(value) ? `${label} is set.` : `${label} is empty or still holds the starter guidance text.`,
     hint,
     id: `essentials-${id}`,
     passed: filled(value),
@@ -194,7 +194,7 @@ function strategyChecks(identity: BrandIdentity): Check[] {
     const value = strategy[id];
     const passed = typeof value === 'string' && filled(value);
     return {
-      detail: passed ? `${label} is defined.` : `${label} is empty or still holds the starter text.`,
+      detail: passed ? `${label} is defined.` : `${label} is empty or placeholder text.`,
       hint: `Write strategy.${id} (${label.toLocaleLowerCase()}) from the brand's own materials in one or two sentences.`,
       id: `strategy-${id}`,
       passed,
@@ -211,7 +211,7 @@ function strategyChecks(identity: BrandIdentity): Check[] {
     field('promise', 'Promise'),
     field('outcome', 'Outcome'),
     {
-      detail: `${pillars} strategic ${pillars === 1 ? 'pillar is' : 'pillars are'} defined. Aim for three to five.`,
+      detail: `${pillars} strategic ${pillars === 1 ? 'pillar' : 'pillars'} defined; three to five keep the strategy usable.`,
       hint: 'Set strategy.pillars to three to five short, distinct pillars that the brand\'s products and copy actually demonstrate.',
       id: 'strategy-pillars',
       passed: pillars >= 3,
@@ -220,7 +220,7 @@ function strategyChecks(identity: BrandIdentity): Check[] {
       title: 'Name three or more pillars',
     },
     {
-      detail: `${personality} personality ${personality === 1 ? 'trait is' : 'traits are'} defined.`,
+      detail: `${personality} personality ${personality === 1 ? 'trait' : 'traits'} defined.`,
       hint: 'Set strategy.personality to three or four specific traits (one or two words each) that guide writing and design.',
       id: 'strategy-personality',
       passed: personality >= 3,
@@ -234,8 +234,8 @@ function strategyChecks(identity: BrandIdentity): Check[] {
 function voiceChecks(identity: BrandIdentity): Check[] {
   const { voice } = identity;
   const examples = (voice.examples ?? []).filter((example) => filled(example.write) && filled(example.context)).length;
-  const count = (id: string, [singular, label]: readonly [string, string], value: number, minimum: number, hint: string, severity: BrandHealthSeverity = 'warning'): Check => ({
-    detail: `${value} ${value === 1 ? `${singular} is` : `${label} are`} defined. Aim for at least ${minimum}.`,
+  const count = (id: string, label: string, value: number, minimum: number, hint: string, severity: BrandHealthSeverity = 'warning'): Check => ({
+    detail: `${value} ${label} defined; aim for at least ${minimum}.`,
     hint,
     id: `voice-${id}`,
     passed: value >= minimum,
@@ -244,10 +244,10 @@ function voiceChecks(identity: BrandIdentity): Check[] {
     title: `Add ${label}`,
   });
   return [
-    count('principles', ['voice principle', 'voice principles'], filledList(voice.principles), 3, 'Set voice.principles to three or four short principles that describe how the brand writes.'),
-    count('examples', ['voice example', 'voice examples'], examples, 3, 'Add voice.examples: at least three { context, write, avoid } pairs taken from real places the brand writes (homepage hero, error message, release note, onboarding email). "write" is on-brand, "avoid" is the off-brand version.'),
-    count('phrases', ['approved phrase', 'approved phrases'], filledList(voice.phrases), 2, 'Set voice.phrases to lines the brand already uses publicly.'),
-    count('avoid', ['word or habit to avoid', 'words or habits to avoid'], filledList(voice.avoid), 2, 'Set voice.avoid to the language the brand avoids, such as hype words or jargon it never uses.'),
+    count('principles', 'voice principles', filledList(voice.principles), 3, 'Set voice.principles to three or four short principles that describe how the brand writes.'),
+    count('examples', 'voice examples', examples, 3, 'Add voice.examples: at least three { context, write, avoid } pairs taken from real places the brand writes (homepage hero, error message, release note, onboarding email). "write" is on-brand, "avoid" is the off-brand version.'),
+    count('phrases', 'approved phrases', filledList(voice.phrases), 2, 'Set voice.phrases to lines the brand already uses publicly.'),
+    count('avoid', 'words or habits to avoid', filledList(voice.avoid), 2, 'Set voice.avoid to the language the brand avoids, such as hype words or jargon it never uses.'),
     distinctLinesCheck(identity),
   ];
 }
@@ -263,7 +263,7 @@ function distinctLinesCheck(identity: BrandIdentity): Check {
     detail: passed
       ? 'Tagline, promise and phrases are distinct lines.'
       : [repeatedPromise ? 'The promise repeats the tagline.' : '', repeatedPhrases ? `${repeatedPhrases} approved ${repeatedPhrases === 1 ? 'phrase repeats' : 'phrases repeat'} the tagline or promise.` : ''].filter(Boolean).join(' '),
-    fix: !repeatedPromise && repeatedPhrases > 0 ? { id: 'distinct-phrases', label: 'Remove Repeated Phrases' } : undefined,
+    fix: !repeatedPromise && repeatedPhrases > 0 ? { id: 'distinct-phrases', label: 'Remove repeated phrases' } : undefined,
     hint: 'Give each line its own job: tagline is the public line, strategy.promise is what a customer can rely on, and voice.phrases are other lines the brand already uses publicly. Do not repeat one line across them.',
     id: 'voice-distinct-lines',
     passed,
@@ -284,9 +284,9 @@ function logoChecks(identity: BrandIdentity): Check[] {
     const generated = Boolean(asset?.label.startsWith('Generated pixel mark'));
     const checks: Check[] = [{
       detail: !asset
-        ? `No ${slot.label.toLocaleLowerCase()} is set.`
+        ? `No ${slot.label.toLocaleLowerCase()} (asset id ${slot.id}).`
         : generated
-          ? `${slot.label} is still the generated pixel placeholder.`
+          ? `${slot.label} is the generated pixel placeholder, not the brand's own mark.`
           : `${slot.label} is ${asset.label}.`,
       hint: `Find the brand's official ${slot.label.toLocaleLowerCase()} (prefer SVG) in its website, repository or design files and add it with identity.asset.add { file, slot: '${slot.id}' }.`,
       id: `logo-${slot.id}`,
@@ -297,8 +297,8 @@ function logoChecks(identity: BrandIdentity): Check[] {
     }];
     if (asset && slot.surface !== 'any' && asset.surface !== slot.surface && asset.surface !== 'any') {
       checks.push({
-        detail: `${slot.id} is marked for ${asset.surface} surfaces, but this slot is for ${slot.surface} surfaces.`,
-        fix: { id: 'logo-surfaces', label: 'Match Logo Surfaces to Their Slots' },
+        detail: `${slot.id} is marked for ${asset.surface} surfaces but this slot is for ${slot.surface} surfaces.`,
+        fix: { id: 'logo-surfaces', label: 'Match logo surfaces to their slots' },
         hint: `Set the ${slot.id} asset's surface to "${slot.surface}", or move the file to the slot that matches its colors.`,
         id: `logo-surface-${slot.id}`,
         passed: false,
@@ -313,7 +313,7 @@ function logoChecks(identity: BrandIdentity): Check[] {
 
 function colorChecks(identity: BrandIdentity, contrast: readonly BrandContrastResult[]): Check[] {
   const checks: Check[] = ['ink', 'paper', 'emphasis'].map((id) => ({
-    detail: colorHex(identity, id) ? `The ${id} role is defined.` : `No color has the id "${id}". Glyphfield tools use it for ${id === 'ink' ? 'text and marks' : id === 'paper' ? 'backgrounds' : 'the accent'}.`,
+    detail: colorHex(identity, id) ? `The ${id} role is defined.` : `No color has the id "${id}"; Glyphfield tools read it for ${id === 'ink' ? 'text and marks' : id === 'paper' ? 'backgrounds' : 'the accent'}.`,
     hint: `Add a color with id "${id}" (${id === 'ink' ? 'primary text' : id === 'paper' ? 'primary background' : 'the brand accent'}) taken from the brand's CSS or design tokens.`,
     id: `color-role-${id}`,
     passed: Boolean(colorHex(identity, id)),
@@ -323,7 +323,7 @@ function colorChecks(identity: BrandIdentity, contrast: readonly BrandContrastRe
   }));
   for (const pair of contrast) {
     checks.push({
-      detail: `${pair.usage ? `${pair.usage}: ` : ''}${pair.foreground} on ${pair.background} is ${pair.ratio.toFixed(2)}:1. WCAG ${pair.level} needs ${pair.required}:1.`,
+      detail: `${pair.foreground} on ${pair.background} (${pair.usage}) is ${pair.ratio.toFixed(2)}:1; WCAG ${pair.level} needs ${pair.required}:1.`,
       fix: pair.passes ? undefined : { id: `contrast:${pair.foreground}:${pair.background}`, label: `Adjust ${pair.foreground} to ${pair.required}:1` },
       hint: `Adjust ${pair.foreground} (${pair.foregroundHex}) or ${pair.background} (${pair.backgroundHex}) so the pair reaches ${pair.required}:1, keeping the hue the brand uses. If the brand's own palette already has a darker or lighter step, use it.`,
       id: `contrast-${pair.foreground}-${pair.background}`,
@@ -339,8 +339,8 @@ function colorChecks(identity: BrandIdentity, contrast: readonly BrandContrastRe
   const accent = identity.colors.find(({ id }) => id === 'emphasis')?.proportion;
   checks.push({
     detail: shares.length === 0
-      ? 'No color has a share, so layouts cannot tell the dominant color from the accent.'
-      : `Shares add up to ${total}%. The dominant color covers ${dominant}% and the accent covers ${accent ?? 0}%.`,
+      ? 'No color has a proportion, so layouts cannot tell the dominant field from the accent.'
+      : `Proportions add up to ${total}%, the dominant color covers ${dominant}%, and the accent covers ${accent ?? 0}%.`,
     fix: { id: 'proportions', label: 'Apply 60 / 30 / 10' },
     hint: 'Set colors[].proportion (percent of visual space) so they add up to about 100: one dominant field around 60, a secondary around 30, and the accent at 10 or less.',
     id: 'color-proportion',
@@ -371,7 +371,7 @@ function codeAndFontChecks(identity: BrandIdentity): Check[] {
     const family = fonts.find(({ id }) => id === code.fontId)?.family ?? code.family;
     const monospace = fontMetrics(family, code.weight, 'Code').monospace;
     checks.push({
-      detail: monospace ? `Code renders in ${family}, a monospace face.` : `Code renders in ${family}, which is not monospace. Columns of numbers and code will not line up.`,
+      detail: monospace ? `Code renders in ${family}, a monospace face.` : `Code renders in ${family}, which is not monospace; columns of numbers and code will not align.`,
       hint: 'Set the Code role to the monospace face the brand uses in its site CSS (look for --font-mono or font-family: monospace) and add its file with identity.font.add { file, roles: [\'Code\'] }.',
       id: 'type-code-monospace',
       passed: monospace,
@@ -385,7 +385,7 @@ function codeAndFontChecks(identity: BrandIdentity): Check[] {
     detail: unused.length
       ? `${unused.length} stored ${unused.length === 1 ? 'font is' : 'fonts are'} not used by any role: ${[...new Set(unused.map(({ family }) => family))].join(', ')}.`
       : 'Every stored font renders a typography role.',
-    fix: unused.length ? { id: 'prune-fonts', label: 'Remove Unused Fonts' } : undefined,
+    fix: unused.length ? { id: 'prune-fonts', label: 'Remove unused fonts' } : undefined,
     hint: 'Remove font records no typography role uses, usually leftovers from the template the project started from: identity.fix { fixId: \'prune-fonts\' }, or identity.apply with remove: { fonts: [id] }.',
     id: 'type-unused-fonts',
     passed: unused.length === 0,
@@ -405,11 +405,11 @@ function typographyChecks(identity: BrandIdentity): Check[] {
     const familyStored = Boolean(typography && fonts.some(({ family }) => family === typography.family));
     return {
       detail: !typography
-        ? `There is no ${role} role, so tools use the first role.`
+        ? `No ${role} role; tools fall back to the first role.`
         : bound
           ? `${role} renders with ${typography.family}.`
-          : `${role} names ${typography.family}, but no stored font file renders it.`,
-      fix: typography && !bound && familyStored ? { id: 'font-bindings', label: 'Bind Roles to Stored Fonts' } : undefined,
+          : `${role} names ${typography.family} but no stored font file renders it.`,
+      fix: typography && !bound && familyStored ? { id: 'font-bindings', label: 'Bind roles to stored fonts' } : undefined,
       hint: `Add the font file that renders the ${role} role with identity.font.add { file, roles: ['${role}'] }; use the brand's licensed files (woff2 preferred) from its repository or design files.`,
       id: `type-role-${role.toLocaleLowerCase()}`,
       passed: bound,
@@ -424,7 +424,7 @@ function typographyChecks(identity: BrandIdentity): Check[] {
     const uploaded = font.path.startsWith('data:');
     checks.push({
       detail: uploaded
-        ? `${font.label} was uploaded without license terms, so exports and agents cannot tell whether it may be redistributed.`
+        ? `${font.label} was uploaded without license terms; exports and agents cannot tell whether it may be redistributed.`
         : `${font.label} has no license recorded on the identity.`,
       hint: `Record the license for ${font.label} on fonts[id="${font.id}"].license (for example "OFL-1.1" or the foundry license name) and its sourceUrl.`,
       id: `type-license-${font.id}`,
@@ -439,8 +439,8 @@ function typographyChecks(identity: BrandIdentity): Check[] {
   checks.push({
     detail: scale
       ? `Type scale is ${scale.basePx}px × ${scale.ratio}.`
-      : 'No type scale is set, so sizes can differ between layouts.',
-    fix: scale ? undefined : { id: 'type-scale', label: 'Use a 1.25 Scale' },
+      : 'No modular type scale; sizes drift between layouts.',
+    fix: scale ? undefined : { id: 'type-scale', label: 'Use a 1.25 scale' },
     hint: 'Set typeScale { basePx, ratio } from the brand\'s CSS (its body size and the ratio between heading sizes). Use a ratio of at least 1.2.',
     id: 'type-scale',
     passed: Boolean(scale && scale.ratio >= 1.2),
@@ -450,8 +450,8 @@ function typographyChecks(identity: BrandIdentity): Check[] {
   });
   const body = identity.typography.find(({ role }) => role === 'Body');
   checks.push({
-    detail: `Body line height is ${body?.lineHeight ?? 'unset'}. Reading text needs 1.4 or more.`,
-    fix: { id: 'body-leading', label: 'Set Body Line Height to 1.5' },
+    detail: `Body line height is ${body?.lineHeight ?? 'unset'}; reading text needs 1.4 or more.`,
+    fix: { id: 'body-leading', label: 'Set body line height to 1.5' },
     hint: 'Set the Body role lineHeight between 1.4 and 1.7.',
     id: 'type-body-leading',
     passed: (body?.lineHeight ?? 1.5) >= 1.35,
@@ -484,7 +484,7 @@ function graphicChecks(identity: BrandIdentity): Check[] {
       title: 'Explain the graphic device',
     },
     {
-      detail: `${filledList(graphicSystem.rules)} system ${filledList(graphicSystem.rules) === 1 ? 'rule is' : 'rules are'} defined.`,
+      detail: `${filledList(graphicSystem.rules)} system rules defined.`,
       hint: 'Set graphicSystem.rules to three to six rules that keep applications consistent, such as "One accent block per composition".',
       id: 'graphic-rules',
       passed: filledList(graphicSystem.rules) >= 3,
@@ -500,7 +500,7 @@ function imageryChecks(identity: BrandIdentity): Check[] {
   const missingAlt = [...identity.assets, ...identity.proofAssets].filter((asset) => !asset.alt?.trim());
   return [
     {
-      detail: filled(identity.graphicSystem.imageDirection) ? 'Image direction is written.' : 'No image direction is written.',
+      detail: filled(identity.graphicSystem.imageDirection) ? 'Image direction is written.' : 'No image direction.',
       hint: 'Write graphicSystem.imageDirection: subjects, crops, color treatment and what to avoid, based on the imagery the brand already publishes.',
       id: 'imagery-direction',
       passed: filled(identity.graphicSystem.imageDirection),
@@ -509,7 +509,7 @@ function imageryChecks(identity: BrandIdentity): Check[] {
       title: 'Write the image direction',
     },
     {
-      detail: `The library has ${visuals.length} non-logo visual ${visuals.length === 1 ? 'asset' : 'assets'}.`,
+      detail: `${visuals.length} non-logo visual ${visuals.length === 1 ? 'asset' : 'assets'} in the library.`,
       hint: 'Add two or more of the brand\'s own images, textures or product screenshots with identity.asset.add, each with type, usage, alt and sourceUrl.',
       id: 'imagery-assets',
       passed: visuals.length >= 2,
@@ -519,7 +519,7 @@ function imageryChecks(identity: BrandIdentity): Check[] {
     },
     {
       detail: missingAlt.length ? `${missingAlt.length} ${missingAlt.length === 1 ? 'asset has' : 'assets have'} no alt text.` : 'Every asset has alt text.',
-      fix: missingAlt.length ? { id: 'alt-text', label: 'Use Labels as Alt Text' } : undefined,
+      fix: missingAlt.length ? { id: 'alt-text', label: 'Use labels as alt text' } : undefined,
       hint: 'Write alt text for every asset that describes what it shows.',
       id: 'imagery-alt-text',
       passed: missingAlt.length === 0,
@@ -533,7 +533,7 @@ function imageryChecks(identity: BrandIdentity): Check[] {
 function productChecks(identity: BrandIdentity): Check[] {
   return [
     {
-      detail: `${filledList(identity.products)} ${filledList(identity.products) === 1 ? 'product is' : 'products are'} listed.`,
+      detail: `${filledList(identity.products)} products listed.`,
       hint: 'Set products to the brand\'s actual product or service names from its website navigation.',
       id: 'products-list',
       passed: filledList(identity.products) >= 1,
@@ -543,7 +543,7 @@ function productChecks(identity: BrandIdentity): Check[] {
     },
     productSummariesCheck(identity),
     {
-      detail: `${filledList(identity.audiences)} ${filledList(identity.audiences) === 1 ? 'audience is' : 'audiences are'} defined.`,
+      detail: `${filledList(identity.audiences)} audiences defined.`,
       hint: 'Set audiences to the two to four groups the brand addresses.',
       id: 'products-audiences',
       passed: filledList(identity.audiences) >= 1,
@@ -552,7 +552,7 @@ function productChecks(identity: BrandIdentity): Check[] {
       title: 'Name the audiences',
     },
     {
-      detail: `${filledList(identity.proof)} proof ${filledList(identity.proof) === 1 ? 'point is' : 'points are'} listed.`,
+      detail: `${filledList(identity.proof)} proof points.`,
       hint: 'Set proof to verifiable proof points the brand publishes (customer names, published metrics) with the source in sourceNotes. Never invent numbers.',
       id: 'products-proof',
       passed: filledList(identity.proof) >= 1,
@@ -596,8 +596,8 @@ export function brandProofCustomerNames(identity: BrandIdentity): string[] {
 function customersCheck(identity: BrandIdentity): Check {
   const mixed = brandProofCustomerNames(identity);
   return {
-    detail: mixed.length ? `The proof list holds customer names: ${mixed.slice(0, 4).join(', ')}. Templates need them apart from proof statements.` : 'Customer names and proof statements are kept apart.',
-    fix: mixed.length ? { id: 'separate-customers', label: 'Move Names to Customers' } : undefined,
+    detail: mixed.length ? `proof holds customer names (${mixed.slice(0, 4).join(', ')}); templates need them apart from proof statements.` : 'Customer names and proof statements are kept apart.',
+    fix: mixed.length ? { id: 'separate-customers', label: 'Move names to customers' } : undefined,
     hint: 'Put customer or client names in customers and keep proof for statements such as published metrics. Use only names the brand shows publicly.',
     id: 'products-customers',
     passed: mixed.length === 0,
@@ -609,7 +609,7 @@ function customersCheck(identity: BrandIdentity): Check {
 
 function applicationChecks(identity: BrandIdentity): Check[] {
   return [{
-    detail: `${identity.applications.length} ${identity.applications.length === 1 ? 'application is' : 'applications are'} defined.`,
+    detail: `${identity.applications.length} applications defined.`,
     hint: 'Add applications for the places the brand really appears (website, product UI, docs, social, email, deck, event), each with a format and intent.',
     id: 'applications-range',
     passed: identity.applications.length >= 3,
@@ -637,7 +637,7 @@ function namingChecks(identity: BrandIdentity): Check[] {
       detail: identity.socialHandle && !identity.socialHandle.startsWith('@')
         ? `Social handle "${identity.socialHandle}" does not start with @.`
         : 'Social handle format is consistent.',
-      fix: identity.socialHandle && !identity.socialHandle.startsWith('@') ? { id: 'social-handle', label: 'Prefix the Handle with @' } : undefined,
+      fix: identity.socialHandle && !identity.socialHandle.startsWith('@') ? { id: 'social-handle', label: 'Prefix the handle with @' } : undefined,
       hint: 'Set socialHandle to the brand\'s handle starting with @.',
       id: 'naming-social-handle',
       passed: !identity.socialHandle || identity.socialHandle.startsWith('@'),
@@ -665,12 +665,10 @@ function shortNameCheck(identity: BrandIdentity): Check {
   return {
     detail: passed
       ? `Short name ${shortName} is set.`
-      : !shortName
-        ? 'No short name is set.'
-        : shortName.length < 2
-          ? `Short name "${shortName}" is one letter, so layouts that print it look like a placeholder.`
-          : `Short name "${shortName}" should be one word that starts with a capital, such as GT, BSMNT or Stripe.`,
-    fix: lowercase ? { id: 'short-name', label: 'Capitalize the Short Name' } : undefined,
+      : shortName.length < 2
+        ? `Short name "${shortName}" is one letter; layouts that print it read as a placeholder.`
+        : `Short name "${shortName}" should be one word that starts with a capital, such as GT, BSMNT or Stripe.`,
+    fix: lowercase ? { id: 'short-name', label: 'Capitalize the short name' } : undefined,
     hint: 'Set shortName to the short form the brand itself uses: its abbreviation (GT, BSMNT) or, for a one-word brand, its name (Stripe). One word, up to eight characters.',
     id: 'naming-short-name',
     passed,

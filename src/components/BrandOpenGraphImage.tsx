@@ -559,22 +559,22 @@ export default function BrandOpenGraphImage({
 
 /** The home card: the landing hero's headline and lead, and the license. */
 export const HOME_OPEN_GRAPH_CARD = {
-  description: 'Set your logos, fonts and colors once, and every Glyphfield tool uses them.',
-  highlightedTitle: 'from your brand.',
+  description: 'Build identity systems, motion, graphics, and product-ready artifacts in one connected workspace.',
+  highlightedTitle: 'the whole brand.',
   note: 'Free and open source under the MIT License.',
-  title: 'Start every design from your brand.',
+  title: 'One studio for the whole brand.',
   url: 'glyphfield.com',
 } as const satisfies BrandOpenGraphImageProps;
 
 export const HOME_OPEN_GRAPH_ALT =
-  'The Glyphfield mark and the headline “Start every design from your brand.” next to a violet dithered swirl.';
+  'The Glyphfield mark and the headline “One studio for the whole brand.” next to a violet dithered swirl.';
 
 /** The Studio card; the route adds the Design Lab capture. */
 export const STUDIO_OPEN_GRAPH_CARD = {
   note: 'Projects and uploaded files stay in your browser.',
-  title: 'Make graphics, motion and slides from one brand.',
+  title: 'Make motion, graphics, and templates from one identity.',
   url: 'glyphfield.com/studio',
 } as const satisfies BrandOpenGraphImageProps;
 
 export const STUDIO_OPEN_GRAPH_ALT =
-  'The headline “Make graphics, motion and slides from one brand.” next to a capture of Design Lab in the Glyphfield Studio.';
+  'The headline “Make motion, graphics, and templates from one identity.” next to a capture of the Glyphfield Studio Design Lab.';

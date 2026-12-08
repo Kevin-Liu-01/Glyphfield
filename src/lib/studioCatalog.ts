@@ -47,7 +47,7 @@ export const STUDIO_CATEGORIES: readonly StudioToolCategory[] = [
 export const STUDIO_TOOLS: readonly StudioTool[] = [
   {
     category: 'Brand',
-    description: 'Edit the brand every tool reads: logos, fonts, colors, voice, strategy and layout defaults.',
+    description: 'Edit the shared identity, asset library, font files, colors, voice, strategy, and system defaults used everywhere.',
     id: 'identity',
     keywords: ['brand settings', 'identity', 'assets', 'asset library', 'fonts', 'font upload', 'colors', 'typography', 'logos', 'strategy', 'voice', 'foundations'],
     name: 'Brand identity',
@@ -55,7 +55,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Brand',
-    description: 'Apply the brand to email, product, developer, social, editorial, event and print templates.',
+    description: 'Apply the active identity across digital, developer, social, editorial, event, and physical touchpoints.',
     id: 'brand-elements',
     keywords: [
       'email',
@@ -79,7 +79,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Brand',
-    description: 'Lay the brand out as an application showcase or a system board, then export a PNG.',
+    description: 'Compose the identity as an application showcase or complete system board, then export a high-resolution PNG.',
     id: 'design-board',
     keywords: ['brand board', 'design board', 'moodboard', 'style tile', 'identity', 'guidelines'],
     name: 'Moodboard',
@@ -87,7 +87,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Brand',
-    description: 'Read and export a brand book built from the active identity.',
+    description: 'Read, review, and export a complete editorial brand book generated from the active identity system.',
     id: 'brand-book',
     keywords: ['brand book', 'brand guide', 'guidelines', 'standards', 'manual', 'identity book', 'pdf', 'foundations', 'logo', 'typography', 'color', 'illustration', 'iconography', 'composition', 'showcase'],
     name: 'Brand book',
@@ -95,7 +95,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Motion',
-    description: 'Animate text, logos and images with keyframes, transitions and audio, then export GIF or MP4.',
+    description: 'Animate text and images with deterministic packages and cubic Bézier timing.',
     id: 'animation',
     keywords: ['gif', 'morph', 'typing', 'crossfade', 'frames', 'cubic bezier'],
     name: 'Animation',
@@ -103,7 +103,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Motion',
-    description: 'Import, recolor, trim and export Lottie JSON or .lottie animations.',
+    description: 'Import, recolor, trim, preview, and export Lottie JSON or .lottie vector animation.',
     id: 'lottie',
     keywords: ['lottie', 'dotlottie', 'vector animation', 'json animation', 'playback', 'trim', 'recolor'],
     name: 'Lottie',
@@ -111,7 +111,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Foundations',
-    description: 'Place text, images, stickers, shaders and effects on artboards, then export PNG, JPG, GIF or MP4.',
+    description: 'Explore with loose layers on an open canvas, then frame type, images, stickers, effects, and shaders into export-ready artboards.',
     id: 'material',
     keywords: [
       'design lab',
@@ -151,7 +151,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Expressions',
-    description: 'Make social preview images with the brand fonts, logos and backgrounds.',
+    description: 'Compose repeatable social previews with fonts, logos, and background assets.',
     id: 'opengraph',
     keywords: ['open graph', 'og image', 'social preview', 'font upload', 'logo upload'],
     name: 'OpenGraph',
@@ -159,7 +159,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Foundations',
-    description: 'Edit color scales, light and dark roles and contrast pairs in OKLCH and HEX.',
+    description: 'Inspect semantic colors in HEX and OKLCH across light and dark surfaces.',
     id: 'colors',
     keywords: ['palette', 'hex', 'oklch', 'tokens', 'primary', 'secondary', 'accent'],
     name: 'Color tokens',
@@ -167,7 +167,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Foundations',
-    description: 'Set the type roles, the type scale and variable font axes, or load a font file.',
+    description: 'Compare primary, secondary, accent, and code faces or load a local font file.',
     id: 'typography',
     keywords: ['font selector', 'font upload', 'type scale', 'primary', 'secondary', 'accent', 'code'],
     name: 'Typography',
@@ -175,7 +175,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Expressions',
-    description: 'Make syntax-highlighted code cards for TypeScript, Python and Bash.',
+    description: 'Render Prism-tokenized TypeScript, Python, and Bash cards with matching PNG output.',
     id: 'terminal',
     keywords: ['code', 'syntax', 'cli', 'typescript', 'python', 'bash', 'language colors'],
     name: 'Terminal card',
@@ -183,7 +183,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Expressions',
-    description: 'Place the brand logo next to a partner logo at matching optical sizes.',
+    description: 'Build an optically balanced active-brand and partner logo lockup.',
     id: 'partnership',
     keywords: ['partner', 'partnership lockup', 'co-brand', 'sponsor', 'logo upload'],
     name: 'Partnership lockup',
@@ -191,7 +191,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Expressions',
-    description: 'Make blog cover images with the brand type and a background texture.',
+    description: 'Create reusable editorial covers with controlled type and texture.',
     id: 'blog',
     keywords: ['blog cover', 'article', 'editorial', 'texture', 'background image'],
     name: 'Blog cover',
@@ -199,7 +199,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Expressions',
-    description: 'Build 16:9 slide decks from reusable layouts.',
+    description: 'Build a complete 16:9 presentation system from multiple reusable slide layouts.',
     id: 'slides',
     keywords: ['slide templates', 'deck', 'presentation', 'keynote', 'powerpoint', 'title', 'agenda', 'quote', 'metrics', 'timeline'],
     name: 'Slide templates',
@@ -207,7 +207,7 @@ export const STUDIO_TOOLS: readonly StudioTool[] = [
   },
   {
     category: 'Components',
-    description: 'Render interface components from the brand tokens in light and dark mode, and copy their code.',
+    description: 'Review core interface controls, navigation, forms, feedback, data, and commerce patterns.',
     id: 'buttons',
     keywords: ['component library', 'buttons', 'inputs', 'forms', 'navigation', 'modal', 'toast', 'table', 'pricing', 'cards'],
     name: 'Component library',

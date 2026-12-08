@@ -151,7 +151,7 @@ function buildDividerLayer({ fg, id, input, page, s }: LayerContext): LayerBuild
 
 function buildShaderLayer({ id, input, page }: LayerContext): LayerBuild {
   const materialId = input.materialId ?? SHADER_LIBRARY_DEFAULT_IDS.surface;
-  if (!/^[a-z0-9-]+$/.test(materialId)) throw new TypeError('materialId must be a shader library ID from /api/materials.');
+  if (!/^[a-z0-9-]+$/.test(materialId)) throw new TypeError('materialId must be a Shader Library id from /api/materials.');
   const assetId = `shader:${materialId}`;
   const element = newExpressionElement(id, 'Shader background', 'shader', centered(page, page.width, page.height, input.bounds ?? { x: 0, y: 0 }), { materialId, tint: 'none' });
   return {

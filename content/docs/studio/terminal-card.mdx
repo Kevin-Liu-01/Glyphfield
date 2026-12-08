@@ -4,11 +4,11 @@ description: Make brand-themed code windows with file tabs, highlighted lines an
 icon: Braces
 ---
 
-Terminal card renders a code window in the identity's code font, with a color theme built from the identity's colors. Its tool ID is `terminal`. It is one of the [expression tools](/docs/studio/templates). Each built-in identity starts with code from its own product, for example a `gt-next` component for General Translation, a PaymentIntent for Stripe, a Worker for Cloudflare, `docs.json` for Mintlify and utility classes for Tailwind CSS. A custom identity starts from the code snippet saved in its identity when it has one. Otherwise it starts from a `brand.ts` file with the identity's name, tagline and accent color.
+Terminal card (tool ID `terminal`) renders a code window in the identity's code font, with a color theme built from the identity's colors. It is one of the [expression tools](/docs/studio/templates). Each built-in identity starts with code from its own product, for example a `gt-next` component for General Translation, a PaymentIntent for Stripe, a Worker for Cloudflare, `docs.json` for Mintlify and utility classes for Tailwind CSS. A custom identity starts from the code snippet saved in its identity when it has one. Otherwise it starts from a `brand.ts` file with the identity's name, tagline and accent color.
 
 <DocsMediaGrid>
-  <DocsMedia alt='General Translation terminal card in the expression editor with two file tabs and a highlighted line' caption='Card layout' src='/screenshots/studio-gt-terminal-dark-2026.webp' />
-  <DocsMedia alt='Stripe terminal card with long lines wrapped inside the code window' caption='Split layout with wrapped lines' src='/screenshots/studio-stripe-terminal-light-2026.png' />
+  <DocsMedia alt='General Translation terminal card in the expression editor with two file tabs and a highlighted line' caption='Card layout' meta='1200 × 630 · dark chrome' src='/screenshots/studio-gt-terminal-dark-2026.webp' />
+  <DocsMedia alt='Stripe terminal card with long lines wrapped inside the code window' caption='Split layout with wrapped lines' meta='Stripe · light chrome' src='/screenshots/studio-stripe-terminal-light-2026.png' />
 </DocsMediaGrid>
 
 ## Content controls
@@ -26,16 +26,7 @@ Highlighted lines get a tinted band and an accent rule at the left edge.
 
 ## Code window
 
-Select the code window to reach its inspector section:
-
-| Control | Values |
-| --- | --- |
-| **Theme** | Brand dark, Brand light or Classic dark |
-| **Chrome** | File tabs, Window or None |
-| **Line numbers** | On or off |
-| **Code size** | 9 to 48 px |
-| **Code line height** | 100 to 240% |
-| **Window radius** | 0 to 64 px |
+Select the code window to reach its inspector section: **Theme** (Brand dark, Brand light or Classic dark), **Chrome** (File tabs, Window or None), **Line numbers**, **Code size** (9–48 px), **Code line height** (100–240%) and **Window radius** (0–64 px).
 
 - In the two brand themes, token colors come from the identity's color roles. Each token color is mixed toward the text color until it reaches a contrast of 4.5:1 against the window, or 3:1 for comments and punctuation. Classic dark uses a fixed palette.
 - Long lines wrap inside the window after a space or a punctuation mark. A continuation row is indented two spaces past the line's own indent and has no line number. A highlighted line keeps its band across all of its rows.
@@ -55,7 +46,7 @@ Terminal card uses the seven social formats listed in [Expression tools](/docs/s
 
 ## Export
 
-**Export PNG** renders the card at 2×. **More Exports → Export SVG** downloads a self-contained SVG with the code font embedded.
+**Export PNG** renders the card at 2×. **More exports → Export SVG** downloads a self-contained SVG with the code font embedded.
 
 ## Browser actions
 

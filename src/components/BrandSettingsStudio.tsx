@@ -115,7 +115,7 @@ async function waitForActiveIdentityProject(id: string, timeoutMs = 15_000): Pro
       // The new workspace is still mounting.
     }
   }
-  throw new Error(`Project ${id} was created, but its Brand identity workspace did not open in time. Read window.glyphfield.studio again.`);
+  throw new Error(`Project ${id} was created but its Brand identity workspace did not open in time; read window.glyphfield.studio again.`);
 }
 
 function inputObject(input: unknown): Record<string, unknown> {
@@ -253,7 +253,7 @@ export default function BrandSettingsStudio({
 
   async function save(): Promise<{ saved: true }> {
     const save = onSaveRef.current;
-    if (!save) throw new Error('Saving is not available here. Use the Save Changes notice.');
+    if (!save) throw new Error('Saving is unavailable here; use the Save changes notice.');
     save(current());
     await waitForCommit();
     return { saved: true };
@@ -332,7 +332,7 @@ export default function BrandSettingsStudio({
 
   async function createProject(input: unknown) {
     const host = brandProjectHost();
-    if (!host) throw new Error('identity.project.create needs the Glyphfield Studio. Open /studio.');
+    if (!host) throw new Error('identity.project.create needs the Glyphfield Studio; open /studio.');
     const parsed = parseBrandProjectCreateInput(input);
     const identities = host.identities();
     const prepared = prepareBrandProject(parsed, identities);

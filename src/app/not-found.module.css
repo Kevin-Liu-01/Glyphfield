@@ -44,7 +44,7 @@
 .header {
   min-height: 64px;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   border-bottom: 1px solid var(--marketing-v5-line);
 }
@@ -65,6 +65,24 @@
 .brandMark {
   width: 30px;
   height: 30px;
+}
+
+.headerStatus,
+.canvasMeta,
+.statusBar,
+.layerStrip small,
+.layerStrip b,
+.selectionLabel,
+.coordinateX,
+.coordinateY {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.headerStatus {
+  color: var(--marketing-v5-muted);
+  font-size: 0.58rem;
 }
 
 .headerActions {
@@ -210,6 +228,15 @@
   background-size: 18px 18px;
 }
 
+.canvasMeta {
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--marketing-v5-muted);
+  font-size: 0.5rem;
+}
+
 .artboard {
   position: relative;
   width: 100%;
@@ -237,6 +264,24 @@
 .corner[data-corner='bottom-left'] { bottom: -1px; left: -1px; clip-path: polygon(0 0, 0 100%, 100% 100%); }
 .corner[data-corner='bottom-right'] { right: -1px; bottom: -1px; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
 
+.coordinateX,
+.coordinateY {
+  position: absolute;
+  color: var(--marketing-v5-muted);
+  font-size: 0.46rem;
+}
+
+.coordinateX {
+  top: 0.8rem;
+  right: 1rem;
+}
+
+.coordinateY {
+  top: 1rem;
+  left: 0.75rem;
+  writing-mode: vertical-rl;
+}
+
 .selection {
   position: absolute;
   top: 50%;
@@ -245,6 +290,19 @@
   aspect-ratio: 1.7;
   border: 1.5px solid #7651ee;
   transform: translate(-50%, -54%) rotate(-2deg);
+}
+
+.selectionLabel {
+  position: absolute;
+  top: -20px;
+  left: -1.5px;
+  height: 20px;
+  padding: 0 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  background: #7651ee;
+  font-size: 0.45rem;
 }
 
 .rotationHandle {
@@ -314,6 +372,95 @@
   mix-blend-mode: multiply;
   opacity: 0.9;
   transform: translate(-50%, -50%) rotate(-13deg);
+}
+
+.layerStrip {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  min-height: 54px;
+  padding: 0.55rem 0.65rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--marketing-v5-line);
+  background: color-mix(in srgb, var(--marketing-v5-paper) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.layerIcon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--marketing-v5-line);
+  border-radius: 4px;
+  color: #7651ee;
+}
+
+.layerIcon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.layerStrip > span:nth-child(2) {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.layerStrip strong {
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 580;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layerStrip small,
+.layerStrip b {
+  color: var(--marketing-v5-muted);
+  font-size: 0.42rem;
+  font-weight: 500;
+}
+
+.layerStrip b {
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--marketing-v5-line);
+  border-radius: 3px;
+}
+
+.statusBar {
+  min-height: 34px;
+  padding: 0 0.85rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--marketing-v5-line);
+  color: var(--marketing-v5-muted);
+  font-size: 0.46rem;
+}
+
+.statusBar span:nth-child(2) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.statusBar span:last-child {
+  text-align: right;
+}
+
+.statusBar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7651ee;
+  box-shadow: 0 0 0 3px rgb(118 81 238 / 0.12);
 }
 
 :global(.dark) .shell {
@@ -398,7 +545,14 @@
     outline: 0;
   }
 
-  .headerStudioLink span {
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .headerStatus,
+  .headerStudioLink span,
+  .statusBar span:first-child,
+  .statusBar span:last-child {
     display: none;
   }
 
@@ -437,6 +591,19 @@
 
   .errorCode {
     font-size: clamp(5.5rem, 28vw, 8.5rem);
+  }
+
+  .layerStrip b {
+    display: none;
+  }
+
+  .layerStrip {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .statusBar {
+    grid-template-columns: 1fr;
+    justify-items: center;
   }
 }
 

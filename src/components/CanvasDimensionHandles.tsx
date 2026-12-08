@@ -144,7 +144,7 @@ export default function CanvasDimensionHandles({
       <button
         aria-label='Resize animation canvas'
         className='canvas-dimension-handle canvas-dimension-handle-corner'
-        title='Hold Shift to keep the aspect ratio.'
+        title='Drag to resize canvas. Hold Shift to preserve its aspect ratio.'
         type='button'
         {...sharedHandlers('both')}
       >

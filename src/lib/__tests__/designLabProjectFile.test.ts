@@ -237,7 +237,7 @@ describe('editable Design Lab project files', () => {
 
   it('rejects oversized input before reading and sanitizes the download name', async () => {
     const text = vi.fn();
-    await expect(readDesignLabProjectFile({ size: DESIGN_LAB_PROJECT_FILE_MAX_BYTES + 1, text })).rejects.toThrow(/128 MiB/);
+    await expect(readDesignLabProjectFile({ size: DESIGN_LAB_PROJECT_FILE_MAX_BYTES + 1, text })).rejects.toThrow(/128 MB/);
     expect(text).not.toHaveBeenCalled();
     const artifact = await prepareDesignLabProjectFile(fixture(), '../bad/name.json', async () => PNG);
     expect(artifact.fileName).toBe('..-bad-name.glyphfield.json');

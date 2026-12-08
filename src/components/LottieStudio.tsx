@@ -351,7 +351,7 @@ function loadExportPlayer(data: ArrayBuffer | LottieDocument, fit: Fit, width: n
       renderConfig: { autoResize: false, devicePixelRatio: 1, freezeOnOffscreen: false, quality: 100 },
       useFrameInterpolation: interpolate,
     });
-    const timeout = window.setTimeout(() => { player.destroy(); reject(new Error('The Lottie animation took too long to load for export. Try again.')); }, 10_000);
+    const timeout = window.setTimeout(() => { player.destroy(); reject(new Error('The Lottie animation took too long to load for export.')); }, 10_000);
     player.addEventListener('load', () => { window.clearTimeout(timeout); resolve({ player, surface }); });
     player.addEventListener('loadError', () => { window.clearTimeout(timeout); player.destroy(); reject(new Error('The Lottie animation could not be loaded for export.')); });
   });
@@ -395,7 +395,7 @@ function rasterizeImageDataUrl(
 
 function copyWebGlFrame(canvas: HTMLCanvasElement): HTMLCanvasElement {
   const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
-  if (!gl) throw new Error('This browser could not read the Lottie frame. Try another browser.');
+  if (!gl) throw new Error('The Lottie frame buffer is unavailable.');
   const width = gl.drawingBufferWidth;
   const height = gl.drawingBufferHeight;
   const source = new Uint8Array(width * height * 4);
@@ -412,7 +412,7 @@ function copyWebGlFrame(canvas: HTMLCanvasElement): HTMLCanvasElement {
   snapshot.width = width;
   snapshot.height = height;
   const context = snapshot.getContext('2d');
-  if (!context) throw new Error('This browser could not draw the Lottie frame. Try another browser.');
+  if (!context) throw new Error('The Lottie export surface is unavailable.');
   context.putImageData(new ImageData(flipped, width, height), 0, 0);
   return snapshot;
 }
@@ -436,7 +436,7 @@ function renderLottieFrame({
     surface.height = height;
     let settled = false;
     let player: DotLottie;
-    const timeout = window.setTimeout(() => finish(new Error('The Lottie frame took too long to render. Try again.')), 8000);
+    const timeout = window.setTimeout(() => finish(new Error('The Lottie frame took too long to render.')), 8000);
 
     const finish = (error?: Error) => {
       if (settled) return;
@@ -465,7 +465,7 @@ function renderLottieFrame({
       player.setFrame(Math.max(0, Math.min(frame, player.totalFrames - 1)));
       finish();
     };
-    const handleError = () => finish(new Error('The Lottie frame could not be rendered. Try again.'));
+    const handleError = () => finish(new Error('The Lottie frame could not be rendered.'));
 
     void preloadLottieRuntime();
     player = new DotLottie({
@@ -870,7 +870,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
       lastFrameUpdateRef.current = now;
       frames.publish(Math.round(nextFrame));
     };
-    const handleLoadError = () => setError(gt('This Lottie file could not be loaded. Try another file.'));
+    const handleLoadError = () => setError(gt('This Lottie file could not be loaded.'));
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => {
       // Flush the exact stopped pose instead of retaining a throttled display
@@ -1022,7 +1022,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
       const nextSource: LottieSource = {
         category: gt('Imported'),
         data,
-        description: gt('This file was imported from your computer and stays in this browser.'),
+        description: gt('Local file. It remains in this browser session.'),
         fileName: file.name,
         format: isDotLottie ? 'dotlottie' : 'json',
         id: crypto.randomUUID(),
@@ -1032,7 +1032,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
       };
       selectSource(nextSource);
     } catch {
-      setError(gt('This file is not valid Lottie data. Choose another .lottie or JSON file.'));
+      setError(gt('The selected file is not valid Lottie data.'));
     }
   }
 
@@ -1381,7 +1381,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
 
   /** Validated patch over the current edits; every listed field replaces the stored one. */
   function applyLottieEditPatch(input: unknown) {
-    if (source.format !== 'json') throw new Error('Layer, color and text edits apply to Lottie JSON. .lottie bundles keep their embedded artwork.');
+    if (source.format !== 'json') throw new Error('Layer, colour, and text edits apply to Lottie JSON. .lottie bundles keep their embedded artwork.');
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('lottie.edit requires { hiddenLayers?, colorMap?, textOverrides?, markers?, recolor?, brandLogo? }.');
     const patch = input as Record<string, unknown>;
     const allowed = new Set(['brandLogo', 'colorMap', 'hiddenLayers', 'markers', 'recolor', 'textOverrides']);
@@ -1453,7 +1453,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
       output.height = canvas.height;
       const context = output.getContext('2d', { willReadFrequently: true });
       const gl = loaded.surface.getContext('webgl2') ?? loaded.surface.getContext('webgl');
-      if (!context || !gl) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
+      if (!context || !gl) throw new Error('Canvas rendering is unavailable.');
       const readback = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
       const frame = new ImageData(gl.drawingBufferWidth, gl.drawingBufferHeight);
       const renderFrame = async ({ timeMs }: { timeMs: number }) => {
@@ -1503,7 +1503,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
       setError(null);
       await exportMotion(format);
     } catch (exportError) {
-      setError(exportError instanceof Error ? exportError.message : gt('The Lottie export failed. Try again.'));
+      setError(exportError instanceof Error ? exportError.message : gt('The Lottie motion export failed.'));
     }
   }
 
@@ -1617,7 +1617,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
           <ExportPreview asset={lastExport} />
           <Button disabled={!portableLottie.document || isSourceTransitioning || exporting} onClick={() => void downloadPng()} type='button' variant='outline'>
             <ImageDown aria-hidden='true' />
-            <T>Export Frame</T>
+            <T>Export frame</T>
           </Button>
           <Button aria-label={gt('Export Lottie GIF')} disabled={isSourceTransitioning || exporting} onClick={() => void requestMotionExport('gif')} type='button' variant='outline'>
             <Download aria-hidden='true' />
@@ -1660,7 +1660,10 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
           label={gt('Lottie sources')}
           storageKey={`lottie-source-v2-${identity.id}`}
         >
-          <LabPanelHeading title={<T>Lottie sources</T>} />
+          <LabPanelHeading
+            description={<T>Import a file or start from a production-ready motion study.</T>}
+            title={<T>Lottie sources</T>}
+          />
           <InspectorSection index='01' title={<T>Source</T>}>
             <label className='flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-input px-4 py-5 text-sm font-medium hover:bg-muted'>
               <Upload aria-hidden='true' className='size-4' />
@@ -1698,7 +1701,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
               <T>Browse LottieFiles</T>
               <ExternalLink aria-hidden='true' className='size-3.5' />
             </a>
-            <p className='text-xs leading-5 text-muted-foreground'><T>Imported files stay in this browser. Check the license before you share someone else's animation.</T></p>
+            <p className='text-xs leading-5 text-muted-foreground'><T>Imported files stay local. Verify the license before redistributing third-party animation work.</T></p>
           </InspectorSection>
         </StudioSidebar>
     );
@@ -1713,7 +1716,10 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
           side='right'
           storageKey={`lottie-properties-v2-${identity.id}`}
         >
-          <LabPanelHeading title={source.name} />
+          <LabPanelHeading
+            description={<T>Shape playback, art direction, and delivery for this animation.</T>}
+            title={source.name}
+          />
           <InspectorSection index='02' title={<T>Playback</T>}>
             <div className='grid grid-cols-2 gap-2'>
               <Button onClick={togglePlayback} type='button' variant='outline'>
@@ -1751,7 +1757,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
           <InspectorSection index='04' title={<T>Layers</T>}>
             {source.format === 'json' ? (
               <>
-                <p className='text-xs leading-5 text-muted-foreground'><T>Exports include your edits. The original file stays unchanged.</T></p>
+                <p className='text-xs leading-5 text-muted-foreground'><T>Hide layers or rewrite text. Edits stay non-destructive: the source document is kept and exports carry the edited result.</T></p>
                 <LottieLayerControls
                   hiddenLayers={edits.hiddenLayers}
                   layers={layerSummaries}
@@ -1761,7 +1767,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
                   textOverrides={edits.textOverrides}
                 />
               </>
-            ) : <p className='text-xs leading-5 text-muted-foreground'><T>Layers in a .lottie file cannot be edited here. Import the JSON version to hide layers or edit text.</T></p>}
+            ) : <p className='text-xs leading-5 text-muted-foreground'><T>.lottie bundles keep their embedded layers. Import the JSON to hide layers or edit text.</T></p>}
           </InspectorSection>
 
           <InspectorSection index='05' title={<T>Appearance</T>}>
@@ -1788,7 +1794,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
             {transparent || backgroundStyle === 'shader' ? null : <ColorControl ariaLabel={gt('Canvas background')} label={<T>Canvas background</T>} onChange={updateBackground} value={background} />}
             {source.format === 'json' ? (
               <div className='flex flex-col gap-3'>
-                <p className='text-xs leading-5 text-muted-foreground'><T>Start from the studio palette, a monochrome palette or this brand's colors.</T></p>
+                <p className='text-xs leading-5 text-muted-foreground'><T>Start with a crisp studio palette, switch to monochrome, or pull colors from this brand. Every slot stays editable.</T></p>
                 <div className='grid grid-cols-3 gap-1.5'>
                   <Button onClick={useStudioPalette} size='sm' type='button' variant='outline'><T>Studio</T></Button>
                   <Button onClick={useMonochromePalette} size='sm' type='button' variant='outline'><T>Mono</T></Button>
@@ -1810,7 +1816,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
                 {brandLogoAsset ? <LottieBrandLogoToggle checked={showBrandLogo} onChange={setBrandLogoVisible} /> : null}
                 {recolor === 'source' ? (
                   <div className='flex flex-col gap-2 border-t border-border pt-3'>
-                    <p className='text-sm font-medium'><T>File colors</T></p>
+                    <p className='text-sm font-medium'><T>Document colours</T></p>
                     <LottieSourceColorControls
                       colorMap={edits.colorMap}
                       colors={discoveredColors}
@@ -1822,11 +1828,12 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
                   </div>
                 ) : null}
               </div>
-            ) : <p className='text-xs leading-5 text-muted-foreground'><T>Colors in a .lottie file cannot be changed here. Import the JSON version to recolor it.</T></p>}
+            ) : <p className='text-xs leading-5 text-muted-foreground'><T>Generic .lottie bundles keep their embedded colors. Recolor JSON artwork here, or use named dotLottie themes when the source provides them.</T></p>}
           </InspectorSection>
 
           {transparent || backgroundStyle !== 'shader' ? null : (
             <InspectorSection index='06' title={<T>Live material</T>}>
+              <p className='text-xs leading-5 text-muted-foreground'><T>Use the same shaders, palettes, look presets, and motion parameters available in Design Lab and Animation.</T></p>
               <LiveMaterialControls
                 identity={identity}
                 materialId={materialId}
@@ -1885,7 +1892,7 @@ export default function LottieStudio({ active = true, identity }: { active?: boo
   function renderSourceDrawer() {
     return sourceOpen && portableLottie.source ? (
         <SourceCodeDrawer
-          format='JSON · Lottie composition'
+          format='JSON · portable Lottie composition'
           onApply={applyWorkspaceSource}
           onClose={() => setSourceOpen(false)}
           source={portableLottie.source}

@@ -57,8 +57,8 @@ describe('BrandIdentity source contract', () => {
     const issues = errors(identity);
     const byPath = Object.fromEntries(issues.map((item) => [item.path, item]));
 
-    expect(byPath['colors[1].hex']?.message).toBe('colors[1].hex must be a six-digit HEX color such as "#1A2B3C". Glyphfield received "#FFF".');
-    expect(byPath['typography[0].role']?.message).toContain('must be one of Display, Body, Accent, Code. Glyphfield received "Heading"');
+    expect(byPath['colors[1].hex']?.message).toBe('colors[1].hex must be a six-digit HEX color such as "#1A2B3C"; received "#FFF".');
+    expect(byPath['typography[0].role']?.message).toContain('must be one of Display, Body, Accent, Code; received "Heading"');
     expect(byPath['assets[0].path']).toMatchObject({ code: 'remote_url' });
     expect(byPath['colorPairings[0].foreground']?.message).toContain('does not match any colors[].id');
     expect(byPath.name).toMatchObject({ code: 'required' });

@@ -100,7 +100,7 @@ export default function StudioArtboardBar({
             dimensions={dimensions}
             onArtboardNameChange={onRename}
             onDimensionsChange={onDimensionsChange}
-          /> : <span className='studio-artboard-summary'>Not exported</span>}
+          /> : <span className='studio-artboard-summary'>Loose layers · no bounds</span>}
         </div>
       </div>
       <span className='studio-artboard-summary animation-artboard-summary' data-slot='artboard-summary'>{summary}</span>
@@ -123,7 +123,7 @@ export default function StudioArtboardBar({
         ) : null}
       </div>
       <StudioContextMenu
-        detail={unframed ? 'Not exported' : active ? `${dimensions.width} × ${dimensions.height}` : undefined}
+        detail={unframed ? 'Loose layers · no bounds' : active ? `${dimensions.width} × ${dimensions.height}` : undefined}
         label={active?.name ?? contextMenuLabel}
         onClose={() => setMenuPosition(null)}
         position={menuPosition}

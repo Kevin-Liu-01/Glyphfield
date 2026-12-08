@@ -4,13 +4,14 @@ description: Apply the brand identity to 89 templates for email, product, develo
 icon: LayoutGrid
 ---
 
-Brand elements applies the active brand identity to a catalog of 89 templates. Its tool ID is `brand-elements`. Each element renders on an artboard at its own pixel size with the identity's fonts, colors, corner radius, logos and graphic device, then scales to fit the canvas. Select an element, edit its copy on the artboard or in the inspector, adjust the composition, and export a PNG, an HTML email or a JSON brief.
+Brand elements (tool ID `brand-elements`) is the Glyphfield Studio tool that applies the active brand identity to a catalog of 89 templates. Each element renders on an artboard at its own pixel size with the identity's fonts, colors, corner radius, logos and graphic device, then scales to fit the canvas. Select an element, edit its copy on the artboard or in the inspector, adjust the composition, and export a PNG, an HTML email or a JSON brief.
 
-Every template takes its content from the identity: products and their one-line summaries, the code sample and install command, the sample person and event, proof, customers and published plans. [Brand identity](/docs/studio/brand-settings#voice--strategy) describes these fields. A template does not fall back to Glyphfield's own product copy.
+Every template takes its content from the identity: products and their one-line summaries, proof, customers, published plans, the code sample and install command, and the sample person and event (see [Brand identity](/docs/studio/brand-settings#voice--strategy)). A template does not fall back to Glyphfield's own product copy.
 
 <DocsMedia
   alt='General Translation Brand elements workspace with the element catalog and a rendered welcome email'
   caption='Brand elements for General Translation'
+  meta='89 elements · 7 categories'
   src='/screenshots/studio-gt-brand-elements-dark-2026.webp'
 />
 
@@ -20,12 +21,12 @@ Every template takes its content from the identity: products and their one-line 
 | --- | --- |
 | Tool header | **File** (**Export PNG at 2×**, **Export HTML email**, **Download element brief** and **Advanced** → **Edit source code**) and **Export PNG** |
 | Left sidebar | A search field that matches name, category, description, size, format and keywords, the **Brand element category** select (**All elements** or one of seven categories), and the catalog grouped by category |
-| Canvas | The element at its pixel size, the element name and chips with the catalog size and format. On narrow screens the **Active brand element** select replaces the sidebar. |
+| Canvas | The element at its pixel size, the hint "Click any text on the artboard to edit it in place.", and chips with the catalog size and format. On narrow screens the **Active brand element** select replaces the sidebar. |
 | Right sidebar | The **Element editor** |
 
 ## Catalog
 
-`GET /api/elements` returns the catalog with each element's `id`, `name`, `category`, `dimensions`, `format`, `symbol`, `keywords` and `preview` family. The catalog size in `dimensions` is the intended output size. When it is a pixel size with the same proportions as the artboard and larger than it, the PNG export renders at the catalog size. The 3000 × 3000 podcast cover is one example. Component sizes such as the 420 × 560 pricing card and print sizes in millimeters or inches describe the subject, so those elements export at their artboard size. The tables list the PNG size at 1×.
+`GET /api/elements` returns the catalog with each element's `id`, `name`, `category`, `dimensions`, `format`, `symbol`, `keywords` and `preview` family. The catalog size (`dimensions`) is the intended production size. When it is a pixel size with the same proportions as the artboard and larger than it, the PNG export renders at the catalog size. The 3000 × 3000 podcast cover is one example. Component sizes such as the 420 × 560 pricing card and print sizes in millimeters or inches describe the subject, so those elements export at their artboard size. The tables list the PNG size at 1×.
 
 ### Digital (35)
 
@@ -68,7 +69,7 @@ The 26 emails render 640 px wide at their content height and export as HTML. The
 | Logo on background | `logo-background` | 1600 × 1000 | 1600 × 1000 |
 | OpenGraph image | `opengraph` | 1200 × 630 | 1200 × 630 |
 | 404 page | `error-page` | Responsive | 1440 × 900 |
-| Favicon set | `favicon-set` | 16 to 512 px | 1200 × 720 |
+| Favicon set | `favicon-set` | 16–512 px | 1200 × 720 |
 | App icon | `app-icon` | 1024 × 1024 | 1200 × 720 |
 | App store gallery | `app-store-gallery` | 1290 × 2796 | 1600 × 1400 |
 
@@ -78,7 +79,7 @@ The 26 emails render 640 px wide at their content height and export as HTML. The
 | --- | --- | --- | --- |
 | Navigation bar | `navigation-bar` | Responsive | 1440 × 520 |
 | Hero section | `hero-section` | 1440 × 760 | 1440 × 760 |
-| Feature grid | `feature-grid` | 3 to 6 cards | 1440 × 800 |
+| Feature grid | `feature-grid` | 3–6 cards | 1440 × 800 |
 | Pricing card | `pricing-card` | 420 × 560 | 1200 × 760 |
 | Testimonial card | `testimonial-card` | 640 × 400 | 1100 × 720 |
 | Form controls | `form-controls` | Responsive | 1280 × 800 |
@@ -165,10 +166,10 @@ The **Element editor** shows only the controls an element supports:
 | Section | Controls |
 | --- | --- |
 | **Content** | **Reset element**, **Headline**, **Supporting copy** and **Action**. Person elements have **Name** and **Role**. The partnership lockup has **Partner name**. |
-| **Composition** | **Layout** (Split, Stacked, Centered), **Type scale** (Compact, Balanced, Bold), **Pattern** (None, Dots, Grid, Dither) and **Pattern opacity** (0 to 100%) |
-| **Typography** | **Font role** (any identity role) and **Weight** (100 to 550) for the display type |
-| **Shared asset** | **Library asset** (an identity or proof asset, or **No shared asset**), **Placement** (Background, Header, Banner, Card) and **Asset opacity** (0 to 100%) |
-| **Artwork** | **Horizontal** and **Vertical** offset (−120 to 120 px) and **Scale** (40 to 200%) |
+| **Composition** | **Layout** (Split, Stacked, Centered), **Type scale** (Compact, Balanced, Bold), **Pattern** (None, Dots, Grid, Dither) and **Pattern opacity** (0–100%) |
+| **Typography** | **Font role** (any identity role) and **Weight** (100–550) for the display type |
+| **Shared asset** | **Library asset** (an identity or proof asset, or **No shared asset**), **Placement** (Background, Header, Banner, Card) and **Asset opacity** (0–100%) |
+| **Artwork** | **Horizontal** and **Vertical** offset (−120 to 120 px) and **Scale** (40–200%) |
 | **Color** | **Background**, **Text** and **Accent** |
 | **Brand details** | **Show logo** with the logo appearance controls (invert, dither, outline and shadow), and **Show website** |
 
@@ -182,12 +183,12 @@ The export preview is the dialog that shows an export with its file name and a d
 | --- | --- |
 | **Export PNG** | Renders the element with every edit at its PNG size and opens it in the export preview |
 | **File** → **Export PNG at 2×** | Renders at twice the PNG size and downloads it |
-| **File** → **Export HTML email** | Downloads the email as table-based HTML with inline styles. Enabled for email elements only. |
+| **File** → **Export HTML email** | Downloads a send-ready HTML email. Enabled for email elements only. |
 | **File** → **Download element brief** | Opens the JSON brief in the export preview |
 
 PNG files embed the brand fonts and are named `<identity>-<element>.png` or `<identity>-<element>@2x.png`. HTML files are named `<identity>-<element>.html`.
 
-The HTML email is a 600 px table layout with inlined styles, absolute image URLs, an Outlook MSO wrapper, a hidden preheader of up to 140 characters and a table-based button that renders in Outlook. Its footer links to **Unsubscribe** at `/account` on the identity's website. The content differs by element:
+The HTML email is a 600 px table layout with inlined styles, an Outlook (MSO) wrapper, a hidden preheader of up to 140 characters, a table-based button that renders in Outlook, and absolute image URLs. Its footer links to **Unsubscribe** at `/account` on the identity's website. The content differs by element:
 
 | Email | Content |
 | --- | --- |
@@ -217,11 +218,11 @@ The wordmark header and header art appear while **Show logo** is on. General Tra
 }
 ```
 
-Applying source selects `elementId` when it is present. It stores only the values that differ from the identity defaults, so untouched copy keeps following identity edits. Omitted settings keep their current values, so `{ "elementId": "x-post" }` only selects an element. Colors are six-digit HEX, and enum values must match the editor options. Numbers are clamped to these ranges: artwork offsets −120 to 120, artwork scale 40 to 200, opacities 0 to 100 and font weight 100 to 900. The editor displays weights up to 550. Text is limited to 400 characters for the headline, 2000 for the body, 200 for the action and the role, and 120 for the name and the partner name. Unknown keys are ignored. A version 1 document has no `elementId` and applies to the selected element.
+Applying source selects `elementId` when it is present. It stores only the values that differ from the identity defaults, so untouched copy keeps following identity edits. Omitted settings keep their current values, so `{ "elementId": "x-post" }` only selects an element. Colors are six-digit HEX, and enum values must match the editor options. Numbers are clamped: artwork offsets to ±120, artwork scale to 40–200, opacities to 0–100 and font weight to 100–900 (displayed at most 550). Text is limited to 400 characters for the headline, 2000 for the body, 200 for the action and the role, and 120 for the name and the partner name. Unknown keys are ignored. A version 1 document has no `elementId` and applies to the selected element.
 
 ## Browser API
 
-The Browser API at `window.glyphfield.studio` exposes these actions while Brand elements is the active tool. An export artifact is an object with a non-empty `blob` and a `fileName`.
+The Browser API (`window.glyphfield.studio`) exposes these actions while Brand elements is the active tool. An export artifact is an object with a non-empty `blob` and a `fileName`.
 
 | Action | Input | Output |
 | --- | --- | --- |

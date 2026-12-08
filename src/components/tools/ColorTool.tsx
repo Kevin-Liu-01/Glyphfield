@@ -142,6 +142,7 @@ function PaletteLibrary({ onAdd, onSelect, selectedId }: { onAdd: () => void; on
     <>
       <LabPanelHeading
         action={<Button aria-label={gt('Add color')} onClick={onAdd} size='icon-sm' title={gt('Add color')} type='button' variant='outline'><Plus aria-hidden='true' /></Button>}
+        description={<T>Select a token to edit it and test it in context.</T>}
         title={<T>Brand colors</T>}
       />
       <PaletteShares />
@@ -195,12 +196,12 @@ function TokenSection({ actions, id }: { actions: ColorInspectorActions; id: str
         disabled={core || total <= 1}
         onClick={() => actions.remove(id)}
         size='sm'
-        title={core ? gt('Glyphfield tools read {id}, so it cannot be removed. Edit it instead.', { id }) : undefined}
+        title={core ? gt('Glyphfield tools read {id}; edit it instead of removing it.', { id }) : undefined}
         type='button'
         variant='outline'
       >
         <Trash2 aria-hidden='true' />
-        <T>Remove Color</T>
+        <T>Remove color</T>
       </Button>
     </LabInspectorSection>
   );
@@ -221,7 +222,7 @@ function ScaleSection({ actions, id }: { actions: ColorInspectorActions; id: str
   const settings = useColorState((state) => colorScaleSettings({ colorSystem: state.colorSystem }, id));
   const resolved = resolveColorScaleSettings(settings);
   return (
-    <LabInspectorSection meta='50 to 950' title={<T>Tint and shade scale</T>}>
+    <LabInspectorSection meta='50–950' title={<T>Tint and shade scale</T>}>
       <RangeField label={<T>Lightest step</T>} max={100} min={50} onChange={(value) => actions.setScale(id, { lightest: value / 100 })} onChangeEnd={actions.finish} onChangeStart={actions.begin} step={0.5} suffix='%' value={Math.round(resolved.lightest * 1000) / 10} />
       <RangeField label={<T>Darkest step</T>} max={50} min={0} onChange={(value) => actions.setScale(id, { darkest: value / 100 })} onChangeEnd={actions.finish} onChangeStart={actions.begin} step={0.5} suffix='%' value={Math.round(resolved.darkest * 1000) / 10} />
       <RangeField label={<T>Scale chroma</T>} max={200} min={0} onChange={(value) => actions.setScale(id, { chroma: value })} onChangeEnd={actions.finish} onChangeStart={actions.begin} step={5} suffix='%' value={resolved.chroma} />
@@ -230,7 +231,7 @@ function ScaleSection({ actions, id }: { actions: ColorInspectorActions; id: str
         <StudioCheckbox aria-label={gt('Anchor the brand value')} checked={resolved.anchor} onChange={(event) => actions.commitScale(id, { anchor: event.target.checked })} />
         <span><T>Keep the exact brand value as a step</T></span>
       </label>
-      <Button disabled={!settings} onClick={() => actions.commitScale(id, null)} size='sm' type='button' variant='outline'><RotateCcw aria-hidden='true' /><T>Reset Scale</T></Button>
+      <Button disabled={!settings} onClick={() => actions.commitScale(id, null)} size='sm' type='button' variant='outline'><RotateCcw aria-hidden='true' /><T>Reset scale</T></Button>
     </LabInspectorSection>
   );
 }
@@ -247,7 +248,7 @@ function ContrastSection({ contrastId, id, onContrastChange }: { contrastId: str
     <LabInspectorSection meta={`${ratio.toFixed(2)}:1`} title={<T>Contrast check</T>}>
       <StudioSelect ariaLabel={gt('Contrast color')} onValueChange={onContrastChange} options={colors.map((entry) => ({ label: entry.name, value: entry.id }))} value={pair.id} />
       <p className='lab-section-description'>
-        {ratio >= 4.5 ? <T>Passes WCAG AA for normal text.</T> : ratio >= 3 ? <T>Passes WCAG AA for large text only.</T> : <T>The contrast is too low for text. Use this pairing only for decoration.</T>}
+        {ratio >= 4.5 ? <T>Passes WCAG AA for normal text.</T> : ratio >= 3 ? <T>Passes for large text only.</T> : <T>Use this pairing for decoration, not text.</T>}
         {' '}
         {gt('APCA Lc {value}.', { value: Math.round(apca) })}
       </p>
@@ -292,7 +293,7 @@ function RoleSection({ actions, identity, role }: { actions: ColorInspectorActio
       })}
       <Button onClick={() => { actions.setRole('light', role, null); actions.setRole('dark', role, null); }} size='sm' type='button' variant='outline'>
         <RotateCcw aria-hidden='true' />
-        {gt('Derive {role} from the Palette', { role: meta.label })}
+        {gt('Derive {role} from the palette', { role: meta.label })}
       </Button>
     </LabInspectorSection>
   );
@@ -307,7 +308,7 @@ function TokensSection({ format, identity, onCopy, onFormatChange }: { format: C
     <LabInspectorSection meta={COLOR_TOKEN_FORMATS.find(({ id }) => id === format)?.label} title={<T>Export tokens</T>}>
       <StudioSelect ariaLabel={gt('Token format')} onValueChange={(value) => { if (isColorTokenFormat(value)) onFormatChange(value); }} options={COLOR_TOKEN_FORMATS.map(({ id, label }) => ({ label: gt(label), value: id }))} value={format} />
       <pre aria-label={gt('Token preview')} className={`${styles.code} studio-scroll-area`} tabIndex={0}>{code}</pre>
-      <Button onClick={onCopy} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Copy These Tokens</T></Button>
+      <Button onClick={onCopy} size='sm' type='button' variant='outline'><Copy aria-hidden='true' /><T>Copy these tokens</T></Button>
     </LabInspectorSection>
   );
 }
@@ -678,6 +679,7 @@ function ColorTool({ identity, onIdentityChange, tool }: { identity: BrandIdenti
   const inspector = (
     <>
       <LabPanelHeading
+        description={<T>Edit perceptual channels, share, scale and roles while production values stay visible.</T>}
         title={colors.find(({ id }) => id === resolvedSelectedId)?.name ?? gt('Color')}
       />
       {selectedRole ? <RoleSection actions={inspectorActions} identity={identity} role={selectedRole} /> : null}
@@ -729,7 +731,7 @@ function ColorTool({ identity, onIdentityChange, tool }: { identity: BrandIdenti
             <>
               <Button disabled={undoDepth === 0} onClick={undo} title={undoDepth === 0 ? gt('Change a color to enable undo.') : gt('Restore the previous color value.')} type='button' variant='outline'>
                 <RotateCcw aria-hidden='true' />
-                <T>Undo Color</T>
+                <T>Undo color</T>
               </Button>
               <CopyTokensButton copied={copied} error={copyError} onCopy={() => void copyTokens()} />
             </>
@@ -757,7 +759,7 @@ function ColorTool({ identity, onIdentityChange, tool }: { identity: BrandIdenti
 function CopyTokensButton({ copied, error, onCopy }: { copied: boolean; error: boolean; onCopy: () => void }) {
   const gt = useGT();
   const icon = copied ? <Check aria-hidden='true' /> : error ? <X aria-hidden='true' /> : <Copy aria-hidden='true' />;
-  const label = copied ? <T>Copied</T> : error ? <T>Try Copy Again</T> : <T>Copy Tokens</T>;
+  const label = copied ? <T>Copied</T> : error ? <T>Try copy again</T> : <T>Copy tokens</T>;
   return <Button onClick={onCopy} title={error ? gt('Clipboard access was denied. Try again.') : undefined} type='button' variant='outline'>{icon}{label}</Button>;
 }
 
@@ -781,9 +783,9 @@ function ColorToolbar({ identity, onViewChange, view }: { identity: BrandIdentit
 function LegacyDraftNotice({ onApply, onDiscard }: { onApply: () => void; onDiscard: () => void }) {
   return (
     <div className={styles.notice} role='status'>
-      <p><T>An earlier version of this tool kept these color edits apart from the brand.</T></p>
+      <p><T>Colors edited in an earlier version of this tool were kept separately from the brand.</T></p>
       <div>
-        <Button onClick={onApply} size='sm' type='button' variant='outline'><T>Apply Earlier Edits</T></Button>
+        <Button onClick={onApply} size='sm' type='button' variant='outline'><T>Apply earlier edits</T></Button>
         <Button onClick={onDiscard} size='sm' type='button' variant='ghost'><T>Discard</T></Button>
       </div>
     </div>
@@ -824,7 +826,7 @@ function CanvasPopover({ actions, onClose, popover }: { actions: ColorInspectorA
   return (
     <aside aria-label={gt('Edit {name}', { name })} className={styles.popover} onClick={(event) => event.stopPropagation()} role='region' style={{ left: popover.left, top: popover.top }}>
       <header>
-        <div><strong>{name}</strong></div>
+        <div><strong>{name}</strong><span><T>On the canvas</T></span></div>
         <button aria-label={gt('Close color editor')} onClick={onClose} type='button'><X aria-hidden='true' /></button>
       </header>
       <PopoverColor actions={actions} id={popover.id} />
@@ -844,7 +846,7 @@ function PopoverColor({ actions, id }: { actions: ColorInspectorActions; id: str
     <>
       <ColorControl
         ariaLabel={gt('Change {name} on canvas', { name: color.name })}
-        label={<T>Exact color</T>}
+        label={<T>Edit sampled token</T>}
         onChange={(value) => actions.commitColor(id, { hex: value })}
         onOpacityChange={(value) => actions.commitOpacity(id, value)}
         onOpacityPreview={(value) => actions.previewOpacity(id, value)}

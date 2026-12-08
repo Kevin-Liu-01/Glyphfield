@@ -65,7 +65,7 @@ export async function exportGif({
   canvas.width = config.width;
   canvas.height = config.height;
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
+  if (!context) throw new Error('Canvas rendering is unavailable.');
 
   const protectedColors = gifProtectedColors([
     config.foreground,

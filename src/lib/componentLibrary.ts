@@ -85,7 +85,7 @@ export const COMPONENT_PATTERNS = [
   { description: 'Primary, secondary, outline, ghost and destructive actions.', family: 'actions', id: 'buttons', label: 'Buttons', states: ACTION_STATES },
   { description: 'Square actions with an accessible name and no visible label.', family: 'actions', id: 'icon-buttons', label: 'Icon buttons', states: ACTION_STATES },
   { description: 'A segmented control and a joined pager.', family: 'actions', id: 'button-groups', label: 'Button groups', states: NAV_STATES },
-  { description: 'Labeled text fields with hints, icons and validation.', family: 'forms', id: 'inputs', label: 'Inputs', states: CONTROL_STATES },
+  { description: 'Labelled text fields with hints, icons and validation.', family: 'forms', id: 'inputs', label: 'Inputs', states: CONTROL_STATES },
   { description: 'Multi-line text with a character count.', family: 'forms', id: 'textareas', label: 'Textareas', states: CONTROL_STATES },
   { description: 'A native select styled with the brand tokens.', family: 'forms', id: 'selects', label: 'Selects', states: CONTROL_STATES },
   { description: 'Independent options with descriptions.', family: 'forms', id: 'checkboxes', label: 'Checkboxes', states: CHOICE_STATES },

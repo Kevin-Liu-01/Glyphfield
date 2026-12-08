@@ -199,7 +199,7 @@ export async function captureBrowserTab({
     await waitForMetadata(video);
     const canvas = environment.createCanvas();
     const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new TabCaptureError('The tab could not be captured. Canvas rendering is unavailable in this browser.');
+    if (!context) throw new TabCaptureError('The tab could not be captured: no 2D canvas.');
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       // loadeddata means a frame is ready; later attempts wait for a newer one.
       if (attempt > 0) await nextFrame(video);

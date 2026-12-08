@@ -20,7 +20,7 @@ export default function DocsPageActions({ markdownUrl, sourceUrl }: DocsPageActi
         className='docs-page-actions__copy'
         markdownUrl={markdownUrl}
       >
-        <T>Copy Page</T>
+        <T>Copy page</T>
       </MarkdownCopyButton>
       <ViewOptionsPopover
         aria-label={gt('More ways to use this page')}

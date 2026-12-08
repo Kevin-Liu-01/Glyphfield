@@ -367,7 +367,7 @@ describe('canvas map and forced pan integration', () => {
     expect(host.querySelector('.canvas-viewport-toolbar [aria-label="Tidy and fit artboards"]')).toBeNull();
     await act(() => map.querySelector<HTMLButtonElement>('[aria-label="Center selected artboard"]')!.click());
     expect(host.querySelector('.canvas-zoom-value')?.textContent).toBe('50%');
-    await act(() => map.querySelector<HTMLButtonElement>('[aria-label="Fit All"]')!.click());
+    await act(() => map.querySelector<HTMLButtonElement>('[aria-label="Fit all"]')!.click());
     expect(host.querySelector('.canvas-zoom-value')?.textContent).not.toBe('50%');
     expect(onArrangeArtboards).not.toHaveBeenCalled();
     expect(JSON.stringify(items)).toBe(originalItems);

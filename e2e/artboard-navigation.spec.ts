@@ -139,7 +139,7 @@ test('Design Lab keeps saved versions in the header and canvas editing controls 
   const sourceButton = header.getByRole('button', { name: 'File', exact: true });
   const sourceButtonBeforeEdit = (await sourceButton.boundingBox())!;
   await expect(header.getByRole('group', { name: 'Project files, code, and export', exact: true }).getByRole('button', { name: 'Open export settings', exact: true })).toBeVisible();
-  await expect(bar.locator('[data-slot="artboard-start"]').getByRole('button', { name: 'Save Checkpoint', exact: true })).toHaveCount(0);
+  await expect(bar.locator('[data-slot="artboard-start"]').getByRole('button', { name: 'Save checkpoint', exact: true })).toHaveCount(0);
   await expect(bar.getByRole('combobox', { name: 'Active design artboard', exact: true })).toBeVisible();
   await expect(bar.locator('button[title="Open saved designs"]')).toHaveCount(0);
   await expect(viewControls.locator('button[title="Open saved designs"]')).toHaveCount(0);
@@ -156,12 +156,12 @@ test('Design Lab keeps saved versions in the header and canvas editing controls 
   const sourceButtonAfterEdit = (await sourceButton.boundingBox())!;
   expect(Math.abs(sourceButtonAfterEdit.x - sourceButtonBeforeEdit.x)).toBeLessThan(1);
   expect(Math.abs(sourceButtonAfterEdit.y - sourceButtonBeforeEdit.y)).toBeLessThan(1);
-  await versionsGroup.getByRole('button', { name: 'Save Checkpoint', exact: true }).click();
-  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
+  await versionsGroup.getByRole('button', { name: 'Save checkpoint', exact: true }).click();
+  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeDisabled();
   await versionsGroup.locator('button[title="Open saved designs"]').click();
   const versions = page.getByRole('region', { name: 'Design Lab saved designs', exact: true });
   await expect(versions).toBeVisible();
-  for (const name of ['Save as Independent Copy', 'Save as Linked Copy']) {
+  for (const name of ['Save as independent copy', 'Save as linked copy']) {
     await expect(versions.getByRole('button', { name, exact: true })).toBeVisible();
   }
   const currentDesign = versions.locator('[data-active="true"]');
@@ -193,7 +193,7 @@ test('Design Lab keeps saved versions in the header and canvas editing controls 
   await expect(currentDesign.getByRole('button').first()).toContainText('Toolbar checkpoint');
   await page.keyboard.press('Escape');
   await expect(versions).toHaveCount(0);
-  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint Saved', exact: true })).toBeDisabled();
+  await expect(versionsGroup.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeDisabled();
   await expect(history).toHaveAccessibleDescription(/Toolbar checkpoint: Saved/);
 
   await bar.getByRole('button', { name: 'Add blank artboard', exact: true }).click();
@@ -333,7 +333,7 @@ test('minimap navigation pans the view without moving artboards and centers the 
   expect(Math.abs(board.y + board.height / 2 - viewport.y - viewport.height / 2)).toBeLessThan(3);
 });
 
-test('Canvas map Fit All and Center selected are view-only while Tidy rearranges, fits, and undoes board geometry', async ({ page }) => {
+test('Canvas map Fit all and Center selected are view-only while Tidy rearranges, fits, and undoes board geometry', async ({ page }) => {
   await prepareBoards(page);
   await page.evaluate(async () => {
     const studio = window.glyphfield!.studio;
@@ -352,10 +352,10 @@ test('Canvas map Fit All and Center selected are view-only while Tidy rearranges
   await expect(bar.getByRole('button', { name: 'Tidy and fit artboards', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Tidy and fit artboards', exact: true })).toHaveCount(1);
 
-  // Start zoomed in so Fit All must visibly change the viewport, not just no-op.
+  // Start zoomed in so Fit all must visibly change the viewport, not just no-op.
   await viewControls.locator('button.canvas-zoom-value').click();
   await expect.poll(() => canvasZoom(page)).toBe(1);
-  await actions.getByRole('button', { name: 'Fit All', exact: true }).click();
+  await actions.getByRole('button', { name: 'Fit all', exact: true }).click();
   await expectArtboardsInView(page);
   expect(await canvasZoom(page)).toBeLessThan(1);
   expect(await stableWorkspace(page)).toEqual(before);

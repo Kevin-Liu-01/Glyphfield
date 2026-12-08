@@ -71,12 +71,12 @@ export function roleStyle(identity: BrandIdentity, role: Role, sizePx?: number):
   };
 }
 
-function ViewHeader({ action, description, title }: { action?: ReactNode; description?: ReactNode; title: ReactNode }) {
+function ViewHeader({ action, description, title }: { action?: ReactNode; description: ReactNode; title: ReactNode }) {
   return (
     <div className={styles.viewHeader}>
       <div>
         <h3>{title}</h3>
-        {description ? <p>{description}</p> : null}
+        <p>{description}</p>
       </div>
       {action}
     </div>
@@ -225,7 +225,7 @@ export function ScaleView({
             ))}
           </div>
         )}
-        description={gt('{base}px base × {ratio}{name}. Select a step to use it for {role}.', { base: scale.basePx, name: typeScaleRatioName(scale.ratio) ? ` · ${gt(typeScaleRatioName(scale.ratio)!)}` : '', ratio: scale.ratio, role: selectedRole })}
+        description={gt('{base}px base × {ratio}{name}. Select a step to set {role} on it.', { base: scale.basePx, name: typeScaleRatioName(scale.ratio) ? ` (${gt(typeScaleRatioName(scale.ratio)!)})` : '', ratio: scale.ratio, role: selectedRole })}
         title={<T>Modular scale</T>}
       />
       <ol className={styles.ladder}>
@@ -272,7 +272,7 @@ export function PairingView({ identity, onUseFont }: { identity: BrandIdentity; 
 
   return (
     <div className={styles.view}>
-      <ViewHeader title={<T>Pairing</T>} />
+      <ViewHeader description={<T>The roles together on one surface, then every display face from this brand paired with the body face.</T>} title={<T>Pairing</T>} />
       <article className={styles.system}>
         <section className={styles.systemBand} style={{ backgroundColor: primary, color: primaryText }}>
           <h4 className={styles.systemDisplay} style={{ ...roleStyle(working, 'Display'), lineHeight: Math.min(display.lineHeight ?? 1, 1.04) }}>{working.tagline}</h4>
@@ -301,7 +301,7 @@ export function PairingView({ identity, onUseFont }: { identity: BrandIdentity; 
               <footer>
                 <span><strong>{font.family}</strong> + {bodyFamily}</span>
                 <Button disabled={active} onClick={() => onUseFont('Display', font)} size='sm' type='button' variant='outline'>
-                  {active ? <T>Display Face</T> : gt('Use {family} for Display', { family: font.family })}
+                  {active ? <T>Display face</T> : gt('Use {family} for Display', { family: font.family })}
                 </Button>
               </footer>
             </article>
@@ -331,7 +331,7 @@ export function WrapView({ identity, mode, onModeChange }: { identity: BrandIden
             ))}
           </div>
         )}
-        description={<T>Balance evens out the line lengths of a headline. Pretty avoids a single word on the last line.</T>}
+        description={<T>The headline and lead at three container widths. Balance evens headline lines; pretty avoids a lonely last word.</T>}
         title={<T>Wrapping</T>}
       />
       <div className={styles.wrapList}>
@@ -354,13 +354,13 @@ export function WrapView({ identity, mode, onModeChange }: { identity: BrandIden
 function axesLabel(axes: ReturnType<typeof useFontAxes>, gt: ReturnType<typeof useGT>): ReactNode {
   if (axes === undefined) return <span className={styles.muted}>{gt('Reading…')}</span>;
   if (axes === null) return <span className={styles.muted}>{gt('Not readable in this browser')}</span>;
-  return axes.length ? axes.map((axis) => `${axis.tag} ${axis.min} to ${axis.max}`).join(' · ') : gt('Static');
+  return axes.length ? axes.map((axis) => `${axis.tag} ${axis.min}–${axis.max}`).join(' · ') : gt('Static');
 }
 
 function FontRow({ font, roles }: { font: BrandFontAsset; roles: readonly Role[] }) {
   const gt = useGT();
   const axes = useFontAxes(font.path);
-  const weight = font.weightMin !== undefined && font.weightMax !== undefined ? `${font.weightMin} to ${font.weightMax}` : String(font.weight);
+  const weight = font.weightMin !== undefined && font.weightMax !== undefined ? `${font.weightMin}–${font.weightMax}` : String(font.weight);
   return (
     <tr>
       <th scope='row'>
@@ -371,7 +371,7 @@ function FontRow({ font, roles }: { font: BrandFontAsset; roles: readonly Role[]
       <td className={styles.num}>{weight}{font.style === 'italic' ? ' italic' : ''}</td>
       <td>{axesLabel(axes, gt)}</td>
       <td>
-        {font.license ? <span>{font.license}</span> : <span className={styles.warn}><T>No license recorded</T></span>}
+        {font.license ? <span>{font.license}</span> : <span className={styles.warn}><T>No licence recorded</T></span>}
         {font.sourceUrl ? <a className={styles.source} href={font.sourceUrl} rel='noreferrer' target='_blank'><T>Source</T></a> : null}
       </td>
     </tr>
@@ -385,11 +385,11 @@ export function FontsView({ identity }: { identity: BrandIdentity }) {
   const rolesFor = (font: BrandFontAsset) => TYPE_ROLES.filter((role) => brandTypographyFamily(working, role) === font.family);
   return (
     <div className={styles.view}>
-      <ViewHeader title={<T>Fonts and licenses</T>} />
+      <ViewHeader description={<T>Every font file in this brand, the roles that use it, its variation axes and its licence.</T>} title={<T>Fonts and licences</T>} />
       <div className={styles.tableWrap}>
         <table className={styles.fontsTable}>
           <caption className='sr-only'><T>Font files</T></caption>
-          <thead><tr><th scope='col'><T>File</T></th><th scope='col'><T>Roles</T></th><th scope='col'><T>Weight</T></th><th scope='col'><T>Axes</T></th><th scope='col'><T>License</T></th></tr></thead>
+          <thead><tr><th scope='col'><T>File</T></th><th scope='col'><T>Roles</T></th><th scope='col'><T>Weight</T></th><th scope='col'><T>Axes</T></th><th scope='col'><T>Licence</T></th></tr></thead>
           <tbody>
             {[...files, ...other].map((font) => <FontRow font={font} key={font.id} roles={rolesFor(font)} />)}
           </tbody>

@@ -1,16 +1,16 @@
 ---
 title: Formats and portability
-description: See how SVG, PNG, JPG, GIF, MP4, PDF, JSON and Lottie output behaves, what each format suits and what a file needs to work outside Glyphfield.
+description: Learn how each Glyphfield output format behaves, including SVG, PNG, JPG, GIF, MP4, PDF, JSON and Lottie, and what a file needs to stay portable.
 icon: Files
 ---
 
 ## SVG
 
-Templates and backgrounds generated over HTTP are standalone UTF-8 SVG documents. The expression tools and Moodboard also export standalone SVG. The expression tools are OpenGraph, Terminal card, Partnership lockup, Blog cover and Slide templates.
+Templates and backgrounds generated over HTTP are standalone UTF-8 SVG documents. The expression tools (OpenGraph, Terminal card, Partnership lockup, Blog cover and Slide templates) and Moodboard also export standalone SVG.
 
 - The dimensions are fixed on the root `<svg>` element.
 - Brand fonts, bundled marks and authorized data-URL images are embedded in the file.
-- Filters and patterns are defined inside the file.
+- Filters and patterns are deterministic and travel with the file.
 - Template text stays text and renders in the embedded brand font.
 - The file does not load anything from the Glyphfield deployment.
 
@@ -20,7 +20,7 @@ Keep SVG as the master copy of an API artifact and rasterize it for each destina
 
 PNG is a lossless still. It keeps transparency where the composition has it, and it suits social images, slide backgrounds, documentation, product surfaces and archived proofs.
 
-A Design Lab PNG renders the complete layer stack: background, shaders at the selected frame, converter effects, text effects, assets, marks, stickers, opacity, blend modes and transforms. Design Lab, the layered composition tool, freezes the shader frame that is visible on screen and then composes the PNG or JPG at the selected output size. The export leaves playback paused and stores no shader-frame assets. To keep an editable checkpoint of the shader's appearance as well as the rendered file, capture the shader frame with **Capture shader frame** and keep the CanvasDocument source.
+A Design Lab PNG renders the complete layer stack: background, shaders at the selected frame, converter effects, text effects, assets, marks, stickers, opacity, blend modes and transforms. Design Lab, the layered composition tool, freezes the shader frame that is visible on screen and then composes the PNG or JPG at the selected output size. The export leaves playback paused and stores no shader-frame assets. To keep an editable checkpoint of the shader's appearance as well as the rendered file, capture the shader frame explicitly with **Capture shader frame** and keep the portable CanvasDocument source.
 
 The expression tools export PNG at twice the page size, capped at 4800 px on the longest edge.
 
@@ -32,16 +32,16 @@ JPG is an opaque Design Lab still. Transparent areas are composited over the art
 
 GIF stores motion with a limited color palette and has no audio channel. Glyphfield reserves palette entries for important brand and text colors. Design Lab builds one palette for the whole GIF, or a palette per frame at **Best** quality. Animation and Lottie build one palette for the whole GIF, and Lottie GIFs run at 25 FPS.
 
-Animation and Lottie record the clip as it plays. Design Lab has two loop modes:
+Design Lab has two loop modes. Animation and Lottie record the clip as it plays.
 
 - **Raw motion** records the requested interval without correcting the loop point. Use it for motion that already repeats or for an intended hard cut.
-- **Blended loop** records extra frames past the end and blends them toward the frames recorded at the start. It then checks that the end meets the start.
+- **Blended loop** records extra frames past the end, blends them toward the frames recorded at the start, and checks that the end meets the start.
 
 The GIF loop flag only repeats playback. It does not make the last frame match the first, so inspect the actual loop point.
 
 <DocsMediaGrid>
-  <DocsMedia alt='A greeting that morphs from Welcome through Chinese, Arabic and French into the General Translation mark' caption='GIF of a greeting that morphs through four languages into the GT mark' height={300} src='/examples/gt-morph.gif' width={1000} />
-  <DocsMedia alt='A greeting typed, deleted and retyped in English, Spanish, French and Chinese, with the General Translation mark in the corner' caption='GIF of a greeting typed and deleted in several languages' height={300} src='/examples/gt-type-delete.gif' width={1000} />
+  <DocsMedia alt='Animated General Translation mark morph' caption='Morph package' height={300} meta='GIF · exact frame preparation' src='/examples/gt-morph.gif' width={1000} />
+  <DocsMedia alt='Animated General Translation typography deleting and rebuilding' caption='Typography package' height={300} meta='GIF · protected text color' src='/examples/gt-type-delete.gif' width={1000} />
 </DocsMediaGrid>
 
 ## MP4
@@ -75,7 +75,7 @@ Raw Lottie JSON can be edited, recolored and downloaded. A binary `.lottie` arch
 
 ## Fonts and assets
 
-Fonts installed in the browser and temporary object URLs are not part of the editable source. A rendered PNG, JPG, GIF or MP4 contains their visible result, but an editable JSON document can still need the original authorized files. Embedding files as data URLs makes a document larger, and the document then opens without the original files.
+Fonts installed in the browser and temporary object URLs do not travel with editable source by themselves. A rendered PNG, JPG, GIF or MP4 contains their visible result, but an editable JSON document can still need the original authorized files. Embedding files as data URLs makes a document larger and more portable.
 
 For a lasting handoff, keep:
 

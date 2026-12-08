@@ -32,7 +32,7 @@ describe('shared Studio artboard bar', () => {
       onSelect: vi.fn(),
       removeLabel: 'Delete animation artboard',
       selectLabel: 'Active animation artboard',
-      summary: '3 frames · 4.50s · Morph fade',
+      summary: '3 frames · 4.50s · Morph Fade',
     };
     container = document.createElement('div');
     document.body.append(container);

@@ -17,7 +17,7 @@ export function createAnimationShaderExport(
 ) {
   if (sources.some((source) => source.background?.style === 'shader'
     && getShaderMotionCapabilities(source.background.materialId).motionModel === 'stateful')) {
-    throw new Error('Fluid can only be recorded live, so it cannot be exported as a GIF or MP4. Choose another shader before you export.');
+    throw new Error('Fluid needs a live recording, not timestamp sampling. Choose a time-addressable shader before exporting GIF or MP4.');
   }
   const instances = new Map<string, AnimationShaderInstance & { canvas: HTMLCanvasElement }>();
   const exportSources = sources.map((source): StudioSource => {
@@ -67,7 +67,7 @@ export function createAnimationShaderExport(
         const image = root.querySelector('canvas');
         if (entry.root() !== root || !image?.width || !image.height
           || root.querySelector('[data-live-material-ready="false"], [data-live-material-ready="error"]')) {
-          throw new Error('A shader background is not ready to export. Wait for it to load, or choose another shader.');
+          throw new Error('An animation shader is not ready. Its gradient fallback cannot be exported as shader motion.');
         }
         return { entry, image, presentation: readLiveMaterialPresentation(root) };
       });
@@ -78,7 +78,7 @@ export function createAnimationShaderExport(
         if (entry.canvas.width !== image.width) entry.canvas.width = image.width;
         if (entry.canvas.height !== image.height) entry.canvas.height = image.height;
         const context = entry.canvas.getContext('2d');
-        if (!context) throw new Error('The animation shader export canvas is unavailable. Try a smaller canvas or another browser.');
+        if (!context) throw new Error('The animation shader export canvas is unavailable.');
         context.clearRect(0, 0, entry.canvas.width, entry.canvas.height);
         drawShaderFramePresentation(context, image, presentation, { x: 0, y: 0, width: entry.canvas.width, height: entry.canvas.height });
       }

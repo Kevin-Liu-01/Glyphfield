@@ -4,22 +4,22 @@ description: Identify the API, CanvasDocument, Design Lab, saved-design and Lott
 icon: GitBranch
 ---
 
-Glyphfield gives each format its own version number. The HTTP envelope version, the canvas schema, the Design Lab metadata version, the generated compatibility document and the third-party Lottie version are separate numbers, and one does not replace another.
+Glyphfield versions each boundary on its own. The HTTP envelope version, the portable canvas schema, the Design Lab metadata version, the generated compatibility document and the third-party Lottie version are separate numbers, and one does not replace another.
 
-<DocsMedia alt='Design Lab with a Gem Smoke shader layer, a brand mark layer and the shader settings' caption='Design Lab with a shader layer and a brand mark layer' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+<DocsMedia alt='Glyphfield Design Lab with source-backed layers and output controls' caption='One visible design, several explicit contracts' meta='HTTP · CanvasDocument · Design Lab · export' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
 
 ## Current versions
 
 | Boundary | Current version | Compatibility behavior | Where to read it |
 | --- | --- | --- | --- |
-| Agent manifest | `schemaVersion: 3`. The agent API `version` is `0.3.0` | Stop when the version is one your client does not know | `GET /api/agent` |
+| Agent manifest | `schemaVersion: 3` (agent API `version` `0.3.0`) | Stop when the version is one your client does not know | `GET /api/agent` |
 | Generation contract | `schemaVersion: 3` | Describes the request schema for `POST /api/generate` | `GET /api/generate` |
 | Discovery catalogs | `/api/labs` and `/api/identities` are `schemaVersion: 2`. `/api/materials` and `/api/elements` are `schemaVersion: 1` | Stop when the version is one your client does not know | Each route's response |
 | `POST /api/generate` response envelope | `schemaVersion: 1` | The envelope is not a CanvasDocument | `GET /api/generate` and `/openapi.json` |
 | CanvasDocument | `schemaVersion: 2` | A valid schema 1 document migrates to schema 2. Other versions are rejected | `readSource()` after applying |
 | Design Lab metadata | `sourceVersion: 4` | Parsed inside the CanvasDocument metadata | The active Design Lab source |
 | Expression tool metadata | `metadata.studio.sourceVersion: 2` | Version-1 flat states migrate. A newer version is rejected | OpenGraph, Terminal card, Partnership lockup, Blog cover and Slide templates source |
-| Generated Design Lab sequence document | `version: 3` | Compatibility input that `applySource()` normalizes into the current CanvasDocument | The `document` of a `design-sequence` response |
+| Generated Design Lab sequence document | `version: 3` | Apply-ready compatibility input that application normalizes into the current CanvasDocument | The `document` of a `design-sequence` response |
 | Saved-design database | IndexedDB database version 1 | Moves valid older localStorage saves into IndexedDB. It is not a public interchange format | Glyphfield's persistence layer |
 | Lottie | The file's own `v`, `fr`, `ip` and `op` | Player support depends on the animation's features and the browser | The imported JSON or `.lottie` file |
 
@@ -52,7 +52,7 @@ if (normalized.schemaVersion !== 2) {
 // Store `normalized` instead of the older input.
 ```
 
-Migration does not create missing binary files. A migrated asset record without embedded bytes still needs the original authorized image or font before the document is complete.
+Migration does not create missing binary files. A migrated asset record without embedded bytes still needs the original authorized image or font before the document is portable.
 
 ## Generated sequence compatibility
 
@@ -75,7 +75,7 @@ Stop when any of these occurs:
 - A discovery or generation envelope has a `schemaVersion` your client does not know.
 - A CanvasDocument schema is newer than the parser supports.
 - The active tool does not report the expected source format in `describe().capabilities.source`.
-- A Lottie source has no numeric `fr` frame rate or no `layers` array.
+- A Lottie source has no numeric frame rate (`fr`) or no `layers` array.
 
 Keep the original bytes, record the Glyphfield commit or deployed version, and open the source in a compatible or newer release. Do not remove version fields to force acceptance.
 
@@ -85,7 +85,7 @@ A change to a source format should update:
 
 1. The serializer, parser, validation and migration code.
 2. The Browser API `describe()` metadata and action behavior.
-3. The HTTP request and response schemas when the generation API is affected.
+3. The HTTP request and response schemas when the deterministic API is affected.
 4. `/api/agent`, `/openapi.json`, `/llms.txt` and the processed Markdown docs.
 5. Round-trip, persistence, old-version migration and malformed-input tests.
 6. A visual restore and export check with a realistic saved document.

@@ -18,7 +18,7 @@ curl -fsS "$BASE_URL/api/identities" | jq '.identities[] | {id, name}'
 curl -fsS "$BASE_URL/api/generate" | jq '{schemaVersion, kinds}'
 ```
 
-Most discovery routes send `Cache-Control: public, max-age=300`, so a client may cache them for five minutes. Read `GET /api/generate` again before a request if the cached copy may be older.
+Most discovery routes allow caching for five minutes (`Cache-Control: public, max-age=300`). Read `GET /api/generate` again before a request if the cached copy may be older.
 
 ## Generate and save a raw SVG
 
@@ -158,7 +158,7 @@ if (applied.elements[firstText.id].content !== 'Updated by an agent') {
 }
 ```
 
-Keep the unknown fields of the document you read. Edit that document in place instead of building a new one from an example.
+Keep the unknown fields of the document you read. Edit that document in place instead of rebuilding the canvas envelope.
 
 ## Set up a brand and export its tokens
 

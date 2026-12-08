@@ -43,7 +43,7 @@ export function useProjectFileDownload({
         throw new TypeError('The editable project file could not be prepared.');
       }
       downloadBlob(file.blob, file.fileName);
-      setMessage('The project file is downloading. Open it later with Open project file.');
+      setMessage('Project download started. Reopen it with Open project file.');
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The project file could not be downloaded.');
     } finally {
@@ -58,7 +58,7 @@ export function DownloadProjectFileButton(props: Pick<ProjectFileControlsProps, 
   const { save, pending, message, error, dismissError } = useProjectFileDownload(props);
   return <span className='inline-flex min-w-0 items-center gap-1'>
     <Button aria-label='Download project file' disabled={props.disabled} loading={pending} onClick={() => void save()} size='sm' type='button' variant='outline'>
-      <Download aria-hidden='true' /><span className='studio-toolbar-action-label'>Project File</span>
+      <Download aria-hidden='true' /><span className='studio-toolbar-action-label'>Project file</span>
     </Button>
     <StudioErrorNotice error={error} onDismiss={dismissError} title='Project download failed' />
     {message ? <span className='sr-only' role='status'>{message}</span> : null}
@@ -114,7 +114,7 @@ export function OpenProjectFileButton(props: Pick<ProjectFileControlsProps, 'dis
   const { input, choose, pending, message, error, dismissError, workspaceLabel } = useProjectFileOpen(props);
   return <span className='inline-flex min-w-0 items-center gap-1'>
     <Button aria-label='Open project file' disabled={props.disabled} loading={pending} onClick={choose} size='sm' title={`Open an editable ${workspaceLabel} project file in this workspace`} type='button' variant='outline'>
-      <Upload aria-hidden='true' /><span className='studio-toolbar-action-label'>Open Project</span>
+      <Upload aria-hidden='true' /><span className='studio-toolbar-action-label'>Open project</span>
     </Button>
     {input}
     <StudioErrorNotice error={error} onDismiss={dismissError} title='Could not open project' />
@@ -125,7 +125,7 @@ export function OpenProjectFileButton(props: Pick<ProjectFileControlsProps, 'dis
 export default function ProjectFileControls({ disabled, open, prepare, read, workspaceLabel = 'Design Lab' }: ProjectFileControlsProps) {
   return <section aria-label='Editable project file' className='flex flex-col gap-2 rounded-md border border-border p-3'>
     <strong className='flex items-center gap-2 text-sm'><FileJson aria-hidden='true' className='size-4' />Editable project</strong>
-    <p className='text-xs leading-5 text-muted-foreground'>A .glyphfield.json file holds every artboard, editable layer, embedded asset and saved shader frame.</p>
+    <p className='text-xs leading-5 text-muted-foreground'>Share all artboards, editable layers, embedded assets, and saved shader frames as a .glyphfield.json file.</p>
     <div className='flex flex-wrap gap-2'>
       <DownloadProjectFileButton disabled={disabled} prepare={prepare} />
       <OpenProjectFileButton disabled={disabled} onOpen={open} read={read} workspaceLabel={workspaceLabel} />

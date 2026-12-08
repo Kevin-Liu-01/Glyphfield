@@ -31,6 +31,10 @@ export default function NotFound() {
             <span>{PRODUCT_BRAND.name}</span>
           </Link>
 
+          <span className={styles.headerStatus} aria-hidden='true'>
+            ERROR / 404
+          </span>
+
           <div className={styles.headerActions}>
             <Link aria-label='Open Studio' className={styles.headerStudioLink} href='/studio'>
               <span><T>Open Studio</T></span>
@@ -43,18 +47,19 @@ export default function NotFound() {
           <div className={styles.copy}>
             <div>
               <h1 id='not-found-title'>
-                <T>There is no page at this address.</T>
+                <T>This page slipped outside the artboard.</T>
               </h1>
               <p>
                 <T>
-                  The link may be old or mistyped. Go back to the home page or open the Studio.
+                  We could not find this route in the composition. Head home or open the Studio
+                  and keep making.
                 </T>
               </p>
             </div>
 
             <div className={styles.actions}>
               <Link className={styles.primaryAction} href='/'>
-                <T>Back to Home</T>
+                <T>Back to home</T>
                 <ArrowRight aria-hidden='true' />
               </Link>
               <Link className={styles.secondaryAction} href='/studio'>
@@ -70,13 +75,22 @@ export default function NotFound() {
           </div>
 
           <div className={styles.artboardRegion} aria-hidden='true'>
+            <div className={styles.canvasMeta}>
+              <span>ARTBOARD / ROUTE</span>
+              <span>W 404 · H 000</span>
+            </div>
+
             <div className={styles.artboard}>
               <span className={styles.corner} data-corner='top-left' />
               <span className={styles.corner} data-corner='top-right' />
               <span className={styles.corner} data-corner='bottom-left' />
               <span className={styles.corner} data-corner='bottom-right' />
 
+              <div className={styles.coordinateX}>X / 404</div>
+              <div className={styles.coordinateY}>Y / OFF CANVAS</div>
+
               <div className={styles.selection}>
+                <span className={styles.selectionLabel}>MISSING LAYER</span>
                 <span className={styles.rotationHandle} />
                 {SELECTION_HANDLES.map((handle) => (
                   <span className={styles.selectionHandle} data-handle={handle} key={handle} />
@@ -84,9 +98,24 @@ export default function NotFound() {
                 <span className={styles.errorCode}>404</span>
                 <span className={styles.errorSlash} />
               </div>
+
+              <div className={styles.layerStrip}>
+                <span className={styles.layerIcon}><Sparkles /></span>
+                <span>
+                  <strong>Untitled route</strong>
+                  <small>01 · NOT FOUND</small>
+                </span>
+                <b>OUTSIDE FRAME</b>
+              </div>
             </div>
           </div>
         </section>
+
+        <footer className={styles.statusBar}>
+          <span>GLYPHFIELD / ROUTER</span>
+          <span><i /> 404 · PAGE NOT FOUND</span>
+          <span>NO LAYERS RENDERED</span>
+        </footer>
       </div>
     </main>
   );

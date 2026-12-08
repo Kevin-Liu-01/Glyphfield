@@ -47,7 +47,7 @@ describe('project-file controls', () => {
     await act(async () => { container.querySelector<HTMLButtonElement>('button')!.click(); });
     expect(prepare).toHaveBeenCalledOnce();
     expect(downloadBlob).toHaveBeenCalledExactlyOnceWith(artifact.blob, artifact.fileName);
-    expect(container.textContent).toContain('Open it later with Open project file');
+    expect(container.textContent).toContain('Reopen it with Open project file');
   });
 
   it('disables repeated download requests while preparation is pending', async () => {
@@ -106,7 +106,7 @@ describe('project-file controls', () => {
     expect(designRead).not.toHaveBeenCalled();
     expect(onOpen).toHaveBeenCalledExactlyOnceWith('validated animation');
     expect(container.querySelector('button')?.title).toContain('Animation Studio');
-    expect(container.querySelector('.studio-toolbar-action-label')?.textContent).toBe('Open Project');
+    expect(container.querySelector('.studio-toolbar-action-label')?.textContent).toBe('Open project');
   });
 
   it('does not claim success when the host refuses an import', async () => {

@@ -4,9 +4,9 @@ description: Read, edit and apply the JSON source document of any Studio tool in
 icon: Braces
 ---
 
-Every Studio tool keeps a JSON source document behind its visual controls. **File → Edit source code** opens that document in a drawer beside the canvas. The Browser API at `window.glyphfield.studio` reads and applies the same document with `readSource()` and `applySource()`. A valid edit updates the state that the inspector, the canvas, autosave and export use. An invalid edit changes nothing.
+Every Studio tool keeps a JSON source document behind its visual controls. **File → Edit source code** opens that document in a drawer beside the canvas. The Browser API (`window.glyphfield.studio`) reads and applies the same document with `readSource()` and `applySource()`. A valid edit updates the state that the inspector, the canvas, autosave and export use. An invalid edit changes nothing.
 
-<DocsMedia alt='Design Lab with a composition on the canvas and the inspector open' caption='Design Lab with its canvas and inspector' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+<DocsMedia alt='Design Lab with the live composition and inspector visible together' caption='Visual controls and source edit the same state' meta='Source drawer · readSource · applySource' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
 
 ## Source drawer
 
@@ -14,18 +14,18 @@ Every Studio tool keeps a JSON source document behind its visual controls. **Fil
 
 1. Choose **File → Edit source code**.
 2. Edit the JSON.
-3. Choose **Apply Code**, or press ⌘/Ctrl + Enter or ⌘/Ctrl + S.
+3. Choose **Apply code**, or press ⌘/Ctrl + Enter or ⌘/Ctrl + S.
 4. Read any error in the drawer. An error leaves the artifact unchanged.
 5. Check the canvas, then continue visually, save or export.
 
 | Control | Action |
 | --- | --- |
-| **Apply Code** | Validate and apply the draft. The button is disabled while the JSON does not parse, and it reads **Applied** after a successful apply |
+| **Apply code** | Validate and apply the draft. The button is disabled while the JSON does not parse, and it reads **Applied** after a successful apply |
 | **Reset** | Replace the draft with the current source of the tool |
 | **Copy** | Copy the draft to the clipboard |
 | **Format** (Shift + Alt + F) | Reformat the JSON |
 | **Find and replace** (⌘/Ctrl + F) | Open the find bar. Enter and Shift + Enter step through matches, as do **Previous match** and **Next match**. **Replace** changes the current match and **All** changes every match |
-| **Clean Paste** | Appears when the draft contains rich-text spaces, and replaces them with standard JSON spaces |
+| **Clean paste** | Appears when the draft contains rich-text spaces, and replaces them with standard JSON spaces |
 | **Jump to top-level section** | Move the cursor to a top-level key |
 | **Close source editor** (Escape) | Close the drawer. When the find bar is open, Escape closes the find bar first |
 
@@ -77,7 +77,7 @@ The [source format reference](/docs/reference/source-formats) lists the fields a
 
 ## Source and generation requests
 
-`POST /api/generate` takes a short, versioned request and returns an artifact or a document ready to apply. A source drawer document holds the full state of one open tool and is not a valid generation request. The `design-sequence` response connects the two. It contains a Design Lab `document` that you apply with Design Lab open.
+`POST /api/generate` takes a short, versioned request and returns an artifact or a document ready to apply. A source drawer document holds the full state of one open tool and is not a valid generation request. The `design-sequence` response connects the two: it contains a Design Lab `document` that you apply with Design Lab open.
 
 ```js
 const generated = await fetch('/api/generate', {

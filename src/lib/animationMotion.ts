@@ -40,11 +40,11 @@ export type TextAnimationSettings = {
 };
 
 export const TEXT_ANIMATION_LABELS: Record<TextAnimationPreset, { description: string; label: string }> = {
-  'glyph-stagger': { description: 'Each character rises into place, one after another.', label: 'Glyph stagger' },
-  'line-reveal': { description: 'The whole line slides up into view.', label: 'Line reveal' },
-  none: { description: 'The text is already in place when the scene starts.', label: 'None' },
-  'tracking-in': { description: 'The letters start wide apart and close in to normal spacing.', label: 'Tracking in' },
-  'type-on': { description: 'Characters appear one at a time, with no cursor.', label: 'Type on' },
+  'glyph-stagger': { description: 'Each glyph settles from below in sequence.', label: 'Glyph stagger' },
+  'line-reveal': { description: 'The line rises out of a baseline mask.', label: 'Line reveal' },
+  none: { description: 'Text is fully set when the scene starts.', label: 'None' },
+  'tracking-in': { description: 'Wide letterspacing closes to the set width.', label: 'Tracking in' },
+  'type-on': { description: 'Graphemes appear one at a time, without a cursor.', label: 'Type on' },
   'word-rise': { description: 'Words fade and rise one after another.', label: 'Word rise' },
 };
 
@@ -376,11 +376,11 @@ export function sanitizeSceneMotion<T extends object>(frame: T): T & SceneMotion
 }
 
 export const MOTION_PRESETS = [
-  { description: 'Scales up 6% slowly over the whole scene.', id: 'push-in', label: 'Push in' },
+  { description: 'A slow 6% push across the whole hold.', id: 'push-in', label: 'Push in' },
   { description: 'Fades up from below, then settles.', id: 'rise-in', label: 'Rise in' },
-  { description: 'Slides in from the left and slows to a stop.', id: 'slide-in', label: 'Slide in' },
+  { description: 'Enters from the left edge with a long ease-out.', id: 'slide-in', label: 'Slide in' },
   { description: 'Scales up with a small overshoot.', id: 'pop-in', label: 'Pop in' },
-  { description: 'Drifts up and down and ends where it started.', id: 'float', label: 'Float' },
+  { description: 'A gentle vertical drift that returns home.', id: 'float', label: 'Float' },
 ] as const;
 
 export type MotionPresetId = typeof MOTION_PRESETS[number]['id'];

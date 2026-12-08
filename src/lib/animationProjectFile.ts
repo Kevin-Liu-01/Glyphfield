@@ -19,7 +19,7 @@ export const namespaceAnimationProjectIdentity = namespaceDesignLabProjectIdenti
 
 function validateSize(size: number): void {
   if (!size) throw new TypeError('The project file is empty.');
-  if (size > DESIGN_LAB_PROJECT_FILE_MAX_BYTES) throw new RangeError('The project file is larger than the 128 MiB limit.');
+  if (size > DESIGN_LAB_PROJECT_FILE_MAX_BYTES) throw new RangeError('The project file exceeds the 128 MB limit.');
 }
 
 function validateSettings(value: unknown, label: string): void {
@@ -167,7 +167,7 @@ export async function prepareAnimationProjectFile(
     .replace(/[<>:"/\\|?*]/g, '-').replace(/[.\s]+$/g, '').trim() || 'animation';
   return {
     blob, fileName: `${base}.glyphfield.json`, format: 'JSON', previewKind: 'file',
-    description: 'This project file holds the artboards, timing, images, audio and brand fonts. Open it again with Open project file in Animation.',
+    description: 'Editable Animation Studio project with artboards, timing, embedded images, audio and brand fonts.',
   };
 }
 

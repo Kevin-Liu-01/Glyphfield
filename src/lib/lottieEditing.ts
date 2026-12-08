@@ -37,7 +37,7 @@ type LottieRecord = Record<string, unknown>;
 
 const LAYER_TYPES: Record<number, LottieLayerSummary['type']> = { 0: 'precomp', 1: 'solid', 2: 'image', 3: 'null', 4: 'shape', 5: 'text' };
 const MAX_EDITED_TEXT = 500;
-/** A saved draft restores at most this many markers, so Add Marker stops here too. */
+/** A saved draft restores at most this many markers, so Add marker stops here too. */
 export const MAX_LOTTIE_MARKERS = 64;
 
 function isRecord(value: unknown): value is LottieRecord {
@@ -240,10 +240,10 @@ export function applyLottieEdits(document: LottieDocument, edits: LottieEdits): 
 
 function normalizeColorMap(value: unknown): Record<string, string> {
   if (value === undefined) return {};
-  if (!isRecord(value)) throw new TypeError('edits.colorMap must map #RRGGBB colors to replacements.');
+  if (!isRecord(value)) throw new TypeError('edits.colorMap must map #RRGGBB colours to replacements.');
   return Object.fromEntries(Object.entries(value).map(([from, to]) => {
     if (typeof to !== 'string' || !/^#?[0-9a-f]{6}$/i.test(from) || !/^#?[0-9a-f]{6}$/i.test(to)) {
-      throw new TypeError(`edits.colorMap.${from} must be a #RRGGBB color.`);
+      throw new TypeError(`edits.colorMap.${from} must be a #RRGGBB colour.`);
     }
     return [normalizeHex(from), normalizeHex(to)];
   }));

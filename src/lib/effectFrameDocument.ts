@@ -77,7 +77,7 @@ export function applyEffectFrameCaptures(
   const active = artboards.map(asCanvasJsonObject).find((board) => board?.id === activeArtboardId);
   const snapshot = asCanvasJsonObject(active?.snapshot);
   if (document.metadata.tool !== 'design-lab' || workspace?.activeArtboardId !== activeArtboardId || !snapshot) {
-    throw new TypeError('The active artboard changed before its converter frames were saved. Try again.');
+    throw new TypeError('The active artboard changed before converter frames could be preserved.');
   }
   const elements = { ...document.elements };
   const assets = { ...document.assets };

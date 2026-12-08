@@ -28,7 +28,7 @@ A project holds one brand identity and the work of every tool. Open projects app
 
 Closing a tab closes its view only. The project stays in **Projects**. You can edit a built-in project in place and later restore its shipped version.
 
-The **+** button beside the tabs, labeled **Add brand project**, opens **New project**. A project is a brand, and every tool in it uses that brand, so the menu starts with the brand.
+The **+** button beside the tabs (**Add brand project**) opens **New project**. A project is a brand, and every tool in it uses that brand, so the menu starts with the brand.
 
 **Start a brand**
 
@@ -39,23 +39,24 @@ The **+** button beside the tabs, labeled **Add brand project**, opens **New pro
 **Start with a file**
 
 - **Blank design** and **Blank animation** create a new project with an empty brand and an empty Design Lab canvas or Animation timeline. Set up the brand later from Brand identity.
-- **Import project…** opens a `.glyphfield.json` project file of up to 128 MiB as a new project. The browser validates the file and opens it in Design Lab or Animation. An invalid file shows an error and creates nothing.
+- **Import project…** opens a `.glyphfield.json` project file of up to 128 MB as a new project. The browser validates the file and opens it in Design Lab or Animation. An invalid file shows an error and creates nothing.
 
-Most new brands should start with the agent. Every tool reads the identity: logo files for light and dark surfaces, colors with their roles and contrast pairs, font files, voice and strategy. By hand, that means finding each hex value, font license and logo variant yourself. The agent copies them from the sources the brand already publishes, notes where each value came from and runs the brand health audit before you keep the result.
+Most new brands should start with the agent. Every tool reads the identity: logo files for light and dark surfaces, colors with their roles and contrast pairs, font files, voice and strategy. By hand, that means finding each hex value, font license and logo variant yourself. The agent copies them from the sources the brand already publishes, notes where each value came from, and runs the brand health audit before you keep the result.
 
-**Project → Duplicate active project** copies the identity, the current work in every tool, assets and saved checkpoints. The copy includes edits that are still waiting to autosave. It opens in a new tab and does not share state with the original. If the copy fails, an **Error** button explains the cause. Its accessible label is **Could not duplicate project: show details**.
+**Project → Duplicate active project** copies the identity, the current work in every tool, assets and saved checkpoints. The copy includes edits that are still waiting to autosave. It opens in a new tab and does not share state with the original. If the copy fails, an **Error** button (**Could not duplicate project: show details**) explains the cause.
 
-The Browser API at `window.glyphfield.studio` reaches only the controls of the active tool, so it cannot open **Add brand project**. A browser automation tool clicks **Add brand project** by its accessible label and then the menu item. For a file chooser, it provides a `File` built from bytes it is allowed to use. In Brand identity, the Browser API action `identity.project.create` creates a project directly. After a project opens, wait for the `glyphfield:studio-api-ready` event, then call `readSource()` before editing.
+The Browser API (`window.glyphfield.studio`) reaches only the controls of the active tool, so it cannot open **Add brand project**. A browser automation tool clicks **Add brand project** by its accessible label and then the menu item. For a file chooser, it provides a `File` built from bytes it is allowed to use. In Brand identity, the Browser API action `identity.project.create` creates a project directly. After a project opens, wait for the `glyphfield:studio-api-ready` event, then call `readSource()` before editing.
 
 <DocsMedia
   alt='Glyphfield Brand identity workspace for the General Translation project'
-  caption='The General Translation project in Brand identity'
+  caption='The active project owns one identity and the drafts of every tool'
+  meta='Project-scoped persistence'
   src='/screenshots/studio-gt-identity-light-2026.webp'
 />
 
 ## 2. Set the identity
 
-For a new brand, start with **Set up with agent** in **Brand identity**. Copy its prompt into Claude Code, Codex or Cursor running with a browser it can drive, such as Playwright, and point it at the brand's website, repository or design files. The agent fills the six editors below through the Browser API, adds the logo and font files and runs the brand health audit. You then review the score and the sources it cites before you keep the identity.
+For a new brand, start with **Set up with agent** in **Brand identity**. Copy its prompt into Claude Code, Codex or Cursor running with a browser it can drive, such as Playwright, and point it at the brand's website, repository or design files. The agent fills the six editors below through the Browser API, adds the logo and font files, and runs the brand health audit. You then review the score and the sources it cites before you keep the identity.
 
 To fill the identity in by hand, open **Brand identity**. **Overview** shows the brand cover, the brand health score and what the identity defines. The editors are:
 
@@ -72,7 +73,7 @@ To fill the identity in by hand, open **Brand identity**. **Overview** shows the
 
 ## 3. Find a tool
 
-Choose a tool in the left navigation, or press ⌘K and search for a word such as `email`, `logo`, `dither`, `slide` or `terminal`. On Windows and Linux the shortcut is Ctrl+K. The navigation groups tools into Brand, Motion, Foundations, Expressions and Components. The [Studio overview](/docs/studio) lists every tool.
+Choose a tool in the left navigation, or press ⌘K (Ctrl+K on Windows and Linux) and search for a word such as `email`, `logo`, `dither`, `slide` or `terminal`. The navigation groups tools into Brand, Motion, Foundations, Expressions and Components. The [Studio overview](/docs/studio) lists every tool.
 
 ## 4. Compose and inspect
 
@@ -81,24 +82,25 @@ Most tools share one layout:
 | Area | Purpose |
 | --- | --- |
 | Left sidebar | Libraries, catalogs and sources |
-| Center canvas | The artifact. Scroll to zoom, drag empty space to pan and use the toolbar to fit or reset the view |
+| Center canvas | The artifact. Scroll to zoom, drag empty space to pan, and use the toolbar to fit or reset the view |
 | Right inspector | Settings of the selected layer or of the tool |
 | Tool header | Saving and export |
-| **File → Edit source code** | The artifact's exact JSON in a drawer. **Apply Code** validates and applies it, and an invalid edit leaves the artifact unchanged |
+| **File → Edit source code** | The artifact's exact JSON in a drawer. **Apply code** validates and applies it, and an invalid edit leaves the artifact unchanged |
 
 **Visual customization** in the Studio header changes the theme, accent color, canvas background, corners, density, motion, tooltips and interface font of the Studio. These settings do not change brand colors in an artifact. [Visual settings](/docs/studio#visual-settings) lists every option.
 
 For a first composition, open **Design Lab**, the layered composition tool:
 
 1. Open **Artboard setup** and choose an output size, for example Wide 1600 × 900 or OG Social 1200 × 630.
-2. Add text (T), a brand mark (M) or an image (I), or choose a shader from the shader library in the left sidebar.
+2. Add text (T), a brand mark (M) or an image (I), or choose a shader from the Shader Library in the left sidebar.
 3. Select a layer to edit its geometry, appearance, opacity and material.
 4. Scrub shader time to choose an exact frame, and select **Capture shader frame** to keep it.
-5. Select **Save Checkpoint** before you make variants.
+5. Select **Save checkpoint** before you make variants.
 
 <DocsMedia
   alt='Glyphfield Design Lab with a brand mark over a live material'
-  caption='A brand mark over a live shader in Design Lab'
+  caption='Design Lab combines layers with the shared Shader Library'
+  meta='Still and motion output'
   src='/screenshots/studio-gt-design-lab-dark-2026.webp'
 />
 

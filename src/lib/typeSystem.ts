@@ -87,19 +87,19 @@ export const DISPLAY_SIZE_PX = 28;
 
 function displayRoleGuidance(role: BrandTypography['role'], size: number, lineHeight: number, tracking: number): TypeGuidance[] {
   const output: TypeGuidance[] = [];
-  if (lineHeight > 1.25) output.push({ id: `${role}-leading-loose`, message: `${role} leading ${lineHeight} is loose at ${Math.round(size)}px. Use 0.95 to 1.15 to keep wrapped lines together.`, role, severity: 'warning' });
-  if (lineHeight < 0.85) output.push({ id: `${role}-leading-tight`, message: `${role} leading ${lineHeight} can make ascenders and descenders collide. Keep it at 0.88 or above.`, role, severity: 'warning' });
-  if (tracking > 0) output.push({ id: `${role}-tracking-positive`, message: `${role} tracking is +${tracking.toFixed(3)}em. Large lowercase type is not tracked out, so use −0.01 to −0.025em.`, role, severity: 'warning' });
-  else if (tracking > DISPLAY_TRACKING_EM.loosest) output.push({ id: `${role}-tracking-loose`, message: `${role} tracking ${tracking.toFixed(3)}em is loose at ${Math.round(size)}px. Large type reads best at −0.01 to −0.025em.`, role, severity: 'info' });
-  if (tracking < DISPLAY_TRACKING_EM.tightest) output.push({ id: `${role}-tracking-tight`, message: `${role} tracking ${tracking.toFixed(3)}em is tight enough for letters to touch. Keep it above −0.03em.`, role, severity: 'warning' });
+  if (lineHeight > 1.25) output.push({ id: `${role}-leading-loose`, message: `${role} leading ${lineHeight} is loose at ${Math.round(size)}px; 0.95–1.15 keeps wrapped lines together.`, role, severity: 'warning' });
+  if (lineHeight < 0.85) output.push({ id: `${role}-leading-tight`, message: `${role} leading ${lineHeight} can make ascenders and descenders collide; stay at 0.88 or above.`, role, severity: 'warning' });
+  if (tracking > 0) output.push({ id: `${role}-tracking-positive`, message: `${role} tracking is +${tracking.toFixed(3)}em; large lowercase type is never tracked out. Use −0.01 to −0.025em.`, role, severity: 'warning' });
+  else if (tracking > DISPLAY_TRACKING_EM.loosest) output.push({ id: `${role}-tracking-loose`, message: `${role} tracking ${tracking.toFixed(3)}em at ${Math.round(size)}px reads loose; large type tightens slightly, to −0.01 to −0.025em.`, role, severity: 'info' });
+  if (tracking < DISPLAY_TRACKING_EM.tightest) output.push({ id: `${role}-tracking-tight`, message: `${role} tracking ${tracking.toFixed(3)}em is tight enough for letters to touch; stay above −0.03em.`, role, severity: 'warning' });
   return output;
 }
 
 function textRoleGuidance(role: BrandTypography['role'], size: number, lineHeight: number, tracking: number): TypeGuidance[] {
   const output: TypeGuidance[] = [];
-  if (lineHeight < 1.35) output.push({ id: `${role}-leading-tight`, message: `${role} leading ${lineHeight} is tight for ${Math.round(size)}px text. Use 1.4 to 1.7 for paragraphs.`, role, severity: 'warning' });
-  if (lineHeight > 1.8) output.push({ id: `${role}-leading-loose`, message: `${role} leading ${lineHeight} puts the lines too far apart. Use 1.4 to 1.7.`, role, severity: 'warning' });
-  if (Math.abs(tracking) > TEXT_TRACKING_TOLERANCE_EM) output.push({ id: `${role}-tracking`, message: `${role} tracking ${tracking >= 0 ? '+' : ''}${tracking.toFixed(3)}em changes word shapes at text sizes. Use 0 for text.`, role, severity: 'warning' });
+  if (lineHeight < 1.35) output.push({ id: `${role}-leading-tight`, message: `${role} leading ${lineHeight} is tight for ${Math.round(size)}px text; use 1.4–1.7 for paragraphs.`, role, severity: 'warning' });
+  if (lineHeight > 1.8) output.push({ id: `${role}-leading-loose`, message: `${role} leading ${lineHeight} separates lines too far; use 1.4–1.7.`, role, severity: 'warning' });
+  if (Math.abs(tracking) > TEXT_TRACKING_TOLERANCE_EM) output.push({ id: `${role}-tracking`, message: `${role} tracking ${tracking >= 0 ? '+' : ''}${tracking.toFixed(3)}em changes word shapes at text sizes; text sizes use 0.`, role, severity: 'warning' });
   return output;
 }
 
@@ -126,22 +126,22 @@ function roleGuidance(identity: BrandIdentity, role: BrandTypography['role']): T
   const lineHeight = typography.lineHeight ?? 1.5;
   const tracking = trackingEm(typography.letterSpacing ?? 0, size);
   const output = size >= DISPLAY_SIZE_PX && role !== 'Code' ? displayRoleGuidance(role, size, lineHeight, tracking) : textRoleGuidance(role, size, lineHeight, tracking);
-  if (role === 'Code' && tracking < -0.005) output.push({ id: 'Code-tracking-negative', message: 'Monospaced code should not be tightened, because its columns stop lining up.', role, severity: 'warning' });
-  if (role === 'Body' && (typography.weight ?? 400) < 300) output.push({ id: 'Body-weight-thin', message: `Body weight ${typography.weight} is too light at ${Math.round(size)}px. Use 350 or more.`, role, severity: 'warning' });
+  if (role === 'Code' && tracking < -0.005) output.push({ id: 'Code-tracking-negative', message: 'Monospaced code should not be tightened; columns stop lining up.', role, severity: 'warning' });
+  if (role === 'Body' && (typography.weight ?? 400) < 300) output.push({ id: 'Body-weight-thin', message: `Body weight ${typography.weight} loses contrast at ${Math.round(size)}px; use 350 or more.`, role, severity: 'warning' });
   return output;
 }
 
 function scaleGuidance(identity: BrandIdentity, measureCh: number | undefined): TypeGuidance[] {
   const output: TypeGuidance[] = [];
   const scale = resolvedTypeScale(identity);
-  if (scale.basePx < 14) output.push({ id: 'base-small', message: `A ${scale.basePx}px base is small for reading on screens. 16px is the usual default.`, severity: 'warning' });
-  if (scale.ratio < 1.125) output.push({ id: 'ratio-flat', message: `Ratio ${scale.ratio} makes headings hard to tell apart. A ratio from 1.2 to 1.333 separates them clearly.`, severity: 'info' });
-  if (scale.ratio > 1.5) output.push({ id: 'ratio-steep', message: `Ratio ${scale.ratio} makes the top steps very large. Check display sizes on narrow screens.`, severity: 'info' });
+  if (scale.basePx < 14) output.push({ id: 'base-small', message: `A ${scale.basePx}px base is small for screen reading; 16px is the common default.`, severity: 'warning' });
+  if (scale.ratio < 1.125) output.push({ id: 'ratio-flat', message: `Ratio ${scale.ratio} gives a flat hierarchy; 1.2–1.333 separates headings clearly.`, severity: 'info' });
+  if (scale.ratio > 1.5) output.push({ id: 'ratio-steep', message: `Ratio ${scale.ratio} makes the top steps very large; check display sizes on narrow screens.`, severity: 'info' });
   if (roleTypeStep(identity, 'Display').px < roleTypeStep(identity, 'Body').px * 1.5) output.push({ id: 'display-small', message: 'Display is less than 1.5× the body size, so headlines will not lead the page.', role: 'Display', severity: 'warning' });
   if (typeof measureCh !== 'number') return output;
   const [low, high] = MEASURE_LIMITS.ideal;
-  if (measureCh < low) output.push({ id: 'measure-short', message: `${Math.round(measureCh)} characters per line is short. Lines of 45 to 75 characters read best.`, role: 'Body', severity: 'warning' });
-  if (measureCh > high) output.push({ id: 'measure-long', message: `${Math.round(measureCh)} characters per line is long. Past 75 characters, readers lose their place at the next line.`, role: 'Body', severity: 'warning' });
+  if (measureCh < low) output.push({ id: 'measure-short', message: `${Math.round(measureCh)} characters per line is short; 45–75 reads comfortably.`, role: 'Body', severity: 'warning' });
+  if (measureCh > high) output.push({ id: 'measure-long', message: `${Math.round(measureCh)} characters per line is long; eyes lose the next line past 75.`, role: 'Body', severity: 'warning' });
   return output;
 }
 

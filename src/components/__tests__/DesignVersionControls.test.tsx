@@ -50,7 +50,7 @@ function findButton(label: string, scope: ParentNode = document): HTMLButtonElem
 
 function button(label: string): HTMLButtonElement {
   // Secondary checkpoint operations now live in the saved-design surface.
-  if (/^(Save as Linked Copy|Save as Independent Copy|New Blank Animation)$/.test(label) && !findButton(label)) {
+  if (/^(Save as linked copy|Save as independent copy|New blank animation)$/.test(label) && !findButton(label)) {
     const trigger = document.querySelector<HTMLButtonElement>('[data-design-version-history] button[aria-expanded="false"], [data-design-version-controls] button[aria-expanded="false"]');
     if (trigger) act(() => trigger.click());
   }
@@ -211,9 +211,9 @@ describe('DesignVersionControls', () => {
     expect(status.querySelector('svg')?.innerHTML).not.toBe(history.querySelector('svg')?.innerHTML);
     expect(container.querySelector('[data-design-version-header-controls]')).not.toBeNull();
     const actions = history.previousElementSibling;
-    expect(actions?.contains(button('Save Checkpoint'))).toBe(true);
-    expect(findButton('Save as Linked Copy', actions!)).toBeUndefined();
-    expect(findButton('Save as Independent Copy', actions!)).toBeUndefined();
+    expect(actions?.contains(button('Save checkpoint'))).toBe(true);
+    expect(findButton('Save as linked copy', actions!)).toBeUndefined();
+    expect(findButton('Save as independent copy', actions!)).toBeUndefined();
     expect(actions?.previousElementSibling).toBeNull();
     expect(history.nextElementSibling).toBe(status);
     const descriptionId = history.getAttribute('aria-describedby');
@@ -221,8 +221,8 @@ describe('DesignVersionControls', () => {
     expect(document.getElementById(descriptionId!)).toBe(status);
     await click(history);
     expect(document.querySelector('[role="region"]')).not.toBeNull();
-    expect(document.querySelector('[role="region"]')?.contains(button('Save as Linked Copy'))).toBe(true);
-    expect(document.querySelector('[role="region"]')?.contains(button('Save as Independent Copy'))).toBe(true);
+    expect(document.querySelector('[role="region"]')?.contains(button('Save as linked copy'))).toBe(true);
+    expect(document.querySelector('[role="region"]')?.contains(button('Save as independent copy'))).toBe(true);
     await renderStatus('saving');
     expect(container.querySelector('header [role="status"]')).toBe(status);
     expect(history.getAttribute('aria-describedby')).toBe(descriptionId);
@@ -268,8 +268,8 @@ describe('DesignVersionControls', () => {
   it('saves, forks, and clones complete portable source without overwriting lineage', async () => {
     await render();
 
-    expect(button('Save Checkpoint').disabled).toBe(false);
-    await click(button('Save Checkpoint'));
+    expect(button('Save checkpoint').disabled).toBe(false);
+    await click(button('Save checkpoint'));
     let designs = await loadSavedDesigns(WORKSPACE_KEY);
     expect(designs).toHaveLength(1);
     expect(designs[0]).toMatchObject({
@@ -278,12 +278,12 @@ describe('DesignVersionControls', () => {
       source: '{"version":3}',
     });
 
-    await click(button('Save as Linked Copy'));
+    await click(button('Save as linked copy'));
     designs = await loadSavedDesigns(WORKSPACE_KEY);
     const fork = designs.find(({ origin }) => origin === 'fork');
     expect(fork).toMatchObject({ parentId: designs.find(({ origin }) => origin === 'saved')?.id });
 
-    await click(button('Save as Independent Copy'));
+    await click(button('Save as independent copy'));
     designs = await loadSavedDesigns(WORKSPACE_KEY);
     expect(designs.filter(({ origin }) => origin === 'clone')).toHaveLength(1);
     expect(designs.every(({ source }) => source === '{"version":3}')).toBe(true);
@@ -295,15 +295,15 @@ describe('DesignVersionControls', () => {
       .map((control) => `${control.getAttribute('aria-label')} / ${control.textContent}`);
     await render({ onNew: vi.fn() });
     await click(button('Saved designs: Autosaved draft'));
-    expect(button('New Blank Design')).toBeTruthy();
+    expect(button('New blank design')).toBeTruthy();
     expect(mismatches()).toEqual([]);
 
-    await click(button('Save Checkpoint from Draft'));
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    await click(button('Save checkpoint from draft'));
+    expect(button('Checkpoint saved').disabled).toBe(true);
     expect(mismatches()).toEqual([]);
 
     await render({ onNew: vi.fn(), revision: 'revision-2', source: '{"version":4}' });
-    expect(button('Save Changes')).toBeTruthy();
+    expect(button('Save changes')).toBeTruthy();
     await click(button('Delete Untitled design'));
     expect(button('Confirm delete Untitled design')).toBeTruthy();
     expect(mismatches()).toEqual([]);
@@ -319,14 +319,14 @@ describe('DesignVersionControls', () => {
       await render();
       const studio = window.glyphfield!.studio;
       const labels = () => studio.controls().map(({ label }) => label);
-      expect(labels()).not.toContain('Save as Linked Copy');
+      expect(labels()).not.toContain('Save as linked copy');
       await act(async () => {
         studio.activate('Saved designs: Autosaved draft');
         await settle();
       });
-      expect(labels()).toEqual(expect.arrayContaining(['Save as Independent Copy', 'Save as Linked Copy', 'Save Checkpoint from Draft']));
+      expect(labels()).toEqual(expect.arrayContaining(['Save as independent copy', 'Save as linked copy', 'Save checkpoint from draft']));
       await act(async () => {
-        studio.activate('Save as Linked Copy');
+        studio.activate('Save as linked copy');
         await settle();
       });
       expect((await loadSavedDesigns(WORKSPACE_KEY)).map(({ origin }) => origin)).toEqual(['fork']);
@@ -340,11 +340,11 @@ describe('DesignVersionControls', () => {
     const capture = new Promise<string>((resolve) => { finishCapture = resolve; });
     const prepareSource = vi.fn(() => capture);
     await render({ prepareSource, source: '{"stale":true}' });
-    await click(button('Save Checkpoint'));
+    await click(button('Save checkpoint'));
     expect(prepareSource).toHaveBeenCalledTimes(1);
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toHaveLength(0);
-    expect(button('Save as Linked Copy').disabled).toBe(true);
-    await click(button('Save as Linked Copy'));
+    expect(button('Save as linked copy').disabled).toBe(true);
+    await click(button('Save as linked copy'));
     expect(prepareSource).toHaveBeenCalledTimes(1);
     await act(async () => {
       finishCapture('{"capturedFrame":1234.5}');
@@ -358,10 +358,10 @@ describe('DesignVersionControls', () => {
   it('does not save an old source when exact frame preparation fails', async () => {
     const prepareSource = vi.fn(async () => { throw new Error('Shader frame is not ready.'); });
     await render({ prepareSource, source: '{"stale":true}' });
-    await click(button('Save Checkpoint'));
+    await click(button('Save checkpoint'));
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toHaveLength(0);
     expect(document.body.textContent).toContain('Shader frame is not ready.');
-    expect(button('Save Checkpoint').disabled).toBe(false);
+    expect(button('Save checkpoint').disabled).toBe(false);
   });
 
   it.each([false, true])('does not activate an old workspace save after switching projects (existing=%s)', async (existing) => {
@@ -379,7 +379,7 @@ describe('DesignVersionControls', () => {
       return originalSave(...args);
     });
     try {
-      await click(button('Save Checkpoint'));
+      await click(button('Save checkpoint'));
       expect(saveSpy).toHaveBeenCalledOnce();
       await render({ identityId: 'other-project', defaultName: 'New workspace', source: '{"new":true}' });
       await act(async () => { finishWrite(); await settle(); });
@@ -398,7 +398,7 @@ describe('DesignVersionControls', () => {
 
   it('stores the captured revision instead of the revision from before preparation', async () => {
     await render({ revision: 'before-capture', prepareSource: async () => ({ source: '{"captured":true}', revision: 'captured-revision' }) });
-    await click(button('Save Checkpoint'));
+    await click(button('Save checkpoint'));
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toEqual([
       expect.objectContaining({ source: '{"captured":true}', revision: 'captured-revision' }),
     ]);
@@ -423,7 +423,7 @@ describe('DesignVersionControls', () => {
       await persist(key, design);
     });
     try {
-      await click(button('Save as Linked Copy'));
+      await click(button('Save as linked copy'));
       await click(container.querySelector<HTMLButtonElement>('button[title="Open saved designs"]')!);
       const openOther = [...document.querySelectorAll<HTMLButtonElement>('[role="region"] button')]
         .find((candidate) => candidate.textContent?.includes('Beta'))!;
@@ -439,7 +439,7 @@ describe('DesignVersionControls', () => {
     }
     const fork = (await loadSavedDesigns(WORKSPACE_KEY)).find(({ origin }) => origin === 'fork');
     expect(fork).toMatchObject({ parentId: active.id, revision: 'edited-alpha', source: editedSource });
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    expect(button('Checkpoint saved').disabled).toBe(true);
   });
 
   it('checkpoints an autosaved draft before starting a fresh animation', async () => {
@@ -454,7 +454,7 @@ describe('DesignVersionControls', () => {
     });
 
     expect(document.querySelector('[data-design-version-controls]')?.getAttribute('data-layout')).toBe('panel');
-    await click(button('New Blank Animation'));
+    await click(button('New blank animation'));
 
     expect(onNew).toHaveBeenCalledOnce();
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toEqual([
@@ -503,9 +503,9 @@ describe('DesignVersionControls', () => {
     const openSecond = rows.find((candidate) => candidate.textContent?.includes('Beta'))!;
     await click(openFirst);
     expect(container.querySelector('button[data-state="Opening"]')).not.toBeNull();
-    expect(button('Save Checkpoint').disabled).toBe(true);
-    expect(button('Save as Linked Copy').disabled).toBe(true);
-    expect(button('Save as Independent Copy').disabled).toBe(true);
+    expect(button('Save checkpoint').disabled).toBe(true);
+    expect(button('Save as linked copy').disabled).toBe(true);
+    expect(button('Save as independent copy').disabled).toBe(true);
     expect(openSecond.disabled).toBe(true);
     await click(openSecond);
     expect(onOpen).toHaveBeenCalledExactlyOnceWith(first.source);
@@ -515,7 +515,7 @@ describe('DesignVersionControls', () => {
     });
     expect(trigger.textContent).toContain('Alpha');
     expect(document.querySelector('[role="region"]')).toBeNull();
-    expect(button('Save as Linked Copy').disabled).toBe(false);
+    expect(button('Save as linked copy').disabled).toBe(false);
   });
 
   it('opens, clones, and deletes stored designs without losing their portable source', async () => {
@@ -570,7 +570,7 @@ describe('DesignVersionControls', () => {
     expect(onOpen).toHaveBeenCalledExactlyOnceWith(other.source);
     expect(trigger.textContent).toContain('Alpha');
     expect(trigger.textContent).not.toContain('Beta');
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    expect(button('Checkpoint saved').disabled).toBe(true);
     expect(document.querySelector('[role="alert"]')?.textContent).toContain('Clone source rejected');
     const designs = await loadSavedDesigns(WORKSPACE_KEY);
     expect(designs.find(({ origin }) => origin === 'clone')).toMatchObject({ name: 'Beta · Copy', source: other.source });
@@ -600,8 +600,8 @@ describe('DesignVersionControls', () => {
     expect(document.querySelector('[role="region"]')).toBeNull();
     expect(document.activeElement).toBe(trigger);
     expect(onOpen).not.toHaveBeenCalled();
-    expect(button('Save Checkpoint').disabled).toBe(false);
-    await click(button('Save Checkpoint'));
+    expect(button('Save checkpoint').disabled).toBe(false);
+    await click(button('Save checkpoint'));
     expect((await loadSavedDesigns(WORKSPACE_KEY)).find(({ id }) => id === active.id)).toMatchObject({
       revision: 'edited-alpha',
       source: editedSource,
@@ -637,7 +637,7 @@ describe('DesignVersionControls', () => {
     expect(savedDesignRow('Alpha')).toBeTruthy();
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toEqual([active]);
     expect(onOpen).not.toHaveBeenCalled();
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    expect(button('Checkpoint saved').disabled).toBe(true);
     await click(button('Rename Alpha'));
     expect(document.querySelector<HTMLInputElement>('input[aria-label="Current design name"]')?.value).toBe('Alpha');
   });
@@ -664,7 +664,7 @@ describe('DesignVersionControls', () => {
     expect((await loadSavedDesigns(WORKSPACE_KEY)).find(({ id }) => id === sibling.id)).toEqual(sibling);
     expect(button(`Saved designs: ${current ? 'Beta 2' : 'Beta'}`)).toBeTruthy();
     expect(onOpen).not.toHaveBeenCalled();
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    expect(button('Checkpoint saved').disabled).toBe(true);
   });
 
   it.each([
@@ -773,7 +773,7 @@ describe('DesignVersionControls', () => {
     await render({ collectionLabel, defaultName, itemLabel, onOpen, prepareSource });
     await click(button(`${collectionLabel}: Autosaved draft`));
     expect(document.querySelector('[role="region"] input')).toBeNull();
-    const save = button('Save Checkpoint from Draft');
+    const save = button('Save checkpoint from draft');
     expect(document.querySelector('[role="region"]')?.contains(save)).toBe(true);
     await click(save);
 
@@ -793,12 +793,12 @@ describe('DesignVersionControls', () => {
     const onOpen = vi.fn();
     await render({ onOpen, revision: 'edited-alpha', source: editedSource });
     await click(button('Saved designs: Alpha'));
-    const save = button('Save Changes');
+    const save = button('Save changes');
     expect(document.querySelector('[role="region"]')?.contains(save)).toBe(true);
     await click(save);
 
     expect((await loadSavedDesigns(WORKSPACE_KEY))[0]).toMatchObject({ id: active.id, revision: 'edited-alpha', source: editedSource });
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    expect(button('Checkpoint saved').disabled).toBe(true);
     expect(onOpen).not.toHaveBeenCalled();
   });
 
@@ -813,7 +813,7 @@ describe('DesignVersionControls', () => {
     );
     await render({ revision: 'revision-2', source: '{"stored":"updated"}' });
 
-    await click(button('Save Checkpoint'));
+    await click(button('Save checkpoint'));
     let designs = await loadSavedDesigns(WORKSPACE_KEY);
     expect(designs.find(({ id }) => id === active.id)).toMatchObject({
       revision: 'revision-2',
@@ -850,7 +850,7 @@ describe('DesignVersionControls', () => {
 
     await render({ revision: 'canonical-revision', source: canvasSource });
 
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    expect(button('Checkpoint saved').disabled).toBe(true);
   });
 
   it('saves the edited canvas when clicking Save directly from the checkpoint name field', async () => {
@@ -877,8 +877,8 @@ describe('DesignVersionControls', () => {
       input.blur();
       await Promise.resolve();
     });
-    expect(button('Save Checkpoint').disabled).toBe(false);
-    await click(button('Save Checkpoint'));
+    expect(button('Save checkpoint').disabled).toBe(false);
+    await click(button('Save checkpoint'));
 
     const designs = await loadSavedDesigns(WORKSPACE_KEY);
     expect(designs.find(({ id }) => id === active.id)).toMatchObject({
@@ -887,17 +887,17 @@ describe('DesignVersionControls', () => {
       source: '{"canvas":"edited"}',
     });
     expect(designs.find(({ id }) => id === sibling.id)).toEqual(sibling);
-    expect(button('Checkpoint Saved').disabled).toBe(true);
+    expect(button('Checkpoint saved').disabled).toBe(true);
   });
 
   it('disables version actions while portable assets are still preparing', async () => {
     await render({ source: null });
 
-    expect(button('Save Checkpoint').disabled).toBe(true);
-    expect(button('Save as Linked Copy').disabled).toBe(true);
-    expect(button('Save as Independent Copy').disabled).toBe(true);
-    expect(button('Save Checkpoint from Draft').disabled).toBe(true);
-    await click(button('Save Checkpoint from Draft'));
+    expect(button('Save checkpoint').disabled).toBe(true);
+    expect(button('Save as linked copy').disabled).toBe(true);
+    expect(button('Save as independent copy').disabled).toBe(true);
+    expect(button('Save checkpoint from draft').disabled).toBe(true);
+    await click(button('Save checkpoint from draft'));
     expect(await loadSavedDesigns(WORKSPACE_KEY)).toEqual([]);
   });
 
@@ -969,7 +969,7 @@ describe('DesignVersionControls', () => {
     const trigger = container.querySelector<HTMLButtonElement>('button[title="Open saved designs"]')!;
     await act(() => trigger.focus());
     await click(trigger);
-    const checkpointAction = button('Save Checkpoint from Draft');
+    const checkpointAction = button('Save checkpoint from draft');
     expect(document.activeElement).toBe(checkpointAction);
     await pressKey(checkpointAction, 'Escape');
     expect(document.activeElement).toBe(trigger);

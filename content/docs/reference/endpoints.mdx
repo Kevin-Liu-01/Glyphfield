@@ -4,7 +4,7 @@ description: Look up every public Glyphfield HTTP route with its method, respons
 icon: Braces
 ---
 
-Every route on this page is public and needs no API key. The agent routes send these CORS headers, which let pages on other origins call them:
+Every route on this page is public and needs no API key. The agent routes send these CORS (cross-origin resource sharing) headers:
 
 ```text
 Access-Control-Allow-Origin: *
@@ -23,24 +23,24 @@ Access-Control-Allow-Headers: Content-Type, Accept
 | GET | `/api/docs/{slug}` | One processed documentation page as Markdown. Requests for `/docs/<path>.md` are rewritten to this route | `public, max-age=0, must-revalidate` |
 | GET | `/api/agent` | The agent manifest: `{ name, version, schemaVersion, description, execution, interfaces, policies, resources, skills, studioBrowserApi, brand, generation }` | `public, max-age=300` |
 | GET | `/openapi.json` | The OpenAPI 3.1 document | `public, max-age=300` |
-| GET | `/api/catalog` | Studio tools and categories, resource links, the Browser API contract, the shader library, the surface library and the skills | Not set |
-| GET | `/api/labs` | `{ categories, count, plugins, schemaVersion: 2 }`. Each plugin is a Studio tool with `agentAccess`, `browserWorkspace` and `capabilities`. The capability keys are `browserActions`, `browserApi`, `controlAutomation`, `directHttpGeneration`, `exports`, `sharedShaderLibrary`, `shaderFrameCapture`, `source` and `sourceEditing` | `public, max-age=300` |
-| GET | `/api/materials` | The shader library: `{ categories, kinds, shaderEffects, controls, count, defaults, engines, lookPresets, materials, framePersistence, palettes, schemaVersion, sharedBy, imageEffects }` | `public, max-age=300` |
+| GET | `/api/catalog` | Studio tools and categories, resource links, the Browser API contract, the Shader Library, the surface library and the skills | Not set |
+| GET | `/api/labs` | `{ categories, count, plugins, schemaVersion: 2 }`. Each plugin is a Studio tool with `agentAccess`, `browserWorkspace` and `capabilities` (`browserActions`, `browserApi`, `controlAutomation`, `directHttpGeneration`, `exports`, `sharedShaderLibrary`, `shaderFrameCapture`, `source`, `sourceEditing`) | `public, max-age=300` |
+| GET | `/api/materials` | The Shader Library: `{ categories, kinds, shaderEffects, controls, count, defaults, engines, lookPresets, materials, framePersistence, palettes, schemaVersion, sharedBy, imageEffects }` | `public, max-age=300` |
 | GET | `/api/identities` | `{ agentPresetField, identities, localIdentityPersistence, schemaVersion: 2 }` with every built-in `BrandIdentity` record | Not set |
 | GET | `/api/elements` | `{ categories, count, elements, generation, schemaVersion: 1 }` with every brand element | Not set |
-| GET | `/api/search` | Full-text search over the documentation. Pass the words as `query`. The response is a JSON array of matches | Not set |
+| GET | `/api/search` | Documentation search (Fumadocs with Orama) | Not set |
 
-`/api/materials` lists only the materials that the shader library shows. Retired materials are left out. Image effects are listed separately under `imageEffects`, which holds `{ categories, count, effects, requiresWebGPU, usage }`. [Shader library](/docs/studio/shader-library#http) describes the material fields.
+`/api/materials` lists only the materials that the Shader Library shows. Retired materials are left out. Image effects are listed separately under `imageEffects` (`{ categories, count, effects, requiresWebGPU, usage }`). [Shader Library](/docs/studio/shader-library#http) describes the material fields.
 
 ## Generation
 
 | Method | Route | Content |
 | --- | --- | --- |
-| GET | `/api/generate` | The current generation contract with `schemaVersion: 3`, the request schema, kinds, identity forms, limits and examples. `Cache-Control: public, max-age=300` |
+| GET | `/api/generate` | The current generation contract (`schemaVersion: 3`) with the request schema, kinds, identity forms, limits and examples. `Cache-Control: public, max-age=300` |
 | POST | `/api/generate` | Request body `application/json`. The response is JSON, or `image/svg+xml` when the request sets `output: "raw"`. `Cache-Control: no-store` |
-| OPTIONS | `/api/generate` | CORS preflight that returns 204 |
+| OPTIONS | `/api/generate` | CORS preflight (204) |
 
-The kinds are `template`, `background`, `element-brief` and `design-sequence`, and `template` is the default. A `design-sequence` response is a response-schema-1 envelope whose `document` is a version-3 compatibility source for Design Lab, the layered composition tool. Apply that document with `applySource` in `/studio`. Design Lab normalizes it to CanvasDocument schema 2 with Design Lab source version 4. Read the source again, then export with `design.export`. [Generation API](/docs/agents/generate) has the request fields.
+The kinds are `template` (the default), `background`, `element-brief` and `design-sequence`. A `design-sequence` response is a response-schema-1 envelope whose `document` is a version-3 compatibility source for Design Lab, the layered composition tool. Apply that document with `applySource` in `/studio`. Design Lab normalizes it to CanvasDocument schema 2 with Design Lab source version 4. Read the source again, then export with `design.export`. [Generation API](/docs/agents/generate) has the request fields.
 
 Errors return `{ error: { code, field, message }, schemaVersion: 1 }`:
 
@@ -49,7 +49,7 @@ Errors return `{ error: { code, field, message }, schemaVersion: 1 }`:
 | 400 | `invalid_json`, `invalid_request`, `unknown_field`, `unknown_identity`, `invalid_identity`, `invalid_dimensions`, `pixel_limit` |
 | 413 | `request_too_large`: the body is over 5,250,000 bytes |
 | 415 | `unsupported_media_type`: `Content-Type` is not `application/json` |
-| 429 | The production deployment's rate limit. See [API security](/docs/reference/api-security) |
+| 429 | The production deployment's rate limit (see [API security](/docs/reference/api-security)) |
 | 500 | `generation_failed` |
 
 ## Brand identity
@@ -57,18 +57,18 @@ Errors return `{ error: { code, field, message }, schemaVersion: 1 }`:
 | Method | Route | Content |
 | --- | --- | --- |
 | GET | `/api/brand/validate` | `{ description, endpoint, example, logoSlots, maximumRequestBytes, mergeRules, method, patchSchema, request, response, schema, schemaVersion }`. It holds the BrandIdentity JSON Schema, the merge-patch schema, the merge rules and the logo slots |
-| POST | `/api/brand/validate` | Request `{ identity, mode?: 'full' \| 'patch' }`. `mode` defaults to `full`. Response `{ ok, issues, identity, health, schemaVersion }` |
+| POST | `/api/brand/validate` | Request `{ identity, mode?: 'full' \| 'patch' }` (default `full`). Response `{ ok, issues, identity, health, schemaVersion }` |
 | GET | `/api/brand/kit` | The brand kit contract and its formats |
 | POST | `/api/brand/kit` | Request `{ identity, format: 'dtcg' \| 'css' \| 'tailwind' \| 'markdown' }`. The response is the file |
-| OPTIONS | `/api/brand/validate`, `/api/brand/kit` | CORS preflight that returns 204 |
+| OPTIONS | `/api/brand/validate`, `/api/brand/kit` | CORS preflight (204) |
 
 Both GET routes send `Cache-Control: public, max-age=300` and both POST routes send `no-store`. `POST /api/brand/kit` responds with `Content-Type: <type>; charset=utf-8` and `Content-Disposition: inline` with the file name `tokens.json`, `brand.css`, `tailwind.css` or `brand.md`. The CSS and Tailwind files reference fonts at `../fonts/…`. The font files, the ZIP and the logo pack come only from the Browser API action `identity.export.kit`.
 
-Both routes store nothing and fetch no remote URL. Asset and font paths must be `data:` URLs or paths on the Glyphfield origin. Invalid source is not an HTTP error on `/api/brand/validate`. That route returns `ok: false` with `issues[]`, and each issue has a `path`, a `code` and a `message`. `/api/brand/kit` returns `400 invalid_identity` and names the first invalid path. Both routes return `400 invalid_json`, `400 unknown_field`, `413 request_too_large` above 5,250,000 bytes, `415 unsupported_media_type` for a body that is not JSON, and `500 brand_request_failed`.
+Both routes are stateless. They store nothing and fetch no remote URL. Asset and font paths must be `data:` URLs or paths on the Glyphfield origin. Invalid source is not an HTTP error on `/api/brand/validate`. That route returns `ok: false` with `issues[]`, and each issue has a `path`, a `code` and a `message`. `/api/brand/kit` returns `400 invalid_identity` and names the first invalid path. Both routes return `400 invalid_json`, `400 unknown_field`, `413 request_too_large` above 5,250,000 bytes, `415 unsupported_media_type` for a body that is not JSON, and `500 brand_request_failed`.
 
 ## Browser API
 
-Every active Studio tool registers version 1 of the Browser API, `window.glyphfield.studio`. It operates controls by accessible label, reads and applies source, runs tool actions and downloads returned Blobs. [Studio Browser API](/docs/reference/browser-api) documents it.
+Every active Studio tool registers the Browser API (`window.glyphfield.studio`, version 1). It operates controls by accessible label, reads and applies source, runs tool actions and downloads returned Blobs. [Studio Browser API](/docs/reference/browser-api) documents it.
 
 ## Supporting routes
 
@@ -76,13 +76,13 @@ Every active Studio tool registers version 1 of the Browser API, `window.glyphfi
 | --- | --- | --- |
 | GET | `/api/surface-textures/{assetId}/{map}` | One allowlisted CC0 surface texture map |
 | GET | `/api/github-stars` | The repository star count for the site header |
-| GET | `/api/og` | A 1200 × 630 PNG built from the `title`, `description`, `url` and `accent` query parameters. See [Social previews](/docs/reference/social-previews) |
+| GET | `/api/og` | A 1200 × 630 PNG built from the `title`, `description`, `url` and `accent` query parameters ([Social previews](/docs/reference/social-previews)) |
 | GET | `/api/og-home` | The home page's 1200 × 630 social image |
 | GET | `/og/docs/{slug}/image.png` | A documentation page's 1200 × 630 social image |
 
-`/api/surface-textures/{assetId}/{map}` accepts only the asset IDs in the open surface library and the maps `color`, `displacement`, `metalness`, `normal` and `roughness`. `/api/catalog` lists the asset IDs under `surfaceLibrary.openPbrAssets`. The route does not proxy arbitrary URLs. Responses carry `X-Surface-License` and `X-Surface-Provider` headers and `Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800`. An unknown asset or map, or a map that the asset does not include, returns `404`. An unreachable or failing upstream host returns `502`.
+`/api/surface-textures/{assetId}/{map}` accepts only the asset IDs in the open surface library (`/api/catalog` lists them under `surfaceLibrary.openPbrAssets`) and the maps `color`, `displacement`, `metalness`, `normal` and `roughness`. It does not proxy arbitrary URLs. Responses carry `X-Surface-License` and `X-Surface-Provider` headers and `Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800`. An unknown asset or map, or a map that the asset does not include, returns `404`. An unreachable or failing upstream host returns `502`.
 
-`/api/github-stars` caches a successful count for five minutes with `s-maxage=300, stale-while-revalidate=3600`. When GitHub does not answer, it returns `503` with `stars: null`, and clients must accept that response.
+`/api/github-stars` caches a successful count for five minutes (`s-maxage=300, stale-while-revalidate=3600`). When GitHub does not answer, it returns `503` with `stars: null`, and clients must accept that response.
 
 ## Discovery order
 

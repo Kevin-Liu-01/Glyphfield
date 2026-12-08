@@ -349,17 +349,17 @@ function DesignVersionsPopover({
       </header>
 
       <div className='grid gap-1 border-b border-border p-2' role='group' aria-label='Current workspace actions'>
-        {actions.onNew ? <Button disabled={actions.disabled} onClick={actions.onNew} size='sm' variant='ghost' type='button' className='justify-start'><Plus aria-hidden='true' />New Blank {itemLabel.charAt(0).toLocaleUpperCase() + itemLabel.slice(1)}</Button> : null}
-        <Button disabled={actions.disabled} onClick={actions.onClone} size='sm' variant='ghost' type='button' className='justify-start'><Copy aria-hidden='true' />Save as Independent Copy</Button>
-        <Button disabled={actions.disabled} onClick={actions.onFork} size='sm' variant='ghost' type='button' className='justify-start'><GitFork aria-hidden='true' />Save as Linked Copy</Button>
+        {actions.onNew ? <Button disabled={actions.disabled} onClick={actions.onNew} size='sm' variant='ghost' type='button' className='justify-start'><Plus aria-hidden='true' />New blank {itemLabel}</Button> : null}
+        <Button disabled={actions.disabled} onClick={actions.onClone} size='sm' variant='ghost' type='button' className='justify-start'><Copy aria-hidden='true' />Save as independent copy</Button>
+        <Button disabled={actions.disabled} onClick={actions.onFork} size='sm' variant='ghost' type='button' className='justify-start'><GitFork aria-hidden='true' />Save as linked copy</Button>
         <p className='px-2 py-1 text-xs leading-5 text-muted-foreground'>Copies include your current edits. A linked copy also records its starting checkpoint.</p>
       </div>
 
       {!activeDesign && !loading ? (
         <div className={styles.unsavedCallout}>
-          <span><strong>Autosaved draft</strong></span>
-          {/* The header button is also "Save Checkpoint", and labels must be unique within a tool. */}
-          <button aria-label='Save Checkpoint from Draft' data-save-checkpoint disabled={saveDisabled} onClick={onSave} type='button'><Plus aria-hidden='true' />Save Checkpoint</button>
+          <span><strong>Autosaved draft</strong><small>Keep a named checkpoint.</small></span>
+          {/* The header button is also "Save checkpoint", and labels must be unique within a tool. */}
+          <button aria-label='Save checkpoint from draft' data-save-checkpoint disabled={saveDisabled} onClick={onSave} type='button'><Plus aria-hidden='true' />Save checkpoint</button>
         </div>
       ) : null}
 
@@ -381,7 +381,7 @@ function DesignVersionsPopover({
       </div>
       <footer className={styles.popoverFooter}>
         <span>Saved in this browser</span>
-        {activeDesign && dirty ? <button disabled={saveDisabled} onClick={onSave} type='button'><Save aria-hidden='true' />Save Changes</button> : null}
+        {activeDesign && dirty ? <button disabled={saveDisabled} onClick={onSave} type='button'><Save aria-hidden='true' />Save changes</button> : null}
       </footer>
       {error ? <p className={styles.error} role='alert'>{error}</p> : null}
     </div>
@@ -451,7 +451,7 @@ function DesignVersionActions({
   onSave: () => void;
   saving: boolean;
 }) {
-  const label = saving ? 'Saving' : dirty ? 'Save Checkpoint' : 'Checkpoint Saved';
+  const label = saving ? 'Saving' : dirty ? 'Save checkpoint' : 'Checkpoint saved';
   return (
     <div className={styles.actions}>
       {/* The name repeats the label: narrow headers hide it, and the Browser API reads title before text. */}
@@ -460,7 +460,7 @@ function DesignVersionActions({
         disabled={disabled || !dirty}
         onClick={() => void onSave()}
         size='sm'
-        title={dirty ? 'Save a named checkpoint. Your draft is also autosaved.' : 'This checkpoint is up to date. Your draft is also autosaved.'}
+        title={dirty ? 'Save a named checkpoint. Your working draft is autosaved separately.' : 'Current checkpoint is up to date. Your working draft is also autosaved.'}
         type='button'
         variant={dirty ? 'default' : 'outline'}
       >
@@ -609,7 +609,7 @@ export function DesignVersionProvider({
   async function readCurrentSource(): Promise<{ source: string; revision: string }> {
     const value = prepareSource ? await prepareSource() : typeof source === 'function' ? source() : source;
     if (workspaceKeyRef.current !== workspaceStorageKey) throw new Error('The workspace changed before this design could be saved.');
-    if (value === null) throw new Error('This design is not ready to save yet. Try again in a moment.');
+    if (value === null) throw new Error('Portable source is still being prepared.');
     return typeof value === 'string' ? { source: value, revision: currentRevision } : value;
   }
 

@@ -207,7 +207,7 @@ test('repeated real drags move out, around the canvas, back in, and between diff
     await studio.invoke('design.workspace.activate', { target: firstId });
     return second.id;
   }, firstId);
-  await page.getByRole('button', { name: 'Fit All', exact: true }).click();
+  await page.getByRole('button', { name: 'Fit all', exact: true }).click();
   await page.getByRole('region', { name: 'Canvas layer stack' }).getByRole('button', { name: /^Canvas idea 01/ }).click();
   const first = (await page.locator(`[data-artboard-id="${firstId}"]`).boundingBox())!;
   const second = (await page.locator(`[data-artboard-id="${secondId}"]`).boundingBox())!;

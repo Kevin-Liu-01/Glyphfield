@@ -4,9 +4,9 @@ description: Operate the Glyphfield Studio from a browser-driving agent when the
 icon: MonitorCog
 ---
 
-Some outputs can only be made in the browser, because they depend on browser graphics APIs or on interactive composition. An agent that drives a browser with a tool such as Playwright reaches them through the Studio Browser API, `window.glyphfield.studio`.
+Some outputs can only be made in the browser, because they depend on browser graphics APIs or on interactive composition. An agent that drives a browser (for example with Playwright) reaches them through the Studio Browser API, `window.glyphfield.studio`.
 
-<DocsMedia alt='Design Lab with the shader library, a Gem Smoke artboard, the layer dock and the shader settings' caption='Design Lab with a shader layer, the layer dock and the shader settings' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+<DocsMedia alt='Glyphfield Design Lab showing the shader canvas, layers, and output inspector an agent operates' caption='The Browser API operates this workspace' meta='The same renderer as the UI' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
 
 ## Browser-only work
 
@@ -74,8 +74,8 @@ Every adapter supports the standard actions `controls.list`, `control.activate`,
 Design Lab has a free canvas for loose layers and any number of artboards. Only artboards export as images or motion.
 
 - `design.workspace.describe` returns `{ activeSurface, canvas: { layerIds }, artboards }`.
-- `design.workspace.activate` takes `{ target }`, where `target` is `'canvas'` or an artboard ID. The layer controls and the source API then edit that canvas or artboard.
-- `design.workspace.move` takes `{ target, layerIds, placement }` and moves layers out of the active canvas or artboard. The default placement is `preserve`, which keeps each layer's position, size and text layout on the canvas. `beside` places the layers next to their source artboard when they move to the canvas. Layer IDs stay the same unless the destination already uses one, which happens after an artboard is duplicated. Read the source again after a move.
+- `design.workspace.activate` takes `{ target }`, where `target` is `'canvas'` or an artboard ID. It sets the surface that the layer controls and the source API edit.
+- `design.workspace.move` takes `{ target, layerIds, placement }` and moves layers of the active surface. The default placement is `preserve`, which keeps world-space boxes and text sizing. `beside` places the layers next to their source artboard when they move to the canvas. Layer IDs stay the same unless the destination already uses one, which happens after an artboard is duplicated. Read the source again after a move.
 - `design.workspace.frameSelection` creates an artboard around the loose layers selected with the layer controls. It keeps their on-canvas scale and moves them into the new artboard.
 
 The source format is CanvasDocument schema 2 with Design Lab metadata source version 4, and it also opens projects that have only artboards. `metadata.designLab.workspace.canvas` stores the loose layers separately from `workspace.artboards`. `activeSurfaceId: 'canvas'` means that the active page shows the loose layers. The canvas container has a fixed origin and size, and its layers can sit anywhere. Keep the container and its unknown fields as they are, and do not treat it as an artboard. An artboard's optional `displayScale` keeps the on-screen size of a frame created around a selection. It does not change export dimensions.

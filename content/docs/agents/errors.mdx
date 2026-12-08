@@ -1,6 +1,6 @@
 ---
 title: API errors and limits
-description: Look up the error codes and request limits of the generation and brand APIs, the exceptions the Browser API throws and when to retry.
+description: Read the structured errors from the generation and brand APIs, stay within the request limits, and handle Browser API exceptions without unsafe retries.
 icon: TriangleAlert
 ---
 
@@ -48,7 +48,7 @@ A production deployment can also answer `POST /api/generate` with `429` from its
 | Limit | Value |
 | --- | --- |
 | Request body | 5,250,000 bytes |
-| Image data URLs `logoDataUrl`, `backgroundImageDataUrl` and `partnerLogoDataUrl` | 5,000,000 characters each, as base64 PNG, JPEG, WebP, GIF or SVG |
+| Image data URL (`logoDataUrl`, `backgroundImageDataUrl`, `partnerLogoDataUrl`) | 5,000,000 characters, base64 PNG, JPEG, WebP, GIF or SVG |
 | Background `width` and `height` | Integers from 64 to 4096 |
 | Background area | 12,000,000 pixels |
 | Template `title` | 240 characters |
@@ -60,11 +60,11 @@ A production deployment can also answer `POST /api/generate` with `429` from its
 
 ## Contract versions
 
-Read `GET /api/generate` and check its `schemaVersion`, which is currently 3. If the client does not know that version, stop and update the client instead of guessing fields.
+Read `GET /api/generate` and check its `schemaVersion` (currently 3). If the client does not know that version, stop and update the client instead of guessing fields.
 
 ## Browser API errors
 
-The Studio Browser API, `window.glyphfield.studio`, throws JavaScript exceptions instead of returning status codes.
+The Studio Browser API (`window.glyphfield.studio`) throws JavaScript exceptions instead of returning status codes.
 
 | Exception | Cause | Response |
 | --- | --- | --- |
