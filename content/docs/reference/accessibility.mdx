@@ -4,11 +4,11 @@ description: Operate the Glyphfield Studio from the keyboard with labelled contr
 icon: Keyboard
 ---
 
-Glyphfield combines ordinary form controls with direct-manipulation canvases and animated GPU output. Accessibility has two parts: operating the Studio itself, and making each exported artifact usable where it is published.
+Glyphfield combines ordinary form controls with direct-manipulation canvases and animated GPU output. Accessibility covers operating the Studio itself and making each exported artifact usable where it is published.
 
 <DocsMediaGrid>
-  <DocsMedia alt='Glyphfield Brand identity workspace in light mode with structured form controls' caption='Structured editing surfaces' meta='Labels · focus · keyboard' src='/screenshots/studio-gt-identity-light-2026.webp' />
-  <DocsMedia alt='Glyphfield Design Lab in dark mode with layer list and inspector beside the canvas' caption='Canvas plus equivalent controls' meta='Selection · layers · inspector' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+  <DocsMedia alt='Brand identity overview in light mode with the section list and the health score' caption='The Brand identity overview in light mode' src='/screenshots/studio-gt-identity-light-2026.webp' />
+  <DocsMedia alt='Glyphfield Design Lab in dark mode with layer list and inspector beside the canvas' caption='Design Lab with the layer dock and the inspector beside the canvas' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
 </DocsMediaGrid>
 
 ## Interaction model
@@ -24,7 +24,7 @@ Glyphfield has not completed a formal accessibility audit or certification. Use 
 
 ## Keyboard workflow
 
-1. Open a tool from the Studio navigation or with **Search Studio tools** (⌘K).
+1. Open a tool from the Studio navigation, or press ⌘K to open **Search Studio tools**.
 2. Tab through the library, the controls beside the canvas, the inspector and the layer list.
 3. Select a layer from the layer list when selecting it on the canvas is difficult.
 4. Use the arrow keys for small moves and the inspector fields for exact numbers.
@@ -33,7 +33,7 @@ Glyphfield has not completed a formal accessibility audit or certification. Use 
 
 ## Focus and labels
 
-Studio components use semantic roles and accessible labels. The labels serve assistive technology and the Browser API (`window.glyphfield.studio`), which finds controls through `controls()` by the same names. A control without a label cannot be announced by a screen reader or addressed by an agent.
+Studio components use semantic roles and accessible labels. Screen readers and the Browser API both use these labels. The Browser API, `window.glyphfield.studio`, finds controls through `controls()` by the same names. A control without a label cannot be announced by a screen reader or addressed by an agent.
 
 When adding or changing a control:
 
@@ -46,7 +46,7 @@ When adding or changing a control:
 
 ## Motion
 
-The Studio follows the operating system's `prefers-reduced-motion` setting. **Reduce motion** in the Studio's Visual settings (the **Visual customization** button) pauses decorative effects in this browser regardless of the system setting. With either one on, tool and project switches, menus, popovers, Studio search and drawers change in a single frame instead of fading or sliding ([Switching and motion](/docs/studio#switching-and-motion) has the details). While the operating system requests reduced motion, Design Lab's Auto preview quality stops measuring frame times. Live material previews pause on their own when they are offscreen or the page is hidden.
+The Studio follows the operating system's `prefers-reduced-motion` setting. **Reduce motion** in the Studio's Visual settings pauses decorative effects in this browser regardless of the system setting. The **Visual customization** button opens Visual settings. With either one on, tool and project switches, menus, popovers, Studio search and drawers change in a single frame instead of fading or sliding. [Switching and motion](/docs/studio#switching-and-motion) has the details. While the operating system requests reduced motion, Design Lab's Auto preview quality stops measuring frame times. Live material previews pause on their own when they are offscreen or the page is hidden.
 
 Exporting motion is an explicit action, so an exported file can still contain animation. When you publish it:
 

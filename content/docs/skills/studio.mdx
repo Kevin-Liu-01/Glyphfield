@@ -1,12 +1,12 @@
 ---
 title: Studio skill
-description: Use the $glyphfield-studio skill to operate an open Glyphfield Studio in the browser through accessible controls and exact source round trips.
+description: Use the $glyphfield-studio skill to operate an open Glyphfield Studio through its accessible controls and to read and apply each tool's source.
 icon: PanelsTopLeft
 ---
 
 `$glyphfield-studio` covers the live Studio workspace and its browser renderer. Use it when the work depends on an open project, Canvas, WebGL, local fonts or files, Lottie, visual placement or project state saved in the browser. The skill works through the Studio Browser API, `window.glyphfield.studio`.
 
-<DocsMedia alt='Glyphfield Studio with project tabs, tool navigation, and an active identity' caption='The skill operates the same workspace a person sees' meta='Accessible controls · exact source · browser renderer' src='/screenshots/studio-gt-identity-light-2026.webp' />
+<DocsMedia alt='Glyphfield Studio with the project tab, the tool sidebar and the General Translation identity' caption='The Studio with the General Translation project open in Brand identity' src='/screenshots/studio-gt-identity-light-2026.webp' />
 
 ## Connection
 
@@ -32,7 +32,7 @@ const controls = studio.controls();
 | `invoke(action, input)` | Exports, sequences and other tool actions |
 | `download(artifact)` | Saving an artifact you have already checked |
 
-Accessible labels are part of the programmatic contract. Read them from `controls()`. Labels are scoped to the active workspace, so a label from another tool or project does not match.
+The Browser API finds controls by accessible label. Read the labels from `controls()`. Labels are scoped to the active workspace, so a label from another tool or project does not match.
 
 ## Source round trip
 
@@ -48,7 +48,7 @@ await studio.applySource(source);
 const normalized = JSON.parse(studio.readSource());
 ```
 
-Keep unknown fields, schema versions, IDs, assets, pages and order. `applySource()` resolves after the React commit. Image decoding, font loading, WebGL rendering and encoding can still be running at that point.
+Keep unknown fields, schema versions, IDs, assets, pages and order. `applySource()` resolves after the Studio updates the page with the new source. Image decoding, font loading, WebGL rendering and encoding can still be running at that point.
 
 Design Lab's public tool ID is `material`. `logo-shader` is an internal compatibility scope, and external automation should not use it.
 

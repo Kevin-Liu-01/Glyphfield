@@ -492,13 +492,13 @@ function endpointDeliveryDocument(): LottieDocument {
 }
 
 export const LOTTIE_EXAMPLES: readonly LottieExample[] = [
-  { category: 'Flow', data: signalRelayDocument(), description: 'One input fans out into four coordinated outcomes.', id: 'signal-relay', name: 'Signal relay' },
-  { category: 'Logic', data: decisionRouterDocument(), description: 'Intent selects one of two clearly differentiated paths.', id: 'decision-router', name: 'Decision router' },
-  { category: 'Synthesis', data: sourceMergeDocument(), description: 'Independent signals converge into one coherent artifact.', id: 'source-merge', name: 'Source merge' },
-  { category: 'Assembly', data: layerAssemblyDocument(), description: 'Separate planes settle into a unified system.', id: 'layer-assembly', name: 'Layer assembly' },
-  { category: 'Quality', data: qualityScanDocument(), description: 'A moving scan verifies a sequence of quality checks.', id: 'quality-scan', name: 'Quality scan' },
-  { category: 'Network', data: networkOrbitDocument(), description: 'A signal travels through an active field of connected nodes.', id: 'network-orbit', name: 'Network orbit' },
-  { category: 'Delivery', data: endpointDeliveryDocument(), description: 'One artifact reaches several endpoints in their native formats.', id: 'endpoint-delivery', name: 'Endpoint delivery' },
+  { category: 'Flow', data: signalRelayDocument(), description: 'One point sends signals along a fan of lines.', id: 'signal-relay', name: 'Signal relay' },
+  { category: 'Logic', data: decisionRouterDocument(), description: 'A path splits in two and signals follow one branch.', id: 'decision-router', name: 'Decision router' },
+  { category: 'Synthesis', data: sourceMergeDocument(), description: 'Many lines converge into one opening.', id: 'source-merge', name: 'Source merge' },
+  { category: 'Assembly', data: layerAssemblyDocument(), description: 'Three stacked planes spread apart and close again.', id: 'layer-assembly', name: 'Layer assembly' },
+  { category: 'Quality', data: qualityScanDocument(), description: 'A scan line sweeps across a grid of dots and lights them as it passes.', id: 'quality-scan', name: 'Quality scan' },
+  { category: 'Network', data: networkOrbitDocument(), description: 'Three nodes orbit a globe drawn in lines.', id: 'network-orbit', name: 'Network orbit' },
+  { category: 'Delivery', data: endpointDeliveryDocument(), description: 'Signals travel from a diamond to web, app and API icons.', id: 'endpoint-delivery', name: 'Endpoint delivery' },
 ] as const;
 
 function hexToLottieColor(hex: string): LottieColor {

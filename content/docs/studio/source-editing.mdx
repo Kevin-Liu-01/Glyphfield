@@ -4,9 +4,9 @@ description: Read, edit and apply the JSON source document of any Studio tool in
 icon: Braces
 ---
 
-Every Studio tool keeps a JSON source document behind its visual controls. **File → Edit source code** opens that document in a drawer beside the canvas. The Browser API (`window.glyphfield.studio`) reads and applies the same document with `readSource()` and `applySource()`. A valid edit updates the state that the inspector, the canvas, autosave and export use. An invalid edit changes nothing.
+Every Studio tool keeps a JSON source document behind its visual controls. **File → Edit source code** opens that document in a drawer beside the canvas. The Browser API at `window.glyphfield.studio` reads and applies the same document with `readSource()` and `applySource()`. A valid edit updates the state that the inspector, the canvas, autosave and export use. An invalid edit changes nothing.
 
-<DocsMedia alt='Design Lab with the live composition and inspector visible together' caption='Visual controls and source edit the same state' meta='Source drawer · readSource · applySource' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+<DocsMedia alt='Design Lab with a composition on the canvas and the inspector open' caption='Design Lab with its canvas and inspector' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
 
 ## Source drawer
 
@@ -77,7 +77,7 @@ The [source format reference](/docs/reference/source-formats) lists the fields a
 
 ## Source and generation requests
 
-`POST /api/generate` takes a short, versioned request and returns an artifact or a document ready to apply. A source drawer document holds the full state of one open tool and is not a valid generation request. The `design-sequence` response connects the two: it contains a Design Lab `document` that you apply with Design Lab open.
+`POST /api/generate` takes a short, versioned request and returns an artifact or a document ready to apply. A source drawer document holds the full state of one open tool and is not a valid generation request. The `design-sequence` response connects the two. It contains a Design Lab `document` that you apply with Design Lab open.
 
 ```js
 const generated = await fetch('/api/generate', {

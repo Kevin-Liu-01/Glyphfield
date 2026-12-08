@@ -21,23 +21,23 @@ type AnimationPackageOption = {
 };
 
 export const ANIMATION_PACKAGES: readonly AnimationPackageOption[] = [
-  { id: 'morph-fade', label: 'Morph fade', description: 'Soft blur and shared center.' },
-  { id: 'type-delete', label: 'Type / delete', description: 'Grapheme-by-grapheme handoff.', textOnly: true },
-  { id: 'crossfade', label: 'Crossfade', description: 'Clean opacity exchange.' },
-  { id: 'scale-fade', label: 'Scale fade', description: 'Subtle opposing depth.' },
-  { id: 'slide-fade', label: 'Slide fade', description: 'Horizontal directional move.' },
-  { id: 'rise-fade', label: 'Rise fade', description: 'Vertical lift and settle.' },
-  { id: 'zoom-through', label: 'Zoom through', description: 'Push through the outgoing frame.' },
-  { id: 'blur-swipe', label: 'Blur swipe', description: 'Fast motion with soft trails.' },
-  { id: 'flip-fade', label: 'Flip fade', description: 'Compressed card-like turnover.' },
-  { id: 'spring-pop', label: 'Spring pop', description: 'Gentle overshoot and arrival.' },
-  { id: 'rotate-fade', label: 'Rotate fade', description: 'Small angular handoff.' },
-  { id: 'drift-fade', label: 'Drift fade', description: 'Diagonal floating exchange.' },
+  { id: 'morph-fade', label: 'Morph fade', description: 'The frames blur and fade into each other.' },
+  { id: 'type-delete', label: 'Type / delete', description: 'Deletes the text one character at a time, then types the next frame.', textOnly: true },
+  { id: 'crossfade', label: 'Crossfade', description: 'One frame fades into the next.' },
+  { id: 'scale-fade', label: 'Scale fade', description: 'Both frames shrink a little as they fade.' },
+  { id: 'slide-fade', label: 'Slide fade', description: 'The frames slide left as they fade.' },
+  { id: 'rise-fade', label: 'Rise fade', description: 'The frames rise as they fade.' },
+  { id: 'zoom-through', label: 'Zoom through', description: 'Both frames grow as they fade.' },
+  { id: 'blur-swipe', label: 'Blur swipe', description: 'The frames swipe right with a motion blur.' },
+  { id: 'flip-fade', label: 'Flip fade', description: 'The old frame narrows to a line and the new one widens from it.' },
+  { id: 'spring-pop', label: 'Spring pop', description: 'The new frame pops in and overshoots slightly.' },
+  { id: 'rotate-fade', label: 'Rotate fade', description: 'The frames turn slightly as they fade.' },
+  { id: 'drift-fade', label: 'Drift fade', description: 'The frames drift diagonally as they fade.' },
 ];
 
 export function animationPackagePresentation(packageId: AnimationPackageId): AnimationPackageOption {
   return ANIMATION_PACKAGES.find(({ id }) => id === packageId) ?? {
-    description: 'A timed visual handoff between frames.',
+    description: 'A transition between two frames.',
     id: packageId,
     label: packageId.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' '),
   };
@@ -253,7 +253,7 @@ export default function AnimationPackageGallery({
             disabled={disabled}
             key={option.id}
             onClick={() => onSelect(option.id)}
-            title={disabled ? 'Text-only animation' : option.description}
+            title={disabled ? 'This transition works only when every frame is text.' : option.description}
             type='button'
           >
             <AnimationPackagePreview

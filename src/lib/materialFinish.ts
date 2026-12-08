@@ -75,13 +75,13 @@ export const MATERIAL_FINISH_PRESETS: readonly {
   settings: MaterialFinishSettings;
 }[] = [
   {
-    description: 'No added surface treatment.',
+    description: 'No shadow, reflection or glass.',
     id: 'none',
     label: 'Clean',
     settings: DEFAULT_MATERIAL_FINISH,
   },
   {
-    description: 'A broad, quiet studio shadow with no added frame.',
+    description: 'A wide, soft shadow under the layer.',
     id: 'soft-depth',
     label: 'Soft depth',
     settings: {
@@ -91,7 +91,7 @@ export const MATERIAL_FINISH_PRESETS: readonly {
     },
   },
   {
-    description: 'A fading floor reflection with restrained depth.',
+    description: 'A reflection that fades out below the layer.',
     id: 'mirror',
     label: 'Mirror',
     settings: {
@@ -106,7 +106,7 @@ export const MATERIAL_FINISH_PRESETS: readonly {
     },
   },
   {
-    description: 'Refracted translucent glass, edge light, and soft depth.',
+    description: 'Translucent glass that bends what is behind it, with lit edges and a soft shadow.',
     id: 'liquid-glass',
     label: 'Liquid glass',
     settings: {
@@ -118,7 +118,7 @@ export const MATERIAL_FINISH_PRESETS: readonly {
     },
   },
   {
-    description: 'A sharper display case with reflection and luminous edge.',
+    description: 'A sharper glass case with a reflection and a bright edge.',
     id: 'gallery-glass',
     label: 'Gallery glass',
     settings: {

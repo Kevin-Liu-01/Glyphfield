@@ -1107,7 +1107,7 @@ test('Fluid motion export is rejected without changing the current paused appear
       catch (error) { return { error: String(error), alerts: Array.from(document.querySelectorAll('[role="alert"]'), (node) => node.textContent) }; }
     }, format);
     expect(failure).not.toBeNull();
-    expect(`${failure!.error} ${failure!.alerts}`).toMatch(/Fluid motion needs a live recording/);
+    expect(`${failure!.error} ${failure!.alerts}`).toMatch(/Fluid is a live simulation/);
     expect((await state(page, shaderId)).motion).toEqual(before.motion);
     expect(await pixels(page, shaderId)).toEqual(beforePixels);
   }

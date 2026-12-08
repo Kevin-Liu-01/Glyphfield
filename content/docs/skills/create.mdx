@@ -6,7 +6,7 @@ icon: WandSparkles
 
 `$glyphfield-create` covers editable composition in Design Lab, the Studio's layered composition tool. Use it for artboards with text, marks, images, stickers, shader layers, converter effects and saved designs.
 
-<DocsMedia alt='Design Lab showing a layered composition and the layer dock' caption='The create skill edits the Design Lab composition model' meta='CanvasDocument schema 2 · source 4' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+<DocsMedia alt='Design Lab showing a layered composition and the layer dock' caption='Design Lab with a shader layer, a brand mark and the layer dock' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
 
 ## Invocation
 
@@ -24,13 +24,13 @@ Save the composition as “Launch signal”.
 2. Open Design Lab at `/studio?tool=material` and call `describe()` before relying on controls or actions. Design Lab's public tool ID is `material`.
 3. For existing work, call `readSource()` and keep unknown fields, stable page and element IDs, asset records and back-to-front order.
 4. Add or update only the layers the request needs. Use each layer's own opacity, blend mode, geometry and effect settings.
-5. Apply the complete source through the Studio adapter, then read the normalized CanvasDocument again.
+5. Apply the complete source with `applySource`, then read the normalized source again. It is CanvasDocument schema 2 with Design Lab metadata source version 4.
 6. Inspect the canvas at the intended shader frame. Save the design when it needs to be restored later.
 
 ## Composition rules
 
 - Leave out the shader when the brand mark carries the design alone. Otherwise use Gem Smoke as the general-purpose material.
-- Keep shader layers behind authored content unless the design masks or converts them on purpose.
+- Keep shader layers behind text, marks and images unless the design masks or converts them on purpose.
 - Give Bayer, ASCII, halftone and posterize converters explicit foreground and background colors.
 - For Engraving, Halftone, Light Leak, Watercolor, Chalkboard and the other Shaders.com image effects, add an Effect layer with `design.effects.add { effectId }`. Image effects need WebGPU, and an export stops with an error when WebGPU is missing. Check each layer's `status` with `design.effects.describe` first.
 - Use `design.layers.arrange` to align or distribute, `design.layers.lock` to protect finished layers, `design.layers.rotate` to turn layers about their centers, and `design.layers.copyStyle` with `design.layers.pasteStyle` to reuse an appearance.

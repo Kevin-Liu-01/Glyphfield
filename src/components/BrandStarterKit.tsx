@@ -205,7 +205,7 @@ export default function StarterKitPanel({ identity, update }: PickerProps) {
     { id: 'corners', label: gt('Corners') },
   ];
   return (
-    <Panel description={<T>Apply a tested direction, or change one part at a time. The name and copy stay as written.</T>} title={<T>Starter kit</T>}>
+    <Panel description={<T>Apply a whole direction or change one part at a time. Your name and copy stay as written.</T>} title={<T>Starter kit</T>}>
       <div aria-label={gt('Starter kit part')} className={styles.segmented} role='group'>
         {parts.map(({ id, label }) => (
           <button aria-pressed={part === id} key={id} onClick={() => setPart(id)} type='button'>{label}</button>

@@ -589,7 +589,7 @@ function TimelinePanel({
       </div>
 
       <StudioContextMenu
-        detail={timelineMenu ? `${formatTime(sceneStart(timelineMenu.index))} on master timeline` : undefined}
+        detail={timelineMenu ? `${formatTime(sceneStart(timelineMenu.index))} on the timeline` : undefined}
         label={timelineMenu
           ? timelineMenu.kind === 'frame'
             ? `Frame ${timelineMenu.index + 1} · ${sourceLabel(sources[timelineMenu.index]!)}`

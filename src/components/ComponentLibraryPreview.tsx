@@ -183,7 +183,6 @@ const ComponentPane = memo(function ComponentPane({ assetPath, content, demo, id
       </div>
       <p className={styles.paneHead}>
         <span>{mode === 'light' ? gt('Light theme') : gt('Dark theme')}</span>
-        <span>{gt('Live and keyboard operable')}</span>
       </p>
       {replicas.length ? (
         <div aria-hidden='true' className={styles.paneStates} inert>

@@ -176,7 +176,7 @@ test('Animation rejects timestamp-sampled Fluid GIF and MP4 instead of exporting
   const entry = await pose(page);
   for (const name of ['GIF', 'Export MP4']) {
     await workspace.getByRole('button', { name, exact: true }).click();
-    await expect(workspace.getByRole('alert')).toContainText('Fluid needs a live recording, not timestamp sampling');
+    await expect(workspace.getByRole('alert')).toContainText('Fluid can only be recorded live');
     await expect(page.getByRole('dialog', { name: /export preview/ })).toHaveCount(0);
     await expect(workspace.getByRole('button', { name: 'Play preview', exact: true })).toBeVisible();
     expect(await pose(page)).toEqual(entry);

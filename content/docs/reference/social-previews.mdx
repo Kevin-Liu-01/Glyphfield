@@ -4,11 +4,11 @@ description: Glyphfield renders PNG preview cards for the home page, the Studio 
 icon: Images
 ---
 
-Glyphfield renders its own link previews with `next/og`. Each card is a PNG on a dark canvas: the Glyphfield mark and name, a headline set in Inter Display, and a footer under a hairline rule. The right side shows real product material. The home, docs and `/api/og` cards show one frame of the dithered swirl shader that fills the mark in the landing hero. The Studio card shows a capture of the Design Lab over the same field.
+Glyphfield renders its own link previews with `next/og`. Each card is a PNG on a dark canvas with the Glyphfield mark and name, a headline set in Inter Display and a footer under a hairline rule. The right side shows a picture from the product. The home, docs and `/api/og` cards show one frame of the dithered swirl shader that fills the mark in the landing hero. The Studio card shows a capture of the Design Lab over the same shader.
 
 <DocsMediaGrid>
-  <DocsMedia alt='The Glyphfield home card: the headline One studio for the whole brand. next to a violet dithered swirl' caption='Home card' meta='1200 × 630' src='/api/og-home' width={1200} height={630} />
-  <DocsMedia alt='The Glyphfield Studio card: a headline next to a capture of the Design Lab' caption='Studio card' meta='1200 × 630' src='/studio/opengraph-image' width={1200} height={630} />
+  <DocsMedia alt='The Glyphfield home card: the headline Start every design from your brand. next to a violet dithered swirl' caption='Home card' src='/api/og-home' width={1200} height={630} />
+  <DocsMedia alt='The Glyphfield Studio card: a headline next to a capture of the Design Lab' caption='Studio card' src='/studio/opengraph-image' width={1200} height={630} />
 </DocsMediaGrid>
 
 ## Routes
@@ -27,11 +27,11 @@ The file-based routes are prerendered at build time, and Next.js writes their `o
 
 ## Layout
 
-The headline is the largest text on every card. The typesetter tries sizes from 96 px down to 52 px, balances the line lengths, and keeps the largest size at which the title fits the left column in two lines, as long as that size is at least 72 px. Otherwise it keeps the largest size that fits in three lines, and a longer title gets more lines at the largest size at which they fit. On the home card the phrase "the whole brand." starts its own line in violet, as it does on the landing page.
+The headline is the largest text on every card. The typesetter tries sizes from 96 px down to 52 px and balances the line lengths. It keeps the largest size at which the title fits the left column in two lines, as long as that size is at least 72 px. Otherwise it keeps the largest size that fits in three lines, and a longer title gets more lines at the largest size at which they fit. On the home card the phrase "from your brand." starts its own line in violet, as it does on the landing page.
 
 A docs card uses the page title as its headline. The footer names the page's sidebar section, such as `Studio · Design Lab`, and its address under `glyphfield.com/docs`.
 
-The cards use static cuts of Inter, because `next/og` cannot read Inter Variable: Inter Display SemiBold for headlines and Inter Regular and Medium for the other text. `next/og` places words by their unkerned width, so the typesetter measures each word with the font's own kerning and corrects its position. Run `python3 scripts/generate-og-assets.py` to rebuild the fonts, their metrics and the Studio capture in `public/og/`.
+The cards use static cuts of Inter, because `next/og` cannot read Inter Variable. Headlines use Inter Display SemiBold, and the other text uses Inter Regular and Medium. `next/og` places words by their unkerned width, so the typesetter measures each word with the font's own kerning and corrects its position. Run `python3 scripts/generate-og-assets.py` to rebuild the fonts, their metrics and the Studio capture in `public/og/`.
 
 ## Crawler access
 
@@ -64,8 +64,8 @@ Social networks cache previews independently. A correct redeploy may still requi
 
 | Parameter | Limit | Default | Use |
 | --- | --- | --- | --- |
-| `title` | 84 characters | One studio for the whole brand. | Headline |
-| `description` | 180 characters | Build identity systems, motion, graphics, and product-ready artifacts in one connected workspace. | Up to three lines under the headline; longer text ends with an ellipsis |
+| `title` | 84 characters | Start every design from your brand. | Headline |
+| `description` | 180 characters | Set your logos, fonts and colors once, and every Glyphfield tool uses them. | Up to three lines under the headline. Longer text ends with an ellipsis |
 | `url` | 80 characters | glyphfield.com | Right side of the footer |
 | `accent` | `#RRGGBB` | `#7058FF` | Colors of the dithered field |
 

@@ -115,7 +115,7 @@ function syntaxDiagnostic(error: unknown, source: string, normalized: boolean): 
   return {
     column,
     line,
-    message: `${location} — ${reason || 'The source is not valid JSON.'}`,
+    message: `${location}: ${reason || 'The source is not valid JSON.'}`,
     normalized,
     position,
     source,

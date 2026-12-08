@@ -1,14 +1,14 @@
 ---
 title: Generation API
-description: Generate template SVGs, background SVGs, element briefs and apply-ready Design Lab documents with POST /api/generate and its versioned JSON contract.
+description: Generate template and background SVGs, element briefs and Design Lab documents with POST /api/generate. See every field, default, limit and error code.
 icon: WandSparkles
 ---
 
-`POST /api/generate` accepts a JSON body with `Content-Type: application/json`. The `kind` field selects one of four generators: `template` (the default), `background`, `element-brief` and `design-sequence`. `GET /api/generate` returns the current contract (`schemaVersion` 3) with the request schema, value ranges and examples. Read it before building a request. A top-level field that the contract does not define is rejected with `unknown_field`.
+`POST /api/generate` accepts a JSON body with `Content-Type: application/json`. The `kind` field selects one of four generators: `template`, `background`, `element-brief` and `design-sequence`. The default is `template`. `GET /api/generate` returns the current contract with the request schema, value ranges and examples. Its `schemaVersion` is 3. Read it before building a request. A top-level field that the contract does not define is rejected with `unknown_field`.
 
 ## Output
 
-- `template` and `background` return a JSON envelope by default (`output: "json"`). The SVG is in `artifact.content`.
+- `template` and `background` return a JSON envelope by default, which is `output: "json"`. The SVG is in `artifact.content`.
 - `output: "raw"` returns the SVG itself as `image/svg+xml`.
 - `element-brief` and `design-sequence` always return JSON.
 
@@ -16,7 +16,7 @@ Successful responses send `Cache-Control: no-store` and a `Content-Disposition` 
 
 ## Design sequence
 
-A `design-sequence` request builds a document for Design Lab, the Studio's layered composition tool. The document holds a shader sequence: a series of cuts through other materials that ends on the chosen material and holds it. The composition can also include the identity's brand mark, text layers and one converter effect.
+A `design-sequence` request builds a document for Design Lab, the Studio's layered composition tool. The document holds a shader sequence, which is a series of cuts through other materials that ends on the chosen material and holds it. The composition can also include the identity's brand mark, text layers and one converter effect.
 
 ```json
 {
@@ -46,19 +46,19 @@ A `design-sequence` request builds a document for Design Lab, the Studio's layer
 
 | Field | Values |
 | --- | --- |
-| `shader.materialId` | Any ID listed by `/api/materials` (default `paper-gem-smoke`). Retired material IDs are rejected |
-| `shader.shaderSize` | Material zoom from 0.1 to 10 (default 1) |
-| `shader.opacity`, `shader.blendMode` | 0–1; `normal`, `multiply`, `overlay` or `screen` |
+| `shader.materialId` | Any ID that `/api/materials` lists. The default is `paper-gem-smoke`. Retired material IDs are rejected |
+| `shader.shaderSize` | Material zoom from 0.1 to 10. The default is 1 |
+| `shader.opacity`, `shader.blendMode` | Opacity from 0 to 1. Blend mode `normal`, `multiply`, `overlay` or `screen` |
 | `shader.settings` | Shared material controls from `/api/materials`, and `effectProps` for Shaders.com materials |
-| `sequence.cutCount` | 8–12 cuts (default 10) |
-| `sequence.finalHoldMs` | 3000–6000 ms (default 5000) |
-| `sequence.pace` | `accelerating` (default) or `even` |
-| `effect.kind` | `bayer` (default), `ascii`, `halftone` or `posterize`, with `opacity`, `foreground`, `background` and converter settings |
+| `sequence.cutCount` | 8 to 12 cuts. The default is 10 |
+| `sequence.finalHoldMs` | 3000 to 6000 ms. The default is 5000 |
+| `sequence.pace` | `accelerating` or `even`. The default is `accelerating` |
+| `effect.kind` | `bayer`, `ascii`, `halftone` or `posterize`. The default is `bayer`. The effect also takes `opacity`, `foreground`, `background` and converter settings |
 | `texts` | Up to 32 text layers, each with a `value` of up to 1000 characters |
 | `includeBrandMark` | `true` by default. An identity without a mark gets a monogram |
-| `ratio` | `wide` (default), `square` or `opengraph` |
-| `backgroundColor` | Six-digit HEX (default `#111216`) |
-| `export` | `width` 320–3840, `fps` 12, 15, 24 or 30, `quality` `fast`, `balanced` or `best`, `durationMs` 1200–4000, `gifLoop` `raw` or `seamless` |
+| `ratio` | `wide`, `square` or `opengraph`. The default is `wide` |
+| `backgroundColor` | A six-digit HEX color. The default is `#111216` |
+| `export` | `width`: 320 to 3840. `fps`: 12, 15, 24 or 30. `quality`: `fast`, `balanced` or `best`. `durationMs`: 1200 to 4000. `gifLoop`: `raw` or `seamless` |
 
 Image effects are not part of this request. Add them in the browser with `design.effects.add` after the document is applied.
 
@@ -104,22 +104,22 @@ When a request leaves out copy, the identity fills it in. Proof figures fill met
 
 | Field | Values |
 | --- | --- |
-| `template` | `slides` (default), `blog`, `partnership`, `opengraph` or `terminal` |
+| `template` | `slides`, `blog`, `partnership`, `opengraph` or `terminal`. The default is `slides` |
 | `slideLayout` | Slides only: `title`, `section`, `agenda`, `split`, `metrics`, `quote`, `timeline`, `statement`, `comparison`, `process`, `chart`, `team`, `image` or `closing` |
 | `layout` | `opengraph`: `split`, `statement`, `media`, `centered`, `editorial`. `blog`: `editorial`, `feature`, `statement`, `centered`, `ledger`. `terminal`: `card`, `split`, `focus`, `caption`. `partnership`: `lockup`, `centered`, `hero`, `announcement`. Slides also accept `layout`, and sending both `layout` and `slideLayout` is an error |
 | `format` | `opengraph`, `wide`, `square`, `portrait`, `story`, `linkedin` or `lockup`. Slides use `16x9`, `4x3` or `square` |
 | `texture` | `white`, `dark`, `grid` or `noise` |
 | `language` | Terminal only: `typescript`, `tsx`, `javascript`, `python`, `bash`, `json`, `html` or `css` |
-| `title` | 1–240 characters |
-| `body` | 1–1000 characters, or 4000 for `terminal`. Slides read one list item per line, terminal cards read it as code, and other layouts use it as supporting copy where they have a slot for it |
+| `title` | 1 to 240 characters |
+| `body` | 1 to 1000 characters, or 1 to 4000 for `terminal`. Slides read one list item per line, terminal cards read it as code, and other layouts use it as supporting copy where they have a slot for it |
 | `background`, `foreground` | Six-digit HEX colors for the page surface and for every text layer |
 | `backgroundImageDataUrl`, `partnerLogoDataUrl` | Base64 image data URLs of up to 5,000,000 characters |
 | `partnerId` | For `partnership`: a proof asset ID of the identity, another built-in identity ID, or `template-northstar` |
-| `output` | `json` (default) or `raw` |
+| `output` | `json` or `raw`. The default is `json` |
 
 The default size is 1600 × 900 for slides, 1200 × 630 for OpenGraph, terminal and blog, and 1200 × 600 for partnership. `format` changes it. The file name is `<identity slug>-<template>-<width>x<height>.svg`.
 
-`identity` accepts `{ preset }` with optional overrides, `{ id }` with an ID from `/api/identities`, or a complete identity object from `/api/identities` (custom identities included). The default preset is `starter`. An unknown `id` returns `unknown_identity`, and an invalid complete identity returns `invalid_identity`. A field next to `preset` that is not an override is rejected with `unknown_field`. See [Identities and custom assets](/docs/agents/identity-assets).
+`identity` takes one of three forms: `{ preset }` with optional overrides, `{ id }` with an ID from `/api/identities` or a complete identity object. A complete identity can come from `/api/identities`, or from `identity.read` in the Studio for a custom identity. The default preset is `starter`. An unknown `id` returns `unknown_identity`, and an invalid complete identity returns `invalid_identity`. A field next to `preset` that is not an override is rejected with `unknown_field`. See [Identities and custom assets](/docs/agents/identity-assets).
 
 ## Background
 
@@ -155,7 +155,7 @@ The `background` kind generates gradient, grain-gradient, dither, pattern and ta
 }
 ```
 
-`settings.width` and `settings.height` must each be an integer from 64 to 4096 (`invalid_dimensions`). Width × height may not exceed 12,000,000 pixels (`pixel_limit`). Unknown keys inside `settings` are ignored, so check their spelling against the contract.
+`settings.width` and `settings.height` must each be an integer from 64 to 4096. Other values return `invalid_dimensions`. Width × height may not exceed 12,000,000 pixels, or the request returns `pixel_limit`. Unknown keys inside `settings` are ignored, so check their spelling against the contract.
 
 ## Element brief
 
@@ -195,10 +195,10 @@ Check `schemaVersion`, `mimeType` and the dimensions before storing the content.
 
 ## Studio source and generation requests
 
-The Studio source drawer (**File** → **Edit source code**) shows the complete JSON state of the active browser tool. Design Lab source is CanvasDocument schema 2 with Design Lab metadata source version 4. Each tool's source has its own shape, and none of them is a valid `POST /api/generate` body.
+The Studio source drawer shows the complete JSON state of the active browser tool. Open it with **File** → **Edit source code**. Design Lab source is CanvasDocument schema 2 with Design Lab metadata source version 4. Each tool's source has its own shape, and none of them is a valid `POST /api/generate` body.
 
-`design-sequence` is the one bridge between the two. It returns a compact document that the browser converts to current Studio source. For other tools, read and apply source or operate the controls through `window.glyphfield.studio`.
+`design-sequence` is the only generation kind that produces Studio source. It returns a compact document that the browser converts to current Studio source. For other tools, read and apply source or operate the controls through `window.glyphfield.studio`.
 
 ## Errors
 
-Errors return `{ error: { code, field, message }, schemaVersion: 1 }`. The codes are `invalid_json`, `unknown_field`, `invalid_request`, `unknown_identity`, `invalid_identity`, `invalid_dimensions` and `pixel_limit` (400), `request_too_large` (413, a body over 5,250,000 bytes), `unsupported_media_type` (415) and `generation_failed` (500). See [API errors and limits](/docs/agents/errors).
+Errors return `{ error: { code, field, message }, schemaVersion: 1 }`. The codes `invalid_json`, `unknown_field`, `invalid_request`, `unknown_identity`, `invalid_identity`, `invalid_dimensions` and `pixel_limit` return status 400. `request_too_large` returns 413 for a body over 5,250,000 bytes. `unsupported_media_type` returns 415, and `generation_failed` returns 500. See [API errors and limits](/docs/agents/errors).

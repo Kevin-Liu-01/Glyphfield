@@ -37,8 +37,8 @@ describe('BrandOpenGraphImage', () => {
     expect(markup).toContain('d="M6 6H58V22H48V16H16V48H48V40H58V58H6Z"');
     expect(markup).toContain('d="M33 24.5H50L46 29.5H61L42 42.5L46 35.5H30L34 30H25Z"');
     expect(text).toContain('Glyphfield');
-    expect(text).toContain('Onestudioforthewholebrand.');
-    expect(text).toContain('Buildidentitysystems,motion,graphics,');
+    expect(text).toContain('Starteverydesignfromyourbrand.');
+    expect(text).toContain('Setyourlogos,fontsandcolorsonce,');
     expect(text).toContain('FreeandopensourceundertheMITLicense.');
     expect(text).toContain('glyphfield.com');
     expect(markup).toContain('data-og-shader="paper-dithering-swirl"');
@@ -47,16 +47,16 @@ describe('BrandOpenGraphImage', () => {
   });
 
   it('sets the highlighted phrase in the accent on its own line', () => {
-    const block = fitHeadline({ ...COLUMN, highlightedTitle: 'the whole brand.', title: 'One studio for the whole brand.' });
+    const block = fitHeadline({ ...COLUMN, highlightedTitle: 'from your brand.', title: 'Start every design from your brand.' });
     const lineText = block.lines.map((line) => line.flatMap((word) => word.pieces.map((piece) => piece.text)).join(''));
 
-    expect(lineText).toEqual(['Onestudiofor', 'thewholebrand.']);
+    expect(lineText).toEqual(['Starteverydesign', 'fromyourbrand.']);
     expect(block.lines[1]!.every((word) => word.pieces.every((piece) => piece.highlighted))).toBe(true);
     expect(block.lines[0]!.some((word) => word.pieces.some((piece) => piece.highlighted))).toBe(false);
 
     const markup = renderToStaticMarkup(<BrandOpenGraphImage {...HOME_OPEN_GRAPH_CARD} accent='#8b5cf6' />);
-    expect(markup).toMatch(/color:#8b5cf6[^>]*>the</);
-    expect(markup).toMatch(/color:#F0F0ED[^>]*>One</);
+    expect(markup).toMatch(/color:#8b5cf6[^>]*>from</);
+    expect(markup).toMatch(/color:#F0F0ED[^>]*>Start</);
   });
 
   it('fits the longest docs titles and the longest /api/og title inside the column', () => {
@@ -68,7 +68,7 @@ describe('BrandOpenGraphImage', () => {
       expect(block.style.size).toBeGreaterThanOrEqual(84);
     }
 
-    const plain = fitHeadline({ ...COLUMN, maxHeight: 250, title: 'One studio for the whole brand.' });
+    const plain = fitHeadline({ ...COLUMN, maxHeight: 250, title: 'Start every design from your brand.' });
     expect(plain.lines).toHaveLength(2);
     expect(plain.style.size).toBeGreaterThanOrEqual(72);
 
@@ -139,10 +139,16 @@ describe('BrandOpenGraphImage', () => {
   it('shrinks the headline rather than adding lines when the 2:1 Twitter card is shorter', () => {
     const markup = renderToStaticMarkup(<BrandOpenGraphImage {...HOME_OPEN_GRAPH_CARD} height={600} />);
     expect(markup).toContain('height:524px');
-    expect(textNodes(markup).join('')).toContain('Onestudioforthewholebrand.');
+    expect(textNodes(markup).join('')).toContain('Starteverydesignfromyourbrand.');
 
-    const tall = fitHeadline({ ...COLUMN, highlightedTitle: 'the whole brand.', title: HOME_OPEN_GRAPH_CARD.title });
-    const short = fitHeadline({ ...COLUMN, highlightedTitle: 'the whole brand.', maxHeight: 170, title: HOME_OPEN_GRAPH_CARD.title });
+    const home = fitHeadline({ ...COLUMN, highlightedTitle: HOME_OPEN_GRAPH_CARD.highlightedTitle, maxHeight: 170, title: HOME_OPEN_GRAPH_CARD.title });
+    expect(home.lines).toHaveLength(2);
+    expect(blockHeight(home)).toBeLessThanOrEqual(170);
+
+    // A headline narrow enough to be limited by height, so the shorter card must shrink it.
+    const heightLimited = { highlightedTitle: 'the whole brand.', title: 'One studio for the whole brand.' };
+    const tall = fitHeadline({ ...COLUMN, ...heightLimited });
+    const short = fitHeadline({ ...COLUMN, ...heightLimited, maxHeight: 170 });
     expect(short.lines).toHaveLength(2);
     expect(short.style.size).toBeLessThan(tall.style.size);
     expect(blockHeight(short)).toBeLessThanOrEqual(170);

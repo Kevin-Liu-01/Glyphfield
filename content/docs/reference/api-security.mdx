@@ -12,7 +12,7 @@ icon: ShieldCheck
 | --- | --- | --- |
 | Oversized work | Request bodies are limited to 5,250,000 bytes and each image data URL to 5,000,000 characters. Background width and height run from 64 to 4096 px with at most 12,000,000 pixels | Proxy body limits should fail clearly before excessive serverless work |
 | Unexpected request fields | Unknown top-level fields fail with `400 unknown_field` | Log repeated invalid traffic without storing submitted assets |
-| Remote file access | Custom images must be base64 data URLs (GIF, JPEG, PNG, SVG or WebP). Remote URLs are not fetched | An egress policy can add a second boundary where the host supports one |
+| Remote file access | Custom images must be base64 data URLs of GIF, JPEG, PNG, SVG or WebP files. Remote URLs are not fetched | An egress policy can add a second boundary where the host supports one |
 | Repeated generation | Validation rejects bad requests before rendering | A rate limit per IP address on `POST /api/generate` before serverless execution |
 | Exposure of browser-local data | The HTTP routes do not read Studio localStorage or IndexedDB | Serve the app from trusted HTTPS origins and control third-party scripts |
 | Stale or shared responses | Generation responses send `Cache-Control: no-store` | Do not override that header with CDN caching |
@@ -82,7 +82,7 @@ Other hosts need an equivalent limit that fits their traffic. The commands above
 
 ## Browser API boundary
 
-The Browser API (`window.glyphfield.studio`) operates the active project in the visitor's browser. It reads and applies source, operates controls, accepts local files as authorized `File` objects and returns downloadable artifacts.
+The Browser API, `window.glyphfield.studio`, operates the active project in the visitor's browser. It reads and applies source, operates controls, accepts local files as authorized `File` objects and returns downloadable artifacts.
 
 - Do not inject untrusted scripts into the Studio origin.
 - Do not pass file path strings to file controls.
@@ -118,4 +118,4 @@ Before a release:
 7. Confirm that the edge rate limit is active in production.
 8. Confirm that no HTTP route returns browser-local projects.
 
-[Errors and limits](/docs/agents/errors), [Endpoint reference](/docs/reference/endpoints) and [Self-hosting](/docs/reference/self-hosting) cover the error codes and deployment.
+[API errors and limits](/docs/agents/errors), [Endpoint reference](/docs/reference/endpoints) and [Self-hosting](/docs/reference/self-hosting) cover the error codes and deployment.

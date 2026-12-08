@@ -7,8 +7,8 @@ icon: Blocks
 Studio tools in the Glyphfield codebase are built from shared components and hooks for the tool shell, color fields, zoom, layer editing, select menus, source editing and draft storage. A contributor who builds a tool from them gets the same interaction, accessibility, automation and export behavior as the other tools.
 
 <DocsMediaGrid>
-  <DocsMedia alt='Design Lab showing shared library, canvas viewport, inspector, and layer dock systems' caption='Layered editor components' meta='Selection · zoom · source · persistence' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
-  <DocsMedia alt='Brand Elements showing identity-aware artifact controls' caption='Identity-aware controls' meta='Shared assets · color · output' src='/screenshots/studio-gt-brand-elements-dark-2026.webp' />
+  <DocsMedia alt='Design Lab showing the shared library, canvas viewport, inspector and layer dock' caption='Design Lab' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+  <DocsMedia alt='Brand elements with the element catalog, a welcome email and the Element editor' caption='Brand elements' src='/screenshots/studio-gt-brand-elements-dark-2026.webp' />
 </DocsMediaGrid>
 
 ## Component map
@@ -35,7 +35,7 @@ Studio tools in the Glyphfield codebase are built from shared components and hoo
 
 ## Color control
 
-`ColorControl` is one component with optional features. By default it is compact: a row with the swatch, the label, the HEX value and the opacity opens a picker popover. `compact={false}` shows the swatch, HEX and OKLCH fields inline for dedicated color-editing surfaces.
+`ColorControl` is one component with optional features. By default it is compact. A row with the swatch, the label, the HEX value and the opacity opens a picker popover. `compact={false}` shows the swatch, HEX and OKLCH fields inline in dedicated color editors.
 
 | State | Behavior |
 | --- | --- |
@@ -43,19 +43,19 @@ Studio tools in the Glyphfield codebase are built from shared components and hoo
 | Open | Saturation and brightness area, hue slider, **Pick screen color**, H, S and V readouts, HEX, OKLCH and optional opacity |
 | HEX editing | Commits on blur or Enter. Escape cancels. Invalid input leaves the color unchanged |
 | OKLCH editing | Parses OKLCH input and converts it to the stored HEX value |
-| With opacity | Adds a 0–100% range. Color and opacity change independently |
+| With opacity | Adds a 0 to 100% range. Color and opacity change independently |
 | Dragging | Picker and preview updates are grouped into animation frames. Releasing the pointer commits the final value |
 | Eyedropper active | **Pick screen color** samples any visible pixel on the screen, including outside the browser. A sample commits one HEX edit and leaves opacity unchanged. Escape cancels |
 
-The conversion functions (`normalizeHex`, `formatOklch`, `parseOklch`, `oklchToHex`, `hexToHsv` and `hsvToHex`) live in `src/lib/color.ts`.
+`src/lib/color.ts` holds the conversion functions `normalizeHex`, `formatOklch`, `parseOklch`, `oklchToHex`, `hexToHsv` and `hsvToHex`.
 
-The eyedropper (`src/components/ui/ScreenColorPicker.tsx`) uses the browser's EyeDropper API, which needs a supporting browser on HTTPS or localhost. Without it, the button is disabled with an explanation, and the other color controls keep working. Closing the picker or unmounting it cancels an unfinished sample. Browser API control discovery lists the button as `<color label> pick screen color`. Screen sampling needs a real user gesture and a native screen selection, so agents set colors through the HEX or OKLCH fields and re-read the source to confirm the change.
+The eyedropper in `src/components/ui/ScreenColorPicker.tsx` uses the browser's EyeDropper API, which needs a supporting browser on HTTPS or localhost. Without it, the button is disabled with an explanation, and the other color controls keep working. Closing the picker or unmounting it cancels an unfinished sample. Browser API control discovery lists the button as `<color label> pick screen color`. Screen sampling needs a user gesture and a native screen selection, so agents set colors through the HEX or OKLCH fields and re-read the source to confirm the change.
 
 ## Canvas viewport
 
 `CanvasViewport` wraps the artifact without changing its aspect ratio. The stage scales on screen, and exports keep the artifact's declared pixel size.
 
-- Zoom runs from 40% to 200% by default. Hosts can change the range: Design Lab uses 5% to 800%.
+- Zoom runs from 40% to 200% by default. Hosts can change the range. Design Lab uses 5% to 800%.
 - The percentage button restores 100%. **Reset view** restores 100% and the starting pan. **Fit canvas** (F) fits the content at no more than 100%. **Zoom in** (+) and **Zoom out** (−) step by 10%.
 - The mouse wheel or trackpad zooms around the pointer. Dragging on empty workspace, middle-button dragging or Space + drag pans the view.
 - Zoom is stored with `useStudioDraft` for each project and tool. Pan resets when the tool remounts.
@@ -78,7 +78,7 @@ See [Source code editing](/docs/studio/source-editing), the [Source format refer
 
 ## Direct manipulation
 
-`EditableCanvasLayer` draws one movable object on the artboard. The host gives it a base box and a `CanvasLayerTransform` (offset, scale, optional width and height scale, and rotation) and receives the new transform in `onChange`.
+`EditableCanvasLayer` draws one movable object on the artboard. The host gives it a base box and a `CanvasLayerTransform` and receives the new transform in `onChange`. The transform holds the offset, the scale, an optional width and height scale and the rotation.
 
 | State | Behavior |
 | --- | --- |
@@ -90,28 +90,28 @@ See [Source code editing](/docs/studio/source-editing), the [Source format refer
 | Keyboard | Arrow keys nudge by 1 px, and Shift + arrow nudges by 10 px. Shift + F10 or the context menu key opens the host's menu |
 | Locked | With `interactive={false}`, the layer is inert on the canvas. Inspector controls still work |
 
-The host owns the selection. The expression tools start with nothing selected and select a layer when it is added. Design Lab passes `onRotate`, `rotation` and `canvasThirdsSnapTargets` (rule-of-thirds lines on artboards). The expression tools rotate layers through the inspector and use the default snap lines.
+The host owns the selection. The expression tools start with nothing selected and select a layer when it is added. Design Lab passes `onRotate`, `rotation` and `canvasThirdsSnapTargets`, which adds rule-of-thirds lines on artboards. The expression tools rotate layers through the inspector and use the default snap lines.
 
 ## CanvasDocument model
 
-`src/lib/canvasDocument.ts` defines the portable document model that people and agents share. It is separate from React component state and records:
+`src/lib/canvasDocument.ts` defines the document model that people and agents share. It is separate from React component state and records:
 
 - The schema version, brand binding, capabilities, revision and metadata.
 - Pages with dimensions, safe area, bleed, background, notes and ordered element IDs.
 - Elements of the kinds `text`, `image`, `logo`, `shape`, `line`, `frame`, `group`, `gradient`, `texture`, `shader`, `effect`, `video` and `component`.
 - Bounds, rotation, anchors, locks for position, dimensions, aspect ratio and rotation, visibility, blend mode, border, radius, opacity and shadow.
 - Font bindings, text roles and text style.
-- Non-destructive image crop, focal point, fit, saturation, dither, grain, blur, posterization and halation.
+- Image crop, focal point, fit, saturation, dither, grain, blur, posterization and halation, stored as settings that leave the original image unchanged.
 - Asset and font records that elements reference by ID.
 
-`preflightCanvasDocument` reports missing assets, missing fonts, assets and fonts that are not embedded, elements that extend beyond their page and text over its line limit. Portable serialization refuses a document with a missing or unembedded asset or font. Each editor keeps its own undo stack (the expression tools use `useExpressionDocument`, with 120 steps), and saved checkpoints live in `src/lib/savedDesigns.ts`.
+`preflightCanvasDocument` reports missing assets, missing fonts, assets and fonts that are not embedded, elements that extend beyond their page and text over its line limit. `serializeCanvasDocument` refuses a document with a missing or unembedded asset or font unless it is called with `portable: false`. Each editor keeps its own undo stack. The expression tools use `useExpressionDocument`, with 120 steps. `src/lib/savedDesigns.ts` stores saved checkpoints.
 
 ## Logo appearance
 
 `LogoAppearanceControls` and `src/lib/logoAppearance.ts` keep logo treatment the same across tools. The CSS preview filter, the SVG export filter and the canvas renderer all read the same settings.
 
 - **Invert** reverses the colors of the resolved mark or image. No second file is needed.
-- **Dither** applies an ordered print pattern with an amount (0–100%), a cell size (2–18 px) and a direction (0–360°). The source file stays unchanged.
+- **Dither** applies an ordered print pattern. Its amount runs from 0 to 100%, its cell size from 2 to 18 px and its direction from 0° to 360°. The source file stays unchanged.
 - **Outline** follows the alpha of the SVG or transparent image, with its own color, opacity and width.
 - **Shadow** has a color, opacity, blur and horizontal and vertical offsets.
 - The outline and shadow colors use `ColorControl` with opacity.
@@ -128,7 +128,7 @@ Studio tools use third-party packages through local components, so a tool does n
 | `@radix-ui/react-slot` | `Button` | Buttons that render as links or other elements with the same styles |
 | `three` and `@react-three/fiber` | `LiveMaterialCanvas`, `ShaderGradientSurface` and `HoloClothSurface` | Live GPU materials |
 | `@shadergradient/react` | `ShaderGradientSurface` | The editable ShaderGradient sphere |
-| `@paper-design/shaders-react` | The Paper adapter (`paperShaderRenderer.ts` and its registries) | Paper shader families and presets. `/api/materials` lists the ones the Shader Library shows |
+| `@paper-design/shaders-react` | The Paper adapter (`paperShaderRenderer.ts` and its registries) | Paper shader families and presets. `/api/materials` lists the ones the shader library shows |
 | `shaders` | `ShaderEffectsSurface` and `src/lib/shaderEffectProcessor.ts` | MIT-licensed Shaders.com WebGPU materials and the image effects on Design Lab Effect layers |
 | WebGL Fluid Simulation by Pavel Dobryakov | `src/lib/fluidSimulationShaders.ts` in `LiveMaterialCanvas` | The MIT-licensed fluid solver behind Fluid Energy |
 | `gifenc` | `src/lib/exportGif.ts` and `src/lib/canvasExport.ts` | GIF encoding and palettes |
@@ -146,7 +146,7 @@ Studio tools use third-party packages through local components, so a tool does n
 3. Use `ColorControl` for every editable color and opacity.
 4. Wrap the artifact in `CanvasViewport` and keep its declared aspect ratio.
 5. Represent every movable object with a `CanvasLayerTransform` and render it with `EditableCanvasLayer`.
-6. Use `StudioSelect`, `Button` and the fields in `src/components/tools/ToolFields.tsx` (`ControlSection`, `Field`, `RangeField`, `UploadField` and `SegmentedChoice`) instead of one-off controls.
+6. Use `StudioSelect`, `Button` and the fields in `src/components/tools/ToolFields.tsx` instead of one-off controls. Those fields are `ControlSection`, `Field`, `RangeField`, `UploadField` and `SegmentedChoice`.
 7. Build exports from the same resolved settings that drive the preview.
 8. Serialize the editable state for the source drawer and validate edits with the `sourceCode.ts` readers, so source edits go through the same validators and state setters as the visual controls. A tool that stores a CanvasDocument can use `usePortableCanvasWorkspace` for serialization and autosave.
 9. Register Browser API actions through the `automation` prop of `ToolShell`, add their contracts to `STUDIO_TOOL_ACTION_CONTRACTS` in `src/lib/studioAgentCapabilities.ts`, and document every action name. `src/lib/__tests__/documentationCoverage.test.ts` fails when an action is missing from the docs.

@@ -4,7 +4,7 @@ description: Build brand slide decks from 14 layouts with speaker notes and slid
 icon: Presentation
 ---
 
-Slide templates (tool ID `slides`) builds slide decks. It is one of the [expression tools](/docs/studio/templates). A new deck has five slides built from the identity:
+Slide templates builds slide decks. Its tool ID is `slides`. It is one of the [expression tools](/docs/studio/templates). A new deck has five slides built from the identity:
 
 1. A title slide with the tagline as the title and the promise as the subtitle.
 2. An agenda of the identity's strategy pillars.
@@ -13,13 +13,13 @@ Slide templates (tool ID `slides`) builds slide decks. It is one of the [express
 5. A closing slide with the wordmark and website.
 
 <DocsMediaGrid>
-  <DocsMedia alt='General Translation title slide in the slide editor with the deck list and content inspector' caption='Title slide' meta='1600 × 900 · dark chrome' src='/screenshots/studio-gt-slides-dark-2026.webp' />
-  <DocsMedia alt='Stripe metrics slide with two proof figures and their labels' caption='Metrics slide' meta='Stripe · light chrome' src='/screenshots/studio-stripe-slides-light-2026.png' />
+  <DocsMedia alt='General Translation title slide in the slide editor with the deck list and content inspector' caption='Title slide' src='/screenshots/studio-gt-slides-dark-2026.webp' />
+  <DocsMedia alt='Stripe metrics slide with two proof figures and their labels' caption='Metrics slide' src='/screenshots/studio-stripe-slides-light-2026.png' />
 </DocsMediaGrid>
 
 ## Slides
 
-The **Slides** section lists every slide with its number and a live thumbnail. Click a slide to edit it. **Add slide** inserts a slide after the current one in the layout chosen in **New slide layout** (Statement by default). **Duplicate slide**, **Move slide up**, **Move slide down** and **Delete slide** act on the current slide. To reorder, drag a thumbnail, or focus it and press Alt + ↑ or Alt + ↓.
+The **Slides** section lists every slide with its number and a live thumbnail. Click a slide to edit it. **Add slide** inserts a slide after the current one in the layout chosen in **New slide layout**, which defaults to Statement. **Duplicate slide**, **Move slide up**, **Move slide down** and **Delete slide** act on the current slide. To reorder, drag a thumbnail, or focus it and press Alt + ↑ or Alt + ↓.
 
 Each slide has its own layout. The **Slide library** section applies one of 14 layouts to the current slide. Each layout ID is the lowercase layout name.
 
@@ -40,13 +40,13 @@ Each slide has its own layout. The **Slide library** section applies one of 14 l
 | Image | `image` | A headline beside a framed image or the brand device |
 | Closing | `closing` | The wordmark, a closing line and the website |
 
-Metrics and Chart use the identity's numeric proof. An identity with fewer than two figures gets a proof wall on Metrics instead. The proof wall shows the identity's customer logos as one lockup, or its customer names in the display face, or its proof claims as a ruled list. Chart shows the identity's first figure beside the bars, or its promise when it has no figure. The chart's **Values · comma separated** and **Labels · comma separated** fields start with placeholder data for every identity (Q1 to Q5 with 42, 68, 55, 88 and 100), so replace them with real figures. Comparison labels its two panels at their foot with "Before" and "With" followed by the identity name.
+Metrics and Chart use the identity's numeric proof. An identity with fewer than two figures gets a proof wall on Metrics instead. The proof wall shows the identity's customer logos as one lockup, or its customer names in the display face, or its proof claims as a ruled list. Chart shows the identity's first figure beside the bars, or its promise when it has no figure. The chart's **Values · comma separated** and **Labels · comma separated** fields start with the same placeholder data for every identity: Q1 to Q5 with 42, 68, 55, 88 and 100. Replace them with your own figures. Comparison labels its two panels at their foot with "Before" and "With" followed by the identity name.
 
 Switching layouts keeps the slide's text. The headline, list items, metrics and labels move into the new layout. Text that the new layout has no place for comes back when you switch again.
 
 ## Content controls
 
-- **Content** has **Title**, **Typography role** and **Font weight** (100–550) for the headline of the current slide.
+- **Content** has **Title**, **Typography role** and **Font weight** for the headline of the current slide. **Font weight** runs from 100 to 550.
 - **Body or list · one item per line** sets the list items of agenda, timeline, process, comparison and team slides.
 - **Speaker notes** are stored with the slide.
 - **Surface** chooses **Base white**, **Base dark**, **Grid** or **Noise** for the current slide. **Add background image**, **Brand background asset** and **Background image opacity** place and fade an image behind it.
@@ -55,11 +55,11 @@ Any text layer can show slide numbers with `{page}` and `{pages}`, for example `
 
 ## Type rules
 
-Slides follow the shared type scale in [Expression tools](/docs/studio/templates#type-spacing-and-logos). On a 16:9 slide, a title is 6–8% of the slide height (67 px on 1600 × 900), and content headlines stay at or below 6% (50 px). Display text has negative tracking, kerning is on, and no layout has a label above its headline.
+Slides follow the shared type scale in [Expression tools](/docs/studio/templates#type-spacing-and-logos). On a 16:9 slide, a title is 6 to 8% of the slide height. At 1600 × 900 that is 67 px. Content headlines stay at or below 6% and are 50 px at that size. Display text has negative tracking, kerning is on, and no layout has a label above its headline.
 
 ## Formats and export
 
-Formats are `16x9` (1600 × 900), `4x3` (1600 × 1200) and `square` (1200 × 1200). A format change re-flows every slide.
+Formats are `16x9` at 1600 × 900, `4x3` at 1600 × 1200 and `square` at 1200 × 1200. A format change reflows every slide.
 
 - **Export PNG** renders the current slide at 2×.
 - **More exports → Export SVG** downloads the current slide as an SVG.
@@ -79,7 +79,7 @@ Formats are `16x9` (1600 × 900), `4x3` (1600 × 1200) and `square` (1200 × 120
 | `slides.history.undo` / `slides.history.redo` | History |
 
 - `slides.slide.add` takes `{ layout?, index? }` and returns `{ pageId }`. The default layout is `statement`, and the default position is after the current slide. The new slide becomes the current slide.
-- `slides.slide.duplicate` takes `{ pageId? }` (default: the current slide) and returns `{ pageId }`.
+- `slides.slide.duplicate` takes `{ pageId? }` and returns `{ pageId }`. `pageId` defaults to the current slide.
 - `slides.slide.move` takes `{ pageId, index }`.
 - `slides.slide.remove` and `slides.slide.select` take `{ pageId }`. A deck keeps at least one slide.
 

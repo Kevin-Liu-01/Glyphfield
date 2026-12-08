@@ -6,15 +6,17 @@ icon: TriangleAlert
 
 Copy the editable source before changing anything in the environment. Most failures are easier to reproduce than to rebuild after browser storage or local files are gone.
 
+A still export goes from the source to the preview to the file. A motion export also renders frames and encodes them before the file downloads.
+
 <DocsMediaGrid>
-  <DocsMedia alt='Glyphfield Design Lab with live shader, canvas, layers, and output inspector visible' caption='Inspect the whole rendering chain' meta='Source → preview → export' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
-  <DocsMedia alt='Glyphfield Animation timeline and motion preview' caption='Motion has additional checkpoints' meta='Frames → encoder → downloaded file' src='/screenshots/studio-gt-animation-dark-2026.webp' />
+  <DocsMedia alt='Design Lab with the shader library, a Gem Smoke artboard with the GT mark, the layer dock and the shader settings' caption='Design Lab with a Gem Smoke artboard, the layer dock and the shader settings' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+  <DocsMedia alt='Animation editor with the scene list, a Korean text scene on the canvas, the timeline and the export buttons' caption='The Animation timeline with the GIF and Export MP4 buttons' src='/screenshots/studio-gt-animation-dark-2026.webp' />
 </DocsMediaGrid>
 
 ## First steps
 
 1. Stop playback and any export in progress.
-2. Copy the current source from the source drawer (the **Code** button), or with `readSource()` in the Browser API (`window.glyphfield.studio`).
+2. Copy the current source. Open the source drawer with the **Code** button, or call `readSource()` in the Browser API, `window.glyphfield.studio`.
 3. Write down the active identity, the public tool ID, the output settings and the exact error.
 4. Keep the original local files available.
 5. Retry only after changing the condition that caused the failure.
@@ -27,14 +29,14 @@ Do not clear site data, delete a project or rebuild the document from an example
 | --- | --- | --- |
 | Switching tools or projects keeps the previous pane on screen for a moment | The next editor is still loading. The Studio keeps the previous pane visible until the new one is ready | Wait for the new pane. The first switch to a tool loads its code, and later switches are faster |
 | The source drawer takes a moment the first time it opens | The source editor loads when a drawer opens for the first time | Wait for the drawer. Later drawers open without the delay |
-| A shader canvas is blank, grey or static | No WebGL2 (a grey placeholder labelled "Shader preview unavailable"), a lost WebGL context, or the preview is offscreen | Scroll the preview into view, close duplicate live canvases, reload once and try another material. A static fallback is not evidence of motion |
-| A Shaders.com material shows a still with "WebGPU is unavailable here", or an Effect layer passes its layers through unchanged | The browser has no WebGPU | Use a browser with WebGPU. An export that includes these layers stops with an error that names the layer. Hide the layer to export without it |
-| Live shaders look soft | **Live shader preview quality** is **Draft**, or **Auto** lowered it after slow frames | Choose **High**, or wait: **Auto** returns to High after a run of smooth frames. Exports always render at the output size |
-| The canvas looks clipped or too small | The view's zoom or pan differs from the output geometry | Use **Fit canvas** or **Reset view** and check the declared output size. Zoom does not change the export size |
+| A shader canvas is blank, grey or static | The browser has no WebGL2 and shows a grey placeholder labelled "Shader preview unavailable". The WebGL context was lost, or the preview is offscreen | Scroll the preview into view, close duplicate live canvases, reload once and try another material. A static fallback is not evidence of motion |
+| A Shaders.com material shows a still with "WebGPU is unavailable in this browser", or an Effect layer passes its layers through unchanged | The browser has no WebGPU | Use a browser with WebGPU. An export that includes these layers stops with an error that names the layer. Hide the layer to export without it |
+| Live shaders look soft | **Live shader preview quality** is **Draft**, or **Auto** lowered it after slow frames | Choose **High**. **Auto** also returns to High after a run of smooth frames. Exports always render at the output size |
+| The canvas looks clipped or too small | The view's zoom or pan does not match the output | Use **Fit canvas** or **Reset view** and check the output size. Zoom does not change the export size |
 | Logos, text or layers shift after a restore | Rebuilt or stale source, changed IDs, missing assets or fonts, or the wrong tool | Apply the exact current document, keep IDs and order, restore the missing files and read the source again after applying |
 | The save status shows **Preparing assets** for a long time, or **Autosave failed** | IndexedDB is blocked or full, a write failed, or the page closed during a write | Copy the source from the source drawer right away, stay on the same origin and retry in a normal browser profile |
 | An image import says "Browser storage is full" | Embedded brand images have filled this origin's storage quota | In the image or sticker picker, delete unused saved assets and confirm, then retry. Layers already on an artboard keep their embedded copy |
-| A local image or font disappears after a reload | The file was held in a temporary object URL and was not embedded | Attach the authorized original file again and export a new portable source and proof |
+| A local image or font disappears after a reload | The file was held in a temporary object URL and was not embedded | Attach the original file again, then save a new copy of the source and export a new proof |
 | A PNG or JPG is empty | The canvas context or the encoder returned no bytes | Try a smaller size to diagnose it, reload the renderer and require a non-empty Blob |
 | A GIF has a flashing text or color frame | The source color changes between frames, or the palette cannot hold the intended colors | Compare stills at the same times, confirm the source colors are stable, use a solid background where it fits and retry at a smaller test size |
 | A GIF jumps where it loops | The GIF repeats, but its last frame differs from its first | In Design Lab, choose **Blended loop** and inspect the loop point. In Animation, end on the first scene's pose. Use **Raw motion** only for motion that already repeats or for an intended cut |
@@ -46,7 +48,7 @@ Do not clear site data, delete a project or rebuild the document from an example
 
 ## Recover a draft
 
-Design Lab, Animation, Lottie and the expression tools autosave the complete portable document to IndexedDB. A small localStorage recovery journal holds the newest source while a write is still in progress.
+Design Lab, Animation, Lottie and the expression tools autosave the complete document to IndexedDB. A small localStorage recovery journal holds the newest source while a write is still in progress.
 
 1. Return to the exact origin and browser profile where the design was edited.
 2. Reload once without clearing any data.
@@ -127,7 +129,7 @@ Collect this information without including confidential assets:
 - The browser and operating system.
 - The viewport size and device pixel ratio.
 - The active identity and public tool ID.
-- The source schema versions (the full source is not needed).
+- The source schema versions. The full source is not needed.
 - The material ID, output format, dimensions, duration, FPS, quality and loop mode.
 - Whether Canvas 2D, WebGL2, WebGPU, IndexedDB, localStorage and downloads work.
 - The exact error message and whether a non-empty Blob was returned.
@@ -135,4 +137,4 @@ Collect this information without including confidential assets:
 
 For API errors, include the HTTP status, `error.code`, `error.field` and the request kind, and remove embedded assets.
 
-[Browser support](/docs/reference/browser-support), [Backup and restore](/docs/artifacts/backup-and-restore), [Errors and limits](/docs/agents/errors) and [Version compatibility](/docs/reference/version-compatibility) cover related problems.
+[Browser support](/docs/reference/browser-support), [Backup and restore](/docs/artifacts/backup-and-restore), [API errors and limits](/docs/agents/errors) and [Version compatibility](/docs/reference/version-compatibility) cover related problems.

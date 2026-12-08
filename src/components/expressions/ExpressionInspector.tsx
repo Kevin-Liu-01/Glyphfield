@@ -334,7 +334,7 @@ function ShaderSection({ commit, element, identity }: InspectorProps & { element
   const materialId = (dataString(element, 'materialId') || SHADER_LIBRARY_DEFAULT_IDS.surface) as LiveMaterialId;
   return (
     <ControlSection title={<T>Shader</T>}>
-      <p className={styles.hint}><T>Shader backgrounds use the Shader Library's captured still, so the export matches the canvas exactly.</T></p>
+      <p className={styles.hint}><T>A shader layer shows a still frame from the shader library. Exports use the same frame.</T></p>
       <Field label={<T>Tint</T>}>
         <StudioSelect ariaLabel='Shader tint' onValueChange={(value) => update({ data: { tint: value } })} options={[{ label: 'Original colors', value: 'none' }, { label: 'Brand duotone', value: 'brand' }]} value={dataString(element, 'tint', 'none')} />
       </Field>

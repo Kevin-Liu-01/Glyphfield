@@ -4,7 +4,7 @@ description: Use the $glyphfield-api skill to read Glyphfield's live catalogs an
 icon: Braces
 ---
 
-`$glyphfield-api` covers discovery and generation over HTTP, which do not depend on a browser. Use it for template SVGs, background SVGs, element briefs, batch work and apply-ready documents for Design Lab, the Studio's layered composition tool.
+`$glyphfield-api` covers discovery and generation over HTTP, which do not depend on a browser. Use it for template SVGs, background SVGs, element briefs, batch work and documents to apply in Design Lab, the Studio's layered composition tool.
 
 ## Invocation
 
@@ -33,7 +33,7 @@ curl -fsS http://localhost:3012/api/generate
 | `template` | An SVG slide, blog cover, OpenGraph image, terminal card or partnership lockup |
 | `background` | A gradient, grain-gradient, dither, pattern or tactile surface SVG |
 | `element-brief` | One catalog element resolved against an identity, as JSON |
-| `design-sequence` | An apply-ready layered composition with its shader timeline and Browser API commands |
+| `design-sequence` | A layered composition to apply in Design Lab, with its shader timeline and Browser API commands |
 
 Use `output: "raw"` for a bare SVG from `template` or `background`. Other responses use the JSON envelope. A `design-sequence` document needs the browser for Canvas and WebGL rendering and for raster or motion output.
 

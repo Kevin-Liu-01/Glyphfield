@@ -1,7 +1,7 @@
 'use client';
 
-import { BookOpen, PanelLeft } from '@/components/ui/SolidIcons';
-import { T, useGT } from 'gt-next';
+import { PanelLeft } from '@/components/ui/SolidIcons';
+import { useGT } from 'gt-next';
 import { useDocsLayout } from 'fumadocs-ui/layouts/docs';
 
 import type { ComponentProps } from 'react';
@@ -21,12 +21,6 @@ export default function DocsHeader({ className, ...props }: ComponentProps<'head
       id='nd-subnav'
     >
       {NavTitle ? <NavTitle className='glyphfield-docs-header-brand' /> : null}
-      <div className='glyphfield-docs-header-context'>
-        <BookOpen aria-hidden='true' />
-        <strong><T>Documentation</T></strong>
-        <span>/</span>
-        <small><T>System reference</T></small>
-      </div>
       <div className='glyphfield-docs-header-search'>
         {SearchFull ? <SearchFull hideIfDisabled /> : null}
       </div>

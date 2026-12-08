@@ -185,9 +185,9 @@ function OpenGraphContent(props: SectionProps) {
             <UploadField accept='image/*' fileName={media.kind === 'image' && !dataString(media, 'libraryAssetId') ? media.name : undefined} label='Add supporting image' onFile={(file) => {
               void readFileAsAsset(file).then(({ name, url }) => commit((doc) => setMediaSource(doc, pageId, { name, type: 'upload', url }, identity), { label: gt('Supporting image') }));
             }} />
-            <Field label={<T>Identity evidence</T>}>
+            <Field label={<T>Supporting image</T>}>
               <StudioSelect
-                ariaLabel='Identity evidence'
+                ariaLabel='Supporting image'
                 onValueChange={(value) => commit((doc) => setMediaSource(doc, pageId, value === 'none' ? { device: defaultMediaDevice(identity), type: 'device' } : { assetId: value, type: 'library' }, identity), { label: gt('Supporting image') })}
                 options={[{ label: gt('Brand device'), value: 'none' }, ...library.map((asset) => ({ label: asset.label, value: asset.id })), ...(mediaSourceValue(document, pageId) === 'upload' ? [{ label: gt('Uploaded image'), value: 'upload' }] : [])]}
                 value={mediaSourceValue(document, pageId)}
@@ -421,7 +421,7 @@ function PartnershipContent(props: SectionProps) {
               }} />
               <RangeField label={<T>Partner headline weight</T>} max={MAX_VISIBLE_FONT_WEIGHT} min={100} onChange={(value) => commit((doc) => updateExpressionLayer(doc, headline.id, { data: { partnerFontWeight: value } }, identity), { coalesce: `${headline.id}:partner-weight`, label: gt('Partner weight') })} step={50} value={partnerFontWeight} />
               <p className='text-xs leading-5 text-muted-foreground'>
-                <T>Styles the partner name in the headline and in text-based lockups.</T>
+                <T>This font and weight apply to the partner name in the headline and in a written lockup.</T>
               </p>
             </>
           ) : null}

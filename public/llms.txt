@@ -6,27 +6,27 @@
 
 Glyphfield keeps a brand identity and every file made from it in one system. A change to a color, font, or logo in the identity reaches the boards, the brand book, the templates, the components, and the motion tools. The ID in parentheses after each Studio tool is the value of its `tool` query parameter, as in https://www.glyphfield.com/studio?tool=identity.
 
-- Brand identity (`identity`): Edit the shared identity, asset library, font files, colors, voice, strategy, and system defaults used everywhere.
-- Brand elements (`brand-elements`): Apply the active identity across digital, developer, social, editorial, event, and physical touchpoints.
-- Moodboard (`design-board`): Compose the identity as an application showcase or complete system board, then export a high-resolution PNG.
-- Brand book (`brand-book`): Read, review, and export a complete editorial brand book generated from the active identity system.
-- Animation (`animation`): Animate text and images with deterministic packages and cubic Bézier timing.
-- Lottie (`lottie`): Import, recolor, trim, preview, and export Lottie JSON or .lottie vector animation.
-- Design Lab (`material`): Explore with loose layers on an open canvas, then frame type, images, stickers, effects, and shaders into export-ready artboards.
-- OpenGraph (`opengraph`): Compose repeatable social previews with fonts, logos, and background assets.
-- Color tokens (`colors`): Inspect semantic colors in HEX and OKLCH across light and dark surfaces.
-- Typography (`typography`): Compare primary, secondary, accent, and code faces or load a local font file.
-- Terminal card (`terminal`): Render Prism-tokenized TypeScript, Python, and Bash cards with matching PNG output.
-- Partnership lockup (`partnership`): Build an optically balanced active-brand and partner logo lockup.
-- Blog cover (`blog`): Create reusable editorial covers with controlled type and texture.
-- Slide templates (`slides`): Build a complete 16:9 presentation system from multiple reusable slide layouts.
-- Component library (`buttons`): Review core interface controls, navigation, forms, feedback, data, and commerce patterns.
+- Brand identity (`identity`): Edit the brand every tool reads: logos, fonts, colors, voice, strategy and layout defaults.
+- Brand elements (`brand-elements`): Apply the brand to email, product, developer, social, editorial, event and print templates.
+- Moodboard (`design-board`): Lay the brand out as an application showcase or a system board, then export a PNG.
+- Brand book (`brand-book`): Read and export a brand book built from the active identity.
+- Animation (`animation`): Animate text, logos and images with keyframes, transitions and audio, then export GIF or MP4.
+- Lottie (`lottie`): Import, recolor, trim and export Lottie JSON or .lottie animations.
+- Design Lab (`material`): Place text, images, stickers, shaders and effects on artboards, then export PNG, JPG, GIF or MP4.
+- OpenGraph (`opengraph`): Make social preview images with the brand fonts, logos and backgrounds.
+- Color tokens (`colors`): Edit color scales, light and dark roles and contrast pairs in OKLCH and HEX.
+- Typography (`typography`): Set the type roles, the type scale and variable font axes, or load a font file.
+- Terminal card (`terminal`): Make syntax-highlighted code cards for TypeScript, Python and Bash.
+- Partnership lockup (`partnership`): Place the brand logo next to a partner logo at matching optical sizes.
+- Blog cover (`blog`): Make blog cover images with the brand type and a background texture.
+- Slide templates (`slides`): Build 16:9 slide decks from reusable layouts.
+- Component library (`buttons`): Render interface components from the brand tokens in light and dark mode, and copy their code.
 
 The Studio includes a Starter identity and reference identities for Basement, General Translation, Ramp, Mintlify, Tailwind CSS, Vite+, Cloudflare, and Stripe. Users can copy any of them into a new project or start from an empty identity.
 
-Design Lab is the general layer compositor. It places text, marks, images, stickers, shader layers, and effect layers on artboards and exports PNG, JPG, GIF, and MP4 files from 320 to 3840 pixels wide. `design.capture` frames a product screenshot at 16:9 on a shader ground from a named preset or any material; `design.capture.presets` lists the presets. In the Studio, Capture → Browser tab… frames one still of a shared browser tab the same way; it records the tab as the screen shows it, at the screen's pixel ratio, banners and overlays included, and needs a person to pick the tab.
+Design Lab is the general layer compositor. It places text, marks, images, stickers, shader layers, and effect layers on artboards and exports PNG, JPG, GIF, and MP4 files from 320 to 3840 pixels wide. `design.capture` frames a product screenshot at 16:9 on a shader background from a named preset or any material; `design.capture.presets` lists the presets. In the Studio, Capture → Browser tab… frames one still of a shared browser tab the same way; it records the tab as the screen shows it, at the screen's pixel ratio, banners and overlays included, and needs a person to pick the tab.
 
-The Shader Library is shared by Design Lab, Animation, Lottie backgrounds, and the expression tools. It combines Paper Shaders (Apache-2.0), the Shaders.com WebGPU components (MIT), ShaderGradient (MIT), and original Glyphfield shaders. It also includes a fluid simulation adapted from Pavel Dobryakov's WebGL Fluid Simulation (MIT) and a cloth material adapted from HoloCloth (MIT). The catalog at https://www.glyphfield.com/api/materials lists every current material with its engine, controls, and defaults.
+The shader library is shared by Design Lab, Animation, Lottie backgrounds, and the expression tools. It combines Paper Shaders (Apache-2.0), the Shaders.com WebGPU components (MIT), ShaderGradient (MIT), and original Glyphfield shaders. It also includes a fluid simulation adapted from Pavel Dobryakov's WebGL Fluid Simulation (MIT) and a cloth material adapted from HoloCloth (MIT). The catalog at https://www.glyphfield.com/api/materials lists every current material with its engine, controls, and defaults.
 
 Glyphfield exports PNG, JPG, SVG, GIF, MP4, PDF, HTML email, JSON, `.lottie`, and ZIP files. The brand kit is a ZIP with W3C DTCG design tokens, CSS custom properties, a Tailwind CSS v4 theme, a brand.md guide for coding agents, the identity JSON, logos, and redistributable fonts. The component library produces React with Tailwind or HTML with CSS.
 
@@ -110,7 +110,7 @@ Every docs page is available as Markdown by adding `.md` to its URL.
 - [Animation](https://www.glyphfield.com/docs/studio/animation.md): Scenes, keyframes, captions, audio, and GIF or MP4 export.
 - [Lottie](https://www.glyphfield.com/docs/studio/lottie.md): Import, edit, recolor, trim, and export Lottie JSON or .lottie files.
 - [Design Lab](https://www.glyphfield.com/docs/studio/design-lab.md): The layer compositor, its artboards, shortcuts, and limits.
-- [Shader Library](https://www.glyphfield.com/docs/studio/shader-library.md): The shared catalog of live materials.
+- [Shader library](https://www.glyphfield.com/docs/studio/shader-library.md): The shared catalog of live materials.
 - [Color tokens](https://www.glyphfield.com/docs/studio/colors.md): OKLCH scales, light and dark roles, contrast, and token output.
 - [Typography](https://www.glyphfield.com/docs/studio/typography.md): Type roles, the modular scale, variable font axes, and type tokens.
 - [Expression tools](https://www.glyphfield.com/docs/studio/templates.md): OpenGraph, Terminal card, Partnership lockup, Blog cover, and Slide templates.

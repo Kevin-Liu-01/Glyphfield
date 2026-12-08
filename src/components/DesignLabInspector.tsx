@@ -556,7 +556,7 @@ export const DesignLabEffectInspector = memo(function DesignLabEffectInspector({
 }) {
   const imageEffect = designLabImageEffect(selectedEffectLayer.settings.effectId);
   return <>
-  <LabInspectorSection className='shader-lab-v2-control-section shader-lab-v2-effect-inspector' meta='Post-process' title='Converter'>
+  <LabInspectorSection className='shader-lab-v2-control-section shader-lab-v2-effect-inspector' title='Converter'>
     <div className='shader-lab-v2-effect-presets' aria-label='Converter type'>
       {COMPOSITION_EFFECT_PRESETS.map((preset) => (
         <button
@@ -666,7 +666,6 @@ export const DesignLabAssetLayerInspector = memo(function DesignLabAssetLayerIns
     <div aria-label={sticker ? 'Sticker appearance' : 'Image appearance'} className='shader-lab-v2-layer-settings' role='group'>
       <div className='shader-lab-v2-layer-settings-heading'>
         <strong>{sticker ? 'Sticker appearance' : 'Image appearance'}</strong>
-        <span>{sticker ? 'Die-cut layer' : 'Non-destructive'}</span>
       </div>
       <RangeControl
         formatValue={(value) => `${Math.round(value * 100)}%`}
@@ -683,7 +682,7 @@ export const DesignLabAssetLayerInspector = memo(function DesignLabAssetLayerIns
         <label className='shader-lab-v2-effect-toggle'>
           <span>
             <strong><Crop aria-hidden='true' />Crop to frame</strong>
-            <small>Resize the layer frame without squeezing the image.</small>
+            <small>Resizing the frame crops the image.</small>
           </span>
           <StudioCheckbox
             aria-label='Crop image to frame'
@@ -767,7 +766,6 @@ export const DesignLabAssetLayerInspector = memo(function DesignLabAssetLayerIns
         <div className='shader-lab-v2-sticker-finish-panel'>
           <div className='shader-lab-v2-sticker-finish-heading'>
             <span><Sparkles aria-hidden='true' /><strong>Surface finish</strong></span>
-            <small>{STICKER_FINISH_PRESETS.length} finishes</small>
           </div>
           <div aria-label='Sticker surface finish' className='shader-lab-v2-sticker-finish-presets' role='group'>
             {STICKER_FINISH_PRESETS.map((preset) => (
@@ -818,6 +816,10 @@ export const DesignLabAssetLayerInspector = memo(function DesignLabAssetLayerIns
 });
 
 const TEXT_FONT_ROLES = ['Display', 'Body', 'Accent', 'Code'] as const satisfies readonly BrandTypography['role'][];
+
+function layerCountLabel(count: number): string {
+  return `${count} layer${count === 1 ? '' : 's'}`;
+}
 
 /** Stored brand fonts carry a project prefix in their family name. */
 function fontLabel(family: string): string {
@@ -987,7 +989,6 @@ export const DesignLabTextLayerInspector = memo(function DesignLabTextLayerInspe
               aria-pressed={selectedTextLayer.wrap === value}
               key={value}
               onClick={() => updateTextLayer(selectedTextLayer.id, { wrap: value })}
-              title={value === 'wrap' ? 'Wrap text' : 'Keep text on one line'}
               type='button'
             >
               {value === 'wrap' ? <WrapText aria-hidden='true' /> : <ArrowRight aria-hidden='true' />}
@@ -1100,7 +1101,6 @@ export const DesignLabTextLayerInspector = memo(function DesignLabTextLayerInspe
       <div className='shader-lab-v2-text-effects-panel'>
         <div className='shader-lab-v2-text-effects-heading'>
           <span><WandSparkles aria-hidden='true' />Text effects</span>
-          <small>Glyph fill</small>
         </div>
         <div aria-label='Text effect presets' className='shader-lab-v2-text-effect-presets'>
           {TEXT_EFFECT_PRESETS.map((preset) => (
@@ -1271,7 +1271,7 @@ export const DesignLabShaderInspector = memo(function DesignLabShaderInspector({
 
     {getShaderEffect(editingShader.materialId) ? <LabInspectorSection className='shader-lab-v2-control-section' meta={material.name} title='Effect settings'><ShaderEffectsControls materialId={editingShader.materialId} palette={settings} value={settings.effectProps} onChange={(effectProps) => updateSetting('effectProps', effectProps)} onPreview={(effectProps) => previewSelectedShaderSetting('effectProps', effectProps)} /></LabInspectorSection> : null}
 
-    <LabInspectorSection className='shader-lab-v2-control-section' meta='Essentials' title='Shader settings'>
+    <LabInspectorSection className='shader-lab-v2-control-section' title='Shader settings'>
       <div className='shader-lab-v2-ranges'>
         <ShaderZoomControl
           onChange={(value) => updateSelectedShader({ shaderSize: value })}
@@ -1405,8 +1405,7 @@ export const DesignLabShaderFrameInspector = memo(function DesignLabShaderFrameI
   const widthScale = transform.widthScale ?? transform.scale;
   const heightScale = transform.heightScale ?? transform.scale;
   return (
-    <LabInspectorSection className='shader-lab-v2-control-section shader-lab-v2-shader-frame' meta='Canvas bounds' title='Shader frame'>
-      <p>Drag the shader directly on the canvas, or use exact position and size controls.</p>
+    <LabInspectorSection className='shader-lab-v2-control-section shader-lab-v2-shader-frame' title='Shader frame'>
       <div className='shader-lab-v2-ranges'>
         <RangeControl
           formatValue={(value) => `${Math.round(value)} px`}
@@ -1447,7 +1446,7 @@ export const DesignLabShaderFrameInspector = memo(function DesignLabShaderFrameI
         <DesignLabRotationField onChange={onRotate} value={transform.rotation ?? 0} />
       </div>
       <Button onClick={() => onChange({ ...DEFAULT_LAYER_TRANSFORM })} size='sm' type='button' variant='outline'>
-        <RotateCcw aria-hidden='true' />Fit shader to canvas
+        <RotateCcw aria-hidden='true' />Reset shader frame
       </Button>
     </LabInspectorSection>
   );
@@ -1579,7 +1578,7 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
   copied: boolean;
   copyError: string | null;
   cropEditingLayerId: AssetLayerId | null;
-  description: string;
+  description?: string;
   editingCanvas: boolean;
   editingShader: ShaderApplication | null;
   identity: BrandIdentity;
@@ -1648,7 +1647,7 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
             onDimensionsChange={actions.updateActiveArtboardDimensions}
           />
           <div className='design-composition-appearance'>
-            <div className='shader-lab-v2-composition-subhead'><h3>Appearance</h3><span>Active artboard</span></div>
+            <div className='shader-lab-v2-composition-subhead'><h3>Appearance</h3></div>
             <ColorControl
               ariaLabel='Artboard background color'
               label='Background color'
@@ -1662,8 +1661,8 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
             <div><dt>Shaders</dt><dd>{composition.visibleShaderCount}</dd></div>
             <div><dt>Motion</dt><dd>{paused ? 'Paused' : 'Live'}</dd></div>
           </dl>
-        </LabInspectorSection> : <LabInspectorSection title='Canvas' meta='Loose layers'>
-          <p className='design-canvas-hint'>Explore anywhere. Drag a layer into an artboard when it belongs in an output. Only artboards export; the whole canvas saves with your project.</p>
+        </LabInspectorSection> : <LabInspectorSection title='Canvas'>
+          <p className='design-canvas-hint'>Layers on the canvas are saved with the project but never exported. Drag a layer into an artboard to export it.</p>
         </LabInspectorSection>}
 
         <LabInspectorSection className='shader-lab-v2-control-section design-artboard-inspector' meta={`${outputArtboards.length} total`} title='Artboards'>
@@ -1671,7 +1670,7 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
             {outputArtboards.map((artboard, index) => (
               <button aria-pressed={artboard.id === activeArtboardId} key={artboard.id} onClick={() => actions.activateArtboard(artboard.id)} type='button'>
                 <Frame aria-hidden='true' />
-                <span><strong>{artboard.name}</strong><small>{artboard.sizeLabel} · {artboard.layerCount} layers</small></span>
+                <span><strong>{artboard.name}</strong><small>{artboard.sizeLabel} · {layerCountLabel(artboard.layerCount)}</small></span>
                 <i>{String(index + 1).padStart(2, '0')}</i>
               </button>
             ))}
@@ -1681,24 +1680,24 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
             <button disabled={editingCanvas} onClick={() => actions.addArtboard(true)} type='button'><Copy aria-hidden='true' />Duplicate</button>
             <button onClick={actions.arrangeArtboards} type='button'><LayoutGrid aria-hidden='true' />Arrange all</button>
             <button disabled={editingCanvas} onClick={actions.removeActiveArtboard} type='button'><Trash2 aria-hidden='true' />Delete</button>
-            <button aria-pressed={workspaceTourOpen} onClick={actions.toggleWorkspaceTour} type='button'><span aria-hidden='true'>?</span>Artboard guide</button>
+            <button aria-pressed={workspaceTourOpen} onClick={actions.toggleWorkspaceTour} type='button'><span aria-hidden='true'>?</span>Artboard tutorial</button>
           </div>
         </LabInspectorSection>
 
         <LabInspectorSection className='shader-lab-v2-control-section design-layers-inspector' meta={`${composition.listedLayerCount} total`} title='Layers'>
-          <div className='shader-lab-v2-composition-subhead'><h3>Add layer</h3><span>To front</span></div>
+          <div className='shader-lab-v2-composition-subhead'><h3>Add layer</h3></div>
           <div className='shader-lab-v2-composition-add' aria-label='Add composition layer' role='group'>
-            <button onClick={actions.addTextLayer} type='button'><Type aria-hidden='true' /><span><strong>Text</strong><small>{composition.textCount} layers</small></span></button>
-            <button onClick={actions.addCanvasShader} type='button'><Sparkles aria-hidden='true' /><span><strong>Shader</strong><small>{composition.shaderCount} layers</small></span></button>
-            <button disabled={editingCanvas} title={editingCanvas ? 'Frame your selection to apply composition-wide effects' : 'Add effect layer'} onClick={actions.addEffectLayer} type='button'><Grid3X3 aria-hidden='true' /><span><strong>Effect</strong><small>{composition.effectCount} layers</small></span></button>
-            <button onClick={actions.addBrandMarkLayer} type='button'><Layers3 aria-hidden='true' /><span><strong>Mark</strong><small>{composition.logoCount} layers</small></span></button>
-            <button onClick={() => actions.openImageImport('sticker')} type='button'><Sticker aria-hidden='true' /><span><strong>Sticker</strong><small>{composition.stickerCount} layers</small></span></button>
-            <button onClick={() => actions.openImageImport('image')} title='Open the shared Asset library or import new images' type='button'><ImagePlus aria-hidden='true' /><span><strong>Image</strong><small>{composition.placedImageCount} placed · {composition.savedAssetCount} saved</small></span></button>
+            <button onClick={actions.addTextLayer} type='button'><Type aria-hidden='true' /><span><strong>Text</strong><small>{layerCountLabel(composition.textCount)}</small></span></button>
+            <button onClick={actions.addCanvasShader} type='button'><Sparkles aria-hidden='true' /><span><strong>Shader</strong><small>{layerCountLabel(composition.shaderCount)}</small></span></button>
+            <button disabled={editingCanvas} title={editingCanvas ? 'Effect layers need an artboard. Open one or frame your selection.' : undefined} onClick={actions.addEffectLayer} type='button'><Grid3X3 aria-hidden='true' /><span><strong>Effect</strong><small>{layerCountLabel(composition.effectCount)}</small></span></button>
+            <button onClick={actions.addBrandMarkLayer} type='button'><Layers3 aria-hidden='true' /><span><strong>Mark</strong><small>{layerCountLabel(composition.logoCount)}</small></span></button>
+            <button onClick={() => actions.openImageImport('sticker')} type='button'><Sticker aria-hidden='true' /><span><strong>Sticker</strong><small>{layerCountLabel(composition.stickerCount)}</small></span></button>
+            <button onClick={() => actions.openImageImport('image')} title='Open the Asset library or import images' type='button'><ImagePlus aria-hidden='true' /><span><strong>Image</strong><small>{composition.placedImageCount} placed · {composition.savedAssetCount} saved</small></span></button>
           </div>
           <div aria-label='Composition layers, front to back' className='design-layer-inspector-list' role='list'>
             {composition.listedLayerCount > 0
               ? layerRows
-              : <p className='design-layer-inspector-empty'>No layers yet. Add one above to begin.</p>}
+              : <p className='design-layer-inspector-empty'>Add a layer above to start.</p>}
           </div>
         </LabInspectorSection>
       </>}</ConditionalRender>
@@ -1765,7 +1764,6 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
           <div aria-label='Mark appearance' className='shader-lab-v2-layer-settings' role='group'>
             <div className='shader-lab-v2-layer-settings-heading'>
               <strong>Mark appearance</strong>
-              <span>SVG-safe</span>
             </div>
             <ColorControl
               ariaLabel='Mark color'
@@ -1790,7 +1788,7 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
               settings={selectedLogoAppearance}
             />
             <details className='shader-lab-v2-asset-conversion'>
-              <summary><span>SVG conversion & mark library</span><ChevronDown aria-hidden='true' /></summary>
+              <summary><span>Mark library</span><ChevronDown aria-hidden='true' /></summary>
               <AssetConversionLibrary
                 compact
                 library={convertedAssetLibrary}
@@ -1857,7 +1855,7 @@ export const DesignLabInspectorPanel = memo(function DesignLabInspectorPanel({
 
       <section className='shader-lab-v2-handoff'>
         <Code2 aria-hidden='true' />
-        <div><strong>Developer handoff</strong><span>Layer order + exact shader settings</span></div>
+        <div><strong>Developer handoff</strong><span>Layer order and shader settings</span></div>
         <button onClick={actions.copySetup} type='button'>{copied ? <Check aria-hidden='true' /> : 'Copy'}</button>
         {copyError ? <p className='shader-lab-v2-handoff-error' role='alert'>{copyError}</p> : null}
       </section>

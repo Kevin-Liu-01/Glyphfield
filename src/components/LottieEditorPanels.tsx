@@ -85,7 +85,7 @@ export const LottieMarkerControls = memo(function LottieMarkerControls({
   return (
     <div className='flex flex-col gap-2'>
       {markers.length === 0 ? (
-        <p className='text-xs leading-5 text-muted-foreground'><T>No named segments yet. Add one at the current frame to loop just that part.</T></p>
+        <p className='text-xs leading-5 text-muted-foreground'><T>This animation has no markers. Add one at the current frame to play that part on its own.</T></p>
       ) : (
         <ol aria-label={gt('Animation markers')} className='flex flex-col divide-y divide-border border-y border-border'>
           {markers.map((marker, index) => (
@@ -100,7 +100,7 @@ export const LottieMarkerControls = memo(function LottieMarkerControls({
                     value={marker.name}
                   />
                 ) : <span className='block truncate px-1 text-sm'>{marker.name}</span>}
-                <small className='block px-1 font-mono text-[10px] tabular-nums text-muted-foreground'>{Math.round(marker.frame)}–{Math.round(marker.frame + marker.duration)}</small>
+                <small className='block px-1 font-mono text-[10px] tabular-nums text-muted-foreground'>{Math.round(marker.frame)} to {Math.round(marker.frame + marker.duration)}</small>
               </span>
               <Button aria-label={`${gt('Play marker')} ${marker.name}`} onClick={() => onPlayMarker(marker)} size='icon-xs' type='button' variant='ghost'><Play aria-hidden='true' /></Button>
               {editable ? (
@@ -113,9 +113,9 @@ export const LottieMarkerControls = memo(function LottieMarkerControls({
       {editable ? (
         <>
           <Button aria-label={gt('Add marker at the current frame')} className='h-8' disabled={markers.length >= MAX_LOTTIE_MARKERS} onClick={onAddMarker} size='sm' type='button' variant='outline'><Plus aria-hidden='true' /><T>Add marker</T></Button>
-          {markers.length >= MAX_LOTTIE_MARKERS ? <p className='text-xs leading-5 text-muted-foreground'><T>Glyphfield keeps at most 64 markers per animation.</T></p> : null}
+          {markers.length >= MAX_LOTTIE_MARKERS ? <p className='text-xs leading-5 text-muted-foreground'><T>An animation can have up to 64 markers.</T></p> : null}
         </>
-      ) : <p className='text-xs leading-5 text-muted-foreground'><T>Markers come from the .lottie bundle and play as named segments.</T></p>}
+      ) : <p className='text-xs leading-5 text-muted-foreground'><T>Markers come from the .lottie file. Import the JSON version to edit them.</T></p>}
     </div>
   );
 });
@@ -156,7 +156,7 @@ export const LottieLayerControls = memo(function LottieLayerControls({
                 disabled={layer.hidden}
                 onClick={() => onVisibilityChange(layer.key, !visible)}
                 size='icon-xs'
-                title={layer.hidden ? gt('Hidden in the source document') : undefined}
+                title={layer.hidden ? gt('Hidden in the original file') : undefined}
                 type='button'
                 variant='ghost'
               >
@@ -236,16 +236,16 @@ export const LottieSourceColorControls = memo(function LottieSourceColorControls
   return (
     <div className='flex flex-col gap-3'>
       <div className='grid grid-cols-2 gap-1.5'>
-        <Button aria-label={gt('Map colours to brand tokens')} className='h-8' onClick={onBrandMap} size='sm' type='button' variant='outline'><T>Brand tokens</T></Button>
-        <Button aria-label={gt('Restore authored colours')} className='h-8' disabled={Object.keys(colorMap).length === 0} onClick={onReset} size='sm' type='button' variant='ghost'><T>Authored</T></Button>
+        <Button aria-label={gt('Map colors to brand tokens')} className='h-8' onClick={onBrandMap} size='sm' type='button' variant='outline'><T>Brand tokens</T></Button>
+        <Button aria-label={gt('Restore original colors')} className='h-8' disabled={Object.keys(colorMap).length === 0} onClick={onReset} size='sm' type='button' variant='ghost'><T>Original</T></Button>
       </div>
-      {colors.length === 0 ? <p className='text-xs leading-5 text-muted-foreground'><T>This document has no static colours to replace.</T></p> : null}
+      {colors.length === 0 ? <p className='text-xs leading-5 text-muted-foreground'><T>This file has no static colors to replace.</T></p> : null}
       {colors.slice(0, 16).map(({ count, hex }) => {
         const value = colorMap[hex] ?? hex;
         return (
           <div className='flex flex-col gap-1.5' key={hex}>
             <ColorControl
-              ariaLabel={`${gt('Replace colour')} ${hex}`}
+              ariaLabel={`${gt('Replace color')} ${hex}`}
               label={<span className='inline-flex items-center gap-1.5'><span aria-hidden='true' className='size-2.5 rounded-[2px]' style={{ backgroundColor: hex }} /><span className='font-mono text-[11px]'>{hex}</span><small className='text-muted-foreground'>×{count}</small></span>}
               onChange={(next) => onChange(hex, next.toUpperCase() === hex ? null : next)}
               value={value}
@@ -262,8 +262,8 @@ export function LottieRecolorModeToggle({ checked, onChange }: { checked: boolea
   const gt = useMotionGT();
   return (
     <label className='flex items-center justify-between gap-4 rounded-md border border-border px-3 py-2 text-sm'>
-      <span><T>Palette recolours every paint</T></span>
-      <StudioCheckbox aria-label={gt('Palette recolours every paint')} checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <span><T>Palette recolors all artwork</T></span>
+      <StudioCheckbox aria-label={gt('Palette recolors all artwork')} checked={checked} onChange={(event) => onChange(event.target.checked)} />
     </label>
   );
 }

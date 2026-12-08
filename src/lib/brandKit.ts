@@ -204,7 +204,7 @@ function typographySection(identity: BrandIdentity): string[] {
   const scale = brandTypeScale(identity);
   const included = new Set(brandKitIncludedFonts(identity).map(({ id }) => id));
   const fonts = brandFontAssets(identity).filter((font) => identity.typography.some(({ fontId }) => fontId === font.id));
-  const fontLine = (font: BrandFontAsset) => `${font.label} (${font.format})${font.license ? ` — ${font.license}` : ''}${included.has(font.id) ? ` → \`${fontFileName(font)}\`` : ' — not included; use your licensed copy'}`;
+  const fontLine = (font: BrandFontAsset) => `${font.label} (${font.format})${font.license ? `, ${font.license}` : ''}. ${included.has(font.id) ? `The kit includes \`${fontFileName(font)}\`.` : 'The kit leaves it out, so use your licensed copy.'}`;
   const sizes = new Map(scale.map((step) => [step.name, step.px]));
   const axes = ROLES.flatMap((role) => {
     const typography = brandTypographyRole(identity, role);
@@ -228,11 +228,11 @@ function typographySection(identity: BrandIdentity): string[] {
         typography.usage,
       ];
     })),
-    `Type scale: ${identity.typeScale?.basePx ?? 16}px base × ${identity.typeScale?.ratio ?? 1.25} — ${scale.map(({ name, px }) => `${name} ${px}px`).join(', ')}.`,
+    `Type scale: ${identity.typeScale?.basePx ?? 16}px base and a ${identity.typeScale?.ratio ?? 1.25} ratio, so the steps are ${scale.map(({ name, px }) => `${name} ${px}px`).join(', ')}.`,
     `Typesetting:\n\n${bullets([
       'Kerning stays on everywhere: `font-kerning: var(--brand-font-kerning)` and `font-feature-settings: var(--brand-font-feature-settings)`. Optical sizing stays `auto` unless a role fixes `opsz`.',
       'Track by size: display type uses `--brand-font-display-tracking` (slightly negative, about -0.01 to -0.025em); body, accent and code text stay at 0. Never add positive tracking to lowercase text.',
-      'Size headlines from the scale, not to fill the frame. A 16:9 slide title takes about 6–8% of the frame height per line, and content slides less.',
+      'Take headline sizes from the scale, even when the frame has room for more. A 16:9 slide title takes about 6 to 8% of the frame height per line, and content slide titles take less.',
       ...axes,
     ])}`,
     fonts.length ? `Font files:\n\n${bullets(fonts.map(fontLine))}` : '',
@@ -259,7 +259,7 @@ function deviceSection(identity: BrandIdentity): string[] {
     graphicSystem.composition,
     graphicSystem.imageDirection ? `Imagery: ${graphicSystem.imageDirection}` : '',
     artworkTable(identity),
-    identity.motion.length ? `Motion:\n\n${bullets(identity.motion.map((motion) => `${motion.name} — ${motion.durationMs}ms, \`${motion.curve}\`. ${motion.description}`))}` : '',
+    identity.motion.length ? `Motion:\n\n${bullets(identity.motion.map((motion) => `**${motion.name}.** ${motion.durationMs}ms on \`${motion.curve}\`. ${motion.description}`))}` : '',
   ];
 }
 
@@ -278,7 +278,7 @@ function artworkTable(identity: BrandIdentity): string {
 const CODE_SECTION = [
   '## Using the brand in code',
   '```css\n@import "./tokens/brand.css";\n\nbody {\n  background: var(--brand-background);\n  color: var(--brand-foreground);\n  font: var(--brand-font-body-weight) var(--brand-text-body) / var(--brand-font-body-leading) var(--brand-font-body);\n  font-kerning: var(--brand-font-kerning);\n  font-feature-settings: var(--brand-font-feature-settings);\n  font-optical-sizing: var(--brand-font-optical-sizing);\n}\n\nh1 {\n  font-family: var(--brand-font-display);\n  font-size: var(--brand-text-display);\n  font-weight: var(--brand-font-display-weight);\n  line-height: var(--brand-font-display-leading);\n  letter-spacing: var(--brand-font-display-tracking);\n}\n```',
-  'With Tailwind CSS v4, `@import "./tokens/tailwind.css";` after `@import "tailwindcss";` and use classes such as `bg-background text-foreground bg-primary font-display text-display rounded-brand`; the semantic colours switch with dark mode.',
+  'With Tailwind CSS v4, add `@import "./tokens/tailwind.css";` after `@import "tailwindcss";` and use classes such as `bg-background text-foreground bg-primary font-display text-display rounded-brand`. The semantic colors switch with dark mode.',
 ];
 
 function strategySection(identity: BrandIdentity): string[] {
@@ -295,7 +295,7 @@ function strategySection(identity: BrandIdentity): string[] {
     ]),
     identity.strategy.pillars.length ? `Pillars:\n\n${bullets(identity.strategy.pillars)}` : '',
     '## Products, audiences and proof',
-    products.length ? `Products:\n\n${bullets(products.map(({ name, summary }) => (summary ? `**${name}** — ${summary}` : name)))}` : '',
+    products.length ? `Products:\n\n${bullets(products.map(({ name, summary }) => (summary ? `**${name}.** ${summary}` : name)))}` : '',
     identity.audiences.length ? `Audiences: ${identity.audiences.join(', ')}.` : '',
     customers.length ? `Customers (use only as published): ${customers.join(', ')}.` : '',
     proof.length ? `Proof (use only as published): ${proof.join('; ')}.` : '',

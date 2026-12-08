@@ -1,15 +1,14 @@
 ---
 title: Lottie
-description: Import Lottie JSON or .lottie files, then edit, recolor, and trim them over a transparent, solid, or live background and export frames, GIF, MP4, or source.
+description: Import Lottie JSON or .lottie files, edit, recolor and trim them over a transparent, solid or live background, then export frames, GIF, MP4 or source.
 icon: Files
 ---
 
-Lottie (tool ID `lottie`) plays and edits vector animations. It accepts Lottie JSON and `.lottie` bundles and plays them in the browser with `@lottiefiles/dotlottie-web`. Each frame is composited over a transparent canvas, a solid color, or a live material from the [Shader Library](/docs/studio/shader-library).
+Lottie plays and edits vector animations. Its tool ID is `lottie`. It accepts Lottie JSON and `.lottie` bundles and plays them in the browser with `@lottiefiles/dotlottie-web`. Each frame is composited over a transparent canvas, a solid color or a live material from the [shader library](/docs/studio/shader-library).
 
 <DocsMedia
-  alt='Lottie editor with the Signal relay study, playback controls, and markers'
+  alt='Lottie editor with the Signal relay study, playback controls and markers'
   caption='The Signal relay study in the General Translation colors'
-  meta='Playback · markers · layers'
   src='/screenshots/studio-gt-lottie-dark-2026.webp'
 />
 
@@ -20,11 +19,11 @@ Lottie (tool ID `lottie`) plays and edits vector animations. It accepts Lottie J
 | Tool header | **Save checkpoint**, **Saved designs**, the save status, **File** (**Edit source code**, and **Reset Lottie editor** under Workspace), **Export frame**, **GIF** (**Export Lottie GIF**), **MP4** (**Export Lottie MP4**), and **Export JSON** or **Export .lottie** |
 | Left sidebar | **Lottie sources**: **Import .lottie or JSON**, the seven built-in studies, and **Browse LottieFiles** |
 | Canvas | The animation in the shared canvas viewport, with **Pause animation** or **Play animation**, the **Animation frame** slider with marker ticks, the canvas size, and the frame count, duration, and speed |
-| Right inspector | 02 **Playback**, 03 **Markers**, 04 **Layers**, 05 **Appearance**, and 06 **Live material** when the background is a live material |
+| Right inspector | **Playback**, **Markers**, **Layers**, **Appearance** and, when the background is a live material, **Live material** |
 
 ## Built-in studies
 
-Seven studies ship with Glyphfield. Each is 960 × 720 at 60 FPS and 300 frames (five seconds), with the markers Build (frames 0–48), Hold (48–278), and Resolve (278–300).
+Seven studies ship with Glyphfield. Each is 960 × 720 at 60 FPS and runs 300 frames, or five seconds. Its markers are Build at frames 0 to 48, Hold at 48 to 278 and Resolve at 278 to 300.
 
 | Study | ID |
 | --- | --- |
@@ -36,7 +35,7 @@ Seven studies ship with Glyphfield. Each is 960 × 720 at 60 FPS and 300 frames 
 | Network orbit | `network-orbit` |
 | Endpoint delivery | `endpoint-delivery` |
 
-A first visit starts from the identity's colors: its paper field, ink artwork, a quiet secondary, and its accent. Choosing a study loads its current design. Saved compositions keep their source until you choose a study again.
+A first visit uses the identity's colors: a paper background, ink artwork, a quiet secondary color and the accent. Choosing a study loads its current design. Saved compositions keep their source until you choose a study again.
 
 ## Import
 
@@ -45,14 +44,14 @@ A first visit starts from the identity's colors: its paper field, ink artwork, a
 | Lottie JSON | Layers, text, colors, markers, and appearance | Edited JSON |
 | `.lottie` bundle | Playback, trim, canvas size, fit, and background | The original archive |
 
-Import accepts `.lottie`, `.json`, `application/json`, and `application/zip+dotlottie`. A file is treated as a `.lottie` archive only when its name ends in `.lottie`. JSON must contain a numeric `fr` and a `layers` array. Glyphfield sets no file size limit. The browser player decides which Lottie features render. An unsupported file shows "Choose a .lottie file or Lottie JSON document.", and invalid data shows "The selected file is not valid Lottie data."
+Import accepts `.lottie`, `.json`, `application/json` and `application/zip+dotlottie`. A file is treated as a `.lottie` archive only when its name ends in `.lottie`. JSON must contain a numeric `fr` and a `layers` array. Glyphfield sets no file size limit. The browser player decides which Lottie features render. An unsupported file shows "Choose a .lottie file or Lottie JSON document." Invalid data shows "This file is not valid Lottie data. Choose another .lottie or JSON file."
 
 ## Playback
 
 | Control | Values |
 | --- | --- |
 | Play or **Pause**, **Restart** | Transport |
-| **Speed** | 0.1×–3× |
+| **Speed** | 0.1× to 3× |
 | **Playback direction** | Forward, Reverse, Bounce, Reverse bounce |
 | **Loop**, **Frame interpolation** | Toggles |
 | **In**, **Out** | Trim the segment |
@@ -62,11 +61,11 @@ With reduced motion on, playback starts paused at the middle of the segment.
 
 ## Markers
 
-Markers name segments of the timeline. `Play marker <name>` sets the in and out frames to that segment and plays it. **Add marker** creates "Segment N" from the current frame to the out point. Each marker has a name field (up to 64 characters) and `Remove marker <name>`. An animation keeps at most 64 markers. **Add marker** is unavailable at 64, and editing the markers of an imported file with more keeps its first 64. JSON markers are written into the exported document's `markers`. Markers in a `.lottie` bundle are read from the bundle and play the same way.
+Markers name segments of the timeline. `Play marker <name>` sets the in and out frames to that segment and plays it. **Add marker** creates "Segment N" from the current frame to the out point. Each marker has a name field of up to 64 characters and `Remove marker <name>`. An animation keeps at most 64 markers. **Add marker** is unavailable at 64, and editing the markers of an imported file with more keeps its first 64. JSON markers are written into the exported document's `markers`. Markers in a `.lottie` bundle are read from the bundle and play the same way.
 
 ## Layers and text
 
-**Layers** lists the document's top-level layers with their type. `Hide layer <name>` removes a layer from playback and every export without deleting it, and `Show layer <name>` restores it. Layers hidden in the source cannot be shown. Text layers have `Text for layer <name>` (up to 500 characters) and `Restore original text for <name>`. These edits apply to JSON documents only. They are non-destructive: the source is kept, and the preview, frame PNG, GIF, MP4, and JSON export carry the edited result. Each layer's key is its `ind`, or `#<position>` when it has none.
+**Layers** lists the document's top-level layers with their type. `Hide layer <name>` removes a layer from playback and every export without deleting it, and `Show layer <name>` restores it. Layers hidden in the source cannot be shown. Text layers have `Text for layer <name>` and `Restore original text for <name>`. The text field holds up to 500 characters. These edits apply to JSON documents only. They leave the source unchanged, and the preview, frame PNG, GIF, MP4 and JSON export carry the edited result. Each layer's key is its `ind`, or `#<position>` when it has none.
 
 ## Appearance
 
@@ -79,16 +78,16 @@ Markers name segments of the timeline. `Play marker <name>` sets the in and out 
 | **Canvas background** | Color |
 | Palette buttons | **Studio** (warm paper, ink, and terracotta, with its background), **Mono** (light artwork on `#161816`), **Brand** (the identity's ink, emphasis, and paper colors for the artwork only) |
 | **Primary**, **Secondary**, **Accent artwork color** | Color, with `Use <token> for <slot>` buttons for each identity color |
-| **Corner radius** | 0–48 px |
-| **Stroke width** | 1–16 px |
-| **Palette recolours every paint** | The primary slot recolors every unnamed paint, which is how older projects behaved |
+| **Corner radius** | 0 to 48 px |
+| **Stroke width** | 1 to 16 px |
+| **Palette recolors all artwork** | The primary slot recolors every unnamed paint, which is how older projects behaved |
 | **Show brand logo** | Adds the identity's mark, tinted with the Primary color, as a "Brand logo" layer in the top-left corner. On for the built-in studies and off for imported files |
 
 For a `.lottie` bundle, **Appearance** shows only the canvas size and fit. **Show brand logo** appears only for JSON documents and only when the identity has a logo.
 
-**Corner radius** and **Stroke width** appear while **Palette recolours every paint** is on. They then apply to every static rectangle radius and every static stroke width in a JSON document. A radius is limited to half the rectangle's shorter side. In the built-in studies, strokes named with `weight=N` keep their relative weights. In other documents every static stroke takes the **Stroke width** value. With the switch off, imported JSON keeps its authored radii and stroke widths.
+**Corner radius** and **Stroke width** appear while **Palette recolors all artwork** is on. They then apply to every static rectangle radius and every static stroke width in a JSON document. A radius is limited to half the rectangle's shorter side. In the built-in studies, strokes named with `weight=N` keep their relative weights. In other documents every static stroke takes the **Stroke width** value. With the switch off, imported JSON keeps its authored radii and stroke widths.
 
-The built-in studies recolor through the three palette slots. When **Palette recolours every paint** is off, imported JSON keeps its authored colors and **Document colours** lists the 16 most used static fill, stroke, gradient stop, and text colors. Replace a color with the picker or a brand token. **Brand tokens** maps every document color at once, and **Authored** restores the originals. Brand mapping sends colors with an OKLCH chroma of at least 0.06 to the brand's accents in order of chroma, and sends neutrals to the brand neutral nearest in lightness.
+The built-in studies recolor through the three palette slots. When **Palette recolors all artwork** is off, imported JSON keeps its authored colors and **File colors** lists the 16 most used static fill, stroke, gradient stop and text colors. Replace a color with the picker or a brand token. **Brand tokens** maps every document color at once, and **Original** restores the originals. Brand mapping sends colors with an OKLCH chroma of at least 0.06 to the brand's accents in order of chroma, and sends neutrals to the brand neutral nearest in lightness.
 
 **Live material** appears when the background type is **Live material** and the canvas is not transparent. It has **Quick look**, **Material**, **Color system**, **Form**, **Light and texture**, **Orientation**, **Center**, and **Motion**. During export, material time follows the output clock.
 
@@ -107,13 +106,22 @@ The JSON export includes the palette-slot colors, the corner radius, the stroke 
 
 ## Source format
 
-**File → Edit source code** shows a CanvasDocument schema 2. `metadata.studio` is `{ sourceVersion: 1, toolId: "lottie", state }`, where `state` holds `appearance` (including `recolor` and `brandLogo`), `background` (`color`, `materialId`, `materialSettings`, `style`, `transparent`), `canvasPreset`, `edits` (`colorMap`, `hiddenLayers`, `markers`, `textOverrides`), `playback` (`fit`, `interpolate`, `loop`, `mode`, `segmentStart`, `segmentEnd`, `speed`), and `source` with the raw animation in `source.data`. A `.lottie` archive is stored as an asset of the `lottie-animation` element.
+**File → Edit source code** shows a CanvasDocument schema 2. `metadata.studio` is `{ sourceVersion: 1, toolId: "lottie", state }`. `state` holds these fields:
+
+- `appearance`, including `recolor` and `brandLogo`
+- `background`: `color`, `materialId`, `materialSettings`, `style` and `transparent`
+- `canvasPreset`
+- `edits`: `colorMap`, `hiddenLayers`, `markers` and `textOverrides`
+- `playback`: `fit`, `interpolate`, `loop`, `mode`, `segmentStart`, `segmentEnd` and `speed`
+- `source`, with the raw animation in `source.data`
+
+A `.lottie` archive is stored as an asset of the `lottie-animation` element.
 
 Raw Lottie JSON can also be pasted into the drawer. Applying it replaces the animation, clears all edits, sets `recolor` to `source`, and sets `brandLogo` to `false`. A saved document without `brandLogo` shows the logo for a Glyphfield study and hides it for an import.
 
 ## Browser API
 
-The Browser API (`window.glyphfield.studio`) has these Lottie actions:
+The Browser API at `window.glyphfield.studio` has these Lottie actions:
 
 | Action | Input | Output |
 | --- | --- | --- |

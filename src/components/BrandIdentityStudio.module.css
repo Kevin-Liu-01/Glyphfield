@@ -892,22 +892,6 @@
   line-height: 20px;
 }
 
-.agentSteps span {
-  color: hsl(var(--muted-foreground));
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.agentSteps strong {
-  font-weight: 500;
-}
-
-.agentSteps small {
-  color: hsl(var(--muted-foreground));
-  font-size: 12px;
-  line-height: 18px;
-}
-
 .agentIntroActions {
   display: flex;
   flex-wrap: wrap;

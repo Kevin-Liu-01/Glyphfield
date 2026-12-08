@@ -47,7 +47,7 @@ describe('project-file controls', () => {
     await act(async () => { container.querySelector<HTMLButtonElement>('button')!.click(); });
     expect(prepare).toHaveBeenCalledOnce();
     expect(downloadBlob).toHaveBeenCalledExactlyOnceWith(artifact.blob, artifact.fileName);
-    expect(container.textContent).toContain('Reopen it with Open project file');
+    expect(container.textContent).toContain('Open it later with Open project file');
   });
 
   it('disables repeated download requests while preparation is pending', async () => {

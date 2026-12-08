@@ -141,7 +141,6 @@ export default function MaterialFinishControls({
         <div className='flex flex-col gap-3 border-t border-border pt-4'>
           <div>
             <p className='font-mono text-[10px] uppercase tracking-widest text-muted-foreground'><T>Liquid glass</T></p>
-            <p className='mt-1 text-xs leading-5 text-muted-foreground'><T>Refracts the live background beneath a translucent surface.</T></p>
           </div>
           <ColorControl ariaLabel={gt('Glass tint')} label={<T>Tint</T>} onChange={(glassTint) => update({ glassTint })} value={finish.glassTint} />
           <RangeControl label={<T>Surface opacity</T>} max={100} min={0} onChange={(glassOpacity) => update({ glassOpacity })} unit='%' value={finish.glassOpacity} />

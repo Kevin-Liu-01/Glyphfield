@@ -166,7 +166,7 @@ function RoleLibrary({ identity, onFile, onSelect, selectedRole }: { identity: B
   const working = useWorkingTypeIdentity(identity);
   return (
     <>
-      <LabPanelHeading description={<T>Select a role to inspect it at production scale.</T>} title={<T>Typography roles</T>} />
+      <LabPanelHeading title={<T>Typography roles</T>} />
       <div className={styles.library}>
         {TYPE_ROLES.map((role) => {
           const typography = roleTypography(working, role);
@@ -257,12 +257,12 @@ function AxesSection({ actions, identity, role }: { actions: TypeActions; identi
   const meta = axes === undefined ? gt('Reading…') : axes.length ? axes.map(({ tag }) => tag).join(' · ') : gt('Static');
   return (
     <LabInspectorSection meta={meta} title={<T>Variable axes</T>}>
-      {wght ? <p className='lab-section-description'>{gt('Weight axis {min}–{max}; Studio previews cap at {cap}.', { cap: MAX_VISIBLE_FONT_WEIGHT, max: wght.max, min: wght.min })}</p> : null}
+      {wght ? <p className='lab-section-description'>{gt('The weight axis runs from {min} to {max}. Studio previews show weights up to {cap}.', { cap: MAX_VISIBLE_FONT_WEIGHT, max: wght.max, min: wght.min })}</p> : null}
       {opsz ? (
         <>
           <label className={styles.checkRow}>
             <StudioCheckbox aria-label={gt('Automatic optical size')} checked={automatic} onChange={(event) => actions.commitRole(role, event.target.checked ? {} : { opticalSize: Math.round(opsz.default) }, event.target.checked ? ['opticalSize'] : [])} />
-            <span><T>Size optical axis automatically</T></span>
+            <span><T>Match optical size to font size</T></span>
           </label>
           {automatic ? null : <RangeField label={<T>Optical size</T>} max={opsz.max} min={opsz.min} onChange={(opticalSize) => actions.previewRole(role, { opticalSize })} onChangeEnd={actions.commit} onChangeStart={actions.begin} value={typography.opticalSize ?? opsz.default} />}
         </>
@@ -300,13 +300,12 @@ function ScaleSection({ actions, identity, role }: { actions: TypeActions; ident
 }
 
 function SpecimenSection() {
-  const gt = useGT();
   const store = useSpecimenStore();
   const sampleText = useSpecimen((state) => state.sampleText);
   const align = useSpecimen((state) => state.align);
   const measure = useSpecimen((state) => state.measure);
   return (
-    <LabInspectorSection meta={gt('Live copy')} title={<T>Specimen</T>}>
+    <LabInspectorSection title={<T>Specimen</T>}>
       <Field label={<T>Sample text</T>}><textarea className={TEXTAREA_CLASS} onChange={(event) => typeIntoSpecimen(store, event.target.value)} value={sampleText} /></Field>
       <SegmentedChoice ariaLabel='Specimen alignment' onChange={(value) => store.set((current) => ({ ...current, align: value }))} options={[{ label: 'Left', value: 'left' }, { label: 'Center', value: 'center' }]} value={align} />
       <RangeField label={<T>Measure</T>} max={MEASURE_LIMITS.max} min={MEASURE_LIMITS.min} onChange={(value) => store.set((current) => ({ ...current, measure: value }))} suffix='ch' value={measure} />
@@ -549,7 +548,7 @@ function TypographyTool({ identity, onIdentityChange, tool }: { identity: BrandI
   const library = <RoleLibrary identity={identity} onFile={(file) => void loadFont(file)} onSelect={setSelectedRole} selectedRole={selectedRole} />;
   const inspector = (
     <>
-      <LabPanelHeading description={<T>Make live changes to the selected role, the scale and the specimen.</T>} title={`${selectedRole} · ${brandTypographyFamily(identity, selectedRole)}`} />
+      <LabPanelHeading title={`${selectedRole} · ${brandTypographyFamily(identity, selectedRole)}`} />
       <TypefaceSection actions={actions} identity={identity} role={selectedRole} />
       <AxesSection actions={actions} identity={identity} role={selectedRole} />
       <ScaleSection actions={actions} identity={identity} role={selectedRole} />

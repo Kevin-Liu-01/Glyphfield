@@ -71,7 +71,7 @@ function optionalEnum<T extends string>(input: Input, key: string, values: reado
   const value = input[key];
   if (value === undefined) return undefined;
   if (typeof value !== 'string' || !values.includes(value as T)) {
-    throw new TypeError(`${action} ${key} must be one of ${values.join(', ')}; received ${JSON.stringify(value)}.`);
+    throw new TypeError(`${action} ${key} must be one of ${values.join(', ')}. Glyphfield received ${JSON.stringify(value)}.`);
   }
   return value as T;
 }

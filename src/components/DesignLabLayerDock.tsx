@@ -13,6 +13,7 @@ import { ArrowDown, ArrowUp, Copy, Eye, EyeOff, Grid3X3, ImagePlus, Layers3, Loc
 import { contextMenuPositionFromElement, contextMenuPositionFromEvent, type StudioContextMenuPosition } from '@/components/ui/StudioContextMenu';
 import StudioPreviewTooltip from '@/components/ui/StudioPreviewTooltip';
 import type { BrandIdentity } from '@/lib/brandIdentity';
+import { COMPOSITION_EFFECT_PRESETS } from '@/lib/compositionEffects';
 import {
   isAssetLayerId,
   isCanvasLayerId,
@@ -156,16 +157,20 @@ export function layerDockTooltipDescription({
   sticker: boolean;
   textLayer: CompositionTextLayer | null;
 }): string {
-  if (sticker) return `An editable sticker layer with a non-destructive die-cut treatment${appliedShader ? ` and ${getLiveMaterial(appliedShader.materialId).name}` : ''}.`;
+  const withShader = appliedShader ? ` with the ${getLiveMaterial(appliedShader.materialId).name} shader` : '';
+  if (sticker) return `A die-cut sticker${withShader}.`;
   const imageEffect = designLabImageEffect(effectLayer?.settings.effectId);
   if (imageEffect) return `Applies the ${imageEffect.name} image effect to every visible layer beneath it.`;
-  if (effectLayer) return `Converts every visible layer beneath it with the ${effectLayer.settings.kind} effect.`;
-  if (isShaderLayerId(layerId) && appliedShader) {
-    return `${getLiveMaterial(appliedShader.materialId).name} fills this movable background layer.`;
+  if (effectLayer) {
+    const converter = COMPOSITION_EFFECT_PRESETS.find((preset) => preset.kind === effectLayer.settings.kind)?.label ?? effectLayer.settings.kind;
+    return `Applies the ${converter} converter to every visible layer beneath it.`;
   }
-  if (textLayer) return `Editable text on the canvas${appliedShader ? ` with ${getLiveMaterial(appliedShader.materialId).name} applied` : ''}.`;
-  if (isLogoLayerId(layerId)) return `A reusable brand mark${appliedShader ? ` filled with ${getLiveMaterial(appliedShader.materialId).name}` : ''}.`;
-  return `An imported image layer${appliedShader ? ` styled with ${getLiveMaterial(appliedShader.materialId).name}` : ''}.`;
+  if (isShaderLayerId(layerId) && appliedShader) {
+    return `A layer filled with the ${getLiveMaterial(appliedShader.materialId).name} shader.`;
+  }
+  if (textLayer) return `A text layer${withShader}.`;
+  if (isLogoLayerId(layerId)) return `A brand mark${withShader}.`;
+  return `An image${withShader}.`;
 }
 
 export function RichTextLayerPreview({ layer, identity }: { layer: CompositionTextLayer; identity: BrandIdentity }) {
@@ -281,8 +286,6 @@ function LayerRowTooltip({
   appliedShader,
   children,
   identity,
-  index,
-  kind,
   label,
   layer,
   meta,
@@ -290,8 +293,6 @@ function LayerRowTooltip({
   appliedShader: ShaderApplication | null;
   children: ComponentProps<typeof StudioPreviewTooltip>['children'];
   identity: BrandIdentity;
-  index: number;
-  kind: string;
   label: string;
   layer: DesignLabListedLayer;
   meta: string;
@@ -300,7 +301,6 @@ function LayerRowTooltip({
   return (
     <StudioPreviewTooltip
       description={layerDockTooltipDescription({ appliedShader, effectLayer, layerId, sticker: stickerLayer, textLayer })}
-      eyebrow={`${String(index + 1).padStart(2, '0')} · ${kind}`}
       meta={meta}
       preview={(
         <LayerDockTooltipPreview
@@ -343,11 +343,9 @@ export const DesignLabDockLayer = memo(function DesignLabDockLayer({
     <LayerRowTooltip
       appliedShader={appliedShader}
       identity={identity}
-      index={index}
-      kind={kind}
       label={label}
       layer={layer}
-      meta={`${layerIsVisible ? 'Visible' : 'Hidden'}${groupName ? ` · ${groupName}` : ''} · Right-click for actions`}
+      meta={`${layerIsVisible ? 'Visible' : 'Hidden'}${groupName ? ` · ${groupName}` : ''}`}
     >
       <div
         aria-label={`${label} layer`}
@@ -453,8 +451,6 @@ export const DesignLabInspectorLayer = memo(function DesignLabInspectorLayer({
     <LayerRowTooltip
       appliedShader={appliedShader}
       identity={identity}
-      index={index}
-      kind={kind}
       label={label}
       layer={layer}
       meta={`${layerIsVisible ? 'Visible' : 'Hidden'}${groupName ? ` · ${groupName}` : ''}`}
@@ -541,13 +537,13 @@ export const DesignLabLayerDockPanel = memo(function DesignLabLayerDockPanel({
         <div className='shader-lab-v2-dock-add' aria-label='Add canvas layer' role='group'>
           <button aria-label='Add text layer' onClick={() => addTextLayer()} type='button'><Type aria-hidden='true' /><span>Text</span></button>
           <button aria-label='Add shader layer' onClick={() => addCanvasShader()} type='button'><Sparkles aria-hidden='true' /><span>Shader</span></button>
-          <button aria-label='Add effect layer' disabled={editingCanvas} title={editingCanvas ? 'Frame your selection to apply composition-wide effects' : 'Add effect layer'} onClick={() => addEffectLayer()} type='button'><Grid3X3 aria-hidden='true' /><span>Effect</span></button>
+          <button aria-label='Add effect layer' disabled={editingCanvas} title={editingCanvas ? 'Effect layers need an artboard. Open one or frame your selection.' : undefined} onClick={() => addEffectLayer()} type='button'><Grid3X3 aria-hidden='true' /><span>Effect</span></button>
           <button aria-label='Add brand mark' onClick={addBrandMarkLayer} type='button'><Layers3 aria-hidden='true' /><span>Mark</span></button>
           <button aria-label='Add sticker layer' onClick={() => openImageImport([], 'sticker')} type='button'><Sticker aria-hidden='true' /><span>Sticker</span></button>
-          <button aria-label='Add image layer' className='shader-lab-v2-dock-add-image' onClick={() => openImageImport()} title='Open the shared Asset library or import new images' type='button'><ImagePlus aria-hidden='true' /><span>Image</span></button>
+          <button aria-label='Add image layer' className='shader-lab-v2-dock-add-image' onClick={() => openImageImport()} title='Open the Asset library or import images' type='button'><ImagePlus aria-hidden='true' /><span>Image</span></button>
         </div>
         <span aria-live='polite' className='shader-lab-v2-image-import-status' data-state={importState.status}>
-          {importState.message || 'Images keep their aspect ratio when added.'}
+          {importState.message}
         </span>
       </div>
 

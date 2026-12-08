@@ -24,7 +24,7 @@ Inactive artboards keep their saved state. Downloading does not run their render
 
 An Animation project file contains the scenes, artboards, timing, keyframes, text entrances, backgrounds, audio clips, the image and audio bytes they use, and the brand font files and typography roles.
 
-The file is the existing CanvasDocument schema 2. Design Lab files have `metadata.tool: "design-lab"` and Design Lab metadata source version 4. Animation files have `metadata.tool: "animation-studio"` and `metadata.animation`. There is no separate project schema. The MIME type is `application/json`.
+The file is a CanvasDocument schema 2. Design Lab files have `metadata.tool: "design-lab"` and Design Lab metadata source version 4. Animation files have `metadata.tool: "animation-studio"` and `metadata.animation`. There is no separate project schema. The MIME type is `application/json`.
 
 ## Open a project file
 
@@ -33,7 +33,7 @@ The file is the existing CanvasDocument schema 2. Design Lab files have `metadat
 | **Add brand project** (the + button beside the project tabs) **→ Import project…** | Creates a new project named after the file and opens it in Design Lab or Animation. Existing projects stay unchanged |
 | **File → Open project file** in Design Lab or Animation | Replaces the current workspace. Saved checkpoints stay available |
 
-The file picker accepts `.glyphfield.json`, `.json` and `application/json`. The size limit is 128 MiB (134,217,728 bytes). Opening validates the file in the browser and does not fetch URLs found in the file. A file with missing embedded images or fonts, invalid base64 data or invalid canvas data fails with an error and opens nothing.
+The file picker accepts `.glyphfield.json`, `.json` and `application/json`. The size limit is 128 MiB, or 134,217,728 bytes. Opening validates the file in the browser and does not fetch URLs found in the file. A file with missing embedded images or fonts, invalid base64 data or invalid canvas data fails with an error and opens nothing.
 
 Imported typography applies only to the workspace that opened the file. The receiving brand keeps its identity and unrelated settings. The typography snapshot is stored with the document, so it survives reloads and later downloads. If a typography role has no font file, the download stops with an error that asks you to add the font file. Older CanvasDocument files without a typography snapshot use the typography of the receiving workspace.
 
@@ -51,7 +51,7 @@ studio.download(project);
 await studio.set('Choose project file', new File([project.blob], project.fileName, { type: 'application/json' }));
 ```
 
-Animation uses `animation.export.project`. Setting the file control starts the import and returns before it finishes. Before you call `readSource()`, wait for the status message "Opened" followed by the file name or for the **Could not open project** error. The Browser API (`window.glyphfield.studio`) reaches only the controls of the active tool, so it cannot use **Add brand project**. To open a file as a new project, a browser automation tool clicks **Add brand project**, chooses **Import project…** and passes the file to the file chooser.
+Animation uses `animation.export.project`. Setting the file control starts the import and returns before it finishes. Before you call `readSource()`, wait for the status message "Opened" followed by the file name or for the **Could not open project** error. The Browser API at `window.glyphfield.studio` reaches only the controls of the active tool, so it cannot use **Add brand project**. To open a file as a new project, a browser automation tool clicks **Add brand project**, chooses **Import project…** and passes the file to the file chooser.
 
 ## Scope
 

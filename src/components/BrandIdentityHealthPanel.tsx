@@ -21,7 +21,7 @@ function allFindingsPrompt(report: BrandHealthReport): string {
   return [
     `In Glyphfield, the "${report.name}" brand scores ${report.score}/100 on the brand health audit. Fix these findings in order, using only facts from the brand's own website, repository or design files.`,
     '',
-    ...actionable.map((finding, index) => `${index + 1}. [${finding.severity}] ${finding.id} — ${finding.title}. ${finding.detail}${finding.fix ? ` One-click fix: identity.fix { fixId: '${finding.fix.id}' }.` : ''}`),
+    ...actionable.map((finding, index) => `${index + 1}. [${finding.severity}] ${finding.id}: ${finding.title}. ${finding.detail}${finding.fix ? ` One-click fix: identity.fix { fixId: '${finding.fix.id}' }.` : ''}`),
     '',
     'Read the identity with identity.read, change it with identity.apply { identity: patch } (merge mode keeps every other field), add files with identity.asset.add or identity.font.add, then run identity.audit until no errors remain and call identity.save.',
   ].join('\n');
@@ -105,7 +105,7 @@ export default function BrandIdentityHealthPanel({
       </div>
 
       {report.contrast.length ? (
-        <Panel description={<T>Every text pair the brand uses, measured against WCAG 2.2 AA.</T>} title={<T>Contrast pairs</T>}>
+        <Panel description={<T>The audit checks every text pair the brand uses against WCAG 2.2 AA.</T>} title={<T>Contrast pairs</T>}>
           <ul className={styles.contrastList}>
             {report.contrast.map((pair) => (
               <li data-passes={pair.passes ? 'true' : 'false'} key={`${pair.foreground}-${pair.background}`}>
@@ -120,7 +120,7 @@ export default function BrandIdentityHealthPanel({
       ) : null}
 
       {report.findings.length === 0 ? (
-        <p className={styles.emptyState}><T>No findings. Every check passes.</T></p>
+        <p className={styles.emptyState}><T>Every check passes.</T></p>
       ) : GROUPS.map((group) => {
         const findings = report.findings.filter(({ severity }) => severity === group.severity);
         if (!findings.length) return null;

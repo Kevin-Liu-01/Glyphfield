@@ -194,19 +194,17 @@ function DesignExportControls({
             <button
               aria-pressed={settings.gifLoop === 'seamless'}
               onClick={() => onChange({ gifLoop: 'seamless' })}
-              title='Blend and verify the closing frame for a smooth loop.'
               type='button'
             >Blended loop</button>
             <button
               aria-pressed={settings.gifLoop === 'raw'}
               onClick={() => onChange({ gifLoop: 'raw' })}
-              title='Repeat captured frames without correcting the seam.'
               type='button'
             >Raw motion</button>
           </div>
           <small>{settings.gifLoop === 'seamless'
-            ? `Crossfade close · ${loopOverlapFrames}-frame overlap; not a native shader period`
-            : 'Unmodified clip · repeating it may show a visible seam'}</small>
+            ? `The last ${loopOverlapFrames} frames crossfade into the first.`
+            : 'The frames repeat as captured, so the loop may show a jump.'}</small>
         </div>
       ) : null}
     </div>
@@ -300,7 +298,7 @@ export const ShaderSequenceControls = memo(function ShaderSequenceControls({
         <span><Clapperboard aria-hidden='true' /><strong>Shader cuts</strong></span>
         <code>{(durationMs / 1_000).toFixed(1)}s</code>
       </div>
-      <p>Keep the composition locked while one background runs through {introCount} cuts and lands on its current shader.</p>
+      <p>The background cuts through {introCount} shaders and then holds on its current shader. The other layers stay still.</p>
       <div className='shader-lab-v2-sequence-strip studio-scroll-area' aria-label='Shader cut sequence' role='list'>
         {sequenceItems.map(({ key, materialId }, index) => {
           const material = getLiveMaterial(materialId);
@@ -308,9 +306,8 @@ export const ShaderSequenceControls = memo(function ShaderSequenceControls({
           return (
             <StudioPreviewTooltip
               description={final
-                ? `The sequence lands on ${material.name} and holds for ${(settings.finalHoldMs / 1_000).toFixed(1)} seconds.`
-                : `${material.name} appears as cut ${index + 1} in the ${settings.pace} shader progression.`}
-              eyebrow={final ? 'Final hold' : `Shader cut ${String(index + 1).padStart(2, '0')}`}
+                ? `The sequence ends on ${material.name} and holds for ${(settings.finalHoldMs / 1_000).toFixed(1)} seconds.`
+                : undefined}
               key={key}
               meta={`${index + 1} of ${materialIds.length} · ${settings.pace} pacing`}
               preview={<img alt='' src={shaderPreviewAssetPath(materialId)} />}
@@ -521,7 +518,7 @@ function DesignLabCaptureMenu({ onFile, onTab }: { onFile: (file: File) => void;
         setPosition({ anchor: event.currentTarget, x: bounds.left, y: bounds.bottom + 6 });
       }}
       size='sm'
-      title='Set a screenshot or a browser tab at 16:9 on a shader ground'
+      title='Place a screenshot or a browser tab at 16:9 on a shader background'
       type='button'
       variant='ghost'
     >
@@ -536,7 +533,7 @@ function DesignLabCaptureMenu({ onFile, onTab }: { onFile: (file: File) => void;
         items: [
           { description: 'PNG, JPEG or WebP', icon: <FileImage aria-hidden='true' />, id: 'file', label: 'Screenshot file…', onSelect: () => inputRef.current?.click() },
           {
-            description: tabUnavailable ?? 'One still of a tab, as the screen shows it',
+            description: tabUnavailable ?? 'One still image of a tab',
             disabled: Boolean(tabUnavailable),
             icon: <Tabs aria-hidden='true' />,
             id: 'tab',
@@ -601,7 +598,7 @@ export const DesignLabArtboardToolbar = memo(function DesignLabArtboardToolbar({
         <>
           {canFrameSelection ? <Button aria-label='Create artboard from selection' onClick={actions.frameCanvasSelection} size='sm' type='button' variant='outline'><Frame aria-hidden='true' /><span>Frame selection</span></Button> : null}
           <DesignLabCaptureMenu onFile={actions.addUiCapture} onTab={actions.addUiCaptureFromTab} />
-          <Button aria-label='Edit loose canvas layers' aria-pressed={editingCanvas} onClick={actions.editLooseCanvas} size='sm' title='Add ideas anywhere outside your artboards' type='button' variant='ghost'><Move aria-hidden='true' /><span>Canvas</span></Button>
+          <Button aria-label='Edit loose canvas layers' aria-pressed={editingCanvas} onClick={actions.editLooseCanvas} size='sm' title='Edit layers outside the artboards. The canvas is not exported.' type='button' variant='ghost'><Move aria-hidden='true' /><span>Canvas</span></Button>
           <Button aria-label='Artboard tutorial' aria-pressed={workspaceTourOpen} onClick={actions.toggleWorkspaceTour} size='icon-sm' title='Artboard tutorial' type='button' variant='ghost'><Info aria-hidden='true' /></Button>
         </>
       )}
@@ -637,7 +634,7 @@ export const DesignLabPreviewQualityToggle = memo(function DesignLabPreviewQuali
   const index = DESIGN_LAB_PREVIEW_QUALITY_OPTIONS.findIndex(({ value }) => value === mode);
   const current = DESIGN_LAB_PREVIEW_QUALITY_OPTIONS[Math.max(0, index)]!;
   const next = DESIGN_LAB_PREVIEW_QUALITY_OPTIONS[(index + 1) % DESIGN_LAB_PREVIEW_QUALITY_OPTIONS.length]!;
-  const detail = automaticallyReduced ? 'Auto lowered resolution after slow frames and returns to High when they recover.' : 'Exports always render at full size.';
+  const detail = automaticallyReduced ? 'Auto lowered the resolution after slow frames. It returns to High when frames speed up.' : 'Exports always render at full size.';
   return (
     <Button
       aria-label='Live shader preview quality'
@@ -724,7 +721,6 @@ export const DesignLabMotionStrip = memo(function DesignLabMotionStrip({
       {motionWorkspaceOpen ? (
         <aside className='design-motion-workspace' data-canvas-selection-preserve>
           <header><span><Clapperboard aria-hidden='true' /><strong>Shader sequence</strong></span><button aria-label='Close shader sequence' onClick={actions.closeMotionWorkspace} type='button'><X aria-hidden='true' /></button></header>
-          <p>Build and preview a cut sequence for this artboard. Animation Studio opens a separate workspace for keyframe animation.</p>
           <ShaderSequenceControls
             disabled={exporting}
             durationMs={sequenceDurationMs}

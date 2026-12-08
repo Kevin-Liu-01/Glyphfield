@@ -4,11 +4,11 @@ description: Check which browser features the Glyphfield Studio needs for editin
 icon: MonitorCog
 ---
 
-Glyphfield checks for browser capabilities instead of browser names. The documentation and the deterministic HTTP API need only ordinary modern web features. The Studio needs the graphics, storage, file and codec features that the active tool uses.
+Glyphfield checks for browser capabilities instead of browser names. The documentation and the HTTP API need only ordinary modern web features. The Studio needs the graphics, storage, file and codec features that the active tool uses.
 
 <DocsMediaGrid>
-  <DocsMedia alt='Glyphfield live material composition in Design Lab' caption='GPU material path' meta='Canvas · WebGL · frame capture' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
-  <DocsMedia alt='Glyphfield Animation workspace with timeline and output controls' caption='Motion path' meta='Canvas · GIF · MP4 · audio' src='/screenshots/studio-gt-animation-light-2026.webp' />
+  <DocsMedia alt='Design Lab with a live Gem Smoke shader on an artboard' caption='Design Lab rendering a live WebGL shader' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+  <DocsMedia alt='Glyphfield Animation workspace with timeline and output controls' caption='Animation with its timeline and the GIF and Export MP4 buttons' src='/screenshots/studio-gt-animation-light-2026.webp' />
 </DocsMediaGrid>
 
 ## Required capabilities
@@ -18,13 +18,13 @@ Glyphfield checks for browser capabilities instead of browser names. The documen
 | JavaScript, ES modules, CSS grid and flexbox | Every page | The Studio does not work without JavaScript |
 | Canvas 2D and `canvas.toBlob()` | PNG and JPG export, GIF frames, most previews | The still or motion export reports that Canvas rendering or encoding is unavailable |
 | WebGL2 | Paper Shaders, Glyphfield GLSL studies, Fluid Energy, ShaderGradient and the other WebGL materials | The canvas shows a grey placeholder labelled "Shader preview unavailable" and checks for WebGL2 again every 2.5 seconds. Software rendering counts as unavailable |
-| WebGL (version 1 or 2) | Lottie playback and Lottie export, which use the dotLottie WebGL renderer | The Lottie frame cannot be read and the export fails |
-| WebGPU | Shaders.com materials and every Design Lab image effect | A Shaders.com material shows its still preview with the note "WebGPU is unavailable here. Showing a still preview." An image Effect layer shows the layers beneath it unchanged. An export that includes either one stops with an error |
+| WebGL 1 or WebGL2 | Lottie playback and Lottie export, which use the dotLottie WebGL renderer | The Lottie frame cannot be read and the export fails |
+| WebGPU | Shaders.com materials and every Design Lab image effect | A Shaders.com material shows its still preview with the note "WebGPU is unavailable in this browser, so this is a still preview." An image Effect layer shows the layers beneath it unchanged. An export that includes either one stops with an error |
 | Float render targets in WebGL2 | Fluid Energy | The material fails to start |
 | IndexedDB | Named saves and complete autosaves in Design Lab, Animation, Lottie and the expression tools, converted assets, and captured shader frames | The save status reports a failure such as **Autosave failed**. Copy the current source before leaving the page |
 | `localStorage` | Projects, tabs, preferences, tool drafts and the autosave recovery journal | State may not survive a reload. Private or restricted contexts can block writes |
 | File, Blob, object URLs and image decoding | Local images, logos, fonts, Lottie files, audio and downloads | The affected import or export fails with an error |
-| WebCodecs video encoding (H.264 is tried first) | MP4 | The export fails with "This browser cannot encode an MP4 video." Glyphfield does not substitute GIF |
+| WebCodecs video encoding, with H.264 tried first | MP4 | The export fails with "This browser cannot encode an MP4 video." Glyphfield does not substitute GIF |
 | Web Audio decoding and WebCodecs audio encoding | Animation audio and the MP4 audio track | When the timeline has audio and no audio codec is available, the MP4 export fails with "This browser cannot encode an MP4 audio track." |
 | Printing | Brand book PDF | Pagination can vary with the print settings |
 | Clipboard API | **Copy tokens**, **Copy code**, **Copy prompt** | The copy fails. The matching `*.read` Browser API actions return the same text |
@@ -64,15 +64,15 @@ const support = {
 };
 ```
 
-This check is coarse. The reliable test for MP4 is starting the real encoder, and the reliable test for a material is rendering it in the Studio.
+This check is coarse. The reliable test for MP4 is starting the encoder, and the reliable test for a material is rendering it in the Studio.
 
 ## WebGL and WebGPU behavior
 
-Shader Library cards are static WebP thumbnails, so browsing the library does not start any GPU renderer. A live material canvas renders only while it is within 160 px of the viewport, and it stops while the page is hidden. Every live WebGL material needs WebGL2, and there is no WebGL1 fallback. The Glyph field material draws with Canvas 2D. Design Lab's **Live shader preview quality** setting limits the live shader resolution ([Shaders and time](/docs/studio/design-lab/shaders#preview-quality) explains the options).
+Shader library cards are static WebP thumbnails, so browsing the library does not start any GPU renderer. A live material canvas renders only while it is within 160 px of the viewport, and it stops while the page is hidden. Every live WebGL material needs WebGL2, and there is no WebGL1 fallback. The Glyph field material draws with Canvas 2D. Design Lab's **Live shader preview quality** setting limits the live shader resolution. [Shaders and time](/docs/studio/design-lab/shaders#preview-quality) explains the options.
 
-When a material is replaced, the previous material stays on the canvas, paused, until the new one has drawn its first frame (for at most 8 seconds). Then it fades out over 160 ms.
+When a material is replaced, the previous material stays on the canvas, paused, until the new one has drawn its first frame, for at most 8 seconds. Then it fades out over 160 ms.
 
-If a WebGL context is lost, Glyphfield remounts the renderer after 350 ms. After five remounts it marks the surface as failed, and after a 2.5-second pause it tries again. When the renderer does not recover, keep the source and continue in another supported browser. A static thumbnail shows the intended look but does not prove that an animated export contains real motion.
+If a WebGL context is lost, Glyphfield remounts the renderer after 350 ms. After five remounts it marks the renderer as failed, and after a 2.5-second pause it tries again. When the renderer does not recover, keep the source and continue in another supported browser. A static thumbnail shows the intended look but does not prove that an animated export contains motion.
 
 ## Motion and memory
 

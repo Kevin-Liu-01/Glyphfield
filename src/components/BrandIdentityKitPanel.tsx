@@ -14,11 +14,11 @@ import styles from './BrandIdentityStudio.module.css';
 type TextFormat = Exclude<BrandKitFormat, 'logos' | 'zip'>;
 
 const OUTPUTS: readonly { description: string; format: BrandKitFormat; icon: typeof Package; label: string }[] = [
-  { description: 'Everything below in one archive: brand.md, tokens, identity.json, logos, and redistributable artwork and fonts.', format: 'zip', icon: Package, label: 'Brand kit (.zip)' },
+  { description: 'One archive with brand.md, tokens, identity.json, logos and the artwork and fonts that may be redistributed.', format: 'zip', icon: Package, label: 'Brand kit (.zip)' },
   { description: 'Guidelines written for coding agents: rules, voice, tokens, contrast pairs, type and logo use.', format: 'markdown', icon: FileText, label: 'brand.md' },
-  { description: 'W3C Design Tokens (DTCG 2025.10) for Style Dictionary, Tokens Studio and other tools.', format: 'dtcg', icon: FileJson, label: 'Design tokens (JSON)' },
+  { description: 'W3C Design Tokens in the DTCG 2025.10 format for Style Dictionary, Tokens Studio and other tools.', format: 'dtcg', icon: FileJson, label: 'Design tokens (JSON)' },
   { description: 'CSS custom properties prefixed --brand-, with @font-face rules for the kit fonts.', format: 'css', icon: FileText, label: 'CSS variables' },
-  { description: 'A Tailwind CSS v4 @theme block: bg-paper, text-ink, font-display, text-display.', format: 'tailwind', icon: FileText, label: 'Tailwind v4 theme' },
+  { description: 'A Tailwind CSS v4 @theme block with utilities such as bg-paper, text-ink, font-display and text-display.', format: 'tailwind', icon: FileText, label: 'Tailwind v4 theme' },
   { description: 'Every logo asset, named by slot, in its original format.', format: 'logos', icon: Package, label: 'Logo pack (.zip)' },
 ];
 
@@ -49,7 +49,7 @@ export default function BrandIdentityKitPanel({
 
   return (
     <div className={styles.sectionStack}>
-      <Panel description={gt('{logos} logo files, {artwork} artwork files and {fonts} font files are packaged. Artwork is included only when it is original or bundled, and fonts only when uploaded by you or under an open font license.', { artwork, fonts, logos })} title={<T>Files</T>}>
+      <Panel description={gt('The kit packages {logos} logo files, {artwork} artwork files and {fonts} font files. Artwork is included when it is original or bundled. A font is included when you uploaded it or it has an open font license.', { artwork, fonts, logos })} title={<T>Files</T>}>
         <ul className={styles.kitList}>
           {OUTPUTS.map((output) => {
             const Icon = output.icon;
@@ -79,7 +79,7 @@ export default function BrandIdentityKitPanel({
             <Copy aria-hidden='true' /><T>Copy</T>
           </Button>
         )}
-        description={<T>Generated live from the identity. Paste it into a repository or hand it to an agent.</T>}
+        description={<T>Paste this file into a repository or give it to your agent.</T>}
         title={<T>Preview</T>}
       >
         <div aria-label={gt('Kit file preview')} className={styles.segmented} role='group'>

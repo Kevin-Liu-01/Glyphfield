@@ -447,8 +447,7 @@ function ProjectFolderMenu({
             );
           })}
           <div className='project-folder-popover-heading project-folder-projects-heading'>
-            <span><T>Projects</T></span>
-            <span><T>Click to open</T></span>
+            <span>{gt(activeFolder.label)}</span>
           </div>
           <div className='project-folder-projects'>
             {folderProjects.map((identity) => {
@@ -533,7 +532,7 @@ function AppearanceMenu({
           <section className='appearance-section'>
             <div>
               <strong><T>Theme</T></strong>
-              <small><T>Shared across the landing page, Studio, and docs</T></small>
+              <small><T>Also changes the landing page and docs</T></small>
             </div>
             <div className='appearance-segments appearance-segments--three'>
               {(['light', 'dark', 'system'] as const).map((theme) => (
@@ -601,7 +600,7 @@ function AppearanceMenu({
           <section className='appearance-section'>
             <div>
               <strong><T>Canvas</T></strong>
-              <small><T>Workspace construction field</T></small>
+              <small><T>Pattern behind the artboards</T></small>
             </div>
             <div className='appearance-segments appearance-segments--three'>
               {(['dots', 'grid', 'plain'] as const).map((canvas) => (
@@ -639,7 +638,6 @@ function AppearanceMenu({
           <section className='appearance-section'>
             <div>
               <strong><T>Studio font</T></strong>
-              <small><T>Interface typography</T></small>
             </div>
             <StudioSelect
               ariaLabel={gt('Studio font')}
@@ -660,7 +658,7 @@ function AppearanceMenu({
             <label>
               <span>
                 <strong><T>Compact UI</T></strong>
-                <small><T>Tighter navigation</T></small>
+                <small><T>Shorter rows and a narrower inspector</T></small>
               </span>
               <StudioCheckbox
                 checked={appearance.density === 'compact'}
@@ -682,7 +680,7 @@ function AppearanceMenu({
             <label>
               <span>
                 <strong><T>Tooltips</T></strong>
-                <small><T>Name controls on hover and focus</T></small>
+                <small><T>Show control names on hover and focus</T></small>
               </span>
               <StudioCheckbox
                 checked={appearance.tooltips !== 'off'}
@@ -1113,7 +1111,7 @@ const StudioToolNav = memo(function StudioToolNav({
                     onFocus={() => void preloadStudioTool(tool.id)}
                     onClick={() => onSelect(tool.id)}
                     onPointerEnter={() => void preloadStudioTool(tool.id)}
-                    title={`${gt(tool.name)} — ${gt(tool.description)}`}
+                    title={`${gt(tool.name)}: ${gt(tool.description)}`}
                     type='button'
                     variant={selected ? 'default' : 'ghost'}
                   >
@@ -1159,8 +1157,8 @@ function ClosedProjectNotice() {
     <div className='studio-closed-projects-empty'>
       <Folder aria-hidden='true' />
       <div>
-        <h2><T>No project tab open</T></h2>
-        <p><T>Your brands and every saved draft are still available in the project folder menu.</T></p>
+        <h2><T>No project is open</T></h2>
+        <p><T>Your brands and saved drafts are still in the Projects menu.</T></p>
       </div>
     </div>
   );
@@ -1182,7 +1180,7 @@ function StudioSaveToast({
     <div aria-live='polite' className='studio-save-toast' role='status'>
       <div className='studio-save-toast-copy'>
         <strong><T>Save these brand changes?</T></strong>
-        <span><T>Apply them across every design, or ignore this draft.</T></span>
+        <span><T>Saving applies them to every tool in this project.</T></span>
       </div>
       <Button onClick={() => onIgnore(identityId)} size='sm' type='button' variant='ghost'>
         <T>Ignore</T>
@@ -2061,7 +2059,7 @@ export default function StudioApp() {
           <div className='project-tabs-actions ml-auto flex h-9 shrink-0 self-center items-center gap-1.5 border-l border-border pl-2'>
             <StudioActionMenu label={gt('Project')} icon={<BriefcaseBusiness aria-hidden='true' />} disabled={!identitiesReady} loading={duplicatingProject} detail={activeIdentity.name} sections={[
               { items: [
-                { id: 'duplicate', label: gt('Duplicate active project'), description: gt('Copy every workspace, asset, and saved checkpoint.'), icon: <Copy />, onSelect: copyIdentity },
+                { id: 'duplicate', label: gt('Duplicate active project'), description: gt('Copy the brand, its tool drafts and saved checkpoints.'), icon: <Copy />, onSelect: copyIdentity },
                 { id: 'close-others', label: gt('Close other project tabs'), description: gt('Close tabs without deleting their work.'), icon: <PanelTopClose />, disabled: openIdentityIds.length <= 1, onSelect: closeOtherIdentities },
               ] },
               { items: activeIdentity.builtIn ? [] : [{ id: 'delete', label: gt('Delete active project'), danger: true, icon: <Trash2 />, onSelect: () => setDeleteConfirmationId(activeIdentity.id) }] },
@@ -2135,7 +2133,7 @@ export default function StudioApp() {
         <StudioConfirmDialog
           cancelLabel={gt('Cancel')}
           confirmLabel={gt('Delete project')}
-          description={gt('{name} is removed from your projects in this browser. This cannot be undone.', { name: activeIdentity.name })}
+          description={gt('This removes {name} from your projects in this browser. You cannot undo it.', { name: activeIdentity.name })}
           onCancel={() => setDeleteConfirmationId(null)}
           onConfirm={() => {
             setDeleteConfirmationId(null);

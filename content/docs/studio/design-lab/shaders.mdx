@@ -4,11 +4,11 @@ description: Tune Design Lab shader layers and the live preview quality, pick an
 icon: Sparkles
 ---
 
-A shader layer in Design Lab, the layered composition tool, renders one material from the shared [Shader Library](/docs/studio/shader-library). A material can also fill a text, mark, image, or sticker layer, clipped to that layer's shape. The Shader Library page describes the catalog, engines, filters, and native controls.
+A shader layer in Design Lab, the layered composition tool, renders one material from the shared [shader library](/docs/studio/shader-library). A material can also fill a text, mark, image, or sticker layer, clipped to that layer's shape. The shader library page describes the catalog, engines, filters and native controls.
 
 ## Add or replace a shader
 
-Click a library card to add a shader layer, or to replace the material of the selected shader layer. With a text, mark, image, or sticker layer selected, a card applies the material as that layer's fill. A material picked from the library takes the identity palette and keeps the layer's opacity, blend mode, and zoom. New Design Lab compositions start with Gem Smoke (`paper-gem-smoke`).
+Click a library card to add a shader layer, or to replace the material of the selected shader layer. With a text, mark, image, or sticker layer selected, a card applies the material as that layer's fill. A material picked from the library takes the identity palette and keeps the layer's opacity, blend mode, and zoom. New Design Lab compositions start with Gem Smoke, whose ID is `paper-gem-smoke`.
 
 When a material is replaced, the previous material stays on screen in a paused state until the new one has drawn its first frame. The old material then fades out over 160 ms. If the new material is not ready within 8 seconds, the old one fades out anyway. A card starts loading the engine code for Shaders.com and ShaderGradient materials when the pointer enters it or it receives focus, so those materials open faster when clicked.
 
@@ -18,13 +18,13 @@ When a material is replaced, the previous material stays on screen in a paused s
 | --- | --- |
 | **Shader color** | **Base color**, **Mid color**, and **Light color**. Palette buttons apply the identity palette or one of seven presets (Monochrome chrome, Mercury, Ultraviolet, Signal lime, Copper heat, Arctic, Vermilion ink). **Reset shader** restores the material's starting settings and zoom. A link opens the material's source when it has one |
 | **Effect settings** | Shaders.com materials only: the material's [native controls](/docs/studio/shader-library#native-shaderscom-controls) |
-| **Shader settings** | **Shader zoom** 0.1×–10× on a logarithmic slider, **Layer opacity**, a blend mode (Normal, Screen, Overlay, or Multiply), **Center X** and **Center Y** (Paper materials), **Shader speed** 0–1.5, **Frequency** 0.5–12, **Warp** 0–1.5, **Detail** 0.5–9, **Texture** (grain) 0–100, and **Light** (brightness) 0.35–1.6 |
-| **Shader frame** | **Horizontal position** and **Vertical position** in pixels, **Frame width** and **Frame height** (2% to 300% of the artboard), **Layer rotation**, and **Fit shader to canvas** |
-| **Advanced** | **Amplitude** 0–10, **Density** 0.1–2, and **Rotation** −180° to 180°. This rotation turns the material inside the layer. **Layer rotation** turns the layer itself |
+| **Shader settings** | **Shader zoom** 0.1× to 10× on a logarithmic slider, **Layer opacity**, a blend mode (Normal, Screen, Overlay or Multiply), **Center X** and **Center Y** (Paper materials), **Shader speed** 0 to 1.5, **Frequency** 0.5 to 12, **Warp** 0 to 1.5, **Detail** 0.5 to 9, **Texture** (grain) 0 to 100 and **Light** (brightness) 0.35 to 1.6 |
+| **Shader frame** | **Horizontal position** and **Vertical position** in pixels, **Frame width** and **Frame height** (2% to 300% of the artboard), **Layer rotation** and **Reset shader frame** |
+| **Advanced** | **Amplitude** 0 to 10, **Density** 0.1 to 2 and **Rotation** −180° to 180°. This rotation turns the material inside the layer. **Layer rotation** turns the layer itself |
 
 Shaders.com materials show **Shader speed** and their native controls. Frequency, Warp, Detail, Texture, Light, and the **Advanced** section do not apply to them, so Design Lab hides them. Each native control uses the range, step, and choices that its `nativeControls` entry in `/api/materials` declares.
 
-**Shader zoom** below 1× shows more of the field, and zoom above 1× moves into its detail. Equal slider travel gives equal visual zoom. The value field next to the slider accepts an exact zoom.
+**Shader zoom** below 1× shows more of the material, and zoom above 1× moves into its detail. Equal slider travel gives equal visual zoom. The value field next to the slider accepts an exact zoom.
 
 ## Preview quality
 
@@ -32,15 +32,15 @@ Shaders.com materials show **Shader speed** and their native controls. Frequency
 
 | Mode | Pixels per shader | Pixels for all shaders |
 | --- | --- | --- |
-| High | 240,000–2,400,000 | 4,800,000 |
-| Draft | 48,000–120,000 | 300,000 |
+| High | 240,000 to 2,400,000 | 4,800,000 |
+| Draft | 48,000 to 120,000 | 300,000 |
 | Auto | Starts at High, switches to Draft after sustained slow frames, and returns to High when frames recover | Follows the current level |
 
 Auto measures frames only while Design Lab is active, the composition is playing and has motion, the page is visible, and reduced motion is off. After a 2-second warm-up it sorts frames into 2.5-second windows. A frame is late when it takes more than 1.35 times a 60 Hz frame. A window is slow when the average frame takes more than 1.15 times a 60 Hz frame and at least 20% of frames are late. A window is smooth when the average frame takes at most 1.05 times a 60 Hz frame and at most 5% of frames are late.
 
 - Two slow windows in a row switch Auto to Draft.
-- Four smooth windows in a row (10 seconds) switch Auto back to High.
-- After the first return to High, each new drop doubles the number of smooth windows that the next return needs, up to 24 windows (one minute).
+- Four smooth windows in a row switch Auto back to High. Four windows take 10 seconds.
+- After the first return to High, each new drop doubles the number of smooth windows that the next return needs. The next return never needs more than 24 windows, which take one minute.
 - Every switch restarts the warm-up.
 
 The button's tooltip says when Auto has lowered the resolution. The chosen mode is stored in this browser.
@@ -65,15 +65,15 @@ Pausing, playing, and scrubbing are editing operations. They do not encode a PNG
 
 ### Capture a frame
 
-**Capture shader frame** stores two things together: a lossless PNG of the pixels on screen, and the editable material recipe with its native engine frame. Saved and duplicated captures display the PNG, so reopening a design does not depend on rendering the same GPU pixels on another device. The PNG is stored once in IndexedDB, keyed by its SHA-256 hash, and portable source embeds it in `CanvasDocument.assets`. A captured PNG must be smaller than 25 MB. If a saved PNG cannot be loaded, its preview stays marked as unavailable. Design Lab does not start a different live shader in its place.
+**Capture shader frame** stores two things together: a lossless PNG of the pixels on screen, and the editable material recipe with its native engine frame. Saved and duplicated captures display the PNG, so reopening a design does not depend on rendering the same GPU pixels on another device. The PNG is stored once in IndexedDB under its SHA-256 hash, and the source document embeds it in `CanvasDocument.assets`. A captured PNG must be smaller than 25 MB. If a saved PNG cannot be loaded, its preview stays marked as unavailable. Design Lab does not start a different live shader in its place.
 
-### Seekable, stateful, and static materials
+### Seekable, stateful and static materials
 
 - **Seekable** materials render any requested time. These are the animated Paper materials, the Glyphfield originals, Prismatic sphere, and every Shaders.com material that is not stateful.
-- **Stateful** materials depend on earlier frames or on pointer input. These are Fluid Energy, the Interactive Shaders.com materials (Smoke, Ink Flow, Boids, Reaction Diffusion, and others), Particles, and Smoke Fill. They can be paused and captured, but a time value cannot reproduce them. Playing from a saved PNG starts a new simulation.
+- **Stateful** materials depend on earlier frames or on pointer input. These are Fluid Energy, Particles, Smoke Fill and the Interactive Shaders.com materials, such as Smoke, Ink Flow, Boids and Reaction Diffusion. They can be paused and captured, but a time value cannot reproduce them. Playing from a saved PNG starts a new simulation.
 - **Static** materials have no time range. These are the Paper Dot Grid, Fluted Glass, Halftone CMYK, Halftone Dots, Image Dithering, and Paper Texture families.
 
-`design.motion.describe` reports each shader layer's provider, motion model, PNG capture support, editable seek support, and loop behavior. A continuous animation is not a seamless loop of finite length. Prismatic sphere exposes a configured loop duration, and no material promises a pixel-exact loop.
+`design.motion.describe` reports each shader layer's provider, motion model, PNG capture support, editable seek support, and loop behavior. A continuous animation does not form a closed loop of finite length. Prismatic sphere exposes a configured loop duration, and no material promises a pixel-exact loop.
 
 ## Shader sequences
 
@@ -100,10 +100,10 @@ The Browser API is `window.glyphfield.studio`. These actions control shader time
 | `design.frame.pause` | None | `null`. Pauses at once without writing assets |
 | `design.frame.play` | None | `null` |
 | `design.frame.seek` | `{ timeMs }`, a non-negative finite number | `null`. Rejected for stateful materials |
-| `design.frame.capture` | None | A portable CanvasDocument JSON string with the captured PNG assets |
+| `design.frame.capture` | None | A CanvasDocument JSON string with the captured PNG assets embedded |
 | `design.motion.describe` | None | `{ timeMs, paused, layers: [{ layerId, materialId, provider, motionModel, supportsPngSnapshot, supportsEditableSeek, loop }] }` |
 | `design.sequence.describe` | None | `{ durationMs, materials, settings }` |
-| `design.sequence.configure` | Partial settings: `cutCount` 8–12, `finalHoldMs` 3000–6000, `pace` (`accelerating` or `even`) | `null` |
+| `design.sequence.configure` | Partial settings: `cutCount` 8 to 12, `finalHoldMs` 3000 to 6000, `pace` (`accelerating` or `even`) | `null` |
 | `design.sequence.preview` | None | `null` |
 | `design.sequence.stop` | None | `null` |
 

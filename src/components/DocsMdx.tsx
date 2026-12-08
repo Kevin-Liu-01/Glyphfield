@@ -31,7 +31,6 @@ type DocsMediaProps = {
   alt: string;
   caption: string;
   height?: number;
-  meta?: string;
   src: string;
   width?: number;
 };
@@ -72,12 +71,11 @@ function DocsPathGrid({ children }: { children: ReactNode }) {
   return <div className='docs-path-grid not-prose'>{children}</div>;
 }
 
-function DocsPathCard({ children, href, icon, index, title }: { children: ReactNode; href: string; icon: DocsCardIconName; index: string; title: string }) {
+function DocsPathCard({ children, href, icon, title }: { children: ReactNode; href: string; icon: DocsCardIconName; title: string }) {
   return (
     <Link className='docs-path-card' href={href}>
       <span className='docs-card-topline'>
         <DocsCardIcon name={icon} />
-        <span className='docs-card-index'>{index}</span>
         <ArrowUpRight aria-hidden='true' className='docs-card-arrow' />
       </span>
       <span className='docs-card-copy'>
@@ -92,12 +90,11 @@ function DocsSystemGrid({ children }: { children: ReactNode }) {
   return <div className='docs-system-grid not-prose'>{children}</div>;
 }
 
-function DocsSystemItem({ children, icon, index, title }: { children: ReactNode; icon: DocsCardIconName; index: string; title: string }) {
+function DocsSystemItem({ children, icon, title }: { children: ReactNode; icon: DocsCardIconName; title: string }) {
   return (
     <article className='docs-system-item'>
       <span className='docs-card-topline'>
         <DocsCardIcon name={icon} />
-        <span className='docs-card-index'>{index}</span>
       </span>
       <strong>{title}</strong>
       <p>{children}</p>
@@ -109,11 +106,11 @@ function DocsThemeGallery() {
   return (
     <div className='docs-theme-gallery not-prose'>
       <figure>
-        <figcaption><span>Studio / Light</span><small>1600 × 900</small></figcaption>
+        <figcaption><span>Light theme</span></figcaption>
         <Image alt='General Translation moodboard in Glyphfield Studio light mode' height={900} src='/screenshots/studio-gt-moodboard-light-2026.webp' width={1600} />
       </figure>
       <figure>
-        <figcaption><span>Studio / Dark</span><small>1600 × 900</small></figcaption>
+        <figcaption><span>Dark theme</span></figcaption>
         <Image alt='General Translation moodboard in Glyphfield Studio dark mode' height={900} src='/screenshots/studio-gt-moodboard-dark-2026.webp' width={1600} />
       </figure>
     </div>
@@ -124,7 +121,6 @@ function DocsMedia({
   alt,
   caption,
   height = 900,
-  meta,
   src,
   width = 1600,
 }: DocsMediaProps) {
@@ -141,7 +137,6 @@ function DocsMedia({
       </div>
       <figcaption>
         <span>{caption}</span>
-        {meta ? <small>{meta}</small> : null}
       </figcaption>
     </figure>
   );

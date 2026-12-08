@@ -1,15 +1,14 @@
 ---
-title: Shader Library
-description: Browse, search, and filter the shared catalog of live materials, check each engine and its license, and tune the settings that Studio tools save.
+title: Shader library
+description: Browse, search and filter the shared catalog of live materials, check each engine and its license, then tune the settings that Studio tools save.
 icon: LibraryBig
 ---
 
-The Shader Library is Glyphfield's shared catalog of live materials (animated shaders). Design Lab (the layered composition tool), Animation, Lottie, and the expression tools take their materials from it. Each tool stores a material by its ID and settings. This release lists 197 materials. `GET /api/materials` returns the current list, count, engines, controls, and defaults, so agents read the count from the endpoint.
+The shader library is Glyphfield's shared catalog of live materials, which are animated shaders. Design Lab, Animation, Lottie and the expression tools take their materials from it. Each tool stores a material by its ID and settings. This release lists 197 materials. `GET /api/materials` returns the current list, count, engines, controls and defaults, so agents read the count from the endpoint.
 
 <DocsMedia
-  alt='Design Lab with the Shader Library open beside the canvas'
-  caption='The Shader Library in Design Lab'
-  meta='Search · look · source · kind'
+  alt='Design Lab with the shader library open beside the canvas'
+  caption='The shader library in Design Lab'
   src='/screenshots/studio-gt-design-lab-light-2026.webp'
 />
 
@@ -52,9 +51,9 @@ Within the second and third groups, two presets of one Paper family do not appea
 
 ### Materials the library leaves out
 
-- Shape primitives, plain fills, and raw noise. These are the Shaders.com shapes (Circle, Star, Polygon, Heart, and the others), Solid Color, Linear Gradient, Radial Gradient, Diamond Gradient, Thin Film, Studio Background, Image Texture, Text, the Perlin, Simplex, Wavelet, and Gabor noises, and the Paper Perlin Noise, Simplex Noise, and Waves families.
+- Shape primitives, plain fills and raw noise. These include the Shaders.com shapes, such as Circle, Star, Polygon and Heart. They also include Solid Color, Linear Gradient, Radial Gradient, Diamond Gradient, Thin Film, Studio Background, Image Texture and Text. The Perlin, Simplex, Wavelet and Gabor noises are left out too, as are the Paper Perlin Noise, Simplex Noise and Waves families.
 - The Paper Static Mesh and Static Radial families.
-- The Shaders.com image effects. They transform the pixels beneath them, so Design Lab runs them on [Effect layers](/docs/studio/design-lab/effects#image-effects). `/api/materials` lists them under `imageEffects`.
+- The Shaders.com image effects. They process the pixels beneath them, so Design Lab runs them on [Effect layers](/docs/studio/design-lab/effects#image-effects). `/api/materials` lists them under `imageEffects`.
 - The Shaders.com Group, VideoTexture, WebcamTexture, and HTMLInCanvas components. Browsing the library does not request camera access.
 
 A saved document that uses a material the library leaves out still loads and renders it. HTTP `design-sequence` requests accept only listed materials.
@@ -81,9 +80,9 @@ Fluid Energy solves velocity on a coarse grid. The grid's short side grows with 
 ### Shaders.com WebGPU behavior
 
 - Each material's code loads when the material is first used. All Shaders.com materials on a page share one GPU device. Rendering is capped at 30 FPS and at a device pixel ratio of 2.
-- Stateful materials (the Interactive group, Particles, and Smoke Fill) simulate 3 seconds before they first appear, so they open already developed.
-- Interactive materials follow a slow automatic cursor while the real pointer is elsewhere. Moving the pointer over the canvas takes control. The real pointer keeps control for 1.5 seconds after it stops moving.
-- Without WebGPU, the material shows its still thumbnail with the message "WebGPU is unavailable here. Showing a still preview." Still and motion exports refuse the material and do not export the thumbnail.
+- Stateful materials simulate 3 seconds before they first appear, so they open already developed. These are the Interactive group, Particles and Smoke Fill.
+- Interactive materials follow a slow automatic cursor while your pointer is elsewhere. Moving the pointer over the canvas takes control. Your pointer keeps control for 1.5 seconds after it stops moving.
+- Without WebGPU, the material shows its still thumbnail with the message "WebGPU is unavailable in this browser, so this is a still preview." Still and motion exports refuse the material and do not export the thumbnail. If WebGPU fails to render a material, the thumbnail shows with "WebGPU could not render this material, so this is a still preview."
 
 ### Loading and replacing
 
@@ -104,17 +103,17 @@ Design Lab's shader inspector and the **Live material** controls map one set of 
 | Colors | **Base color**, **Mid color**, **Light color** | **Base color**, **Mid color**, **Light color** |
 | Palettes | The identity palette and 7 presets | The identity palette and 15 presets |
 | Quick look | None | 9 presets: Holo cloth, Quiet mesh, Polished chrome, Soft grain, Graphic dither, Spectral focus, Electric fluid, Deep glyph field, Kinetic signal |
-| Speed | **Shader speed** 0–1.5 | **Shader speed** 0–1.5 |
-| Frequency | 0.5–12 | 0.2–10 |
-| Strength | **Warp** 0–1.5 | **Strength** 0–2 |
-| Detail | 0.5–9 | 0.5–8 |
-| Grain | **Texture** 0–100 | **Grain** 0–100% |
-| Brightness | **Light** 0.35–1.6 | **Brightness** 0.1–2 |
-| Amplitude | 0–10 (under **Advanced**) | 0–8 |
-| Density | 0.1–2 (under **Advanced**) | 0.1–2 |
-| Rotation | **Rotation** −180° to 180° (Z only, under **Advanced**) | **Rotation X**, **Rotation Y**, **Rotation Z** 0°–360° |
+| Speed | **Shader speed** 0 to 1.5 | **Shader speed** 0 to 1.5 |
+| Frequency | 0.5 to 12 | 0.2 to 10 |
+| Strength | **Warp** 0 to 1.5 | **Strength** 0 to 2 |
+| Detail | 0.5 to 9 | 0.5 to 8 |
+| Grain | **Texture** 0 to 100 | **Grain** 0 to 100% |
+| Brightness | **Light** 0.35 to 1.6 | **Brightness** 0.1 to 2 |
+| Amplitude | 0 to 10 (under **Advanced**) | 0 to 8 |
+| Density | 0.1 to 2 (under **Advanced**) | 0.1 to 2 |
+| Rotation | **Rotation** −180° to 180° (Z only, under **Advanced**) | **Rotation X**, **Rotation Y**, **Rotation Z** 0° to 360° |
 | Center | **Center X** and **Center Y** (Paper materials) | **Center X** and **Center Y** (Paper materials) |
-| Zoom | **Shader zoom** 0.1×–10× | None |
+| Zoom | **Shader zoom** 0.1× to 10× | None |
 
 The 15 palette presets are Monochrome chrome, Mercury, Ultraviolet, Signal lime, Copper heat, Arctic, Vermilion ink, Cobalt bloom, Signal axis, Signal terraces, Solar orbit, Mineral wave, Paper aperture, Ink dither, and Signal dither. Design Lab shows the first seven. A preset sets Base, Mid, and Light, and the colors stay editable afterward.
 

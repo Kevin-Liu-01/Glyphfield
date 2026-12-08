@@ -53,7 +53,7 @@ describe('ShaderEffectsSurface without WebGPU', () => {
     const surface = container.querySelector<HTMLElement>('[data-shader-effects]');
     expect(surface?.dataset.liveMaterialReady).toBe('error');
     expect(surface?.dataset.liveMaterialStill).toBe('true');
-    expect(container.querySelector('[role="status"]')?.textContent).toBe('WebGPU is unavailable here. Showing a still preview.');
+    expect(container.querySelector('[role="status"]')?.textContent).toBe('WebGPU is unavailable in this browser, so this is a still preview.');
     expect(container.querySelector('.authentic-shader-preview')).not.toBeNull();
   });
 

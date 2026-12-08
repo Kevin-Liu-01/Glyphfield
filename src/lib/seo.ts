@@ -25,12 +25,12 @@ export const SOFTWARE_VERSION: string = packageJson.version;
 export const HOME_TITLE = 'Glyphfield: open-source brand design and motion studio';
 
 export const HOME_DESCRIPTION =
-  'Glyphfield is a free, open-source brand design studio in the browser. It turns one brand identity into motion, graphics, templates, and production files.';
+  'Glyphfield is a free, open-source brand design studio that runs in your browser. Set your brand once, and every tool uses it for graphics, motion and slides.';
 
 export const STUDIO_TITLE = 'Glyphfield Studio: brand identity and motion editor';
 
 export const STUDIO_DESCRIPTION =
-  'Glyphfield Studio is a free browser workspace for brand identity, motion, shader compositions, social images, and slides. Projects are saved in your browser.';
+  'Make brand identities, animations, shader designs, social images and slides in your browser. Glyphfield Studio is free and needs no account.';
 
 export const DOCS_SITE_NAME = `${PRODUCT_BRAND.name} Docs`;
 
@@ -60,37 +60,37 @@ export const SEO_KEYWORDS = [
 export const HOME_FAQS = [
   {
     answer:
-      'Glyphfield is a free, open-source brand design studio that runs in a web browser. You define a brand identity once, and every Studio tool uses it to make brand books, moodboards, motion, social images, slides, and UI components.',
+      'Glyphfield is a free, open-source brand design studio that runs in a web browser. You define a brand identity once, and every Studio tool uses it to make brand books, moodboards, motion, social images, slides and UI components.',
     question: 'What is Glyphfield?',
   },
   {
     answer:
-      'Glyphfield is free to use at www.glyphfield.com, and its source code is on GitHub under the MIT License. Bundled third-party brand marks, fonts, and shader packages keep their own licenses.',
+      'Glyphfield is free to use at www.glyphfield.com, and its source code is on GitHub under the MIT License. Bundled third-party brand marks, fonts and shader packages keep their own licenses.',
     question: 'Is Glyphfield free and open source?',
   },
   {
     answer:
-      'Glyphfield has no accounts or sign-in. The Studio keeps projects, drafts, and named designs in your browser’s localStorage and IndexedDB, and uploaded images and fonts stay in the browser. The generation API processes requests in memory and does not store them.',
+      'Glyphfield has no accounts. The Studio keeps projects, drafts, saved designs, uploaded images and fonts in your browser with localStorage and IndexedDB. The generation API handles each request in memory and stores nothing.',
     question: 'Do I need an account, and where is my work stored?',
   },
   {
     answer:
-      'The Studio has tools for brand identity, brand elements, moodboards, brand books, animation, Lottie files, layered Design Lab compositions, color tokens, typography, OpenGraph images, terminal cards, partnership lockups, blog covers, slide decks, and a component library. Every tool reads the same saved identity, so a color or font change reaches the boards, the brand book, templates, components, and motion.',
+      'The Studio has tools for brand identity, brand elements, moodboards, brand books, animation, Lottie files, layered Design Lab compositions, color tokens, typography, OpenGraph images, terminal cards, partnership lockups, blog covers, slide decks and a component library. Every tool reads the same saved identity, so a change to a color or font reaches the boards, the brand book, templates, components and motion.',
     question: 'What can I make with Glyphfield?',
   },
   {
     answer:
-      'Glyphfield exports PNG, JPG, SVG, GIF, MP4, PDF, HTML email, JSON, and Lottie files. The brand kit adds W3C DTCG design tokens, CSS custom properties, a Tailwind CSS v4 theme, and a brand.md guide. The component library produces React with Tailwind or HTML with CSS.',
+      'Glyphfield exports PNG, JPG, SVG, GIF, MP4, PDF, HTML email, JSON and Lottie files. The brand kit adds W3C DTCG design tokens, CSS custom properties, a Tailwind CSS v4 theme and a brand.md guide. The component library writes React with Tailwind or HTML with CSS.',
     question: 'What file formats can Glyphfield export?',
   },
   {
     answer:
-      'The Shader Library combines Paper Shaders (Apache-2.0), the Shaders.com WebGPU components (MIT), ShaderGradient (MIT), and original Glyphfield shaders. It also includes a fluid simulation adapted from Pavel Dobryakov’s WebGL Fluid Simulation (MIT) and a cloth material adapted from HoloCloth (MIT). The /api/materials endpoint lists every material with its engine.',
+      'The shader library is built on Paper Shaders (Apache-2.0), the Shaders.com WebGPU components (MIT), ShaderGradient (MIT) and original Glyphfield shaders. It also includes a fluid simulation adapted from Pavel Dobryakov’s WebGL Fluid Simulation (MIT) and a cloth material adapted from HoloCloth (MIT). The /api/materials endpoint lists every material with its engine.',
     question: 'Which shader engines does Glyphfield include?',
   },
   {
     answer:
-      'AI agents can generate SVG and JSON through the HTTP API described at /openapi.json. Inside the Studio, agents operate every tool through the window.glyphfield.studio Browser API. The documentation is available as plain text at /llms.txt and /llms-full.txt and as Markdown by adding .md to any docs URL, and the repository includes installable Agent Skills.',
+      'AI agents generate SVG and JSON through the HTTP API described at /openapi.json, and inside the Studio they operate every tool through the window.glyphfield.studio Browser API. The docs are plain text at /llms.txt and /llms-full.txt, and adding .md to any docs URL returns Markdown. The repository also includes installable Agent Skills.',
     question: 'Can AI agents use Glyphfield?',
   },
 ] as const;

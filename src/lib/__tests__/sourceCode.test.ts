@@ -72,7 +72,7 @@ describe('source code parsing', () => {
       throw 'invalid source';
     });
     expect(inspectSourceText('{')).toMatchObject({
-      message: 'JSON syntax error — The source is not valid JSON.',
+      message: 'JSON syntax error: The source is not valid JSON.',
       valid: false,
     });
 
@@ -85,7 +85,7 @@ describe('source code parsing', () => {
       throw new SyntaxError(' at position 1');
     });
     expect(inspectSourceText('{')).toMatchObject({
-      message: 'Line 1, column 2 — The source is not valid JSON.',
+      message: 'Line 1, column 2: The source is not valid JSON.',
     });
     parse.mockRestore();
   });

@@ -101,7 +101,7 @@ function ShaderLibraryBrowser({
             </Button>
             ) : null}
             density='compact'
-            description={`${SHADER_LIBRARY_MATERIAL_COUNT} materials · shared with Shaders`}
+            description={`${SHADER_LIBRARY_MATERIAL_COUNT} materials`}
             title={<T>Shader library</T>}
           />
         )}

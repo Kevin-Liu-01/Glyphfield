@@ -213,7 +213,7 @@ export default function ExpressionLayersPanel({
       </ControlSection>
       <ControlSection title={<T>Layers</T>}>
         <p className={styles.hint}>
-          <T>Click to select, Shift-click to add, double-click text to type on the canvas. Drag rows to restack; Alt + arrow keys move the selected row.</T>
+          <T>Shift-click to select more than one layer. Double-click text on the canvas to edit it. Alt+Up and Alt+Down move the focused layer.</T>
         </p>
         <ul aria-label={gt('Expression layers')} className='m-0 flex list-none flex-col gap-0.5 p-0'>
           {ordered.map((element) => {
@@ -297,7 +297,7 @@ export default function ExpressionLayersPanel({
       {kind !== 'slides' ? null : (
         <p className={`${styles.hint} px-4 pb-4`}>
           <Presentation aria-hidden='true' className='mr-1 inline size-3.5' />
-          <T>Footers use {'{page}'} and {'{pages}'} for slide numbers.</T>
+          <T>In a footer, {'{page}'} prints the slide number and {'{pages}'} prints the slide count.</T>
         </p>
       )}
     </>

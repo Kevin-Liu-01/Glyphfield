@@ -87,7 +87,7 @@ export async function readEmbeddedImageFile(
   const bytes = new Uint8Array(await file.arrayBuffer());
   const mimeType = detectImageMimeType(bytes);
   if (!mimeType) {
-    throw new TypeError(`${file.name || 'This file'} is not a supported PNG, JPG, WebP, AVIF, GIF, BMP, or SVG image.`);
+    throw new TypeError(`${file.name || 'This file'} is not a supported PNG, JPG, WebP, AVIF, GIF, BMP or SVG image.`);
   }
   const source = await blobToDataUrl(new Blob([bytes], { type: mimeType }));
   return {

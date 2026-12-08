@@ -236,7 +236,7 @@ export const STUDIO_TOOL_ACTION_CONTRACTS = {
       output: EXPORT_ARTIFACT,
     },
     'identity.read': {
-      description: 'Read the active BrandIdentity as an object (a copy; mutate through identity.apply).',
+      description: 'Read a copy of the active BrandIdentity as an object. Change the identity with identity.apply.',
       input: 'No input',
       output: 'BrandIdentity object',
     },
@@ -261,12 +261,12 @@ export const STUDIO_TOOL_ACTION_CONTRACTS = {
       output: '{ font: BrandFontAsset }',
     },
     'identity.audit': {
-      description: 'Run the brand health audit: completeness score, section scores, WCAG contrast pairs and findings with one-click fixes or agent prompts.',
+      description: 'Run the brand health audit: completeness score, section scores, WCAG contrast pairs and findings. Every finding has an agent prompt, and some also have a fix that identity.fix applies.',
       input: 'No input',
       output: '{ schemaVersion, score, grade, counts, sections, contrast, findings: [{ id, section, severity, title, detail, fix?: { id, label }, agentPrompt }] }',
     },
     'identity.fix': {
-      description: 'Apply one deterministic audit fix by the fix.id of a finding.',
+      description: 'Apply the automatic fix for one audit finding by its fix.id.',
       input: '{ fixId: string, save?: boolean }',
       output: 'Brand health report after the fix',
     },
@@ -281,7 +281,7 @@ export const STUDIO_TOOL_ACTION_CONTRACTS = {
       output: EXPORT_ARTIFACT,
     },
     'identity.setup.prompt': {
-      description: 'Return the ready-to-run Set up with your agent prompt for this project.',
+      description: 'Return the prompt from Set up with agent for this project.',
       input: "{ mode?: 'new' | 'improve' }",
       output: '{ mode, prompt: string }',
     },
@@ -308,17 +308,17 @@ export const STUDIO_TOOL_ACTION_CONTRACTS = {
       output: EXPORT_ARTIFACT,
     },
     'lottie.describe': {
-      description: 'Describe the active document: top-level layers with keys, text layers, static colours, markers, segment, edits, recolour mode, and whether the brand logo layer is shown.',
+      description: 'Describe the active document: top-level layers with keys, text layers, static colors, markers, segment, edits, recolor mode, and whether the brand logo layer is shown.',
       input: 'No input',
       output: '{ format, source, totalFrames, frameRate, segment, layers, textLayers, colors, markers, edits, recolor, brandLogo }',
     },
     'lottie.edit': {
-      description: 'Apply non-destructive JSON edits. Each listed field replaces the stored one: hidden layer keys, colour map, text by layer key, named markers, recolour mode, and the brand logo layer (off for imports until turned on).',
+      description: 'Apply JSON edits on top of the original file, which stays unchanged. Each listed field replaces the stored one: hidden layer keys, color map, text by layer key, named markers, recolor mode, and the brand logo layer (off for imports until turned on).',
       input: "{ hiddenLayers?: string[], colorMap?: Record<'#RRGGBB', '#RRGGBB'>, textOverrides?: Record<layerKey, string>, markers?: [{ name, frame, duration }], recolor?: 'palette' | 'source', brandLogo?: boolean }",
       output: 'lottie.describe result',
     },
     'lottie.colors.brand': {
-      description: 'Map every document colour to the nearest active brand token: chromatic colours to accents, neutrals by lightness.',
+      description: 'Map every file color to the nearest active brand token: chromatic colors to accents, neutrals by lightness.',
       input: 'No input',
       output: 'lottie.describe result',
     },
@@ -360,7 +360,7 @@ export const STUDIO_TOOL_ACTION_CONTRACTS = {
       input: "{ target: 'canvas' | artboardId, layerIds: string[], placement?: 'preserve' | 'beside' }", output: 'null',
     },
     'design.capture': {
-      description: 'Frame a UI capture as a new 16:9 artboard: a full-bleed shader ground from a preset or any material, with the capture centered, corners rounded and a shadow. The artboard becomes active, so design.export renders it next.',
+      description: 'Frame a UI capture as a new 16:9 artboard: a full-bleed shader background from a preset or any material, with the capture centered, corners rounded and a shadow. The artboard becomes active, so design.export renders it next.',
       input: "{ image: PNG, JPEG or WebP Blob or base64 data URL (under 24 MB), preset?: id from design.capture.presets (default 'brand-grain'), materialId?: id from /api/materials, palette?: 'brand' | [#RRGGBB, #RRGGBB, #RRGGBB], settings?: { amplitude?, brightness?, centerX?, centerY?, density?, detail?, frequency?, grain?, rotationX?, rotationY?, rotationZ?, speed?, strength? }, width?: 960..3840, rounded to a multiple of 32 (default 1600; height is width × 9/16; also sets the export width), padding?: 0..0.3 of the height on every side (default 0.1), radius?: 0..96 artboard px (default 20), shadow?: boolean (default true), name? }; materialId, palette and settings override the preset",
       output: '{ artboardId, width, height, materialId, preset: preset id or null }',
     },
@@ -402,7 +402,7 @@ export const STUDIO_TOOL_ACTION_CONTRACTS = {
     },
     'design.frame.play': { description: 'Resume native shader playback.', input: 'No input', output: 'null' },
     'design.frame.seek': {
-      description: 'Select shader time for editable, seekable materials; reject stateful simulation replay.',
+      description: 'Select shader time for seekable materials. Live simulations such as Fluid Energy reject it.',
       input: '{ timeMs: non-negative finite number }',
       output: 'null',
     },

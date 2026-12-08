@@ -96,7 +96,6 @@ function imageMenuSection({
   const items: StudioContextMenuItem[] = [];
   if (canCrop && onCrop) {
     items.push({
-      description: cropEditing ? 'Return to normal layer editing' : 'Reveal the full image and reposition it inside the frame',
       icon: <Crop aria-hidden='true' />,
       id: 'crop',
       label: cropEditing ? 'Finish cropping' : 'Crop image',
@@ -257,7 +256,7 @@ export default function CanvasSelectionMenu({
 }: CanvasSelectionMenuProps) {
   return (
     <StudioContextMenu
-      detail={`${count} selected layer${count === 1 ? '' : 's'}`}
+      detail={groupName ? `${count} selected layer${count === 1 ? '' : 's'}` : undefined}
       label={groupName ?? `${count} layer${count === 1 ? '' : 's'}`}
       onClose={onClose}
       position={position}

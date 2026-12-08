@@ -209,7 +209,7 @@ function synchronizeImageSources(document: CanvasDocument): void {
 
 function validateProjectSize(size: number): void {
   if (size === 0) throw new TypeError('The project file is empty.');
-  if (size > DESIGN_LAB_PROJECT_FILE_MAX_BYTES) throw new RangeError('The project file exceeds the 128 MB limit.');
+  if (size > DESIGN_LAB_PROJECT_FILE_MAX_BYTES) throw new RangeError('The project file is larger than the 128 MiB limit.');
 }
 
 function projectFileName(name: string): string {
@@ -221,6 +221,11 @@ function projectFileName(name: string): string {
     .replace(/[<>:"/\\|?*]/g, '-')
     .replace(/[.\s]+$/g, '').trim();
   return `${base || 'design-lab'}.glyphfield.json`;
+}
+
+function projectFileContents(artboards: number, looseLayers: boolean, brandFonts: boolean): string {
+  const parts = [`${artboards} artboard${artboards === 1 ? '' : 's'}`, ...(looseLayers ? ['loose canvas layers'] : []), 'embedded assets', 'saved shader frames', ...(brandFonts ? ['brand fonts'] : [])];
+  return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
 }
 
 /**
@@ -271,7 +276,7 @@ export async function prepareDesignLabProjectFile(
   const canvas = artboards.find(({ id }) => id === DESIGN_CANVAS_ID);
   return {
     blob,
-    description: `Editable Design Lab project with ${count} artboard${count === 1 ? '' : 's'}${canvas ? ' and loose canvas layers' : ''}, embedded assets, saved shader frames${identity ? ', and brand fonts' : ''}. Reopen it with Open project file in Design Lab.`,
+    description: `This project file holds ${projectFileContents(count, Boolean(canvas), Boolean(identity))}. Open it again with Open project file in Design Lab.`,
     fileName: projectFileName(fileName),
     format: 'JSON',
     previewKind: 'file',

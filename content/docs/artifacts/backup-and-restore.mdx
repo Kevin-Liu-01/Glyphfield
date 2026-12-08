@@ -4,26 +4,26 @@ description: Back up identities, editable source, browser saves and original fil
 icon: Files
 ---
 
-Glyphfield is local-first: it keeps your work in the browser and has no account that syncs it. Browser storage keeps everyday work fast and private, but a browser profile on one site origin is not a lasting backup. Keep portable source and original files outside the browser whenever a design must survive a new device, cleared site data or a move to another hostname.
+Glyphfield is local-first. It keeps your work in the browser and has no account that syncs it. Browser storage keeps everyday work fast and private, but a browser profile on one site origin is not a lasting backup. Keep the editable source and original files outside the browser whenever a design must survive a new device, cleared site data or a move to another hostname.
 
 <DocsMediaGrid>
-  <DocsMedia alt='Glyphfield Design Lab showing a complete layered General Translation composition' caption='Preserve the editable composition' meta='CanvasDocument · assets · settings' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
-  <DocsMedia alt='Glyphfield Animation showing a General Translation motion sequence' caption='Preserve motion intent' meta='Frames · timing · audio references' src='/screenshots/studio-gt-animation-dark-2026.webp' />
+  <DocsMedia alt='Glyphfield Design Lab showing a complete layered General Translation composition' caption='A layered General Translation composition in Design Lab' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+  <DocsMedia alt='Glyphfield Animation showing a General Translation motion sequence' caption='A General Translation welcome sequence in Animation' src='/screenshots/studio-gt-animation-dark-2026.webp' />
 </DocsMediaGrid>
 
 ## What to back up
 
-| Data | Where it lives | Portable on its own | How to back it up |
+| Data | Where it is stored | Portable on its own | How to back it up |
 | --- | --- | --- | --- |
 | Project identity | Browser `localStorage` | After you copy its JSON | In Brand identity, open the source drawer with **Code**, select **Copy** and save the `BrandIdentity` as a JSON file |
 | Tool drafts and navigation | Browser `localStorage` | No | Copy the source of each important tool from its source drawer |
 | Autosaves and named saves in Design Lab, Animation, Lottie and the expression tools | IndexedDB, plus a small recovery journal in `localStorage` | No. They stay in one browser profile and origin | Select **Save checkpoint**, then copy the current CanvasDocument from the source drawer |
-| Converted Design Lab assets | IndexedDB, and asset records in the CanvasDocument | Only when the bytes are embedded | Copy the portable source, and keep any original file that it does not embed |
-| Captured shader frames | PNG files in IndexedDB, named by content hash | When the PNG bytes are embedded in the CanvasDocument assets | Capture the intended look and keep the complete portable source. A timestamp alone does not reproduce the frame |
+| Converted Design Lab assets | IndexedDB, and asset records in the CanvasDocument | Only when the bytes are embedded | Copy the editable source, and keep any original file that it does not embed |
+| Captured shader frames | PNG files in IndexedDB, named by content hash | When the PNG bytes are embedded in the CanvasDocument assets | Capture the intended look and keep the complete editable source. A timestamp alone does not reproduce the frame |
 | Uploaded images, fonts, Lottie files and audio | Browser memory, object URLs or embedded records, depending on the tool | Not always | Keep the original authorized files beside the source |
 | PNG, JPG, SVG, GIF, MP4, PDF | The downloaded file | Yes, but it is not editable | Keep it beside the source as the approved proof |
 
-The expression tools are OpenGraph, Terminal card, Partnership lockup, Blog cover and Slide templates. Design Lab and Animation can also save a project file (`.glyphfield.json`) with **Download project file**. A project file embeds local images, saved frames and fonts, and **Open project file** reopens it.
+The expression tools are OpenGraph, Terminal card, Partnership lockup, Blog cover and Slide templates. Design Lab and Animation can also save a `.glyphfield.json` project file with **Download project file**. A project file embeds local images, saved frames and fonts, and **Open project file** reopens it.
 
 Closing a Studio tab does not delete a project. Deleting a browser profile, clearing site data, using private browsing, or moving to another origin can remove or hide local state.
 
@@ -65,11 +65,11 @@ launch-system/
 6. Export one PNG proof at the intended size.
 7. If the design moves, export a GIF or MP4 and write down the duration, FPS, quality and loop mode.
 
-The source drawer is where source leaves the browser. A named save stays in the browser, so it is not an off-device backup.
+Copying from the source drawer takes the source out of the browser. A named save stays in the browser, so it is not an off-device backup.
 
 ### With the Browser API
 
-The Browser API (`window.glyphfield.studio`) can capture the shader appearance and return the source in one call:
+The Browser API, `window.glyphfield.studio`, can capture the shader appearance and return the source in one call:
 
 ```js
 const studio = window.glyphfield.studio;
@@ -160,7 +160,7 @@ Glyphfield cannot rebuild cleared site data. Recovery then depends on an externa
 ## Migration rules
 
 - A CanvasDocument schema 1 document migrates to schema 2 when it parses.
-- CanvasDocument schema 2 is the current portable scene graph.
+- CanvasDocument schema 2 is the current scene graph format.
 - Design Lab metadata source version 4 is the current composition model.
 - A `design-sequence` HTTP response contains a version-3 compatibility document. Apply it first, then read the normalized CanvasDocument before storing it as the lasting source.
 - Unknown future canvas schema versions are rejected.
@@ -177,7 +177,7 @@ A restore is complete when:
 - The layer count, order, transforms, opacity and visibility match.
 - Embedded and local assets load.
 - At least one still export is non-empty and has the expected dimensions.
-- Motion exports contain changing frames, seamless GIFs close cleanly, and MP4 audio is present when required.
+- Motion exports contain changing frames, seamless GIFs loop without a jump and MP4 audio is present when required.
 - The normalized source has been copied again after the restore.
 
 [Storage and privacy](/docs/artifacts/storage-and-privacy), [Source code editing](/docs/studio/source-editing) and [Formats and portability](/docs/artifacts/formats-and-portability) cover related topics.

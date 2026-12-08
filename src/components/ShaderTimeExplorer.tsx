@@ -204,9 +204,9 @@ export default function ShaderTimeExplorer(props: ShaderTimeExplorerProps) {
 
   const motionLabel = capabilities?.loop.kind === 'configured' ? 'Configured loop'
     : capabilities?.motionModel === 'static' ? 'Static shader' : 'Continuous';
-  const seekExplanation = canSeek ? 'Explore shader time. This range is not a loop or export duration.'
+  const seekExplanation = canSeek ? 'Pick a moment in the shader’s motion. Export length is set in the export settings.'
     : capabilities?.motionModel === 'static' ? 'This shader is static. Capture its current appearance.'
-      : 'This shader stores live simulation state. Capture its current frame; timestamps cannot reconstruct its history.';
+      : 'This shader is a live simulation, so it cannot jump to a time. Capture the current frame.';
   const smallButton = 'grid h-7 w-7 shrink-0 place-items-center rounded-[5px] border border-border bg-raised-background text-foreground hover:bg-muted disabled:opacity-40 [&_svg]:size-3';
   const playLabel = capabilities?.motionModel === 'stateful' ? 'Start new fluid motion' : 'Resume live shader motion';
 
@@ -231,11 +231,11 @@ export default function ShaderTimeExplorer(props: ShaderTimeExplorerProps) {
         <button className={smallButton} aria-label='Next shader frame (1/60 second)' title='Forward 1/60s' disabled={!canSeek || busy}
           onClick={() => step(1)} type='button'><SkipForward aria-hidden='true' /></button>
         <button className='flex h-7 shrink-0 items-center gap-1 rounded-[5px] border border-border px-2 text-[9px] tabular-nums hover:bg-muted disabled:opacity-40'
-          aria-label='Extend shader exploration by 30 seconds' title={seekExplanation} disabled={!canSeek || busy}
+          aria-label='Extend shader exploration by 30 seconds' title='Add 30 seconds to the time range' disabled={!canSeek || busy}
           onClick={() => { const next = windowRef.current + EXPLORATION_WINDOW_MS; windowRef.current = next; setWindowMs(next); }} type='button'>
           <span ref={windowLabelRef}>{`${windowMs / 1000}s`}</span><Plus aria-hidden='true' className='size-3' />
         </button>
-        <button className={smallButton} aria-label='Capture shader frame' title='Save exact shader appearance' disabled={busy}
+        <button className={smallButton} aria-label='Capture shader frame' title='Save the current frame with the design' disabled={busy}
           onClick={() => latest.current.onCapture()} type='button'><ImagePlus aria-hidden='true' /></button>
       </div>
     </section>

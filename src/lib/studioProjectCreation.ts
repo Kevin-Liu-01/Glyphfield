@@ -48,9 +48,9 @@ export async function createScratchStudioProject(toolId: ProjectCreationTool, na
 
 export async function importStudioProject(file: Pick<File, 'name' | 'size' | 'text'>): Promise<CreatedStudioProject> {
   if (!file.size) throw new TypeError('The project file is empty.');
-  if (file.size > STUDIO_PROJECT_FILE_MAX_BYTES) throw new TypeError('Project files must be 128 MB or smaller.');
+  if (file.size > STUDIO_PROJECT_FILE_MAX_BYTES) throw new TypeError('Project files must be 128 MiB or smaller.');
   const bytes = new Blob([await file.text()], { type: 'application/json' });
-  if (bytes.size > STUDIO_PROJECT_FILE_MAX_BYTES) throw new TypeError('Project files must be 128 MB or smaller.');
+  if (bytes.size > STUDIO_PROJECT_FILE_MAX_BYTES) throw new TypeError('Project files must be 128 MiB or smaller.');
   const envelope = parseCanvasDocument(await bytes.text());
   const toolId = envelope.metadata.tool === 'design-lab' ? 'material'
     : envelope.metadata.tool === 'animation-studio' ? 'animation' : null;

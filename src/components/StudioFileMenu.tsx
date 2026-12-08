@@ -24,7 +24,7 @@ function FileMenu({ sourceDisabled, onSource, sections = [], pending = false }: 
   const gt = useGT();
   return <StudioActionMenu icon={<FileJson aria-hidden='true' />} label={gt('File')} loading={pending} sections={[
     ...sections,
-    { label: gt('Advanced'), items: [{ id: 'source', label: gt('Edit source code'), description: gt('Inspect or edit the portable source.'), disabled: sourceDisabled, icon: <Code2 />, onSelect: onSource }] },
+    { label: gt('Advanced'), items: [{ id: 'source', label: gt('Edit source code'), description: gt('Read or edit this tool’s source as JSON.'), disabled: sourceDisabled, icon: <Code2 />, onSelect: onSource }] },
   ]} />;
 }
 

@@ -134,7 +134,7 @@ export function AnimationRotateHandle({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
-        title={`${label}. Shift snaps to 15°.`}
+        title={`${label}. Hold Shift to snap to 15°.`}
         type='button'
       />
     </div>

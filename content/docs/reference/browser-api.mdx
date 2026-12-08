@@ -1,10 +1,10 @@
 ---
 title: Studio Browser API
-description: Operate Studio controls by accessible label, read and apply tool source, and export browser-rendered artifacts from scripts with window.glyphfield.studio.
+description: Script the Studio with window.glyphfield.studio to operate controls by accessible label, read and apply tool source and export files rendered in the browser.
 icon: MonitorCog
 ---
 
-The Studio Browser API (`window.glyphfield.studio`, version 1) is the programmatic equivalent of the visible Studio workspace. It uses the same controls, source validators, project state, renderers and export actions as the interface. The active Studio tool registers it.
+The Studio Browser API is `window.glyphfield.studio`, currently version 1. A script uses it to do what a person does in the visible Studio. It uses the same controls, source validators, project state, renderers and export actions as the interface. The active Studio tool registers it.
 
 ## Lifecycle
 
@@ -40,7 +40,7 @@ When a script activates another project or tool, subscribe to the event before t
 | `activate(label)` | `void` | Click a visible button, tab or role button by exact accessible label |
 | `set(label, value)` | `void` | Change an input, textarea, select, checkbox, contenteditable element or file input |
 | `readSource()` | JSON string | Read the active tool's exact source document |
-| `applySource(source)` | `Promise<void>` | Validate and apply a JSON object or string, then wait for the interface to commit |
+| `applySource(source)` | `Promise<void>` | Validate and apply a JSON object or string, then wait for the page to update |
 | `invoke(action, input?)` | `Promise<unknown>` | Run a standard or tool-specific action |
 | `download(artifact)` | `void` | Save a returned `{ blob, fileName }` artifact |
 
@@ -81,7 +81,7 @@ Slider names stay the same while their values change. Lottie's playback slider i
 - Inputs, textareas and selects receive the value through the native setter, followed by bubbling `input` and `change` events.
 - A contenteditable control has its text replaced and receives a bubbling `InputEvent`.
 
-Automation must not put a file path into a file input. Read the authorized bytes and create a real `File` object.
+Automation must not put a file path into a file input. Read the authorized bytes and create a `File` object from them.
 
 ## Source round trips
 
@@ -92,11 +92,11 @@ const document = JSON.parse(studio.readSource());
 await studio.applySource(document);
 ```
 
-`applySource` resolves two animation frames after the tool validator finishes. At that point the interface has committed the change. A remote font, an image decode, a WebGL compilation or a long export can still be in progress, so wait for the relevant preview state before a final capture.
+`applySource` resolves two animation frames after the tool validator finishes. At that point the interface shows the change. A remote font, an image decode, a WebGL compilation or a long export can still be in progress, so wait for the relevant preview state before a final capture.
 
 ## Design Lab actions
 
-Design Lab, the layered composition tool (tool ID `material`), adds these actions:
+Design Lab, the layered composition tool, has the tool ID `material` and adds these actions:
 
 ```text
 design.workspace.describe
@@ -135,25 +135,25 @@ design.export.shader-sequence.mp4
 
 ### Workspace and layers
 
-`design.workspace.describe` returns `{ activeSurface, canvas: { layerIds }, artboards: [{ id, name, x, y, width, height, layerIds }] }`. `design.workspace.activate` takes `{ target: 'canvas' | artboardId }`. `design.workspace.move` takes `{ target, layerIds, placement?: 'preserve' | 'beside' }` and keeps each layer's position and size in canvas space. `design.workspace.frameSelection` creates an artboard around the selected loose canvas layers. [Export, saving, and source](/docs/studio/design-lab/export#browser-api) covers artboards in more detail.
+`design.workspace.describe` returns `{ activeSurface, canvas: { layerIds }, artboards: [{ id, name, x, y, width, height, layerIds }] }`. `design.workspace.activate` takes `{ target: 'canvas' | artboardId }`. `design.workspace.move` takes `{ target, layerIds, placement?: 'preserve' | 'beside' }` and keeps each layer's position and size on the canvas. `design.workspace.frameSelection` creates an artboard around the selected loose canvas layers. [Export, saving and source](/docs/studio/design-lab/export#browser-api) covers artboards in more detail.
 
-`design.capture` frames a PNG, JPEG or WebP screenshot (a `Blob` or base64 data URL in `image`) as a new 16:9 artboard on a shader ground and makes it active, so `design.export` renders it next. It takes `preset`, or `materialId`, `palette` and `settings` to choose the ground, plus `width`, `padding`, `radius`, `shadow` and `name`, and resolves `{ artboardId, width, height, materialId, preset }`. `design.capture.presets` lists the presets, defaults and limits. [UI captures](/docs/studio/design-lab/captures) has the full field table.
+`design.capture` takes a PNG, JPEG or WebP screenshot in `image`, as a `Blob` or a base64 data URL. It frames the screenshot as a new 16:9 artboard on a shader background and makes that artboard active, so `design.export` renders it next. It takes `preset`, or `materialId`, `palette` and `settings` to choose the background, plus `width`, `padding`, `radius`, `shadow` and `name`, and resolves `{ artboardId, width, height, materialId, preset }`. `design.capture.presets` lists the presets, defaults and limits. [UI captures](/docs/studio/design-lab/captures) has the full field table.
 
 `design.layers.arrange` takes `{ arrangement, layerIds? }` and aligns layers to the bounds of the selection or spaces them evenly. `arrangement` is `left`, `horizontal-center`, `right`, `top`, `vertical-center`, `bottom`, `distribute-horizontal` or `distribute-vertical`. Omit `layerIds`, or pass an empty array, to use the current selection. Locked layers are skipped, and a fully selected group moves as one unit. Alignment needs two units and distribution needs three.
 
-`design.layers.lock` takes `{ layerIds, locked }` and writes `element.locked`. `design.layers.rotate` takes `{ layerIds, rotation }`. It turns each unlocked layer clockwise about its own center to `rotation` degrees and writes `bounds.rotation`. The angle is normalized to the range −180 to 180, so 270 becomes −90, and 0 removes the rotation. `design.layers.copyStyle` takes `{ layerId }` and copies the layer's appearance. `design.layers.pasteStyle` applies that style to `{ layerIds }` and skips locked layers. These layer actions accept only text, mark, image and shader layers on the active surface, and they resolve after the change commits.
+`design.layers.lock` takes `{ layerIds, locked }` and writes `element.locked`. `design.layers.rotate` takes `{ layerIds, rotation }`. It turns each unlocked layer clockwise about its own center to `rotation` degrees and writes `bounds.rotation`. The angle is normalized to the range −180 to 180, so 270 becomes −90, and 0 removes the rotation. `design.layers.copyStyle` takes `{ layerId }` and copies the layer's appearance. `design.layers.pasteStyle` applies that style to `{ layerIds }` and skips locked layers. These layer actions accept only text, mark, image and shader layers on the active canvas or artboard, and they resolve after the page shows the change.
 
 ### Effect layers
 
-`design.effects.add` adds an Effect layer above every layer of the active artboard and returns `{ layerId }`. Pass `{ kind }` for a built-in converter (`bayer`, `ascii`, `halftone` or `posterize`), or `{ effectId, effectProps? }` for a Shaders.com image effect listed under `imageEffects` in `/api/materials`. An optional `opacity` runs from 0 to 1. The action fails on the loose canvas because an Effect layer applies to a whole artboard.
+`design.effects.add` adds an Effect layer above every layer of the active artboard and returns `{ layerId }`. Pass `{ kind }` with `bayer`, `ascii`, `halftone` or `posterize` for a built-in converter, or `{ effectId, effectProps? }` for a Shaders.com image effect listed under `imageEffects` in `/api/materials`. An optional `opacity` runs from 0 to 1. The action fails on the loose canvas because an Effect layer applies to a whole artboard.
 
 `design.effects.configure` takes `{ layerId }` plus one or more of `kind`, `effectId`, `effectProps` and `opacity`. `kind` and `effectId` cannot be combined. `effectProps` replaces the layer's explicit edits, and `{}` restores the defaults. `effectProps` must match the effect's `nativeControls`. The API rejects `sourceImage` because the layers beneath the Effect layer are its source. Setting `kind` resets the converter settings to that converter's defaults, and setting `kind` or `effectId` renames the layer.
 
-`design.effects.describe` lists the active artboard's Effect layers in layer order with the effects on offer. Each image effect layer reports its WebGPU `status` (`loading`, `ready`, `unsupported` or `error`) once it has rendered a preview. Image effects need WebGPU. Without it the canvas shows the layers beneath, and an export stops with an error that names the layer.
+`design.effects.describe` lists the active artboard's Effect layers in layer order with the effects on offer. Each image effect layer reports a WebGPU `status` of `loading`, `ready`, `unsupported` or `error` once it has rendered a preview. Image effects need WebGPU. Without it the canvas shows the layers beneath, and an export stops with an error that names the layer.
 
 ### Text
 
-`design.text.format` applies inline styling to a text layer on the active surface with `{ layerId, start, end, style }`. Offsets count UTF-16 code units, the end is exclusive, and the range must be non-empty and inside the text. `style` accepts `color`, `fontRole`, `fontId`, `fontSize`, `weight`, `fontStyle`, `underline`, `strikethrough` and `tracking`. Font sizes are authored pixels before layer scale. Characters outside the range keep their styles. Read `element.data.runs` back after a change. [Text](/docs/studio/design-lab/layers#text) describes the source model and box-wide settings.
+`design.text.format` applies inline styling to a text layer on the active canvas or artboard with `{ layerId, start, end, style }`. Offsets count UTF-16 code units, the end is exclusive, and the range must be non-empty and inside the text. `style` accepts `color`, `fontRole`, `fontId`, `fontSize`, `weight`, `fontStyle`, `underline`, `strikethrough` and `tracking`. Font sizes are in pixels before the layer's scale applies. Characters outside the range keep their styles. Read `element.data.runs` back after a change. [Text](/docs/studio/design-lab/layers#text) describes the source model and box-wide settings.
 
 ### Shader frames and motion
 
@@ -169,9 +169,9 @@ const capturedDocument = JSON.parse(source);
 
 `design.frame.pause` freezes the current native frame synchronously and returns `null`. It does not encode a PNG or write captured-frame assets.
 
-`design.frame.capture` waits for lossless PNG snapshots to be stored and returns a portable CanvasDocument JSON string. The capture is an appearance checkpoint plus the editable recipe. It is not a pre-rendered motion sequence. A storage, renderer or encoding failure rejects the action instead of returning an incomplete save. A saved PNG that cannot be loaded is reported as unavailable and is not replaced with a newly animated approximation.
+`design.frame.capture` waits for lossless PNG snapshots to be stored and returns the CanvasDocument as a JSON string. The capture is an appearance checkpoint plus the editable recipe. It is not a pre-rendered motion sequence. A storage, renderer or encoding failure rejects the action instead of returning an incomplete save. A saved PNG that cannot be loaded is reported as unavailable and is not replaced with a newly animated approximation.
 
-`design.frame.play` resumes native motion. `design.frame.seek` accepts `{ timeMs }`, a non-negative finite number such as `1250.5`. The value is seekable shader time. Export frame indices do not apply. Fluid Energy is a stateful simulation and rejects seeking. Pausing keeps its running simulation, but playing from a saved PNG starts a new simulation. `design.motion.describe` reports each shader layer's provider and its capture, seek and loop capabilities. A continuous animation clock does not prove that a material loops seamlessly. The time explorer's range grows only when it is extended explicitly, and playback does not add saved frames.
+`design.frame.play` resumes native motion. `design.frame.seek` accepts `{ timeMs }`, a non-negative finite number such as `1250.5`. The value is seekable shader time. Export frame indices do not apply. Fluid Energy is a live simulation, so seeking it fails. Pausing keeps its running simulation, but playing from a saved PNG starts a new simulation. `design.motion.describe` reports each shader layer's provider and its capture, seek and loop capabilities. A continuous animation clock does not prove that a material loops seamlessly. The time explorer's range grows only when it is extended explicitly, and playback does not add saved frames.
 
 ### Export
 
@@ -226,7 +226,7 @@ studio.set('Choose project file', new File([project.blob], project.fileName, {
 | Terminal card | The shared expression actions plus `terminal.tab.add`, `terminal.tab.select`, `terminal.tab.update`, `terminal.tab.remove` |
 | Partnership lockup | The shared expression actions plus `partnership.partner.add`, `partnership.partner.remove`, `partnership.lockup.update` |
 | Slide templates | The shared expression actions plus `slides.export.pdf`, `slides.slide.add`, `slides.slide.duplicate`, `slides.slide.move`, `slides.slide.remove`, `slides.slide.select` |
-| All expression tools | `<tool>.document.describe`, `<tool>.export.png`, `<tool>.export.svg`, `<tool>.layer.add`, `<tool>.layer.update`, `<tool>.layer.remove`, `<tool>.layer.duplicate`, `<tool>.layer.reorder`, `<tool>.layer.select`, `<tool>.layer.align`, `<tool>.format.set`, `<tool>.layout.apply`, `<tool>.template.reset`, `<tool>.history.undo`, `<tool>.history.redo` ([Expression tools](/docs/studio/templates#browser-api)) |
+| All expression tools | `<tool>.document.describe`, `<tool>.export.png`, `<tool>.export.svg`, `<tool>.layer.add`, `<tool>.layer.update`, `<tool>.layer.remove`, `<tool>.layer.duplicate`, `<tool>.layer.reorder`, `<tool>.layer.select`, `<tool>.layer.align`, `<tool>.format.set`, `<tool>.layout.apply`, `<tool>.template.reset`, `<tool>.history.undo`, `<tool>.history.redo`. See [Expression tools](/docs/studio/templates#browser-api) |
 | Design Lab | The `design.*` actions in [Design Lab actions](#design-lab-actions) |
 
 Format-specific export actions such as `animation.export.gif` take no input and return without downloading, so the caller can verify the file first.
@@ -245,15 +245,15 @@ Format-specific export actions such as `animation.export.gif` take no input and 
 
 Brand identity actions validate before they change anything. `identity.apply` accepts `{ identity, mode?: 'merge' | 'replace', replace?, remove?, save? }`. Records merge by `id`, and typography merges by `role`, unless the collection is listed in `replace`. String lists are replaced. Unknown fields and the project's `id`, `kind`, `revision`, `builtIn` and `presetFingerprint` are kept. A failure throws one `TypeError` that lists every issue path.
 
-`identity.asset.add` and `identity.font.add` take a `File`. A logo `slot` (`mark-dark`, `mark-light`, `wordmark`, `wordmark-light` or `mark-mono`) replaces that slot in place. Font files can be TTF, OTF, WOFF or WOFF2 up to 2.5 MB. `identity.audit` returns the brand health report, `identity.fix` applies one finding's `fix.id`, and `identity.save` keeps pending changes. `identity.export.kit` accepts `{ format?: 'zip' | 'dtcg' | 'css' | 'tailwind' | 'markdown' | 'logos', download? }`. `identity.project.create` accepts `{ from?: 'starter' | 'scratch' | '<project id>', name? }`, opens the new project in a new tab and returns `{ id, name, kind, from, url }`. Read `window.glyphfield.studio` again afterward, because the new project's workspace owns the API. [Brand setup with an agent](/docs/agents/brand-setup) walks through the full flow.
+`identity.asset.add` and `identity.font.add` take a `File`. A logo `slot` replaces that slot in place. The slots are `mark-dark`, `mark-light`, `wordmark`, `wordmark-light` and `mark-mono`. Font files can be TTF, OTF, WOFF or WOFF2 up to 2.5 MB. `identity.audit` returns the brand health report, `identity.fix` applies one finding's `fix.id`, and `identity.save` keeps pending changes. `identity.export.kit` accepts `{ format?: 'zip' | 'dtcg' | 'css' | 'tailwind' | 'markdown' | 'logos', download? }`. `identity.project.create` accepts `{ from?: 'starter' | 'scratch' | '<project id>', name? }`, opens the new project in a new tab and returns `{ id, name, kind, from, url }`. Read `window.glyphfield.studio` again afterward, because the new project's workspace owns the API. [Brand setup with an agent](/docs/agents/brand-setup) walks through the full flow.
 
 ### Brand elements
 
-`brand-element.export.png` accepts `{ elementId?, scale?: 1 | 2, download? }`. It selects `elementId` first and renders the element with its in-place edits at its artboard size, or at twice that size. An OpenGraph element is 1200 × 630, and an email element is 640 px wide. `brand-element.export.html` accepts `{ elementId?, assetOrigin?, download? }` for email elements and renders `elementId` without selecting it. It returns a document ready to send: a 600 px table layout with inlined styles, an Outlook wrapper, a hidden preheader, a bulletproof button and absolute image URLs resolved against `assetOrigin` (the Studio origin by default). Generated header art is embedded as a PNG data URL. Host that image and replace its `src` before sending through clients that block data URLs, such as Gmail.
+`brand-element.export.png` accepts `{ elementId?, scale?: 1 | 2, download? }`. It selects `elementId` first and renders the element with its in-place edits at its artboard size, or at twice that size. An OpenGraph element is 1200 × 630, and an email element is 640 px wide. `brand-element.export.html` accepts `{ elementId?, assetOrigin?, download? }` for email elements and renders `elementId` without selecting it. It returns a document ready to send: a 600 px table layout with inlined styles, an Outlook wrapper, a hidden preheader, a bulletproof button and absolute image URLs resolved against `assetOrigin`. `assetOrigin` defaults to the Studio origin. Generated header art is embedded as a PNG data URL. Host that image and replace its `src` before sending through clients that block data URLs, such as Gmail.
 
 ### Controls and source in every tool
 
-Every other visible feature is reachable through workspace-scoped `controls()`, `activate()` and `set()`. Each tool's capability record separates a direct Browser API action, an interactive control and deterministic HTTP generation, so a script can tell a clickable flow from an action that returns a value.
+Every other visible feature is reachable through workspace-scoped `controls()`, `activate()` and `set()`. Each tool's capability record separates a direct Browser API action, an interactive control and HTTP generation, so a script can tell a clickable flow from an action that returns a value.
 
 Every tool keeps its editable source registered whether or not the source drawer is open. Brand book source holds only the book's presentation edits, and its content comes from the active identity.
 
@@ -275,6 +275,6 @@ For an export:
 
 ## Error model
 
-The Browser API throws a `TypeError` for malformed action input or a source operation the tool does not support. It throws a `RangeError` when no control matches a label or the tool does not expose an action. It throws a plain `Error` for a stale handle, for an action that must wait (for example during an export), and when no workspace is ready. Tool renderers can throw `Error` for WebGL, image decoding, Canvas, GIF, MP4 or browser codec failures.
+The Browser API throws a `TypeError` for malformed action input or a source operation the tool does not support. It throws a `RangeError` when no control matches a label or the tool does not expose an action. It throws a plain `Error` for a stale handle and when no workspace is ready. It also throws one when an action must wait, for example while an export runs. Tool renderers can throw `Error` for WebGL, image decoding, Canvas, GIF, MP4 or browser codec failures.
 
 Do not catch and ignore these errors. Log the active tool ID, the action and the `describe()` output, then either correct the operation or report the browser limitation.

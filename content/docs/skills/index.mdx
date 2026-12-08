@@ -1,14 +1,14 @@
 ---
 title: Skills overview
-description: Install the five Glyphfield Agent Skills and pick the one that fits a task, from Design Lab composition and HTTP generation to export checks and brand setup.
+description: Install the five Glyphfield Agent Skills for Design Lab composition, HTTP generation, Studio operation, export checks and brand setup, and pick one per task.
 icon: Sparkles
 ---
 
-Glyphfield ships five Agent Skills in the repository's `skills/` directory. An Agent Skill is a folder of instructions that a coding agent loads only when a matching task comes up. Each Glyphfield skill covers one part of the agent contract.
+Glyphfield ships five Agent Skills in the repository's `skills/` directory. An Agent Skill is a folder of instructions that a coding agent loads only when a matching task comes up. Each Glyphfield skill covers one kind of task.
 
 <DocsMediaGrid>
-  <DocsMedia alt='Glyphfield Design Lab with a live shader, authored layers, and output controls' caption='Create and Studio skills' meta='Compose · inspect · keep source' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
-  <DocsMedia alt='Glyphfield Animation workspace with timing and output controls' caption='Export skill' meta='Stills · motion · audio checks' src='/screenshots/studio-gt-animation-dark-2026.webp' />
+  <DocsMedia alt='Design Lab with a Gem Smoke shader, a brand mark layer and the shader settings' caption='Design Lab with a Gem Smoke shader layer' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+  <DocsMedia alt='Glyphfield Animation workspace with timing and output controls' caption='Animation with the GIF and Export MP4 buttons' src='/screenshots/studio-gt-animation-dark-2026.webp' />
 </DocsMediaGrid>
 
 ## Included skills
@@ -16,7 +16,7 @@ Glyphfield ships five Agent Skills in the repository's `skills/` directory. An A
 | Skill | Use it for | Scope |
 | --- | --- | --- |
 | [`$glyphfield-create`](/docs/skills/create) | Layered Design Lab compositions, saved designs, shaders, text, effects, marks, images and stickers | Creates or revises editable composition state |
-| [`$glyphfield-api`](/docs/skills/api) | Catalog discovery, SVG and JSON generation, batches and Design Lab sequence documents | Uses the versioned HTTP contract without an open project |
+| [`$glyphfield-api`](/docs/skills/api) | Catalog discovery, SVG and JSON generation, batches and Design Lab sequence documents | Uses the HTTP API without an open project |
 | [`$glyphfield-studio`](/docs/skills/studio) | Live browser projects, accessible controls, exact source edits, local files, Canvas, WebGL and Lottie | Operates `window.glyphfield.studio` and the browser renderer |
 | [`$glyphfield-export`](/docs/skills/export) | SVG, PNG, JPG, GIF, MP4, PDF, JSON and `.lottie` files, loop and audio checks, and export problems | Checks the actual file instead of the action result |
 | [`$glyphfield-brand`](/docs/skills/brand) | Setting up or improving a brand identity from its own sources, the health audit and the brand kit | Applies validated identity source and files through the Brand identity Browser API |
@@ -68,8 +68,8 @@ The skills hand work to one another and keep separate responsibilities.
 <DocsFeatureGrid>
   <DocsFeature icon='discover' label='Discover' title='Read live contracts'>Catalog IDs, enum values, accessible labels and tool counts come from the running Glyphfield instance.</DocsFeature>
   <DocsFeature icon='design' label='Preserve' title='Round-trip source'>Agents keep unknown fields, stable IDs, assets, pages, layer order and the current schema versions.</DocsFeature>
-  <DocsFeature icon='render' label='Render' title='Use the owning renderer'>Canvas, WebGL, local files, fonts and codecs stay on the Studio's browser renderer.</DocsFeature>
-  <DocsFeature icon='check' label='Verify' title='Check the result'>Agents read the source again, inspect the visuals, and check bytes, MIME type, dimensions, frames, loops and audio.</DocsFeature>
+  <DocsFeature icon='render' label='Render' title='Use the Studio renderer'>Work that needs Canvas, WebGL, local files, fonts or codecs runs in the Studio's browser renderer.</DocsFeature>
+  <DocsFeature icon='check' label='Verify' title='Check the result'>Agents read the source again and inspect the visuals. They check the bytes, MIME type, dimensions, frames, loops and audio.</DocsFeature>
 </DocsFeatureGrid>
 
 Continue with [Choose an agent interface](/docs/agents/choose-interface), [Agent recipes](/docs/agents/recipes) or the [Studio Browser API](/docs/reference/browser-api).

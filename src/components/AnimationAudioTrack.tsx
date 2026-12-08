@@ -247,7 +247,7 @@ export default function AnimationAudioTrack({
           <button className='animation-audio-empty' onClick={() => fileInputRef.current?.click()} type='button'>
             <Upload aria-hidden='true' />
             <span><T>Drop audio here or choose a file</T></span>
-            <small><T>Position, trim, and split it against the playhead.</T></small>
+            <small><T>You can then move, trim and split it on the timeline.</T></small>
           </button>
         ) : audio.clips.map((clip) => {
           const asset = audio.assets.find(({ id }) => id === clip.assetId);

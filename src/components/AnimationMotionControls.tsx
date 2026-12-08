@@ -347,7 +347,7 @@ export function AnimationKeyframeControls({
         </Button>
       </div>
       {count === 0 ? (
-        <p className='text-xs leading-5 text-muted-foreground'><T>Static pose. Add a keyframe, move the playhead, then move the layer to animate it across this scene.</T></p>
+        <p className='text-xs leading-5 text-muted-foreground'><T>The layer keeps one pose for the whole scene. To animate it, add a keyframe, move the playhead and then move the layer.</T></p>
       ) : (
         <ol aria-label={gt('Layer keyframes')} className='flex flex-col divide-y divide-border border-y border-border'>
           {keyframes!.map((keyframe, index) => {

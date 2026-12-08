@@ -10,6 +10,7 @@ import CanvasViewport from '@/components/CanvasViewport';
 import { canvasInsertionColors } from '@/lib/canvasInsertionColors';
 import CanvasDimensionHandles from '@/components/CanvasDimensionHandles';
 import AnimationCanvasSelection from '@/components/AnimationCanvasSelection';
+import { animationPackagePresentation } from '@/components/AnimationPackageGallery';
 import { AnimationLayoutGuides, AnimationRotateHandle, animationSafeMargin } from '@/components/AnimationLayerOverlay';
 import type { AnimationAlignEdge, AnimationKeyframePatch, AnimationSceneTimingPatch } from '@/components/AnimationMotionControls';
 import { resolveSceneTrim, type SceneTrimMode } from '@/components/AnimationTimelineHandles';
@@ -125,6 +126,7 @@ import {
   renderFrame,
   resolveStudioBackgroundOpacity,
   sceneMovesDuringHold,
+  type AnimationPackageId,
   type StudioSource,
 } from '@/lib/renderFrame';
 import {
@@ -170,7 +172,7 @@ async function readAnimationProjectFile(file: File) {
 
 async function validateAnimationFontFiles(fonts: readonly BrandFontAsset[]) {
   if (fonts.length === 0) return;
-  if (typeof FontFace === 'undefined') throw new Error('This browser cannot validate the project font files.');
+  if (typeof FontFace === 'undefined') throw new Error('This browser cannot check the project font files. Try another browser.');
   await Promise.all(fonts.map((font) => {
     const weight = font.weightMin !== undefined && font.weightMax !== undefined
       ? `${font.weightMin} ${font.weightMax}` : String(font.weight);
@@ -252,7 +254,7 @@ async function loadImageSource(path: string, name: string): Promise<StudioSource
 function createBrowserAudioContext(): AudioContext {
   const AudioContextClass = window.AudioContext
     ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AudioContextClass) throw new Error('Audio editing is unavailable in this browser.');
+  if (!AudioContextClass) throw new Error('Audio editing is unavailable in this browser. Try another browser.');
   return new AudioContextClass();
 }
 
@@ -313,12 +315,12 @@ async function renderAnimationPoster(
   canvas.width = Math.max(120, settings.width);
   canvas.height = Math.max(120, settings.height);
   const context = canvas.getContext('2d');
-  if (!context) throw new Error('Canvas rendering is unavailable.');
+  if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
   await draw(context);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   canvas.width = 0;
   canvas.height = 0;
-  if (!blob || blob.size === 0) throw new Error(`The poster frame at ${Math.round(timeMs)}ms could not be encoded.`);
+  if (!blob || blob.size === 0) throw new Error(`The poster frame at ${Math.round(timeMs)}ms could not be encoded. Try a smaller canvas.`);
   return blob;
 }
 const LAYER_PREVIEW_TRANSFORM = /translate3d\((-?[\d.]+)%,\s*(-?[\d.]+)%,\s*0(?:px)?\)\s*scale3d\((-?[\d.]+),\s*(-?[\d.]+),\s*1\)/;
@@ -690,13 +692,6 @@ function AnimationShaderLayers({
   );
 }
 
-function animationPackageLabel(packageId: string): string {
-  return packageId
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
 function resolveActiveAnimationArtboard(
   artboards: readonly AnimationArtboard[],
   activeArtboardId: AnimationArtboardId
@@ -748,7 +743,7 @@ function AnimationArtboardBar({
   onRemove: () => void;
   onRename: (name: string) => void;
   onSelect: (id: AnimationArtboardId) => void;
-  packageId: string;
+  packageId: AnimationPackageId;
   totalMs: number;
   width: number;
 }) {
@@ -771,7 +766,7 @@ function AnimationArtboardBar({
       removeLabel='Delete animation artboard'
       selectLabel='Active animation artboard'
       summary={<>
-        {frameCount} frame{frameCount === 1 ? '' : 's'} · {(totalMs / 1000).toFixed(2)}s · {animationPackageLabel(packageId)}
+        {frameCount} frame{frameCount === 1 ? '' : 's'} · {(totalMs / 1000).toFixed(2)}s · {animationPackagePresentation(packageId).label}
       </>}
       untitledName='Untitled animation'
     />
@@ -1653,7 +1648,7 @@ function AnimationStudio({
       }
       audioPlaybackNodesRef.current = nextNodes;
     } catch {
-      setError(gt('The audio track could not be decoded in this browser.'));
+      setError(gt('The audio track could not be decoded in this browser. Try another browser or audio file.'));
     }
   }, [audioStateRef, getAudioContext, gt, hydrateAudioBuffers, isPlayingRef, playbackRateRef, stopAudioPlayback]);
 
@@ -1883,7 +1878,7 @@ function AnimationStudio({
       previewDirtyRef.current = true;
       requestPreviewFrameRef.current();
     }).catch((error: unknown) => {
-      if (!disposed) setError(error instanceof Error ? error.message : 'The shader presentation could not be loaded.');
+      if (!disposed) setError(error instanceof Error ? error.message : 'The shader background could not be loaded. Choose another shader.');
     });
     return () => { disposed = true; };
   });
@@ -2186,7 +2181,7 @@ function AnimationStudio({
       setError(null);
       seek(0);
     } catch {
-      setError(gt('One or more images could not be decoded.'));
+      setError(gt('One or more images could not be decoded. Try PNG, JPEG or WebP files.'));
     }
   }
 
@@ -2244,7 +2239,7 @@ function AnimationStudio({
       setAudioBufferRevision((revision) => revision + 1);
       setError(null);
     } catch {
-      setError(gt('One or more audio files could not be decoded.'));
+      setError(gt('One or more audio files could not be decoded. Try MP3 or WAV files.'));
     }
   }
 
@@ -2807,7 +2802,7 @@ function AnimationStudio({
           canvas.width = Math.max(120, settings.width);
           canvas.height = Math.max(120, settings.height);
           const context = canvas.getContext('2d');
-          if (!context) throw new Error('Canvas rendering is unavailable.');
+          if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
           const audio = audioState.clips.length
             ? mixAnimationAudio(getAudioContext(), audioState, audioBuffersRef.current, totalMs)
             : null;
@@ -2847,7 +2842,7 @@ function AnimationStudio({
     } catch (error) {
       const message = error instanceof Error ? error.message : format === 'mp4'
         ? gt('The MP4 could not be encoded. Try a smaller canvas or another browser.')
-        : gt('The GIF could not be encoded. Try a smaller canvas or lower frame rate.');
+        : gt('The GIF could not be encoded. Try a smaller canvas or a lower frame rate.');
       setError(message);
       if (throwOnError) throw error instanceof Error ? error : new Error(message);
     } finally {
@@ -3383,7 +3378,7 @@ function AnimationStudio({
           <StudioToolbarGroup label='Project files, code, and export'>
             <StudioFileMenu sourceDisabled={animationSource === null} onSource={() => setSourceOpen(true)}
               project={{ disabled: exportProgress !== null || animationSource === null, open: applyStudioSource, prepare: prepareProjectFile, read: readAnimationProjectFile, workspaceLabel: 'Animation Studio' }}
-              sections={[{ items: [{ description: gt('Full-size PNG of the frame at the playhead.'), disabled: exportProgress !== null, icon: <ImageDown />, id: 'poster-frame', label: gt('Export poster frame'), onSelect: () => void handleExport('png') }], label: gt('Still') }]} />
+              sections={[{ items: [{ description: gt('Saves the frame at the playhead as a full-size PNG.'), disabled: exportProgress !== null, icon: <ImageDown />, id: 'poster-frame', label: gt('Export poster frame'), onSelect: () => void handleExport('png') }], label: gt('Still') }]} />
             {lastExport ? <ExportPreview asset={lastExport} className='hidden xl:inline-flex' /> : null}
             <Button
               disabled={exportProgress !== null}
@@ -3407,7 +3402,6 @@ function AnimationStudio({
           </StudioToolbarGroup>
           </>
         )}
-        metadata={embedded ? undefined : <T>Studio / Motion</T>}
         title={<T>Animation</T>}
         toolId='animation'
       />}

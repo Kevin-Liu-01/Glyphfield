@@ -107,7 +107,7 @@ function loadImage(dataUrl: string): Promise<HTMLImageElement> {
 }
 
 export async function convertAssetFile(file: File, maxDimension = 2048): Promise<ConvertedAsset> {
-  if (!isConvertibleAsset(file)) throw new TypeError('Choose an SVG, PNG, JPG, WebP, GIF, AVIF, or BMP image.');
+  if (!isConvertibleAsset(file)) throw new TypeError('Choose an SVG, PNG, JPG, WebP, GIF, AVIF or BMP image.');
   if (file.size > CONVERTED_ASSET_MAX_BYTES) throw new RangeError('Keep source assets under 25 MB.');
   const targetSize = Math.max(256, Math.min(4096, Math.round(maxDimension)));
   const [originalDataUrl, source] = await Promise.all([

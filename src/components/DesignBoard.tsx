@@ -91,16 +91,16 @@ const BOARD_OPTIONS: ReadonlyArray<{ label: string; value: MoodboardComposition 
   { label: 'Showcase · application collage · 16:9', value: 'showcase' },
   { label: 'Campaign · launch in market · 16:9', value: 'campaign' },
   { label: 'System · foundations review · 4:5', value: 'system' },
-  { label: 'Specimen · type and colour · 4:5', value: 'specimen' },
-  { label: 'Catalog · complete contact sheet · 2:3', value: 'catalog' },
+  { label: 'Specimen · type and color · 4:5', value: 'specimen' },
+  { label: 'Catalog · contact sheet · 2:3', value: 'catalog' },
 ];
 
 const BOARD_DESCRIPTIONS: Record<MoodboardComposition, string> = {
-  campaign: 'The identity in market: key visual, billboard, poster and social series, email, badge, and site.',
-  catalog: 'Every tile, eligible source asset, and generated application in one complete review board.',
-  showcase: 'A presentation collage of the key visual, applications, type, colour, imagery, and voice.',
-  specimen: 'Display and text faces, the type scale, character set, colour proportions, contrast pairs, and tonal ramps.',
-  system: 'Logo, concept, type scale, colour, device construction, imagery, voice, motion, and proof for review.',
+  campaign: 'The identity in market: key visual, billboard, poster and social series, email, badge and site.',
+  catalog: 'Every tile, source asset and generated application on one review board.',
+  showcase: 'A presentation collage of the key visual, applications, type, color, imagery and voice.',
+  specimen: 'Display and text faces, the type scale, the character set, color proportions, contrast pairs and tonal ramps.',
+  system: 'Logo, concept, type scale, color, device construction, imagery, voice, motion and proof for review.',
 };
 
 const COPY_FIELD_LABELS: Record<MoodboardCopyField, string> = { body: 'Body', caption: 'Caption', headline: 'Headline' };
@@ -397,7 +397,7 @@ export default function DesignBoard({
     const nextComposition = sourceString(next, 'composition', composition);
     const nextPreset = sourceString(next, 'exportPresetId', exportPresetId);
     if (!isMoodboardComposition(nextComposition)) {
-      throw new TypeError('Composition must be showcase, campaign, system, specimen, or catalog.');
+      throw new TypeError('Composition must be showcase, campaign, system, specimen or catalog.');
     }
     if (!MOODBOARD_EXPORT_PRESETS.some(({ id }) => id === nextPreset)) {
       throw new TypeError('Export preset does not exist.');
@@ -503,7 +503,7 @@ export default function DesignBoard({
                 { id: 'svg', label: 'Export SVG', description: 'Vector board with embedded fonts and images.', icon: <FileImage />, onSelect: () => { void exportVector(); } },
               ] },
               { label: 'Brand data', items: [
-                { id: 'identity', label: 'Download identity JSON', description: 'Shared brand settings, not the rendered board.', icon: <FileJson />, onSelect: exportIdentity },
+                { id: 'identity', label: 'Download identity JSON', description: 'The brand identity this board is built from.', icon: <FileJson />, onSelect: exportIdentity },
               ] },
             ]} />
             <ExportPreview asset={lastExport} />
@@ -527,9 +527,6 @@ export default function DesignBoard({
               </div>
               <div className='min-w-0'>
                 <p className='truncate text-sm font-semibold'>{identity.name}</p>
-                <p className='font-mono text-xs text-muted-foreground'>
-                  {identity.kind === 'template' ? 'TEMPLATE / DUPLICATE TO START' : identity.kind === 'example' ? 'EXAMPLE / REPO AUDIT' : 'LOCAL / EDITABLE'}
-                </p>
               </div>
             </div>
           </section>
@@ -573,7 +570,7 @@ export default function DesignBoard({
                 );
               })}
             </ol>
-            <p className='text-xs leading-5 text-muted-foreground'><T>Drag tiles on the board to reorder. Select a tile, then click its text to edit in place.</T></p>
+            <p className='text-xs leading-5 text-muted-foreground'><T>Drag tiles on the board to reorder them.</T></p>
           </LabInspectorSection>
 
           {selectedTile ? (
@@ -604,17 +601,16 @@ export default function DesignBoard({
                 <span><T>Custom width</T></span>
                 <div className='flex items-center gap-2'>
                   <input aria-label='Custom width' className='h-9 min-w-0 flex-1 rounded-md border border-input bg-background px-2 font-mono text-sm outline-none focus:border-foreground' max={4800} min={800} onChange={(event) => setCustomWidth(finiteInputValue(event.currentTarget, customWidth))} step={100} type='number' value={customWidth} />
-                  <span className='font-mono text-xs text-muted-foreground'>PX</span>
+                  <span className='font-mono text-xs text-muted-foreground'>px</span>
                 </div>
               </label>
             ) : null}
             <div className='border border-border bg-muted/50 p-3'>
-              <p className='font-mono text-xs font-semibold'>{raster.width} × {raster.height} PX</p>
+              <p className='font-mono text-xs font-semibold'>{raster.width} × {raster.height} px</p>
               <p className='mt-1 font-mono text-[10px] text-muted-foreground'>
-                PNG / {((raster.width * raster.height) / 1_000_000).toFixed(1)} MP / {MOODBOARD_ASPECT_LABELS[composition]} · {exportDimensions.width} px layout at {raster.pixelRatio.toFixed(raster.pixelRatio % 1 ? 1 : 0)}×
+                PNG · {((raster.width * raster.height) / 1_000_000).toFixed(1)} MP · {MOODBOARD_ASPECT_LABELS[composition]} · {exportDimensions.width} px layout at {raster.pixelRatio.toFixed(raster.pixelRatio % 1 ? 1 : 0)}×
               </p>
             </div>
-            <p className='text-xs text-muted-foreground'>{boardAssets.length} eligible assets · screenshot captures excluded</p>
           </LabInspectorSection>
 
           <LabInspectorSection defaultExpanded={false} meta={`${identity.applications.length}`} title={<T>Generated applications</T>}>
@@ -673,7 +669,7 @@ export default function DesignBoard({
       </div>
       {sourceOpen ? (
         <SourceCodeDrawer
-          format='JSON · moodboard boards, tiles, and export'
+          format='JSON · moodboard boards, tiles and export'
           onApply={applySource}
           onClose={() => setSourceOpen(false)}
           source={readSource()}

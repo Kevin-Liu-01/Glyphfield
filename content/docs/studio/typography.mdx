@@ -4,12 +4,11 @@ description: Edit the brand type system with four roles, a modular scale and var
 icon: Type
 ---
 
-Typography (tool ID `typography`) is the Glyphfield Studio tool that edits the active brand identity's four type roles (Display, Body, Accent and Code) and its modular type scale. Changes write to the identity as pending changes. Select **Save changes** in the save notice to keep them, or switch to Brand identity and call `identity.save`.
+Typography edits the active brand identity's four type roles and its modular type scale. Its tool ID is `typography`. The roles are Display, Body, Accent and Code. Changes write to the identity as pending changes. Select **Save changes** in the save notice to keep them, or switch to Brand identity and call `identity.save`.
 
 <DocsMedia
   alt='General Translation typography with the role library, the live specimen and the inspector'
-  caption='The specimen view: type in the brand faces at production scale'
-  meta='Specimen · scale · pairing · wrap · fonts'
+  caption='The Specimen view with type in the brand faces'
   src='/screenshots/studio-gt-typography-light-2026.webp'
 />
 
@@ -30,10 +29,10 @@ The inspector edits the selected role:
 
 | Section | Controls |
 | --- | --- |
-| **Typeface** | **Font family** (a stored font file or an upright font Glyphfield ships, such as any Katagami member; choosing a shipped font stores it with the identity), **Preview size** (10 px up to 44 for Display, 30 for Body, 36 for Accent and 24 for Code), **Weight** (100–550 in steps of 25), **Line height** (0.7–2) and **Tracking** (−8 to 12 px). Dragging a slider previews live, and releasing commits the change. |
-| **Variable axes** | The axes read from the font file. When the font has an optical size axis (`opsz`), **Size optical axis automatically** keeps optical sizing automatic. Turn it off to set a fixed **Optical size**. When the font has a slant axis (`slnt`), **Slant** sets the angle. A font without these axes says so. |
-| **Type scale** | **Base size** (10–24 px), **Named ratio** (Minor second, Major second, Minor third, Major third, Perfect fourth, Augmented fourth, Perfect fifth or Golden ratio), **Ratio** (1.067–1.8) and the scale step of the selected role |
-| **Specimen** | **Sample text**, alignment (Left or Center) and **Measure** (30–90 characters) |
+| **Typeface** | **Font family** lists the stored font files and the upright fonts Glyphfield ships, such as every Katagami member. Choosing a shipped font stores it with the identity. **Preview size** runs from 10 px up to 44 for Display, 30 for Body, 36 for Accent and 24 for Code. **Weight** runs from 100 to 550 in steps of 25, **Line height** from 0.7 to 2 and **Tracking** from −8 to 12 px. Dragging a slider previews live, and releasing commits the change. |
+| **Variable axes** | The axes read from the font file. When the font has an `opsz` optical size axis, **Match optical size to font size** sets the optical size from the font size. Turn it off to set a fixed **Optical size**. When the font has an `slnt` slant axis, **Slant** sets the angle. A font without these axes says so. |
+| **Type scale** | **Base size** (10 to 24 px), **Named ratio** (Minor second, Major second, Minor third, Major third, Perfect fourth, Augmented fourth, Perfect fifth or Golden ratio), **Ratio** (1.067 to 1.8) and the scale step of the selected role |
+| **Specimen** | **Sample text**, alignment (Left or Center) and **Measure** (30 to 90 characters) |
 | **Role guidance** | The guidance below for the current roles, and **Apply recommended tracking** |
 | **Type tokens** | The type section of the brand tokens as CSS variables, a Tailwind v4 theme or DTCG JSON, with **Copy type tokens** |
 
@@ -41,7 +40,7 @@ The axes are read in the browser. A WOFF2 file needs a browser that can decode B
 
 ## Modular scale
 
-Each size is `basePx × ratio^step` across nine steps. The default is a 16 px base and a 1.25 ratio. The steps are caption (−2), small (−1), body (0), lead (1), h4 (2), h3 (3), h2 (4), h1 (5) and display (6). The named ratios run from the minor second (1.067) to the golden ratio (1.618). By default Display is set at `display`, Body at `body`, Accent at `lead` and Code at `small`. Any role can move to another step, which is stored in `typeScale.roleSteps`. The Scale view shows every step at its size with the roles set on it. Select a step to set the selected role there, or pick a ratio from the chips.
+Each size is `basePx × ratio^step` across nine steps. The default is a 16 px base and a 1.25 ratio. The steps run from −2 to 6: caption, small, body, lead, h4, h3, h2, h1 and display. Body is step 0. The named ratios run from the minor second at 1.067 to the golden ratio at 1.618. By default Display is set at `display`, Body at `body`, Accent at `lead` and Code at `small`. Any role can move to another step, which is stored in `typeScale.roleSteps`. The Scale view shows every step at its size with the roles set on it. Select a step to set the selected role there, or pick a ratio from the chips.
 
 ## Guidance
 
@@ -49,9 +48,9 @@ Typography checks every role at its scale size. Display sizes are 28 px and larg
 
 | Check | Rule |
 | --- | --- |
-| Leading | The recommended range is 0.95–1.15 for display sizes and 1.4–1.7 for text. A warning starts below 0.85 or above 1.25 for display sizes, and below 1.35 or above 1.8 for text. |
+| Leading | The recommended range is 0.95 to 1.15 for display sizes and 1.4 to 1.7 for text. A warning starts below 0.85 or above 1.25 for display sizes, and below 1.35 or above 1.8 for text. |
 | Tracking | Display sizes take slight negative tracking, −0.01 to −0.025 em. A warning starts below −0.035 em or at any positive value, and a note appears above −0.005 em. Text sizes use 0, with a warning beyond ±0.01 em. Code is flagged below −0.005 em. |
-| Measure | 45–75 characters per line for body text |
+| Measure | 45 to 75 characters per line for body text |
 | Scale | Warnings for a base below 14 px or a Display role less than 1.5 times the body size. Notes for a ratio below 1.125 or above 1.5. |
 | Weight | Body text below weight 300 |
 
@@ -69,7 +68,7 @@ Typography checks every role at its scale size. Display sizes are 28 px and larg
 
 ## Browser API
 
-The Browser API (`window.glyphfield.studio`) exposes these actions while Typography is the active tool:
+The Browser API at `window.glyphfield.studio` exposes these actions while Typography is the active tool:
 
 | Action | Input | Output |
 | --- | --- | --- |
@@ -92,7 +91,7 @@ The Browser API (`window.glyphfield.studio`) exposes these actions while Typogra
 }
 ```
 
-Roles merge by `role`. The source can set `family`, `fontId`, `weight`, `lineHeight`, `letterSpacing`, `usage`, `opticalSize` and `slant`. Fields the source omits keep their current values. Other fields of the identity's role are kept, and roles the identity does not have are ignored. `opticalSize` is 6–144 and `slant` is −20 to 20. `opticalSize: null` and `slant: null` remove a fixed axis. `typeScale.basePx` must be 10–24 and `typeScale.ratio` 1.067–1.8. A version 1 source (`{ typography: [...] }`) still applies and leaves the scale and specimen unchanged.
+Roles merge by `role`. The source can set `family`, `fontId`, `weight`, `lineHeight`, `letterSpacing`, `usage`, `opticalSize` and `slant`. Fields the source omits keep their current values. Other fields of the identity's role are kept, and roles the identity does not have are ignored. `opticalSize` is 6 to 144 and `slant` is −20 to 20. `opticalSize: null` and `slant: null` remove a fixed axis. `typeScale.basePx` must be 10 to 24 and `typeScale.ratio` 1.067 to 1.8. A version 1 source in the form `{ typography: [...] }` still applies and leaves the scale and specimen unchanged.
 
 ## Kerning and type tokens
 

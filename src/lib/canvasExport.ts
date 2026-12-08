@@ -264,7 +264,7 @@ export async function exportCanvasDocumentStill({
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext('2d');
-  if (!context) throw new Error('Canvas rendering is unavailable.');
+  if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
   const report = renderCanvasDocumentPage({
     context,
     document: canvasDocument,
@@ -295,7 +295,7 @@ export async function encodeCanvasGif({
   renderFrame,
 }: GifExportOptions): Promise<Blob> {
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  if (!context) throw new Error('Canvas rendering is unavailable.');
+  if (!context) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
   const outputFrames = buildMotionFrames(durationMs, fps);
   const frameDurationMs = outputFrames[0]!.durationMs;
   const overlapFrames = loopMode === 'seamless'

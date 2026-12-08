@@ -240,10 +240,10 @@ export function applyLottieEdits(document: LottieDocument, edits: LottieEdits): 
 
 function normalizeColorMap(value: unknown): Record<string, string> {
   if (value === undefined) return {};
-  if (!isRecord(value)) throw new TypeError('edits.colorMap must map #RRGGBB colours to replacements.');
+  if (!isRecord(value)) throw new TypeError('edits.colorMap must map #RRGGBB colors to replacements.');
   return Object.fromEntries(Object.entries(value).map(([from, to]) => {
     if (typeof to !== 'string' || !/^#?[0-9a-f]{6}$/i.test(from) || !/^#?[0-9a-f]{6}$/i.test(to)) {
-      throw new TypeError(`edits.colorMap.${from} must be a #RRGGBB colour.`);
+      throw new TypeError(`edits.colorMap.${from} must be a #RRGGBB color.`);
     }
     return [normalizeHex(from), normalizeHex(to)];
   }));

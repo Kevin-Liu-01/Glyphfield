@@ -251,7 +251,7 @@ export default function MarketingOpenSourceWorkbench({
           <MitLogo />
           <footer>
             <i><Image alt='' aria-hidden='true' height={32} src={markPath} width={32} /></i>
-            <p><T>Studio source, agent API, and</T><br /><T>portable artifact schema.</T></p>
+            <p><T>Use, change and share</T><br /><T>the code under MIT terms.</T></p>
           </footer>
         </div>
       </div>

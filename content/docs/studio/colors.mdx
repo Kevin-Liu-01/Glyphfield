@@ -4,12 +4,11 @@ description: Edit the brand palette as a color system with OKLCH scales, light a
 icon: Palette
 ---
 
-Color tokens (tool ID `colors`) is the Glyphfield Studio tool that edits the active brand identity's palette and everything derived from it. Changes write to the identity as pending changes, as they do in Typography and Brand identity. Select **Save changes** in the save notice to keep them, or switch to Brand identity and call `identity.save`. Every other tool reads the result, including the brand kit, the Component library and the Brand book.
+Color tokens edits the active brand identity's palette and everything derived from it. Its tool ID is `colors`. Changes write to the identity as pending changes, as they do in Typography and Brand identity. Select **Save changes** in the save notice to keep them, or switch to Brand identity and call `identity.save`. Every other tool reads the result, including the brand kit, the Component library and the Brand book.
 
 <DocsMedia
-  alt='General Translation color tokens with the palette, the live token proof and the inspector'
-  caption='The palette view: the selected color as a surface with its logo and action'
-  meta='Palette · roles · scales · contrast · vision · proportion'
+  alt='General Translation color tokens with the palette, the selected color and the inspector'
+  caption='The Palette view with the selected color as a surface'
   src='/screenshots/studio-gt-colors-light-2026.webp'
 />
 
@@ -30,12 +29,12 @@ The inspector edits the selected color:
 
 | Section | Controls |
 | --- | --- |
-| **Color** | **Exact color**, the shared color control (HEX, OKLCH, hue and opacity), plus **Lightness** (0–100%), **Chroma** (0–0.4) and **Hue** (0–360°). Dragging previews live, and releasing commits one undo step. |
+| **Color** | **Exact color**, the shared color control (HEX, OKLCH, hue and opacity), plus **Lightness** (0 to 100%), **Chroma** (0 to 0.4) and **Hue** (0 to 360°). Dragging previews live, and releasing commits one undo step. |
 | **Token** | **Name**, **Role**, the stable ID and **Remove color** |
-| **Share of layout** | **Proportion** (0–100%) |
-| **Tint and shade scale** | **Lightest step** (50–100%, default 97.5%), **Darkest step** (0–50%, default 22%), **Scale chroma** (0–200%, default 100%), **Hue shift** (−90° to 90°, default 0), **Keep the exact brand value as a step** (on by default) and **Reset scale** |
+| **Share of layout** | **Proportion** (0 to 100%) |
+| **Tint and shade scale** | **Lightest step** (50 to 100%, default 97.5%), **Darkest step** (0 to 50%, default 22%), **Scale chroma** (0 to 200%, default 100%), **Hue shift** (−90° to 90°, default 0), **Keep the exact brand value as a step** (on by default) and **Reset scale** |
 | **Contrast check** | **Contrast color** picks another palette color. The result shows the WCAG verdict and the APCA Lc value. |
-| **Semantic role** | Shown when a role is selected in the Roles view. For each mode, a color and a step (**Brand value** or 50–950). `Derive <role> from the palette` clears the override. |
+| **Semantic role** | Shown when a role is selected in the Roles view. For each mode, a color and a step (**Brand value** or 50 to 950). `Derive <role> from the palette` clears the override. |
 | **Export tokens** | The token preview in the format chosen in **Token format**, with **Copy these tokens** |
 
 **Undo color** restores the previous state, up to 40 steps.
@@ -77,17 +76,17 @@ The Roles view checks every text role against its background at 4.5:1, and `prim
 
 ## Contrast and pairings
 
-Select a matrix cell to approve that pair for text. Approved pairs are the identity's `colorPairings`. A pair at 4.5:1 or more records level `AA`, a pair from 3:1 to 4.5:1 records `AA-large`, and a pair below 3:1 cannot be approved. Until you approve a pair, **Approved pairings** lists the brand's default pairs, and the first change turns them into declared pairings. Each approved pair has an editable usage, its live ratio, a remove button and, when the colors no longer reach the level, **Fix**. **Fix** changes the foreground color's HEX value. **Contrast metric** switches the matrix between **WCAG 2** and **APCA**. WCAG cells show AAA, AA, AA18 (large text only) or a dash. The brand health audit and the Brand book read the same pairings.
+Select a matrix cell to approve that pair for text. Approved pairs are the identity's `colorPairings`. A pair at 4.5:1 or more records level `AA`, a pair from 3:1 to 4.5:1 records `AA-large`, and a pair below 3:1 cannot be approved. Until you approve a pair, **Approved pairings** lists the brand's default pairs, and the first change turns them into declared pairings. Each approved pair has an editable usage, its live ratio, a remove button and, when the colors no longer reach the level, **Fix**. **Fix** changes the foreground color's HEX value. **Contrast metric** switches the matrix between **WCAG 2** and **APCA**. WCAG cells show AAA, AA, AA18 or a dash. AA18 passes for large text only. The brand health audit and the Brand book read the same pairings.
 
 APCA Lc uses APCA-W3 0.0.98G-4g. The matrix labels |Lc| of 75 or more as Body, 60 or more as Text, 45 or more as Large and 30 or more as Spot.
 
 ## Proportion
 
-Proportion is the share of a layout that each color covers. The check passes when the shares total 90–110%, the dominant color covers at least 45% and `emphasis` covers 20% or less. With **Keep the total at 100%** on, moving one slider rescales the others. **Apply 60 / 30 / 10** sets paper to 60, ink to 30, emphasis to 10 and every other color to 0.
+Proportion is the share of a layout that each color covers. The check passes when the shares total 90 to 110%, the dominant color covers at least 45% and `emphasis` covers 20% or less. With **Keep the total at 100%** on, moving one slider rescales the others. **Apply 60 / 30 / 10** sets paper to 60, ink to 30, emphasis to 10 and every other color to 0.
 
 ## Vision
 
-The Vision view simulates typical vision, protanopia, deuteranopia, tritanopia and achromatopsia with the Machado (2009) model at full severity. It lists the pairs that nearly merge: pairs whose OKLab distance falls below 0.06 under the simulation although they are at least 0.096 apart in typical vision.
+The Vision view simulates typical vision, protanopia, deuteranopia, tritanopia and achromatopsia with the 2009 Machado model at full severity. It lists the pairs that nearly merge. These are pairs whose OKLab distance falls below 0.06 under the simulation although they are at least 0.096 apart in typical vision.
 
 ## Tokens
 
@@ -104,7 +103,7 @@ The CSS variables, Tailwind and DTCG output come from the same serializers as th
 
 ## Browser API
 
-The Browser API (`window.glyphfield.studio`) exposes these actions while Color tokens is the active tool:
+The Browser API at `window.glyphfield.studio` exposes these actions while Color tokens is the active tool:
 
 | Action | Input | Output |
 | --- | --- | --- |
@@ -132,7 +131,7 @@ Changes made through actions are pending identity changes. `identity.save` is av
 }
 ```
 
-`colors` is the whole palette in order. Scale settings must stay within `chroma` 0–200, `darkest` 0–0.5, `hueShift` −90 to 90 and `lightest` 0.5–1. Omitting `colorPairings` or `colorSystem` keeps the current values and drops references to removed colors. Version 1 sources (`{ colors: [{ hex, id, name, opacity, role }] }`) still apply. A field missing from a version 1 color keeps the value of the color at the same index. Opacity is a setting of this tool and is not stored in the identity.
+`colors` is the whole palette in order. Scale settings must stay within `chroma` 0 to 200, `darkest` 0 to 0.5, `hueShift` −90 to 90 and `lightest` 0.5 to 1. Omitting `colorPairings` or `colorSystem` keeps the current values and drops references to removed colors. Version 1 sources in the form `{ colors: [{ hex, id, name, opacity, role }] }` still apply. A field missing from a version 1 color keeps the value of the color at the same index. Opacity is a setting of this tool and is not stored in the identity.
 
 Earlier versions of this tool kept edited colors in a separate draft that did not reach the brand. When such a draft exists and differs from the brand, the tool offers **Apply earlier edits** and **Discard**.
 

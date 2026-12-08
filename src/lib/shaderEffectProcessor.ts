@@ -38,7 +38,7 @@ export async function createShaderEffectProcessor(effectId: string): Promise<Sha
   const gpu = document.createElement('canvas');
   const output = document.createElement('canvas');
   const outputContext = output.getContext('2d');
-  if (!outputContext) throw new Error('Canvas rendering is unavailable.');
+  if (!outputContext) throw new Error('Canvas rendering is unavailable. Try a smaller canvas or another browser.');
   let adapter: Awaited<ReturnType<typeof createShaderEffectsRenderer>> | null = null;
   let size = '';
   let lastTime = 0;

@@ -7,7 +7,7 @@ import { useRef, useState } from 'react';
 import { copyTextToClipboard } from '@/lib/clipboard';
 
 const AGENT_STUDIO_PROMPT =
-  'Use Glyphfield Studio to create the requested brand artifact. Start at /studio, read /llms.txt and /docs/agents, inspect the active brand identity before editing, and use its approved logos, fonts, colors, assets, motion, and export settings. Preserve the target aspect ratio, export at high quality, and return a concise summary of the changes with the artifact path.';
+  'Use Glyphfield Studio to make the brand file I ask for. Start at /studio and read /llms.txt and /docs/agents. Read the active brand identity before you edit, and use its logos, fonts, colors, assets, motion and export settings. Keep the target aspect ratio, export at the highest quality, and reply with a short summary of the changes and the file path.';
 
 export default function MarketingCopyPromptButton() {
   const [copied, setCopied] = useState(false);
@@ -35,7 +35,7 @@ export default function MarketingCopyPromptButton() {
       type='button'
     >
       {copied ? <Check aria-hidden='true' /> : <Copy aria-hidden='true' />}
-      <span aria-live='polite'>{copied ? <T>Copied</T> : copyFailed ? <T>Try copy again</T> : <T>Copy prompt</T>}</span>
+      <span aria-live='polite'>{copied ? <T>Copied</T> : copyFailed ? <T>Try Again</T> : <T>Copy Prompt</T>}</span>
     </button>
   );
 }

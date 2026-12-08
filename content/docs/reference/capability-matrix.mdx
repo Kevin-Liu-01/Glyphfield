@@ -1,10 +1,10 @@
 ---
 title: Capability matrix
-description: Compare what each Studio tool offers, with its JSON source document, Browser API actions, export formats and HTTP generation routes, in one table.
+description: Compare each Studio tool's JSON source document, Browser API actions, export formats and HTTP generation routes in one table.
 icon: TableProperties
 ---
 
-Every Studio tool has a JSON source document, accessible controls that the Browser API (`window.glyphfield.studio`) can operate through `controls()`, `activate()` and `set()`, and its own Browser API actions. `describe().capabilities` returns this record for the active tool, and `/api/labs` returns it for every tool.
+Every Studio tool has a JSON source document, its own Browser API actions and accessible controls. The Browser API, `window.glyphfield.studio`, operates those controls through `controls()`, `activate()` and `set()`. `describe().capabilities` returns this record for the active tool, and `/api/labs` returns it for every tool.
 
 ## Tools
 
@@ -12,14 +12,14 @@ Every Studio tool has a JSON source document, accessible controls that the Brows
 | --- | --- | --- | --- | --- | --- |
 | [Brand identity](/docs/studio/brand-settings) | `identity` | Complete `BrandIdentity` | `identity.*` (12) | Identity JSON. Brand kit as ZIP, DTCG, CSS, Tailwind v4, `brand.md` or logo ZIP | `/api/identities`, `/api/brand/validate`, `/api/brand/kit` |
 | [Brand elements](/docs/studio/brand-elements) | `brand-elements` | `glyphfield.brand-element` version 2 | `brand-element.export.*` (3) | PNG at 1× or 2× the element size, HTML email, JSON brief | `/api/elements`, `element-brief` |
-| [Moodboard](/docs/studio/moodboards) | `design-board` | `glyphfield.moodboard` version 2 | `moodboard.export.*` (3) | PNG up to 4800 px wide (Catalog at Ultra is 4800 × 7200), SVG, identity JSON | None |
+| [Moodboard](/docs/studio/moodboards) | `design-board` | `glyphfield.moodboard` version 2 | `moodboard.export.*` (3) | PNG up to 4800 px wide, SVG, identity JSON. Catalog at Ultra exports 4800 × 7200 | None |
 | [Brand book](/docs/studio/brand-book) | `brand-book` | `glyphfield.brand-book` version 1 | `brand-book.print` | PDF through the print dialog, one 16 × 10 in page per sheet | None |
 | [Animation](/docs/studio/animation) | `animation` | CanvasDocument schema 2 with `metadata.animation` | `animation.*` (12) | GIF, MP4 with audio, PNG poster, project file | None |
 | [Lottie](/docs/studio/lottie) | `lottie` | CanvasDocument schema 2 with `metadata.studio` | `lottie.*` (9) | PNG frame, GIF at 25 FPS, MP4 at 30 FPS, edited JSON or the `.lottie` archive | None |
 | [Design Lab](/docs/studio/design-lab) | `material` | CanvasDocument schema 2 with Design Lab source version 4 | `design.*` (30) | PNG, JPG, GIF, MP4, shader-sequence GIF and MP4, project file | `design-sequence` |
 | [Color tokens](/docs/studio/colors) | `colors` | Version 2: palette, `colorPairings`, `colorSystem` | `colors.*` (8) | OKLCH CSS, CSS variables, Tailwind v4 or DTCG, returned or copied to the clipboard | Through `/api/brand/kit` |
 | [Typography](/docs/studio/typography) | `typography` | Version 2: roles, `typeScale`, specimen settings | `typography.*` (5) | CSS, Tailwind v4 or DTCG type tokens, returned or copied to the clipboard | Through `/api/brand/kit` |
-| [OpenGraph](/docs/studio/opengraph) | `opengraph` | Expression document (CanvasDocument schema 2, expression source version 2) | `opengraph.*` (15) | PNG at 2×, SVG | `template: opengraph`, `background` |
+| [OpenGraph](/docs/studio/opengraph) | `opengraph` | Expression document, which is CanvasDocument schema 2 with expression source version 2 | `opengraph.*` (15) | PNG at 2×, SVG | `template: opengraph`, `background` |
 | [Terminal card](/docs/studio/terminal-card) | `terminal` | Expression document | `terminal.*` (19) | PNG at 2×, SVG | `template: terminal` |
 | [Partnership lockup](/docs/studio/partnership-lockup) | `partnership` | Expression document | `partnership.*` (18) | PNG at 2×, SVG | `template: partnership` |
 | [Blog cover](/docs/studio/blog-cover) | `blog` | Expression document | `blog.*` (15) | PNG at 2×, SVG | `template: blog` |
@@ -28,7 +28,7 @@ Every Studio tool has a JSON source document, accessible controls that the Brows
 
 The action counts leave out the six standard actions that every tool has: `source.read`, `source.apply`, `controls.list`, `control.activate`, `control.set` and `artifact.download`. [Studio Browser API](/docs/reference/browser-api) lists every action. The 2× PNG exports of the expression tools are capped at 4800 px on the longest edge.
 
-The [Shader Library](/docs/studio/shader-library) is a shared material browser and is not a tool of its own. Design Lab, Animation, Lottie and the expression tools use it, and `/api/materials` publishes it. Deterministic [tactile backgrounds](/docs/studio/logo-background) come from `POST /api/generate` with `kind: "background"`.
+The [shader library](/docs/studio/shader-library) is a shared material browser and is not a tool of its own. Design Lab, Animation, Lottie and the expression tools use it, and `/api/materials` publishes it. [Tactile backgrounds](/docs/studio/logo-background) come from `POST /api/generate` with `kind: "background"`.
 
 ## Output formats
 
@@ -39,12 +39,12 @@ The [Shader Library](/docs/studio/shader-library) is a shared material browser a
 | JPG | Design Lab | Opaque still composited over the artboard background |
 | GIF | Design Lab, Animation, Lottie | Palette-based motion without audio. Design Lab offers **Blended loop** or **Raw motion** |
 | MP4 | Design Lab, Animation, Lottie | Encoded in the browser with H.264 tried first. Animation mixes in its audio |
-| PDF | Brand book (print dialog), Slide templates (deck) | Brand book prints 16 × 10 in pages. Slide PDFs embed each page as a 2× image |
-| HTML | Brand elements email elements | 600 px table layout with inlined styles |
+| PDF | Brand book through the print dialog, Slide templates as a deck | Brand book prints 16 × 10 in pages. Slide PDFs embed each page as a 2× image |
+| HTML | Email templates in Brand elements | 600 px table layout with inlined styles |
 | JSON | Brand identity, element briefs, project files, tool source, Lottie | Keep the schema versions, IDs and unknown fields |
 | ZIP | Brand kit, logo pack | Stored without compression |
 | `.lottie` | Lottie | The original archive |
-| CSS, Tailwind, DTCG, Markdown | Brand kit, Color tokens, Typography | Written by the shared brand token serializers |
+| CSS, Tailwind, DTCG, Markdown | Brand kit, Color tokens, Typography | The same token output from all three tools |
 | TSX, HTML with CSS | Component library | Generated component code |
 
 [Formats and portability](/docs/artifacts/formats-and-portability) explains each format in detail.
@@ -63,8 +63,8 @@ The [Shader Library](/docs/studio/shader-library) is a shared material browser a
 
 ## Interface choice
 
-- Use HTTP for deterministic artifacts that the generation contract fully describes, including batches.
+- Use HTTP for artifacts that the generation contract fully describes, including batches.
 - Use the Browser API for anything rendered with Canvas, WebGL or WebGPU, and for local files and browser codecs.
-- Combine them when HTTP should author a Design Lab document and the browser should render it.
+- Combine them when HTTP should build a Design Lab document and the browser should render it.
 
-[Choose the right interface](/docs/agents/choose-interface) compares the two in more detail.
+[Choose an agent interface](/docs/agents/choose-interface) compares the two in more detail.

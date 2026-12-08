@@ -58,10 +58,10 @@ const IDENTITY_CONTRACTS: Record<IdentitySection, object> = {
 };
 
 const BOOK_SECTION_NOTES: Record<BookSection, string> = {
-  Color: 'Core roles and approved pairings stay synchronized across every artifact.',
-  Foundations: 'The principles, promise, and strategy behind every brand decision.',
-  Logo: 'Primary marks, clear space, scale, and approved usage in one source.',
-  Typography: 'Display, body, accent, and multilingual type rules ready for production.',
+  Color: 'The core palette, its color roles and the text pairs that pass contrast.',
+  Foundations: 'The brand promise, its principles and the strategy behind them.',
+  Logo: 'The primary mark, its clear space, its smallest size and the uses to avoid.',
+  Typography: 'The display, body and accent faces, the type scale and multilingual type.',
 };
 
 const BOOK_PAGES: Record<BookSection, readonly { dark?: boolean; eyebrow: string; title: string }[]> = {
@@ -156,7 +156,7 @@ export function MarketingIdentityDemo() {
               <span>Typography</span><strong>Rasmus Inter</strong><small>Display</small><b>Rasmus Inter</b><small>Body / Accent</small>
             </div>
             <div className='marketing-mini-identity-panel marketing-mini-identity-panel--color'>
-              <span>Color system</span><div><i /><i /><i /><i /></div><strong>Core roles stay synchronized across every tool.</strong>
+              <span>Color system</span><div><i /><i /><i /><i /></div><strong>Every tool uses these four color roles.</strong>
             </div>
             <pre className='marketing-mini-identity-json' data-open={showJson ? 'true' : 'false'}><code>{identityJson}</code></pre>
           </div>
@@ -211,7 +211,7 @@ export function MarketingApplicationsDemo() {
       </MiniStudioBar>
       <div className='marketing-mini-book-body'>
         <nav aria-label='Brand book sections'>
-          <div><span><GtMark /></span><p><strong>General Translation</strong><small>Brand book / rev. 26</small></p></div>
+          <div><span><GtMark /></span><p><strong>General Translation</strong></p></div>
           {(Object.keys(BOOK_PAGES) as BookSection[]).map((label, index) => (
             <button aria-current={section === label ? 'page' : undefined} key={label} onClick={() => chooseSection(label)} type='button'>
               <span>{index}.0</span>{label}<small>{BOOK_PAGES[label].length.toString().padStart(2, '0')}</small>

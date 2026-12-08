@@ -1,6 +1,6 @@
 ---
 title: Download and use artifacts
-description: Export files from the Studio or the HTTP API, check that each file is complete, and use SVG, image, motion, JSON and Lottie output in your own projects.
+description: Export files from the Studio or the HTTP API, check that each one is complete and use the SVG, image, motion, JSON and Lottie output in your own projects.
 icon: PackageOpen
 ---
 
@@ -22,7 +22,7 @@ Set up the artifact, inspect the preview, then use the tool's export control.
 
 [Capability matrix](/docs/reference/capability-matrix) lists the same exports with their Browser API actions.
 
-To export from Design Lab, the layered composition tool, with the Browser API (`window.glyphfield.studio`):
+This example exports a GIF from Design Lab through the Browser API, `window.glyphfield.studio`:
 
 ```js
 const studio = window.glyphfield.studio;
@@ -106,7 +106,7 @@ Inline an SVG in a page only when you trust it and need its internal styling or 
 
 ## Use stills and motion
 
-- Use PNG for transparency and crisp flat graphics.
+- Use PNG for transparency and flat-color graphics.
 - Use JPG for smaller opaque images.
 - Use GIF when the destination requires it. Check the dimensions, palette banding, file size and the point where it loops.
 - Use MP4 for longer or higher-fidelity motion. Add captions or a transcript where needed, and check the audio.
@@ -114,7 +114,7 @@ Inline an SVG in a page only when you trust it and need its internal styling or 
 
 ## Use JSON and briefs
 
-An element brief is a production specification in JSON, and it contains no image. Store it next to the implementation when you need to trace the work back to its source. Treat a CanvasDocument or other tool source as editable state. Open or apply it in a compatible Studio version instead of rendering it from guessed fields.
+An element brief is a JSON specification of one brand element, and it contains no image. Store it next to the implementation when you need to trace the work back to its source. Treat a CanvasDocument or other tool source as editable state. Open or apply it in a compatible Studio version instead of rendering it from guessed fields.
 
 ## Handoff bundle
 

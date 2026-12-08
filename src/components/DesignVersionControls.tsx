@@ -355,7 +355,7 @@ function DesignVersionsPopover({
 
       {!activeDesign && !loading ? (
         <div className={styles.unsavedCallout}>
-          <span><strong>Autosaved draft</strong><small>Keep a named checkpoint.</small></span>
+          <span><strong>Autosaved draft</strong></span>
           <button aria-label={`Save ${itemLabel} checkpoint`} data-save-checkpoint disabled={saveDisabled} onClick={onSave} type='button'><Plus aria-hidden='true' />Save checkpoint</button>
         </div>
       ) : null}
@@ -455,7 +455,7 @@ function DesignVersionActions({
         disabled={disabled || !dirty}
         onClick={() => void onSave()}
         size='sm'
-        title={dirty ? 'Save a named checkpoint. Your working draft is autosaved separately.' : 'Current checkpoint is up to date. Your working draft is also autosaved.'}
+        title={dirty ? 'Save a named checkpoint. Your draft is also autosaved.' : 'This checkpoint is up to date. Your draft is also autosaved.'}
         type='button'
         variant={dirty ? 'default' : 'outline'}
       >
@@ -603,7 +603,7 @@ export function DesignVersionProvider({
   async function readCurrentSource(): Promise<{ source: string; revision: string }> {
     const value = prepareSource ? await prepareSource() : typeof source === 'function' ? source() : source;
     if (workspaceKeyRef.current !== workspaceStorageKey) throw new Error('The workspace changed before this design could be saved.');
-    if (value === null) throw new Error('Portable source is still being prepared.');
+    if (value === null) throw new Error('This design is not ready to save yet. Try again in a moment.');
     return typeof value === 'string' ? { source: value, revision: currentRevision } : value;
   }
 

@@ -88,7 +88,7 @@ describe('documentation responsive shell', () => {
     expect(docsRouteStyles).toMatch(/\.glyphfield-doc-description \{[\s\S]*?font-size: 16px;/);
     expect(docsRouteStyles).toMatch(/\.glyphfield-doc-page-meta \{[\s\S]*?border-bottom: 1px solid var\(--docs-line\);/);
     expect(docsPage.indexOf("className='glyphfield-doc-page-updated'")).toBeLessThan(docsPage.indexOf('<DocsPageActions'));
-    expect(docsPageActions).toContain('<T>Copy page</T>');
+    expect(docsPageActions).toContain('<T>Copy Page</T>');
     expect(docsPageActions).toContain("aria-label={gt('More ways to use this page')}");
     expect(docsRouteStyles).toMatch(/\.docs-page-actions \{[\s\S]*?gap: 0;[\s\S]*?overflow: hidden;[\s\S]*?border: 1px solid var\(--docs-line\);/);
     expect(docsRouteStyles).toContain('--fd-toc-width: 360px;');

@@ -10,7 +10,7 @@ Glyphfield is a free, open-source brand design studio that runs in your browser.
 
 ![Design Lab in the Glyphfield Studio, editing a General Translation artboard with a Gem Smoke shader](./public/screenshots/studio-gt-design-lab-light-2026.webp)
 
-A brand identity is one structured record. It holds the brand's name, logos, fonts, color palette, typography roles, voice, strategy and graphic device. Glyphfield is local-first: projects, uploaded files and saved designs are stored in your browser with localStorage and IndexedDB, and the Studio needs no account. The HTTP API processes generation requests in memory and does not store them.
+A brand identity is one structured record. It holds the brand's name, logos, fonts, color palette, typography roles, voice, strategy and graphic device. Glyphfield keeps your projects, uploaded files and saved designs in your browser, in localStorage and IndexedDB. The Studio needs no account. The HTTP API processes generation requests in memory and does not store them.
 
 ## Try it
 

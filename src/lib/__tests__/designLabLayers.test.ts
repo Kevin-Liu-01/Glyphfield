@@ -82,8 +82,8 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("gifLoop: 'seamless'");
     expect(designLab).toContain("loopMode: normalizedExportSettings.gifLoop");
     expect(designLab).toContain('onLoopReport: (report) => { loopReport = report; }');
-    expect(designLab.includes('frame overlap; not a native shader period')).toBe(true);
-    expect(exportPreview).toContain('Pixel-perfect loop verified');
+    expect(designLab.includes('frames crossfade into the first.')).toBe(true);
+    expect(exportPreview).toContain('The loop closes exactly');
     expect(studioStyles).toContain('.shader-export-loop-proof {');
   });
 
@@ -248,7 +248,7 @@ describe('Playground optional layers', () => {
     expect(designLab).toContain("<AppearanceFilteredContent");
     expect(designLab).toContain("kind={sticker ? 'sticker' : 'image'}");
     expect(designLab).toContain("<AssetConversionLibrary");
-    expect(designLab).toContain('SVG conversion & mark library');
+    expect(designLab).toContain('<span>Mark library</span>');
     expect(designLab).toContain("label='Font weight'");
     expect(designLab).toContain("aria-label='Italic text'");
     expect(designLab).toContain("aria-label='Underline text'");
@@ -453,7 +453,7 @@ describe('Design Lab image import and selection chrome', () => {
     expect(designLab).toContain("document.addEventListener('paste', handlePaste)");
     expect(designLab).toContain('fitImageLayerToCanvas({');
     expect(designLab).toContain("className='shader-lab-v2-dock-add-image'");
-    expect(designLab).toContain('Images keep their aspect ratio when added.');
+    expect(designLab).toContain('Each image is centered and fitted at its original aspect ratio.');
     expect(studioStyles).toContain('.shader-lab-v2-image-drop-overlay {');
   });
 

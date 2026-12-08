@@ -80,7 +80,7 @@ describe('Animation project files', () => {
 
   it('rejects wrong tools, empty/oversized files, corrupt data, and missing artboards', async () => {
     await expect(readAnimationProjectFile(new Blob([]))).rejects.toThrow('empty');
-    await expect(readAnimationProjectFile({ size: 129 * 1024 * 1024, text: vi.fn() })).rejects.toThrow('128 MB');
+    await expect(readAnimationProjectFile({ size: 129 * 1024 * 1024, text: vi.fn() })).rejects.toThrow('128 MiB');
     await expect(readAnimationProjectFile(new Blob(['{invalid']))).rejects.toThrow();
     await expect(prepareAnimationProjectFile(createCanvasDocument('a', 'gt', 'Design', 100, 100, []), undefined, async () => PNG)).rejects.toThrow('not an Animation');
     const document = fixture();

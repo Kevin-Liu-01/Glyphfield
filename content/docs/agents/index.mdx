@@ -4,11 +4,11 @@ description: Connect a language model or coding agent to Glyphfield through the 
 icon: Bot
 ---
 
-Glyphfield is an open-source brand design studio. It gives coding agents and language models three interfaces. The HTTP routes describe the product and generate files. The Studio Browser API (`window.glyphfield.studio`) operates the open Studio in a browser. The documentation is available as Markdown. An agent can read the whole product contract from these interfaces without parsing the application's JavaScript.
+Glyphfield is an open-source brand design studio. It gives coding agents and language models three interfaces. The HTTP routes describe the product and generate files. The Studio Browser API, `window.glyphfield.studio`, operates the open Studio in a browser. The documentation is available as Markdown. From these three, an agent can learn every tool, format and action without reading the application's JavaScript.
 
 <DocsMediaGrid>
-  <DocsMedia alt='Design Lab with shader library, composition canvas, inspector, and layer dock' caption='Design Lab in the browser' meta='Canvas · WebGL · source · export' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
-  <DocsMedia alt='Animation editor with sequence, timing, material, and output controls' caption='Animation editor' meta='Frames · audio · GIF · MP4' src='/screenshots/studio-gt-animation-dark-2026.webp' />
+  <DocsMedia alt='Design Lab with the shader library, a Gem Smoke artboard, the layer dock and the shader settings' caption='Design Lab with a Gem Smoke shader artboard' src='/screenshots/studio-gt-design-lab-dark-2026.webp' />
+  <DocsMedia alt='Animation editor with the scene list, a Korean text scene on the canvas and the timeline' caption='Animation with a multilingual welcome sequence' src='/screenshots/studio-gt-animation-dark-2026.webp' />
 </DocsMediaGrid>
 
 ## Discovery routes
@@ -20,14 +20,14 @@ Glyphfield is an open-source brand design studio. It gives coding agents and lan
 | `/docs/<path>.md` or `/api/docs/<path>` | One documentation page as processed Markdown |
 | `/api/agent` | The versioned agent manifest with policies, resources, the generation contract and the Browser API contract |
 | `/openapi.json` | The OpenAPI 3.1 document for the HTTP routes |
-| `/api/catalog` | Studio tools, resource URLs, and summaries of the shader and tactile surface libraries |
+| `/api/catalog` | Studio tools, resource URLs and summaries of the shader and tactile surface libraries |
 | `/api/labs` | Every Studio tool with its capabilities and agent access |
 | `/api/materials` | Every shader material and image effect with attribution, palettes, look presets and controls |
 | `/api/identities` | The nine built-in brand identities |
 | `/api/elements` | The brand element templates with their IDs, sizes and formats |
-| `/api/generate` | The generation contract (`GET`) and the generation endpoint (`POST`) |
-| `/api/brand/validate` | The BrandIdentity JSON Schema (`GET`) and stateless identity validation (`POST`). See [Brand setup with an agent](/docs/agents/brand-setup) |
-| `/api/brand/kit` | Brand kit token files and `brand.md` rendered from an identity (`POST`) |
+| `/api/generate` | `GET` returns the generation contract. `POST` returns the generated SVG or JSON |
+| `/api/brand/validate` | `GET` returns the BrandIdentity JSON Schema. `POST` validates an identity and stores nothing. See [Brand setup with an agent](/docs/agents/brand-setup) |
+| `/api/brand/kit` | `POST` renders brand kit token files and `brand.md` from an identity |
 | `/api/search?query=<text>` | Ranked documentation search results |
 | `/studio` | The browser workspace that registers the Browser API |
 | `skills/` in the repository | Five installable Agent Skills for composition, HTTP generation, Studio operation, export and brand setup |
@@ -36,7 +36,7 @@ Glyphfield is an open-source brand design studio. It gives coding agents and lan
 
 ### HTTP generation
 
-`POST /api/generate` returns template SVGs, background SVGs, element briefs and apply-ready Design Lab documents. The same request always returns the same result, and no browser is involved. See [Generation API](/docs/agents/generate).
+`POST /api/generate` returns template SVGs, background SVGs, element briefs and Design Lab documents to apply in the Studio. The same request always returns the same result, and no browser is involved. See [Generation API](/docs/agents/generate).
 
 ### Studio Browser API
 
@@ -44,9 +44,9 @@ Open `/studio` in a browser the agent controls when the result needs Canvas, Web
 
 ### Markdown documentation
 
-Read `/llms.txt` to route a task. Load `/llms-full.txt` for the complete product model, or one page as Markdown when the task needs only one topic. These routes and the human documentation come from the same MDX source.
+Read `/llms.txt` to route a task. Load `/llms-full.txt` for the complete documentation, or load one page as Markdown when the task needs only one topic. These routes and the human documentation come from the same MDX source.
 
-Use the smallest interface that can produce the requested artifact. The interfaces also combine: an HTTP `design-sequence` document is rendered and exported through the Browser API.
+Use the smallest interface that can produce the requested artifact. The interfaces also work together. For example, a `design-sequence` document from HTTP is rendered and exported through the Browser API.
 
 ## Agent workflow
 

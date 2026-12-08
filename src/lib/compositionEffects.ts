@@ -42,10 +42,10 @@ export const BAYER_8X8 = [
 ] as const;
 
 export const COMPOSITION_EFFECT_PRESETS: readonly CompositionEffectPreset[] = [
-  { description: 'Stable 8×8 ordered print texture', kind: 'bayer', label: 'Bayer' },
-  { description: 'Luminance rebuilt from glyph density', kind: 'ascii', label: 'ASCII' },
-  { description: 'Editorial dot-screen conversion', kind: 'halftone', label: 'Halftone' },
-  { description: 'Pixelated limited-tone color field', kind: 'posterize', label: 'Posterize' },
+  { description: '8×8 ordered dither', kind: 'bayer', label: 'Bayer' },
+  { description: 'Characters picked by brightness', kind: 'ascii', label: 'ASCII' },
+  { description: 'Dot screen', kind: 'halftone', label: 'Halftone' },
+  { description: 'Pixelated color in a few tones', kind: 'posterize', label: 'Posterize' },
 ];
 
 const ASCII_RAMP = [' ', '.', ':', '-', '=', '+', '*', '#', '%', '@'] as const;

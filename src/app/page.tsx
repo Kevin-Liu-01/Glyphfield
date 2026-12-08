@@ -42,6 +42,7 @@ import {
   DeferredOpenSourceWorkbench,
 } from '@/components/MarketingDeferredDemos';
 import { MarketingThemeShell, MarketingThemeToggle } from '@/components/MarketingTheme';
+import { GLYPHFIELD_AGENT_SKILLS } from '@/lib/agentApi';
 import { DEFAULT_LIVE_MATERIAL_SETTINGS, LIVE_MATERIAL_OPTIONS } from '@/lib/liveMaterials';
 import { PRODUCT_BRAND } from '@/lib/productBrand';
 import { HOME_DESCRIPTION, HOME_FAQS, HOME_TITLE, homeJsonLd, serializeJsonLd } from '@/lib/seo';
@@ -179,45 +180,45 @@ const FOOTER_DITHERING_SWIRL_SETTINGS = {
 
 const FEATURES = [
   {
-    description: 'Logo families, source assets, fonts, color roles, voice, and layout rules stay connected.',
+    description: 'Logos, fonts, colors, voice and layout rules are saved once and shared by every tool.',
     darkImage: '/screenshots/studio-gt-moodboard-dark-2026.png',
     icon: Palette,
-    label: 'Identity source',
+    label: 'Brand identity',
     lightImage: '/screenshots/studio-gt-moodboard-light-2026.png',
   },
   {
-    description: 'Compose moodboards, email, decks, product UI, editorial graphics, and physical pieces.',
+    description: 'Make moodboards, emails, decks, product screens, editorial graphics and print pieces.',
     darkImage: '/screenshots/studio-gt-brand-book-dark-2026.png',
     icon: Layers3,
-    label: 'Brand applications',
+    label: 'Brand elements',
     lightImage: '/screenshots/studio-gt-brand-book-light-2026.png',
   },
   {
-    description: 'Morph text, logos, images, and live backgrounds with editable curves and deterministic timing.',
+    description: 'Animate text, logos, images and live backgrounds with keyframes and easing curves.',
     darkImage: '/screenshots/studio-gt-animation-dark-2026.png',
     icon: Film,
-    label: 'Motion system',
+    label: 'Animation',
     lightImage: '/screenshots/studio-gt-animation-light-2026.png',
   },
   {
-    description: 'Use shader materials, grain, dither, gradients, grids, and image treatments behind any mark.',
+    description: 'Put live shaders, grain, dither and gradients behind any mark or image.',
     darkImage: '/screenshots/studio-gt-design-lab-dark-2026.png',
     icon: Sparkles,
-    label: 'Material lab',
+    label: 'Shader library',
     lightImage: '/screenshots/studio-gt-design-lab-light-2026.png',
   },
   {
-    description: 'Select, drag, resize, layer, add sticker treatments, and export from a direct-manipulation canvas.',
+    description: 'Arrange text, images, stickers and shaders on artboards, then export PNG, JPG, GIF or MP4.',
     darkImage: '/screenshots/studio-gt-design-lab-dark-2026.png',
     icon: ScanLine,
-    label: 'Editable canvas',
+    label: 'Design Lab',
     lightImage: '/screenshots/studio-gt-design-lab-light-2026.png',
   },
   {
-    description: 'Agents discover the same identities and tools, then generate stable SVG and browser artifacts.',
+    description: 'Coding agents read the same brands and tools, generate SVG over HTTP and drive the Studio in a browser.',
     darkImage: '/screenshots/studio-gt-components-dark-2026.png',
     icon: Bot,
-    label: 'Agent interface',
+    label: 'Agent API',
     lightImage: '/screenshots/studio-gt-components-light-2026.png',
   },
 ] as const;
@@ -275,13 +276,13 @@ export default async function HomePage() {
               settings={SHADER_LIBRARY_SCENES.heroMark.settings}
             />
             <h1 id='hero-title'>
-              <T>One studio for</T>{' '}
-              <MarketingShaderText text={gt('the whole brand.')} />
+              <T>Start every design</T>{' '}
+              <MarketingShaderText text={gt('from your brand.')} />
             </h1>
             <p data-motion-item>
               <T>
-                Build identity systems, motion, graphics, and product-ready artifacts in one
-                connected workspace that people and agents can use together.
+                Glyphfield is a design studio that runs in your browser. Set your logos, fonts and
+                colors once, and every tool uses them to make graphics, animations, slides and code.
               </T>
             </p>
             <div className='marketing-v5-actions' data-motion-item>
@@ -324,10 +325,10 @@ export default async function HomePage() {
 
         <section className='marketing-v5-capabilities marketing-v7-corner-frame' data-motion-reveal id='studio'>
           <FrameTriangles />
-          <SectionHeading title='Foundations in. Useful artifacts out.'>
+          <SectionHeading title={gt('Each tool makes a finished file.')}>
             <T>
-              Every tool inherits the active identity, preserves the right aspect ratio, and exposes
-              only the controls needed for the artifact it makes.
+              Every tool starts from the active brand, keeps its output at the right size and shows
+              only the controls that output needs.
             </T>
           </SectionHeading>
           <div className='marketing-v5-capability-grid'>
@@ -353,9 +354,9 @@ export default async function HomePage() {
           <FrameTriangles />
           <SwissGrid />
           <article className='marketing-v5-product-card marketing-v5-product-card--wide' data-motion-item>
-            <h2><T>Build the brand where it will live.</T></h2>
+            <h2><T>The brand book comes from the identity.</T></h2>
             <p>
-              <T>Email, product surfaces, editorial graphics, and physical pieces inherit the same source identity.</T>
+              <T>Its logo, type and color pages read the identity, so a color change reaches every page.</T>
             </p>
             <DeferredApplicationsDemo className='marketing-v5-product-card-image marketing-v5-product-card-image--artifacts' />
           </article>
@@ -364,7 +365,7 @@ export default async function HomePage() {
               <span><T>Design the mark</T></span>{' '}
               <span><T>and its motion together.</T></span>
             </h2>
-            <p><T>Apply live type, material, depth, and timing to a mark, then reuse the result across every export.</T></p>
+            <p><T>Add text, a shader background and timing to the logo, then export the sequence as GIF or MP4.</T></p>
             <DeferredMotionDemo className='marketing-v5-product-card-image marketing-v5-product-card-image--animation' />
           </article>
         </section>
@@ -376,16 +377,16 @@ export default async function HomePage() {
           <SwissGrid />
           <div className='marketing-v5-agents-copy' data-motion-item>
             <h2 className='marketing-v5-agent-title'>
-              <span><T>Plug the system</T></span>{' '}
-              <span><T>into any agent.</T></span>
+              <span><T>Agents can run</T></span>{' '}
+              <span><T>every tool.</T></span>
             </h2>
             <p>
               <T>
-                Tune the identity visually, then hand an agent the exact same typed values. Every
-                control maps directly to one portable generation contract.
+                Each tool registers a scripting API in the page, so Claude Code, Codex or Cursor can
+                read and change every control and export the files.
               </T>
             </p>
-            <div className='marketing-v5-agent-stats' aria-label={gt('Agent API coverage')}>
+            <div className='marketing-v5-agent-stats' aria-label={gt('Agent API catalogs')}>
               <div>
                 <MarketingArcField
                   className='marketing-v5-agent-stat-shader'
@@ -396,7 +397,7 @@ export default async function HomePage() {
                 <strong>{STUDIO_TOOLS.length}</strong>
                 <span className='marketing-v5-agent-stat-label'>
                   <Component aria-hidden='true' />
-                  <T>Lab plugins</T>
+                  <T>Tools</T>
                 </span>
                 <code>/api/labs</code>
               </div>
@@ -409,7 +410,7 @@ export default async function HomePage() {
                 <strong>{LIVE_MATERIAL_OPTIONS.length}</strong>
                 <span className='marketing-v5-agent-stat-label'>
                   <Sparkles aria-hidden='true' />
-                  <T>Live shaders</T>
+                  <T>Shaders</T>
                 </span>
                 <code>/api/materials</code>
               </div>
@@ -419,17 +420,17 @@ export default async function HomePage() {
                   materialId={AGENT_STAT_SHADER_SETTINGS[2].materialId}
                   settings={AGENT_STAT_SHADER_SETTINGS[2].settings}
                 />
-                <strong>1</strong>
+                <strong>{GLYPHFIELD_AGENT_SKILLS.length}</strong>
                 <span className='marketing-v5-agent-stat-label'>
                   <Braces aria-hidden='true' />
-                  <T>Shared contract</T>
+                  <T>Agent skills</T>
                 </span>
                 <code>/api/agent</code>
               </div>
             </div>
             <div className='marketing-v5-agent-links'>
               <IntentLink className='marketing-v5-primary-link marketing-v5-primary-link--inverse' href='/docs/agents/connect'>
-                <T>Connect an agent</T><ArrowRight aria-hidden='true' />
+                <T>Connect an Agent</T><ArrowRight aria-hidden='true' />
               </IntentLink>
               <Link href='/api/agent'><T>Manifest</T> ↗</Link>
               <Link href='/openapi.json'>OpenAPI ↗</Link>
@@ -454,17 +455,11 @@ export default async function HomePage() {
                 meta='W 288  /  AUTO HEIGHT'
               />
             </div>
-            <p>
-              <T>
-                The short version of what Glyphfield is, what it makes, and how people and agents
-                work from the same brand system.
-              </T>
-            </p>
           </header>
           <dl>
-            {HOME_FAQS.map(({ answer, question }, index) => (
+            {HOME_FAQS.map(({ answer, question }) => (
               <div data-motion-item key={question}>
-                <dt><span>{String(index + 1).padStart(2, '0')}</span>{gt(question)}</dt>
+                <dt>{gt(question)}</dt>
                 <dd>{gt(answer)}</dd>
               </div>
             ))}
@@ -485,11 +480,11 @@ export default async function HomePage() {
             {GLYPH_FIELD_ROWS.map((row, index) => <span key={`${index}-${row}`}>{row}</span>)}
           </div>
           <div className='marketing-v7-open-source-copy' data-motion-item>
-            <h2><T>Free, open source, and built to extend.</T></h2>
+            <h2><T>The whole Studio is open source.</T></h2>
             <p>
               <T>
-                Read the source, fork the Studio, add a tool, or connect an agent. Glyphfield is MIT
-                licensed and the artifact format is documented.
+                Read the code, fork the Studio or add your own tool. Glyphfield is MIT licensed, and
+                its project file format is documented.
               </T>
             </p>
             <div className='marketing-v7-social-links'>
@@ -527,7 +522,7 @@ export default async function HomePage() {
           />
           <div className='marketing-v5-footer-top' data-motion-reveal>
             <div data-motion-item>
-              <h2><T>Make the field yours.</T></h2>
+              <h2><T>Set up your brand in the Studio.</T></h2>
             </div>
             <MarketingStudioLink className='marketing-v5-primary-link marketing-v5-primary-link--inverse'>
               <T>Open Glyphfield</T><ArrowRight aria-hidden='true' />
@@ -562,7 +557,7 @@ function LogoRail({ gt }: { gt: Awaited<ReturnType<typeof getGT>> }) {
     <section className='marketing-v5-logo-rail marketing-v7-corner-frame' aria-labelledby='example-identities'>
       <FrameTriangles />
       <Link className='marketing-v5-logo-rail-heading' href='/studio?folder=examples' prefetch={false}>
-        <span id='example-identities'><T>View brands in the Studio</T></span>
+        <span id='example-identities'><T>Example brands</T></span>
         <ArrowRight aria-hidden='true' />
       </Link>
       <ul>
@@ -674,8 +669,8 @@ function ThemeGallery() {
       <div className='marketing-v5-theme-gallery-copy' data-motion-item>
         <div className='marketing-v13-theme-heading'>
           <h2 className='marketing-v5-theme-gallery-title'>
-            <span><T>Current Studio.</T></span>{' '}
-            <span><T>Real brand materials.</T></span>
+            <span><T>The identity is data</T></span>{' '}
+            <span><T>every tool can read.</T></span>
           </h2>
           <StudioSelectionFrame
             className='marketing-v13-theme-selection'
@@ -686,7 +681,8 @@ function ThemeGallery() {
         <div className='marketing-v13-theme-notes'>
           <p>
             <T>
-              Tune the identity, compose live materials, and carry the same system into every output.
+              Open the JSON view to see the record behind General Translation&apos;s brand. The board
+              beside it uses the same colors and type.
             </T>
           </p>
         </div>

@@ -47,13 +47,13 @@ export default function BrandIdentityAgentPanel({
   return (
     <div className={styles.sectionStack}>
       <section className={styles.agentIntro}>
-        <h2><T>Let your coding agent build the brand from its real sources.</T></h2>
-        <p><T>Give this prompt to Claude Code, Codex or Cursor. The agent reads your website, repository or design files, then fills every section here through the Brand identity Browser API, adds your logo and font files, runs the health audit and exports the brand kit.</T></p>
-        <p><T>A new brand should start here. Every Glyphfield tool reads this identity: its logo files for light and dark surfaces, its colors with their roles and contrast pairs, its font files, its voice and its strategy. Filling those in by hand means finding each hex value, font license and logo variant yourself. The agent copies them from the sources the brand already publishes and notes where each value came from, and the brand health audit checks 11 sections before you keep the result.</T></p>
+        <h2><T>Set up this brand with your coding agent.</T></h2>
+        <p><T>Give this prompt to Claude Code, Codex or Cursor. The agent reads your website, repository or design files and fills in every section here. It adds your logo and font files, runs the health audit and exports the brand kit.</T></p>
+        <p><T>Every Glyphfield tool reads this identity: its logos for light and dark surfaces, its colors with their roles and contrast pairs, its fonts, its voice and its strategy. By hand, you would look up each hex value, font license and logo variant yourself. The agent copies them from what the brand already publishes and notes where each value came from. The health audit then checks 11 sections before you keep the result.</T></p>
         <ol className={styles.agentSteps}>
-          <li><span>01</span><strong><T>Open this project</T></strong><small><T>in a browser your agent can drive, such as Playwright.</T></small></li>
-          <li><span>02</span><strong><T>Paste the prompt</T></strong><small><T>and point the agent at your website, repository or brand folder.</T></small></li>
-          <li><span>03</span><strong><T>Review and keep</T></strong><small><T>the audit score, the sources it cites and the saved identity.</T></small></li>
+          <li><T>Open this project in a browser your agent can control, for example through Playwright.</T></li>
+          <li><T>Paste the prompt into your agent and give it your website, repository or brand folder.</T></li>
+          <li><T>Check the audit score and the cited sources, then keep the identity.</T></li>
         </ol>
         <div className={styles.agentIntroActions}>
           <Button onClick={() => onCopy(prompt, gt('Agent prompt copied.'))} size='sm' type='button'>
@@ -64,7 +64,7 @@ export default function BrandIdentityAgentPanel({
       </section>
 
       <Panel
-        description={<T>Works with any agent that can run browser automation. It never needs your passwords: the project lives in this browser.</T>}
+        description={<T>Any agent that can automate a browser can use this prompt. It needs no passwords because the project is stored in this browser.</T>}
         title={<T>Prompt</T>}
       >
         <div aria-label={gt('Setup mode')} className={styles.segmented} role='group'>
@@ -75,7 +75,7 @@ export default function BrandIdentityAgentPanel({
       </Panel>
 
       <div className={styles.twoColumn}>
-        <Panel description={<T>Links the prompt refers to.</T>} title={<T>Resources</T>}>
+        <Panel title={<T>Resources</T>}>
           <dl className={styles.resourceList}>
             {resources.map((resource) => (
               <div key={resource.label}>
@@ -90,7 +90,7 @@ export default function BrandIdentityAgentPanel({
             ))}
           </dl>
         </Panel>
-        <Panel description={<T>Every call goes through window.glyphfield.studio.invoke(action, input) and validates before it changes anything.</T>} title={<T>What your agent can call</T>}>
+        <Panel description={<T>Your agent calls each action with window.glyphfield.studio.invoke(action, input). Glyphfield validates the input before it changes anything.</T>} title={<T>What your agent can call</T>}>
           <dl className={styles.actionList}>
             {IDENTITY_ACTIONS.map(([action, contract]) => (
               <div key={action}>

@@ -1,16 +1,16 @@
 ---
 title: Connect an agent
-description: Point an agent at a Glyphfield deployment, read the discovery routes in order, send a first generation request, and hand Design Lab documents to the browser.
+description: Point an agent at a Glyphfield deployment, read its discovery routes in order, send a first generation request and pass Design Lab documents to the browser.
 icon: PlugZap
 ---
 
-An agent connects to a Glyphfield origin: the base URL of a deployment, or `http://localhost:3012` for a local development server. The API routes send `Access-Control-Allow-Origin: *`, so a web page on another origin can call them.
+An agent connects to a Glyphfield origin. The origin is the base URL of a deployment, or `http://localhost:3012` for a local development server. The API routes send `Access-Control-Allow-Origin: *`, so a web page on another origin can call them.
 
 ## Discovery order
 
 Follow these steps for each new origin:
 
-1. Read `/llms.txt` for the short guide. Read `/llms-full.txt` when the task needs the complete product model.
+1. Read `/llms.txt` for the short guide. Read `/llms-full.txt` when the task needs the complete documentation.
 2. Read `/api/agent` for the API version, policies, resources and contracts.
 3. Read `/api/labs` for the Studio tools.
 4. Read `/api/catalog` when choosing a background or tactile surface. Its `surfaceLibrary` holds every surface preset with its attribution and controls.
@@ -113,7 +113,7 @@ const artifact = await studio.invoke('design.export', {
 });
 ```
 
-Call `studio.describe()` before tool-specific actions. It returns each action's input and output contract. Its capability record marks each export as a direct Browser action (`browser-action`), a visible control (`browser-control`) or HTTP generation (`http`). `studio.controls()`, `activate(label)` and `set(label, value)` operate the visible controls of the active tool by accessible label, which covers tools that have no export action. `design.export` takes `png`, `jpg`, `gif` or `mp4`. Leave out `download` to receive only the returned Blob, and call `studio.download(artifact)` to save it later.
+Call `studio.describe()` before tool-specific actions. It returns each action's input and output contract. Its capability record marks each export with one of three values: `browser-action` for a direct Browser action, `browser-control` for a visible control and `http` for HTTP generation. `studio.controls()`, `activate(label)` and `set(label, value)` operate the visible controls of the active tool by accessible label, which covers tools that have no export action. `design.export` takes `png`, `jpg`, `gif` or `mp4`. Leave out `download` to receive only the returned Blob, and call `studio.download(artifact)` to save it later.
 
 ## Agent prompt
 
@@ -132,6 +132,6 @@ For broad implementation work, point to `/llms-full.txt` instead. For a focused 
 
 ## Browser source workflow
 
-When `POST /api/generate` cannot express the artifact, open the matching Studio tool and use `window.glyphfield.studio`. Use `readSource` and `applySource` for exact documents, and use `controls`, `activate` and `set` for visible operations. Source stays readable while the tool is active, whether or not the source drawer is open. The source drawer (**File** → **Edit source code**) shows the same document to a person.
+When `POST /api/generate` cannot express the artifact, open the matching Studio tool and use `window.glyphfield.studio`. Use `readSource` and `applySource` for exact documents, and use `controls`, `activate` and `set` for visible operations. Source stays readable while the tool is active, whether or not the source drawer is open. The source drawer shows the same document to a person. Open it with **File** → **Edit source code**.
 
 Do not send a Studio source document to `POST /api/generate`. A source document is the browser-local state of one open tool, and the generation route has its own versioned contract. Only a `design-sequence` response contains an apply-ready `document`. See [Browser-agent workflow](/docs/agents/browser-workflow), [Source code editing](/docs/studio/source-editing) and [Source format reference](/docs/reference/source-formats).

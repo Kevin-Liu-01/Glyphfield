@@ -127,7 +127,6 @@ export default function LogoAppearanceControls({
         <label className='shader-lab-v2-effect-toggle'>
           <span>
             <strong>{isSticker ? <T>Print treatment</T> : <T>Color treatment</T>}</strong>
-            <small>{isSticker ? <T>Adjust the artwork without changing its source.</T> : <T>Adjust the source colors non-destructively.</T>}</small>
           </span>
         </label>
         <label className='shader-lab-v2-appearance-option'>
@@ -140,11 +139,6 @@ export default function LogoAppearanceControls({
         </label>
         {settings.ditherEnabled ? (
           <div className='shader-lab-v2-effect-settings'>
-            <p>
-              {isImage
-                ? <T>Resolve the selected image through an ordered print field without changing the source asset.</T>
-                : <T>Resolve the selected mark through an ordered print field without changing the source asset.</T>}
-            </p>
             <AppearanceRange label={gt('Dither amount')} max={100} min={0} onChange={(ditherAmount) => onChange({ ditherAmount })} onPreview={appearancePreviewHandler(onPreview, 'ditherAmount')} suffix='%' value={settings.ditherAmount} />
             <AppearanceRange label={gt('Cell size')} max={18} min={2} onChange={(ditherScale) => onChange({ ditherScale })} onPreview={appearancePreviewHandler(onPreview, 'ditherScale')} suffix='px' value={settings.ditherScale} />
             <AppearanceRange label={gt('Dither direction')} max={360} min={0} onChange={(ditherAngle) => onChange({ ditherAngle })} onPreview={appearancePreviewHandler(onPreview, 'ditherAngle')} suffix='°' value={settings.ditherAngle} />
@@ -156,7 +150,6 @@ export default function LogoAppearanceControls({
         <label className='shader-lab-v2-effect-toggle'>
           <span>
             <strong>{isSticker ? <T>Die-cut outline</T> : <T>Outline</T>}</strong>
-            <small>{isSticker ? <T>Add a clean printable edge around the artwork.</T> : <T>Trace the visible shape with a crisp edge.</T>}</small>
           </span>
           <StudioCheckbox checked={settings.borderEnabled} onChange={(event) => onChange({ borderEnabled: event.target.checked })} />
         </label>
@@ -172,7 +165,6 @@ export default function LogoAppearanceControls({
         <label className='shader-lab-v2-effect-toggle'>
           <span>
             <strong>{isSticker ? <T>Sticker shadow</T> : isImage ? <T>Image shadow</T> : <T>Logo shadow</T>}</strong>
-            <small><T>Add depth while preserving the editable layer.</T></small>
           </span>
           <StudioCheckbox checked={settings.shadowEnabled} onChange={(event) => onChange({ shadowEnabled: event.target.checked })} />
         </label>

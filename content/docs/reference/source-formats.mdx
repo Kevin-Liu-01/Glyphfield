@@ -1,12 +1,12 @@
 ---
 title: Source format reference
-description: Read and edit the JSON source behind each Studio tool, including the portable CanvasDocument, its validation rules, migrations and safe round trips.
+description: Read and edit the JSON source behind each Studio tool, with the CanvasDocument format, its validation rules and its migrations.
 icon: Braces
 ---
 
 Studio source is the structured JSON state behind the active artifact. People edit it in the source drawer, which the **Code** button opens. Scripts and agents read and apply it through the Browser API with `window.glyphfield.studio.readSource()` and `applySource()`.
 
-The source stays available while its Studio tool is active, whether or not the source drawer is open. Brand book source holds only presentation edits (order, visibility, layout, surface, image and copy). Its content still comes from the Brand identity tool.
+The source stays available while its Studio tool is active, whether or not the source drawer is open. Brand book source holds only presentation edits: order, visibility, layout, surface, image and copy. Its content still comes from the Brand identity tool.
 
 ## Rules for every tool
 
@@ -17,7 +17,7 @@ The source stays available while its Studio tool is active, whether or not the s
 - Browser source is not a `POST /api/generate` request. Only a `design-sequence` response contains an apply-ready `document`, and that compact version-3 compatibility source is normalized to the current CanvasDocument when it is applied.
 - Keep unknown fields. Edit the current document instead of rebuilding an older example, so fields added by newer versions survive.
 
-## Portable CanvasDocument
+## CanvasDocument
 
 Design Lab, the layered composition tool, stores its work in the shared CanvasDocument scene graph. The current canvas schema is `schemaVersion: 2`, and the Design Lab metadata records `sourceVersion: 4`.
 
@@ -68,39 +68,39 @@ Image and logo elements reference asset records instead of browser-only paths. I
 | Layer | Stored state |
 | --- | --- |
 | Shader | Material ID, colors, engine settings, native frame state, captured PNG reference, size, motion, transform, opacity, blend mode |
-| Text | Text (`content`) with optional `runs`, type role (the role sets the family), weight, size, color, outline, shadow, text effect, shader fill, transform |
+| Text | Text in `content` with optional `runs`, the type role that sets the font family, weight, size, color, outline, shadow, text effect, shader fill, transform |
 | Logo | Brand or custom asset, color, appearance, shader fill, transform |
 | Image | Embedded or library asset, crop, focal point, zoom, fit, opacity, transform, appearance, and `stickerFinish` for stickers |
-| Effect | Converter `kind` (Bayer, ASCII, halftone or posterize) and its settings, foreground and background colors and opacity. An image effect stores `effectId` and `effectProps` instead |
+| Effect | Converter `kind`, which is Bayer, ASCII, halftone or posterize, with its settings, foreground and background colors and opacity. An image effect stores `effectId` and `effectProps` instead |
 
-`page.elementIds` is the authoritative layer order from back to front. Groups are stored in the Design Lab metadata and must reference valid element IDs. When a shader layer is missing from the stored order, it is inserted behind the content. An authored order is kept.
+`page.elementIds` is the authoritative layer order from back to front. Groups are stored in the Design Lab metadata and must reference valid element IDs. When a shader layer is missing from the stored order, it is inserted behind the content. An existing order is kept.
 
 ### Captured shader appearance
 
 A shader application can carry `frameState` and `frameSnapshot`, which have different jobs:
 
-- `frameState` is the editable anchor of the native recipe: provider, floating-point engine time or frame, timeline time, material ID and any captured input that a provider needs. Current records are version 2, and older Paper version-1 anchors still load.
+- `frameState` holds the editable settings that reproduce the frame: provider, floating-point engine time or frame, timeline time, material ID and any captured input that a provider needs. Current records are version 2, and older Paper version-1 records still load.
 - `frameSnapshot` is `{ version: 1, assetId, width, height }` and references a lossless PNG in `CanvasDocument.assets`. Its ID has the form `shader-frame:<sha256>`, so repeated uses share the same bytes. Keep unknown snapshot fields when editing.
 
 Shader layers keep these records in element `data`. Shader fills on content layers keep them in `metadata.designLab.layerShaders`. Workspace artboards keep their own snapshots. `timeline.timeMs` stores time separately from the older `timeline.frame` export frame index.
 
 An ordinary pause can update `frameState` and the timeline without creating a PNG `frameSnapshot`. Playback, extending the time range, and PNG, JPG, GIF and MP4 export do not add captured-frame assets. Capturing an appearance is a separate, explicit operation.
 
-Captured frames use durable local asset references instead of temporary `blob:` URLs. Portable JSON embeds the PNG bytes, and source application validates and imports them before it changes the composition. A missing frame produces an error that says what is missing, and the layer does not fall back to the default shader. A PNG keeps the captured appearance at its recorded resolution. It does not store an editable Fluid Energy simulation state, and the same procedural settings can render slightly differently on another GPU.
+Captured frames use durable local asset references instead of temporary `blob:` URLs. The source JSON embeds the PNG bytes, and source application validates and imports them before it changes the composition. A missing frame produces an error that says what is missing, and the layer does not fall back to the default shader. A PNG keeps the captured appearance at its recorded resolution. It does not store an editable Fluid Energy simulation state, and the same procedural settings can render slightly differently on another GPU.
 
 ## Tool document map
 
 | Tool | Source document | Validation and compatibility |
 | --- | --- | --- |
 | Brand identity | Complete `BrandIdentity` | Checked against the BrandIdentity JSON Schema from `GET /api/brand/validate`. Keeps the project `id`, `kind`, `revision`, `builtIn` and `presetFingerprint` and unknown fields. Asset and font paths must be `data:` URLs or paths on the Glyphfield origin. Agents merge targeted patches with `identity.apply` |
-| Brand elements | Settings of the selected element (`glyphfield.brand-element` version 2, with `elementId`) | Selects `elementId` and stores only values that differ from the identity defaults. Version 1 settings apply to the selected element |
-| Moodboard | Boards and tiles (`glyphfield.moodboard` version 2) | The composition is `showcase`, `campaign`, `system`, `specimen` or `catalog`. Tiles validate variant, span, tone, image and copy. Version 1 still applies |
-| Brand book | Sections and pages (`glyphfield.brand-book` version 1) | Section order and visibility, page visibility, layout, surface, image and copy (up to 1200 characters per slot). `schema` and `version` are checked. Foundations belong in the identity |
-| Animation | CanvasDocument schema 2 with `metadata.tool: "animation-studio"` and `metadata.animation` (`mode`, `textFrames`, `includeBrandLogo`, `sequenceOrder`, `settings`, `frameSettings`, `sequenceBackground`, `backgroundOverrides`, `playbackRate`, `audio`, `artboards`, `activeArtboardId`, `identity`) | `playbackRate` is greater than 0 and at most 4. Keyframes and text entrances are validated by path. Artboards and audio bytes are embedded |
-| Lottie | CanvasDocument schema 2 with `metadata.studio = { sourceVersion: 1, toolId: "lottie", state }`. `state` holds the appearance, background, canvas preset, edits, playback and the source (raw JSON in `source.data`, or a `.lottie` asset on the `lottie-animation` element) | Raw Lottie JSON with a numeric `fr` and a `layers` array can also be applied. It replaces the animation and clears the edits |
+| Brand elements | Settings of the selected element, as `glyphfield.brand-element` version 2 with `elementId` | Selects `elementId` and stores only values that differ from the identity defaults. Version 1 settings apply to the selected element |
+| Moodboard | Boards and tiles, as `glyphfield.moodboard` version 2 | The composition is `showcase`, `campaign`, `system`, `specimen` or `catalog`. Tiles validate variant, span, tone, image and copy. Version 1 still applies |
+| Brand book | Sections and pages, as `glyphfield.brand-book` version 1 | Section order and visibility, page visibility, layout, surface, image and copy of up to 1200 characters per slot. `schema` and `version` are checked. Foundations belong in the identity |
+| Animation | CanvasDocument schema 2 with `metadata.tool: "animation-studio"` and `metadata.animation`. `metadata.animation` holds `mode`, `textFrames`, `includeBrandLogo`, `sequenceOrder`, `settings`, `frameSettings`, `sequenceBackground`, `backgroundOverrides`, `playbackRate`, `audio`, `artboards`, `activeArtboardId` and `identity` | `playbackRate` is greater than 0 and at most 4. Keyframes and text entrances are validated by path. Artboards and audio bytes are embedded |
+| Lottie | CanvasDocument schema 2 with `metadata.studio = { sourceVersion: 1, toolId: "lottie", state }`. `state` holds the appearance, background, canvas preset, edits, playback and the source. The source is raw JSON in `source.data` or a `.lottie` asset on the `lottie-animation` element | Raw Lottie JSON with a numeric `fr` and a `layers` array can also be applied. It replaces the animation and clears the edits |
 | Design Lab | CanvasDocument schema 2 with Design Lab source version 4 | Exact layers, transforms, assets, effects, sequences, saved frames and export settings |
-| OpenGraph, Terminal card, Partnership lockup, Blog cover, Slide templates | CanvasDocument schema 2 with `metadata.studio = { sourceVersion: 2, toolId, state }`. Pages are artboards (each slide is a page), and elements are layers with a `data.slot` role and brand color roles | Rejects another tool's document or a newer `sourceVersion`. Text layers need `textStyle`, and code layers need a tab. Library assets are pointed back to the identity's files. The mirrored flat fields `title`, `body`, `code` and `language` stay editable. Version-1 flat states migrate |
-| Color tokens, Typography | Foundation state bound to the identity, version 2 | Color tokens: the palette, `colorPairings`, `colorSystem` (semantic light and dark roles, scale settings) and per-token opacity. Typography: roles, `typeScale` and specimen settings. Version 1 sources still apply, and font files stay local |
+| OpenGraph, Terminal card, Partnership lockup, Blog cover, Slide templates | CanvasDocument schema 2 with `metadata.studio = { sourceVersion: 2, toolId, state }`. Pages are artboards, and each slide is a page. Elements are layers with a `data.slot` role and brand color roles | Rejects another tool's document or a newer `sourceVersion`. Text layers need `textStyle`, and code layers need a tab. Library assets are pointed back to the identity's files. The mirrored flat fields `title`, `body`, `code` and `language` stay editable. Version-1 flat states migrate |
+| Color tokens, Typography | Foundation state bound to the identity, version 2 | Color tokens: the palette, `colorPairings`, per-token opacity and `colorSystem`, which holds the semantic light and dark roles and the scale settings. Typography: roles, `typeScale` and specimen settings. Version 1 sources still apply, and font files stay local |
 | Component library | Version 2: `pattern`, `family`, `label`, `supportingCopy`, `disabled`, `size`, `density`, `radius`, `borderWidth`, `elevation`, `surface`, `theme`, `codeFormat`, `useBrandDefaults`, `colors`, `typography`, `textScale`, `letterSpacing`, `asset` | `family` must match the pattern. Version 1 migrates when applied |
 
 ## Safe agent edits

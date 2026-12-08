@@ -213,7 +213,7 @@ export default function ImageCropEditorOverlay({
 
   return (
     <div
-      aria-label={`Edit crop for ${label}. Drag the image to reposition it inside the blue frame.`}
+      aria-label={`Edit crop for ${label}. Arrow keys move the image inside the frame. Press Enter to finish.`}
       className='image-crop-editor-overlay'
       data-canvas-interactive
       data-dragging={dragging ? 'true' : 'false'}
@@ -255,7 +255,7 @@ export default function ImageCropEditorOverlay({
       <span aria-hidden='true' className='image-crop-editor-overlay__frame' />
       <span className='image-crop-editor-overlay__hint'>
         <Crop aria-hidden='true' />
-        <span><strong>Crop image</strong><small>Drag to reposition · Shift locks axis</small></span>
+        <span><strong>Crop image</strong><small>Hold Shift to drag along one axis.</small></span>
       </span>
       <button
         className='image-crop-editor-overlay__done'

@@ -55,7 +55,7 @@ describe('Animation shader export parity', () => {
     const clip = createAnimationShaderExport([source()], () => ({ key: 'sequence', root: () => root }));
     await expect(clip.refresh()).rejects.toThrow('could not render');
     root.innerHTML = '<div data-live-material-ready="true"></div>';
-    await expect(clip.refresh()).rejects.toThrow(/fallback cannot be exported/);
+    await expect(clip.refresh()).rejects.toThrow(/not ready to export/);
     expect(drawShaderFramePresentation).not.toHaveBeenCalled();
     clip.dispose();
   });
@@ -111,7 +111,7 @@ describe('Animation shader export parity', () => {
 
   it('rejects stateful Fluid before allocating buffers or beginning timestamp sampling', () => {
     const resolve = vi.fn();
-    expect(() => createAnimationShaderExport([source(), source('fluid', 'pavel-fluid-energy')], resolve)).toThrow(/Fluid needs a live recording/);
+    expect(() => createAnimationShaderExport([source(), source('fluid', 'pavel-fluid-energy')], resolve)).toThrow(/Fluid can only be recorded live/);
     expect(resolve).not.toHaveBeenCalled();
   });
 

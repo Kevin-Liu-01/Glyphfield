@@ -139,7 +139,7 @@ export function SceneTrimHandle({
       role='slider'
       style={{ left }}
       tabIndex={disabled ? -1 : 0}
-      title={`${label}. Drag to trim; hold Alt to ripple later scenes.`}
+      title={`${label}. Drag to trim. Hold Alt to move the later scenes with it.`}
     >
       <span aria-hidden='true' className={styles.trimReadout} ref={readoutRef} />
     </div>
@@ -234,7 +234,7 @@ export function KeyframeDiamond({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       style={{ left }}
-      title={`${label}. Drag or use arrow keys to retime; Delete removes it.`}
+      title={`${label}. Drag it or use the arrow keys to move it. Press Delete to remove it.`}
       type='button'
     />
   );

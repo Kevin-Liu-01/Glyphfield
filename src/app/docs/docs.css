@@ -1020,14 +1020,6 @@ body:has(#nd-docs-layout)
   font-weight: 500;
 }
 
-#nd-docs-layout .docs-media figcaption small {
-  flex: none;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 #nd-docs-layout .docs-media-grid {
   margin: 24px 0;
   display: grid;
@@ -1144,15 +1136,8 @@ body:has(#nd-docs-layout)
   height: 17px;
 }
 
-#nd-docs-layout .docs-card-index {
-  margin-inline-start: auto;
-  color: var(--docs-muted);
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-}
-
 #nd-docs-layout .docs-card-arrow {
+  margin-inline-start: auto;
   width: 16px;
   height: 16px;
   color: var(--docs-muted);
@@ -1354,7 +1339,6 @@ body:has(#nd-docs-layout)
   align-items: center;
 }
 
-#nd-docs-layout .glyphfield-docs-header-context,
 #nd-docs-layout .glyphfield-docs-header-search {
   display: none;
 }

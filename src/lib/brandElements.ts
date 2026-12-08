@@ -90,7 +90,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   })),
   {
     category: 'Digital',
-    description: 'A multi-template review board that shows an entire email program, states, cadence, and visual hierarchy at once.',
+    description: 'One board that shows every email in the program with its states, cadence and hierarchy.',
     dimensions: 'Multi-template contact sheet',
     format: 'HTML / PNG',
     id: 'email-system-sheet',
@@ -112,7 +112,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'A reusable product or marketing card for web surfaces.',
+    description: 'A product or marketing card for web pages.',
     dimensions: '720 × 480',
     format: 'HTML / PNG',
     id: 'web-card',
@@ -123,7 +123,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'The identity mark composed against approved brand surfaces and textures.',
+    description: 'The logo on brand surfaces and textures.',
     dimensions: '1600 × 1000',
     format: 'PNG / GIF',
     id: 'logo-background',
@@ -134,7 +134,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'A high-signal link preview for websites, docs, launches, and articles.',
+    description: 'The link preview image for websites, docs, launches and articles.',
     dimensions: '1200 × 630',
     format: 'PNG',
     id: 'opengraph',
@@ -145,7 +145,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'A branded not-found state that keeps product voice intact.',
+    description: 'A not-found page in the brand’s voice.',
     dimensions: 'Responsive',
     format: 'HTML',
     id: 'error-page',
@@ -156,8 +156,8 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'Small-scale marks validated across browsers and operating systems.',
-    dimensions: '16–512 px',
+    description: 'Small marks sized for browsers and operating systems.',
+    dimensions: '16 to 512 px',
     format: 'SVG / PNG / ICO',
     id: 'favicon-set',
     symbol: '◇',
@@ -167,7 +167,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'App and launcher icons across square, masked, and adaptive contexts.',
+    description: 'App and launcher icons in square, masked and adaptive shapes.',
     dimensions: '1024 × 1024',
     format: 'PNG / SVG',
     id: 'app-icon',
@@ -178,7 +178,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A compact product navigation system with identity, destinations, and a primary action.',
+    description: 'A product navigation bar with the logo, links and a primary action.',
     dimensions: 'Responsive',
     format: 'HTML / React',
     id: 'navigation-bar',
@@ -189,7 +189,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A product-first hero with headline, supporting copy, action, and visual proof.',
+    description: 'A product hero with a headline, supporting copy, an action and a visual.',
     dimensions: '1440 × 760',
     format: 'HTML / React',
     id: 'hero-section',
@@ -200,8 +200,8 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A responsive feature collection for product capabilities and value propositions.',
-    dimensions: '3–6 cards',
+    description: 'A grid of product features and what each one does.',
+    dimensions: '3 to 6 cards',
     format: 'HTML / React',
     id: 'feature-grid',
     symbol: '▦',
@@ -211,7 +211,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A clear plan card with price, included features, and conversion action.',
+    description: 'A plan card with its price, included features and a call to action.',
     dimensions: '420 × 560',
     format: 'HTML / React',
     id: 'pricing-card',
@@ -222,7 +222,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A proof card combining a concise customer quote with attribution.',
+    description: 'A short customer quote with its attribution.',
     dimensions: '640 × 400',
     format: 'HTML / React',
     id: 'testimonial-card',
@@ -233,7 +233,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'Core form inputs, selects, toggles, labels, validation, and actions.',
+    description: 'Form inputs, selects, toggles, labels, validation and actions.',
     dimensions: 'Responsive',
     format: 'HTML / React',
     id: 'form-controls',
@@ -244,7 +244,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A searchable keyboard-first command surface for product actions.',
+    description: 'A searchable menu of product actions that works from the keyboard.',
     dimensions: '640 × 480',
     format: 'HTML / React',
     id: 'command-menu',
@@ -255,7 +255,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A focused overlay for confirmation, creation, and high-attention product flows.',
+    description: 'An overlay for confirmations, creation and other steps that need full attention.',
     dimensions: '560 × 360',
     format: 'HTML / React',
     id: 'modal-dialog',
@@ -266,7 +266,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'Compact feedback messages for success, progress, warning, and errors.',
+    description: 'Short messages for success, progress, warnings and errors.',
     dimensions: '420 × auto',
     format: 'HTML / React',
     id: 'toast-notification',
@@ -277,7 +277,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A dense but readable data surface with selection, status, and row actions.',
+    description: 'A data table with selection, status and row actions.',
     dimensions: 'Responsive',
     format: 'HTML / React',
     id: 'data-table',
@@ -288,7 +288,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A compact metric module with trend, comparison, and supporting context.',
+    description: 'A metric with its trend, comparison and context.',
     dimensions: '480 × 320',
     format: 'HTML / React',
     id: 'dashboard-widget',
@@ -299,7 +299,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A useful zero-data state with a clear explanation and next action.',
+    description: 'What a screen shows before it has data, with an explanation and a next action.',
     dimensions: 'Responsive',
     format: 'HTML / React',
     id: 'empty-state',
@@ -310,7 +310,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A clear order summary with line items, total, and checkout action.',
+    description: 'An order summary with line items, a total and a checkout action.',
     dimensions: '480 × 600',
     format: 'HTML / React',
     id: 'checkout-card',
@@ -321,7 +321,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A structured settings surface with grouped preferences and save state.',
+    description: 'A settings panel with grouped preferences and a save state.',
     dimensions: 'Responsive',
     format: 'HTML / React',
     id: 'settings-panel',
@@ -332,7 +332,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'A recognizable terminal introduction with an ASCII mark and first command.',
+    description: 'A terminal welcome screen with an ASCII mark and a first command.',
     dimensions: '80 columns',
     format: 'Text / ANSI',
     id: 'cli-banner',
@@ -343,7 +343,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'A copy-safe text interpretation of the mark for terminals and source files.',
+    description: 'The mark drawn in text characters for terminals and source files.',
     dimensions: 'Monospace grid',
     format: 'TXT',
     id: 'ascii-mark',
@@ -354,7 +354,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'Syntax, status, and command colors applied to the brand’s terminal voice.',
+    description: 'Syntax, status and command colors for the terminal.',
     dimensions: 'Responsive',
     format: 'JSON / ANSI',
     id: 'terminal-theme',
@@ -365,7 +365,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'A repository header that connects product identity to installation and usage.',
+    description: 'A repository header with the brand, installation and usage.',
     dimensions: '1280 × 640',
     format: 'SVG / Markdown',
     id: 'github-readme',
@@ -376,7 +376,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'A branded header for documentation, SDK, and API reference surfaces.',
+    description: 'A header for documentation, SDK and API reference pages.',
     dimensions: '1440 × 480',
     format: 'SVG / PNG',
     id: 'docs-header',
@@ -387,7 +387,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'A compact package identity for registry listings and install surfaces.',
+    description: 'A package card for registry listings and install pages.',
     dimensions: '512 × 320',
     format: 'SVG / PNG',
     id: 'package-card',
@@ -398,7 +398,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'A text-led branded post for launches, updates, and product ideas.',
+    description: 'A text post for launches, updates and product ideas.',
     dimensions: '1600 × 900',
     format: 'PNG',
     id: 'x-post',
@@ -409,7 +409,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'A professional update card with proof, hierarchy, and restrained branding.',
+    description: 'A company update card with proof points and light branding.',
     dimensions: '1200 × 1200',
     format: 'PNG',
     id: 'linkedin-post',
@@ -420,7 +420,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'A community announcement for Discord, Slack, and forum channels.',
+    description: 'A community announcement for Discord, Slack and forum channels.',
     dimensions: '1200 × 675',
     format: 'PNG',
     id: 'community-card',
@@ -431,7 +431,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'Avatar and profile variants that remain legible at small sizes.',
+    description: 'Avatar and profile images that stay legible at small sizes.',
     dimensions: '400 × 400',
     format: 'PNG',
     id: 'social-avatar',
@@ -442,7 +442,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'A launch graphic combining product message, mark, and release metadata.',
+    description: 'A launch graphic with the product message, the mark and release details.',
     dimensions: '1600 × 900',
     format: 'PNG / GIF',
     id: 'launch-card',
@@ -453,7 +453,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Editorial',
-    description: 'A presentation opener that establishes identity before content.',
+    description: 'The title slide that opens a deck.',
     dimensions: '16:9',
     format: 'Slides / PNG',
     id: 'slide-title',
@@ -464,7 +464,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Editorial',
-    description: 'A reusable section divider for narrative pacing across a deck.',
+    description: 'A section divider for a deck.',
     dimensions: '16:9',
     format: 'Slides / PNG',
     id: 'slide-section',
@@ -475,7 +475,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Editorial',
-    description: 'A repeatable editorial frame for engineering and company writing.',
+    description: 'A cover image for engineering and company posts.',
     dimensions: '1200 × 630',
     format: 'PNG',
     id: 'blog-cover',
@@ -486,7 +486,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Editorial',
-    description: 'A structured cover for research, annual reports, and downloadable PDFs.',
+    description: 'A cover for research, annual reports and downloadable PDFs.',
     dimensions: 'A4 / US Letter',
     format: 'PDF / PNG',
     id: 'report-cover',
@@ -497,7 +497,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Editorial',
-    description: 'Approved identity assets and company language packaged for external use.',
+    description: 'Approved logos, assets and company copy for the press.',
     dimensions: 'Multi-format',
     format: 'ZIP / PDF',
     id: 'press-kit',
@@ -508,7 +508,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Event',
-    description: 'An event credential that carries identity at real-world viewing distance.',
+    description: 'An event pass that reads at a distance.',
     dimensions: '90 × 140 mm',
     format: 'PDF / PNG',
     id: 'lanyard',
@@ -519,7 +519,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Event',
-    description: 'A name badge system for staff, speakers, guests, and attendees.',
+    description: 'Name badges for staff, speakers, guests and attendees.',
     dimensions: '105 × 148 mm',
     format: 'PDF / PNG',
     id: 'event-badge',
@@ -530,7 +530,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Event',
-    description: 'A stage-scale identity surface for talks, booths, and community events.',
+    description: 'A stage backdrop for talks, booths and community events.',
     dimensions: '16:9 / large format',
     format: 'PDF / PNG',
     id: 'event-backdrop',
@@ -541,7 +541,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Event',
-    description: 'A co-branded system for partner announcements and sponsored moments.',
+    description: 'A co-branded lockup for partner announcements and sponsorships.',
     dimensions: 'Flexible lockup',
     format: 'SVG / PNG',
     id: 'partnership-lockup',
@@ -552,7 +552,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Physical',
-    description: 'A compact personal or company card with controlled front and back variants.',
+    description: 'A personal or company card with a front and a back.',
     dimensions: '3.5 × 2 in',
     format: 'PDF / SVG',
     id: 'business-card',
@@ -563,7 +563,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Physical',
-    description: 'A small collection of marks, phrases, and shapes for community distribution.',
+    description: 'A sheet of marks, phrases and shapes to hand out as stickers.',
     dimensions: 'A5 sheet',
     format: 'PDF / SVG',
     id: 'sticker-sheet',
@@ -574,7 +574,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Physical',
-    description: 'A reusable branded label for packaging, mailers, and shipped materials.',
+    description: 'A label for packaging, mailers and shipped materials.',
     dimensions: '4 × 6 in',
     format: 'PDF / SVG',
     id: 'packaging-label',
@@ -585,7 +585,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Physical',
-    description: 'Company correspondence with a restrained header, footer, and contact system.',
+    description: 'Company letter paper with a header, a footer and contact details.',
     dimensions: 'A4 / US Letter',
     format: 'PDF / DOCX',
     id: 'letterhead',
@@ -596,7 +596,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'A repeatable editorial email for launches, essays, and curated product news.',
+    description: 'An editorial email for launches, essays and product news.',
     dimensions: '640 px / responsive',
     format: 'HTML',
     id: 'newsletter-email',
@@ -607,7 +607,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'A sequence of store-ready product screenshots with shared captions and framing.',
+    description: 'A set of app store screenshots with shared captions and framing.',
     dimensions: '1290 × 2796',
     format: 'PNG',
     id: 'app-store-gallery',
@@ -618,7 +618,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Digital',
-    description: 'A focused registration email for webinars, launches, and community events.',
+    description: 'A registration email for webinars, launches and community events.',
     dimensions: '640 px / responsive',
     format: 'HTML',
     id: 'event-invitation-email',
@@ -629,7 +629,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A complete sign-in and account creation surface in the active identity.',
+    description: 'A sign-in and sign-up screen.',
     dimensions: 'Responsive',
     format: 'HTML / React',
     id: 'auth-screen',
@@ -640,7 +640,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A persistent application rail with grouped destinations and account context.',
+    description: 'An app sidebar with grouped links and the signed-in account.',
     dimensions: '240 px / responsive',
     format: 'HTML / React',
     id: 'sidebar-navigation',
@@ -651,7 +651,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A focused universal search surface with filters, results, and keyboard actions.',
+    description: 'A search screen with filters, results and keyboard actions.',
     dimensions: '720 × 560',
     format: 'HTML / React',
     id: 'search-surface',
@@ -662,7 +662,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A progressive first-run checklist that teaches the system through useful actions.',
+    description: 'A first-run checklist that teaches the product one step at a time.',
     dimensions: '640 × 560',
     format: 'HTML / React',
     id: 'onboarding-checklist',
@@ -673,7 +673,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'An upload dropzone with file state, requirements, progress, and validation.',
+    description: 'An upload area with file state, requirements, progress and validation.',
     dimensions: '640 × 360',
     format: 'HTML / React',
     id: 'file-uploader',
@@ -684,7 +684,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Product',
-    description: 'A public service-health surface with current state and incident history.',
+    description: 'A public status page with the current state and incident history.',
     dimensions: 'Responsive',
     format: 'HTML / React',
     id: 'status-page',
@@ -695,7 +695,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'An API reference introduction with endpoint, request shape, and response context.',
+    description: 'The top of an API reference page with an endpoint, its request and its response.',
     dimensions: '1440 × 720',
     format: 'HTML / SVG',
     id: 'api-reference-hero',
@@ -706,7 +706,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'An interactive-looking code example for documentation and launch surfaces.',
+    description: 'A code example styled as an editor, for documentation and launches.',
     dimensions: '960 × 640',
     format: 'HTML / PNG',
     id: 'code-playground',
@@ -717,7 +717,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Developer',
-    description: 'A structured release entry with version metadata, changes, and install action.',
+    description: 'A release entry with the version, its changes and an install command.',
     dimensions: '1200 × 630',
     format: 'Markdown / PNG',
     id: 'release-notes',
@@ -728,7 +728,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'A high-contrast video thumbnail with a short headline and recognizable mark.',
+    description: 'A video thumbnail with a short headline and the mark.',
     dimensions: '1280 × 720',
     format: 'PNG',
     id: 'video-thumbnail',
@@ -739,7 +739,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'A square cover system for shows, episodes, and audio series.',
+    description: 'Square covers for shows, episodes and audio series.',
     dimensions: '3000 × 3000',
     format: 'PNG',
     id: 'podcast-cover',
@@ -750,7 +750,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Social',
-    description: 'A multi-frame social narrative for product education and campaign storytelling.',
+    description: 'A multi-slide social post for product education and campaigns.',
     dimensions: '1080 × 1350',
     format: 'PNG set',
     id: 'social-carousel',
@@ -761,7 +761,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Editorial',
-    description: 'A customer narrative cover with outcome, company, and publication metadata.',
+    description: 'A customer story cover with the outcome, company and publication details.',
     dimensions: '1200 × 630',
     format: 'PDF / PNG',
     id: 'case-study-cover',
@@ -772,7 +772,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Editorial',
-    description: 'A long-form research cover with series identity and report metadata.',
+    description: 'A research paper cover with series and report details.',
     dimensions: 'A4 / US Letter',
     format: 'PDF / PNG',
     id: 'whitepaper-cover',
@@ -783,7 +783,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Event',
-    description: 'A large-format exhibit wall designed to read clearly across a venue.',
+    description: 'A large exhibit wall that reads across a venue.',
     dimensions: '10 × 8 ft',
     format: 'PDF / PNG',
     id: 'booth-wall',
@@ -794,7 +794,7 @@ export const BRAND_ELEMENTS: readonly BrandElement[] = [
   },
   {
     category: 'Physical',
-    description: 'A restrained notebook cover using the active mark, field, and message.',
+    description: 'A notebook cover with the mark, the brand device and a message.',
     dimensions: 'A5',
     format: 'PDF / SVG',
     id: 'notebook-cover',
@@ -1251,7 +1251,7 @@ export const BRAND_ELEMENT_SOURCE_VERSION = 2;
 type SettingReader = (value: unknown, path: string) => unknown;
 
 function hexSetting(value: unknown, path: string): string {
-  if (typeof value !== 'string' || !/^#[\da-f]{6}$/i.test(value)) throw new TypeError(`${path} must be a six-digit HEX colour.`);
+  if (typeof value !== 'string' || !/^#[\da-f]{6}$/i.test(value)) throw new TypeError(`${path} must be a six-digit HEX color.`);
   return value.toUpperCase();
 }
 
@@ -1278,7 +1278,7 @@ function enumSetting(allowed: readonly string[]): SettingReader {
 }
 
 function booleanSetting(value: unknown, path: string): boolean {
-  if (typeof value !== 'boolean') throw new TypeError(`${path} must be a Boolean.`);
+  if (typeof value !== 'boolean') throw new TypeError(`${path} must be true or false.`);
   return value;
 }
 

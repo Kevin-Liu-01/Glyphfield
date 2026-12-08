@@ -2147,21 +2147,12 @@ html.dark .marketing-page-v5 {
   padding: 1.4rem 1.2rem 1.2rem;
 }
 
-.marketing-v10-faq header > p {
-  max-width: 390px;
-  margin-top: 2.4rem;
-  font-size: 0.8rem;
-  line-height: 1.65;
-}
-
 .marketing-v10-faq dl {
   padding: clamp(3rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem);
   border-top: 0;
 }
 
 .marketing-v10-faq dt {
-  grid-template-columns: 2rem minmax(0, 1fr);
-  gap: 0.6rem;
   font-size: 0.92rem;
   line-height: 1.28;
 }

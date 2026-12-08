@@ -106,9 +106,8 @@ export default function CanvasMinimap({ items, view, onPan, onFitAll, onCenterSe
     data-compact={compact ? 'true' : undefined} data-collapsed={!open ? 'true' : undefined}>
     <div className={styles.header}>
       <button className={styles.dragHandle} ref={handleRef} type='button' aria-label={gt('Move artboard map')}
-        aria-description={gt('Drag to the nearest bottom corner, or use the left and right arrow keys.')}
-        aria-keyshortcuts='ArrowLeft ArrowRight'
-        title={gt('Drag to reposition. Left and right arrow keys dock the map.')} {...handleProps}>
+        aria-description={gt('Left and right arrow keys move the map to the bottom left or right corner.')}
+        aria-keyshortcuts='ArrowLeft ArrowRight' {...handleProps}>
         <span>{gt('Artboard map')}</span>
       </button>
       <button className={styles.toggle} type='button' aria-expanded={open}
@@ -119,7 +118,7 @@ export default function CanvasMinimap({ items, view, onPan, onFitAll, onCenterSe
     </div>
     {open && <>
       <svg className={styles.map} ref={svgRef} tabIndex={0} role='slider' aria-label={gt('Navigate canvas map')}
-        aria-description={gt('Click or drag to pan the canvas. Arrow keys move the visible area.')}
+        aria-description={gt('Arrow keys pan the canvas.')}
         preserveAspectRatio='xMidYMid meet'
         onKeyDown={(event) => {
           const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];

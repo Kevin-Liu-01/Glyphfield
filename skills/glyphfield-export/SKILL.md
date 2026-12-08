@@ -49,7 +49,7 @@ Call `window.glyphfield.studio.download(artifact)` only after verification when 
 
 ## UI captures
 
-To set a product screenshot at 16:9 on a shader ground, run two Design Lab actions: `design.capture` builds the artboard and makes it active, then `design.export` renders it.
+To set a product screenshot at 16:9 on a shader background, run two Design Lab actions: `design.capture` builds the artboard and makes it active, then `design.export` renders it.
 
 ```js
 // On /studio?tool=material
@@ -67,9 +67,9 @@ const artifact = await studio.invoke('design.export', { format: 'png', download:
 
 Input fields, all optional except `image`:
 
-- `preset`: `purple-grain`, `brand-grain`, `brand-mesh`, `brand-warp` or `brand-dither`. Brand presets build the ground from the active identity's accent, with a tint toward its highlight and a shade toward its ink.
+- `preset`: `purple-grain`, `brand-grain`, `brand-mesh`, `brand-warp` or `brand-dither`. Brand presets build the background from the active identity's accent, with a tint toward its highlight and a shade toward its ink.
 - `materialId`: any id from `/api/materials`. It replaces the preset's material.
-- `palette`: `'brand'` or `['#RRGGBB', '#RRGGBB', '#RRGGBB']`, the first being the ground's base. It replaces the preset's palette.
+- `palette`: `'brand'` or `['#RRGGBB', '#RRGGBB', '#RRGGBB']`, the first being the background's base. It replaces the preset's palette.
 - `settings`: numeric ground settings merged over the preset's. The keys are `amplitude`, `brightness`, `centerX`, `centerY`, `density`, `detail`, `frequency`, `grain`, `rotationX`, `rotationY`, `rotationZ`, `speed` and `strength`. Colors go in `palette`, not here.
 - `padding`: 0–0.3 of the height on every side. Default 0.1.
 - `radius`: 0–96 artboard px. Default 20. A dark ground also gets a faint light edge on the capture.

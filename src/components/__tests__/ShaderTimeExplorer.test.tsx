@@ -235,7 +235,7 @@ describe('native shader time exploration', () => {
     props.capabilities = getShaderMotionCapabilities('pavel-fluid-energy');
     await render();
     expect(container.querySelector('input')?.disabled).toBe(true);
-    expect(container.querySelector('input')?.getAttribute('aria-description')).toContain('timestamps cannot reconstruct');
+    expect(container.querySelector('input')?.getAttribute('aria-description')).toContain('cannot jump to a time');
     expect(button('Next shader frame (1/60 second)').disabled).toBe(true);
     expect(button('Capture shader frame').disabled).toBe(false);
     expect(button('Start new fluid motion')).not.toBeNull();
