@@ -36,3 +36,5 @@ Keep failures' screenshots/traces in the ignored reports directory.
 WebKit is not installed Safari; use `pnpm test:safari` for native Mac checks.
 Run only one browser/GPU workload at a time. Animation callbacks are not GPU
 presentation FPS. Wait for lazy editor readiness without swallowing other errors.
+A context menu focuses its first item a frame after it opens: wait for that item
+with `toBeFocused()` before pressing keys elsewhere, or the menu takes focus back.

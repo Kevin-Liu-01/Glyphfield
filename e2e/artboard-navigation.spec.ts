@@ -273,10 +273,14 @@ test('Design Lab toolbar menus close when their tool is left or another history 
   await prepareBoards(page);
   const bar = page.getByRole('region', { name: 'Artboard workspace controls', exact: true });
   await bar.press('Shift+F10');
-  await expect(page.locator('.studio-context-menu')).toBeVisible();
+  const menu = page.locator('.studio-context-menu');
+  await expect(menu).toBeVisible();
+  // The menu focuses its first item a frame after it opens. Until then a focus moved
+  // elsewhere is taken back, and Enter would run "Duplicate artboard".
+  await expect(menu.getByRole('menuitem', { name: 'Duplicate artboard', exact: true })).toBeFocused();
   await page.locator('.studio-nav').getByRole('button', { name: 'Brand identity', exact: true }).press('Enter');
   await expect(page).toHaveURL(/tool=identity/);
-  await expect(page.locator('.studio-context-menu')).toHaveCount(0);
+  await expect(menu).toHaveCount(0);
   await page.locator('.studio-nav').getByRole('button', { name: 'Design Lab', exact: true }).press('Enter');
   const viewControls = page.getByRole('group', { name: 'Canvas zoom', exact: true });
   await viewControls.getByRole('button', { name: 'Action history', exact: true }).click();
