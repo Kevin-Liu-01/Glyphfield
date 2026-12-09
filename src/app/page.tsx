@@ -44,7 +44,7 @@ import {
 import { MarketingThemeShell, MarketingThemeToggle } from '@/components/MarketingTheme';
 import { DEFAULT_LIVE_MATERIAL_SETTINGS, LIVE_MATERIAL_OPTIONS } from '@/lib/liveMaterials';
 import { PRODUCT_BRAND } from '@/lib/productBrand';
-import { HOME_DESCRIPTION, HOME_FAQS, HOME_TITLE, homeJsonLd, serializeJsonLd } from '@/lib/seo';
+import { CREATOR_URL, HOME_DESCRIPTION, HOME_FAQS, HOME_TITLE, homeJsonLd, serializeJsonLd } from '@/lib/seo';
 import { SHADER_LIBRARY_SCENES } from '@/lib/shaderLab';
 import { STUDIO_TOOLS } from '@/lib/studioCatalog';
 
@@ -535,7 +535,7 @@ export default async function HomePage() {
           </div>
           <div className='marketing-v5-footer-wordmark' data-footer-wordmark>GLYPHFIELD</div>
           <div className='marketing-v5-footer-bottom'>
-            <span><T>© 2026 Kevin Liu · MIT licensed</T></span>
+            <span><T>© 2026 <a href={CREATOR_URL}>Kevin Liu</a> · MIT licensed</T></span>
             <div>
               <MarketingStudioLink><T>Studio</T> ↗</MarketingStudioLink>
               <IntentLink href='/docs'><T>Docs</T> ↗</IntentLink>

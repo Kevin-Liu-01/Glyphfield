@@ -18,6 +18,7 @@ import type { ReactNode } from 'react';
 import { PRODUCT_BRAND } from '@/lib/productBrand';
 import { appThemeBootstrapScript } from '@/lib/appTheme';
 import {
+  CREATOR_URL,
   GOOGLE_SITE_VERIFICATION,
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -58,7 +59,7 @@ const schibstedGrotesk = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   applicationName: PRODUCT_BRAND.name,
-  authors: [{ name: PRODUCT_BRAND.company, url: 'https://github.com/Kevin-Liu-01' }],
+  authors: [{ name: PRODUCT_BRAND.company, url: CREATOR_URL }],
   category: 'design',
   classification: 'Brand design and motion graphics software',
   creator: PRODUCT_BRAND.company,

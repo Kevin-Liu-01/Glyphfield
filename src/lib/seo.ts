@@ -42,7 +42,9 @@ export const STUDIO_SCREENSHOT = {
   width: 1600,
 } as const;
 
-const CREATOR_URL = 'https://github.com/Kevin-Liu-01';
+/** Kevin's portfolio and profiles: the Person every one of his sites names, merged by search engines through CREATOR_ID. */
+export const CREATOR_URL = 'https://www.kevinliu.studio';
+const CREATOR_SAME_AS = ['https://github.com/Kevin-Liu-01', 'https://x.com/kevskgs', 'https://www.linkedin.com/in/kevin-liu-princeton'];
 const LICENSE_URL = `${PRODUCT_BRAND.repository.url}/blob/main/LICENSE`;
 
 export const SEO_KEYWORDS = [
@@ -104,7 +106,7 @@ export function serializeJsonLd(value: unknown) {
 }
 
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const CREATOR_ID = `${SITE_URL}/#creator`;
+const CREATOR_ID = `${CREATOR_URL}/#kevin`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const SOFTWARE_ID = `${SITE_URL}/#software`;
 const SOURCE_CODE_ID = `${SITE_URL}/#source-code`;
@@ -153,6 +155,8 @@ export function websiteJsonLd() {
         '@id': WEBSITE_ID,
         '@type': 'WebSite',
         alternateName: PRODUCT_BRAND.displayName,
+        author: { '@id': CREATOR_ID },
+        creator: { '@id': CREATOR_ID },
         description: HOME_DESCRIPTION,
         inLanguage: 'en-US',
         name: PRODUCT_BRAND.name,
@@ -163,7 +167,7 @@ export function websiteJsonLd() {
         '@id': CREATOR_ID,
         '@type': 'Person',
         name: PRODUCT_BRAND.company,
-        sameAs: [CREATOR_URL],
+        sameAs: CREATOR_SAME_AS,
         url: CREATOR_URL,
       },
       {

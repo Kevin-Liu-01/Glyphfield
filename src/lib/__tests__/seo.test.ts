@@ -170,7 +170,12 @@ describe('structured data', () => {
 
   it('names Kevin Liu as the creator and resolves every node reference', () => {
     const person = nodeOfType(websiteJsonLd(), 'Person');
-    expect(person).toMatchObject({ name: 'Kevin Liu', url: 'https://github.com/Kevin-Liu-01' });
+    expect(person).toMatchObject({
+      '@id': 'https://www.kevinliu.studio/#kevin',
+      name: 'Kevin Liu',
+      sameAs: ['https://github.com/Kevin-Liu-01', 'https://x.com/kevskgs', 'https://www.linkedin.com/in/kevin-liu-princeton'],
+      url: 'https://www.kevinliu.studio',
+    });
 
     const graphs = [websiteJsonLd(), homeJsonLd(), docsPageJsonLd(DOCS_INPUT)];
     const ids = new Set(graphs.flatMap((graph) => graphNodes(graph).map((node) => node['@id'])));
