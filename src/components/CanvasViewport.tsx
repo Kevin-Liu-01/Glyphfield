@@ -301,6 +301,8 @@ export default function CanvasViewport({
     startY: number;
   } | null>(null);
   const panFrameRef = useRef<number | null>(null);
+  /** The animation frame of a focus glide in progress, or 0. */
+  const focusGlideRef = useRef(0);
   const [zoom, setZoom] = useStudioDraft(identityId, toolId, draftKey, initialZoom);
   const constrainedZoom = clampCanvasZoom(zoom, minZoom, maxZoom);
   const zoomRef = useCommittedRef(constrainedZoom);
@@ -356,8 +358,23 @@ export default function CanvasViewport({
     setPanOffset(pan);
   }
 
+  /**
+   * A fit, zoom, pan or map move takes over from a focus glide where the glide has got to.
+   * The glide draws its frames without committing them, at zooms between the 5% steps,
+   * so its view is committed on the nearest step about the view's centre.
+   */
+  function stopFocusGlide() {
+    if (!focusGlideRef.current) return;
+    window.cancelAnimationFrame(focusGlideRef.current);
+    focusGlideRef.current = 0;
+    changeZoom(zoomRef.current, undefined, false);
+    setPanOffset(panOffsetRef.current);
+    setZoom(zoomRef.current);
+  }
+
   function fitAllArtboards() {
     if (!navigationItems?.length) return;
+    stopFocusGlide();
     if (wheelCommitRef.current) commitWheelZoom();
     const next = fitCanvasNavigation(navigationItems, { ...navigationView, zoom: zoomRef.current }, minZoom, maxZoom);
     zoomRef.current = next.zoom;
@@ -369,6 +386,7 @@ export default function CanvasViewport({
     if (wheelCommitRef.current) commitWheelZoom();
     const selected = navigationItems?.filter((item) => item.active);
     if (!selected?.length) return;
+    stopFocusGlide();
     const bounds = canvasNavigationBounds(selected);
     navigateCanvas(centerCanvasNavigation({ ...navigationView, zoom: zoomRef.current }, {
       x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2,
@@ -391,6 +409,7 @@ export default function CanvasViewport({
   }
 
   function changeZoom(value: number, point?: { x: number; y: number }, commit = true) {
+    stopFocusGlide();
     if (commit && wheelCommitRef.current) commitWheelZoom();
     const nextZoom = clampCanvasZoom(value, minZoom, maxZoom);
     const scrollElement = scrollRef.current;
@@ -440,6 +459,7 @@ export default function CanvasViewport({
       deltaY: event.deltaY,
     });
     if (delta === 0) return;
+    stopFocusGlide();
     wheelDeltaRef.current += delta;
     const scrollElement = scrollRef.current;
     if (!scrollElement) return;
@@ -459,6 +479,7 @@ export default function CanvasViewport({
     const scrollElement = scrollRef.current;
     const stageElement = stageRef.current;
     if (!scrollElement || !stageElement) return;
+    stopFocusGlide();
     const fitTargets = Array.from(stageElement.querySelectorAll<HTMLElement>('[data-canvas-fit-target="true"]'));
     const fitBounds = fitTargets.length > 0
       ? fitTargets.reduce((bounds, target) => ({
@@ -622,7 +643,10 @@ export default function CanvasViewport({
     const stageElement = stageRef.current;
     const target = stageElement?.querySelector<HTMLElement>('[data-canvas-focus-target="true"]');
     if (!scrollElement || !stageElement || !target) return;
-    let focusFrame = 0;
+    const cancelGlide = () => {
+      window.cancelAnimationFrame(focusGlideRef.current);
+      focusGlideRef.current = 0;
+    };
     const applyView = (nextZoom: number, nextPan: { x: number; y: number }) => {
       zoomRef.current = nextZoom;
       setZoom(nextZoom);
@@ -674,10 +698,14 @@ export default function CanvasViewport({
         zoomRef.current = zoomValue;
         panOffsetRef.current = pan;
         applyStageTransform(pan.x, pan.y);
-        if (progress < 1) focusFrame = window.requestAnimationFrame(step);
-        else applyView(focusedZoom, pan);
+        if (progress < 1) {
+          focusGlideRef.current = window.requestAnimationFrame(step);
+          return;
+        }
+        focusGlideRef.current = 0;
+        applyView(focusedZoom, pan);
       };
-      focusFrame = window.requestAnimationFrame(step);
+      focusGlideRef.current = window.requestAnimationFrame(step);
     };
     if (!viewInitializedRef.current && 'ResizeObserver' in window) {
       // The restored editor is still hidden. Wait for browser layout instead of
@@ -689,14 +717,15 @@ export default function CanvasViewport({
       observer.observe(scrollElement);
       return () => {
         observer.disconnect();
-        window.cancelAnimationFrame(focusFrame);
+        cancelGlide();
       };
     }
     focusTarget();
-    return () => window.cancelAnimationFrame(focusFrame);
+    return cancelGlide;
   }, [fitBeforeReveal, focusKey, focusOffsetY, initialViewReady, viewInitializedRef, zoomRef]);
 
   function resetView() {
+    stopFocusGlide();
     if (wheelCommitRef.current) commitWheelZoom();
     wheelDeltaRef.current = 0;
     zoomRef.current = 100;
@@ -716,7 +745,10 @@ export default function CanvasViewport({
   const minimapHandlers = useStableHandlers({
     centerSelectedArtboard: () => centerSelectedArtboard(),
     fitAllArtboards: () => fitAllArtboards(),
-    navigateCanvas: (pan: { x: number; y: number }, commit: boolean) => navigateCanvas(pan, commit),
+    navigateCanvas: (pan: { x: number; y: number }, commit: boolean) => {
+      stopFocusGlide();
+      navigateCanvas(pan, commit);
+    },
   });
 
   function openViewMenu(event: ReactMouseEvent<HTMLDivElement>) {
@@ -735,6 +767,7 @@ export default function CanvasViewport({
     const target = event.target;
     if (!forcePan && (isCanvasTextEditingTarget(target) || (target instanceof Element
       && target.closest('button, a, .editable-canvas-layer, [data-canvas-interactive]')))) return;
+    stopFocusGlide();
     const currentPan = panOffsetRef.current;
     panRef.current = { currentX: currentPan.x, currentY: currentPan.y, pointerId: event.pointerId,
       startPanX: currentPan.x, startPanY: currentPan.y, startX: event.clientX, startY: event.clientY };

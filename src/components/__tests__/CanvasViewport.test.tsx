@@ -448,3 +448,97 @@ describe('auto-fitted canvas reveal', () => {
     expect(fixed).not.toContain('data-canvas-initializing');
   });
 });
+
+describe('artboard focus glide', () => {
+  let host: HTMLDivElement;
+  let root: Root;
+  let clock: number;
+  let frames: Map<number, FrameRequestCallback>;
+  const stage = () => host.querySelector<HTMLElement>('.canvas-viewport-stage')!;
+  const scroll = () => host.querySelector<HTMLElement>('.canvas-viewport-scroll')!;
+  const zoomLabel = () => host.querySelector('.canvas-zoom-value')?.textContent;
+  const view = () => {
+    const [x, y, scale] = (stage().style.transform.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(Number);
+    return { x, y, scale };
+  };
+  const click = (label: string) => act(() => host.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!.click());
+  /** Runs the pending animation frames `count` times, each one glide step later. */
+  const flush = async (count = 1) => {
+    for (let index = 0; index < count; index += 1) {
+      await act(() => {
+        clock += 34;
+        const callbacks = [...frames.values()];
+        frames.clear();
+        callbacks.forEach((callback) => callback(clock));
+      });
+    }
+  };
+  const focus = (focusKey: string) => act(() => root.render(
+    <CanvasViewport focusKey={focusKey} identityId='glide-test' toolId='material'>
+      <div data-canvas-focus-target='true'>Artboard</div>
+    </CanvasViewport>
+  ));
+  const pointer = (type: string, x: number, y: number) => act(() => scroll().dispatchEvent(new PointerEvent(type,
+    { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'mouse', button: 0, clientX: x, clientY: y })));
+
+  beforeEach(async () => {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    frames = new Map();
+    clock = 0;
+    let frameId = 0;
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { frames.set(++frameId, callback); return frameId; });
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(800);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(600);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(1000);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(500);
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(100);
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(50);
+    vi.spyOn(HTMLElement.prototype, 'setPointerCapture').mockImplementation(() => {});
+    vi.spyOn(HTMLElement.prototype, 'hasPointerCapture').mockReturnValue(false);
+    host = document.body.appendChild(document.createElement('div'));
+    root = createRoot(host);
+    await focus('artboard:0');
+    await flush(20);
+    expect(stage().style.transform).toBe('translate(-20px, 90px) scale(0.7)');
+    // Zoomed in, the artboard is no longer framed, so a newer focus on it glides back to 70%.
+    await click('Zoom in');
+    expect(zoomLabel()).toBe('80%');
+    await focus('artboard:1');
+  });
+
+  afterEach(async () => {
+    await act(() => root.unmount());
+    host.remove();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('lets Fit canvas take over from a glide in progress', async () => {
+    await flush(6);
+    expect(view().scale).toBeGreaterThan(0.75);
+    expect(view().scale).toBeLessThan(0.8);
+    await click('Fit canvas');
+    await flush(20);
+    expect(stage().style.transform).toBe('translate(25px, 112.5px) scale(0.75)');
+    expect(zoomLabel()).toBe('75%');
+  });
+
+  it('pans on from where a glide got to, on the nearest zoom step', async () => {
+    await flush(9);
+    expect(view().scale).toBeCloseTo(0.731, 3);
+    await pointer('pointerdown', 300, 300);
+    await pointer('pointermove', 340, 320);
+    await flush();
+    await pointer('pointerup', 340, 320);
+    const panned = stage().style.transform;
+    await flush(20);
+    expect(stage().style.transform).toBe(panned);
+    // The artboard stayed centred as the zoom settled on 75%, then moved with the pointer.
+    const { x, y, scale } = view();
+    expect(scale).toBe(0.75);
+    expect(zoomLabel()).toBe('75%');
+    expect(x).toBeCloseTo(-10, 6);
+    expect(y).toBeCloseTo(95, 6);
+  });
+});
