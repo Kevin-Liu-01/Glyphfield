@@ -462,7 +462,7 @@ test('cancelling an artboard surface drag rolls back transient geometry and sele
   expect(await stableWorkspace(page)).toEqual(before);
 });
 
-test('double-clicking inactive artboard content activates and selects that text without reframing', async ({ page }) => {
+test('double-clicking inactive artboard content activates and selects that text and frames its board', async ({ page }) => {
   await prepareBoards(page);
   const before = await stableWorkspace(page);
   const board = page.locator('.design-artboard-shell').first();
@@ -474,10 +474,39 @@ test('double-clicking inactive artboard content activates and selects that text 
   await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2, { delay: 90 });
   await expect(board).toHaveAttribute('data-active', 'true');
   await expect(page.getByRole('slider', { name: 'Text size', exact: true })).toBeVisible();
-  expect(await stage.evaluate((element) => element.style.transform)).toBe(initial);
+  // The double-click also frames the board, as choosing it from the artboard menu does. The view
+  // glides there, and its zoom lands on the framing step only as the glide ends.
+  const { framedZoom } = await activeArtboardPlacement(page);
+  await expect.poll(() => activeArtboardPlacement(page)).toEqual({
+    framedZoom, zoom: expect.closeTo(framedZoom, 4), x: expect.closeTo(0, 0), y: expect.closeTo(16, 0),
+  });
+  expect(await stage.evaluate((element) => element.style.transform)).not.toBe(initial);
   const after = await stableWorkspace(page);
   expect(after.artboards[0].snapshot.textLayers).toEqual(before.artboards[0].snapshot.textLayers);
 });
+
+/**
+ * Where the active artboard sits in the view, and the zoom that frames it. CanvasViewport's
+ * focusTarget frames a board at the zoom that fits it with 48px to spare on each side, on a 5%
+ * step and at most 100%, with its centre 16px (Design Lab's focusOffsetY) below the view's centre.
+ */
+async function activeArtboardPlacement(page: Page) {
+  return page.locator('.canvas-viewport-stage.design-artboard-viewport-stage').evaluate((stage) => {
+    const viewport = stage.closest('.canvas-viewport-scroll') as HTMLElement;
+    const board = stage.querySelector<HTMLElement>('.design-artboard-shell[data-active="true"]')!;
+    const view = viewport.getBoundingClientRect();
+    const bounds = board.getBoundingClientRect();
+    const fit = Math.min(100, (viewport.clientWidth - 96) / board.offsetWidth * 100,
+      (viewport.clientHeight - 96) / board.offsetHeight * 100);
+    return {
+      framedZoom: Math.round(fit / 5) * 5,
+      zoom: new DOMMatrixReadOnly(stage.style.transform).a * 100,
+      // The board's centre less the view's centre, in screen pixels.
+      x: bounds.left + bounds.width / 2 - view.left - viewport.clientLeft - viewport.clientWidth / 2,
+      y: bounds.top + bounds.height / 2 - view.top - viewport.clientTop - viewport.clientHeight / 2,
+    };
+  });
+}
 
 test('minimap dragging keeps fixed map bounds and does not mutate zoom or source', async ({ page }) => {
   await prepareBoards(page);
