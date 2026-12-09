@@ -1,4 +1,4 @@
-import { waitForStudioSource } from './studio-ui-helpers';
+import { readStudioSource, waitForStudioSource } from './studio-ui-helpers';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { gemSmokePresets } from '@paper-design/shaders-react';
 import { execFileSync } from 'node:child_process';
@@ -459,6 +459,51 @@ test('a library shader capture reopens paused on its PNG after named save and re
   expect(reopened.motion.timeMs).toBe(captured.motion.timeMs);
   expect(reopened.asset).toBe(captured.asset);
   // The reopened checkpoint matches what was saved.
+  await expect(page.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeVisible();
+});
+
+test('a checkpoint with no shaders reopens paused and saved after reload', async ({ page }) => {
+  // Saving a checkpoint pauses the canvas. Nothing on this artboard moves, so
+  // reopening it keeps that pause and the design still matches its checkpoint.
+  await page.goto('/studio?tool=material');
+  await page.getByRole('button', { name: 'Open export settings', exact: true }).waitFor();
+  await waitForStudioSource(page);
+  await page.evaluate(async () => {
+    const studio = window.glyphfield!.studio;
+    const source = JSON.parse(studio.readSource());
+    const elements = Object.fromEntries((Object.entries(source.elements) as Array<[string, { kind: string }]>)
+      .filter(([, element]) => element.kind !== 'shader'));
+    source.elements = elements;
+    const board = source.pages[source.pageIds[0]];
+    board.elementIds = board.elementIds.filter((id: string) => id in elements);
+    const design = source.metadata.designLab;
+    design.timeline = { ...design.timeline, paused: false };
+    design.layerShaders = {};
+    design.shaderSequence.targetLayerId = null;
+    const active = design.workspace.artboards.find((entry: { id: string }) => entry.id === design.workspace.activeArtboardId);
+    Object.assign(active.snapshot, { layerOrder: board.elementIds, shaderLayers: [], layerShaders: {},
+      timeline: design.timeline, shaderSequence: design.shaderSequence });
+    design.workspace.artboards = [active];
+    await studio.applySource(source);
+  });
+  const reopenState = async () => {
+    const source = await readStudioSource<{ elements: Record<string, { kind: string }> }>(page);
+    const { paused, timeMs } = await page.evaluate(() => window.glyphfield!.studio.invoke('design.motion.describe')) as {
+      paused: boolean; timeMs: number;
+    };
+    return { paused, shaders: Object.values(source.elements).filter(({ kind }) => kind === 'shader').length, timeMs };
+  };
+  await expect.poll(async () => (await reopenState()).shaders).toBe(0);
+  expect((await reopenState()).paused).toBe(false);
+  await page.getByRole('button', { name: 'Save checkpoint', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeVisible();
+  const saved = await reopenState();
+  expect(saved.paused).toBe(true);
+  await page.reload();
+  await waitForStudioSource(page);
+  await expect.poll(async () => (await reopenState()).shaders).toBe(0);
+  expect(await reopenState()).toEqual(saved);
+  await expect(page.getByRole('button', { name: 'Resume live shader motion', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Checkpoint saved', exact: true })).toBeVisible();
 });
 

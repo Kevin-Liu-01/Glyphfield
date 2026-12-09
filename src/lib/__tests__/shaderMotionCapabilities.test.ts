@@ -5,7 +5,7 @@ import {
   LIVE_MATERIAL_OPTIONS,
   PAPER_LIVE_MATERIAL_DEFINITIONS,
 } from '../liveMaterials';
-import { getShaderMotionCapabilities } from '../shaderMotionCapabilities';
+import { artboardHasShaderMotion, getShaderMotionCapabilities } from '../shaderMotionCapabilities';
 
 describe('shader motion capabilities', () => {
   it('covers every canonical catalog material, including static surfaces', () => {
@@ -92,5 +92,41 @@ describe('shader motion capabilities', () => {
   it('uses the canonical material fallback instead of inventing capabilities for an unknown Paper ID', () => {
     expect(getShaderMotionCapabilities('paper-not-in-the-catalog'))
       .toEqual(getShaderMotionCapabilities(DEFAULT_LIVE_MATERIAL_ID));
+  });
+});
+
+describe('artboard shader motion', () => {
+  type Layer = { id: string; visible?: boolean };
+  const staticId = PAPER_LIVE_MATERIAL_DEFINITIONS.find(({ id }) => getShaderMotionCapabilities(id).motionModel === 'static')!.id;
+  const artboard = (parts: {
+    assets?: Layer[];
+    layerShaders?: Record<string, { materialId: string } | undefined>;
+    logos?: Layer[];
+    shaderLayers?: Array<Layer & { materialId: string }>;
+    textLayers?: Layer[];
+  }) => ({ assets: [], layerShaders: {}, logos: [], shaderLayers: [], textLayers: [], ...parts }) as unknown as Parameters<typeof artboardHasShaderMotion>[0];
+
+  it('finds no motion on an artboard without shaders or with only static ones', () => {
+    expect(artboardHasShaderMotion(artboard({ logos: [{ id: 'logo-brand', visible: true }] }))).toBe(false);
+    expect(artboardHasShaderMotion(artboard({ shaderLayers: [{ id: 'shader-a', materialId: staticId, visible: true }] }))).toBe(false);
+  });
+
+  it('counts an animated shader layer only while it is visible', () => {
+    expect(artboardHasShaderMotion(artboard({ shaderLayers: [{ id: 'shader-a', materialId: 'paper-gem-smoke', visible: true }] }))).toBe(true);
+    expect(artboardHasShaderMotion(artboard({ shaderLayers: [{ id: 'shader-a', materialId: 'paper-gem-smoke', visible: false }] }))).toBe(false);
+    // Older saved layers have no visibility flag, and the stage shows them.
+    expect(artboardHasShaderMotion(artboard({ shaderLayers: [{ id: 'shader-a', materialId: 'paper-gem-smoke' }] }))).toBe(true);
+  });
+
+  it('counts a shader on a content layer only while that layer is visible', () => {
+    const layerShaders = { 'logo-brand': { materialId: 'paper-gem-smoke' } };
+    expect(artboardHasShaderMotion(artboard({ layerShaders, logos: [{ id: 'logo-brand', visible: true }] }))).toBe(true);
+    expect(artboardHasShaderMotion(artboard({ layerShaders, logos: [{ id: 'logo-brand', visible: false }] }))).toBe(false);
+    expect(artboardHasShaderMotion(artboard({ layerShaders }))).toBe(false);
+    expect(artboardHasShaderMotion(artboard({
+      layerShaders: { 'text-title': { materialId: 'pavel-fluid-energy' }, 'asset-photo': undefined },
+      textLayers: [{ id: 'text-title', visible: true }],
+      assets: [{ id: 'asset-photo', visible: true }],
+    }))).toBe(true);
   });
 });

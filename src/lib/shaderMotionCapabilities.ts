@@ -1,3 +1,4 @@
+import type { DesignArtboardSnapshot } from './designLabModel';
 import { getShaderEffect } from './shaderEffects';
 import {
   getLiveMaterial,
@@ -161,4 +162,21 @@ export function getShaderMotionCapabilities(materialId: LiveMaterialId): ShaderM
     supportsEditableSeek: true,
     loop: CONTINUOUS_LOOP,
   };
+}
+
+type ArtboardShaders = Pick<DesignArtboardSnapshot, 'assets' | 'layerShaders' | 'logos' | 'shaderLayers' | 'textLayers'>;
+
+/**
+ * True when a shader the artboard shows changes over time: a visible shader
+ * layer, or a shader on a visible text, logo or image layer. A layer saved
+ * without a visibility flag counts as visible, as it does on the stage.
+ */
+export function artboardHasShaderMotion({ assets, layerShaders, logos, shaderLayers, textLayers }: ArtboardShaders): boolean {
+  const visibleContent = new Set<string>(
+    [...assets, ...logos, ...textLayers].filter(({ visible }) => visible !== false).map(({ id }) => id)
+  );
+  return [
+    ...shaderLayers.filter(({ visible }) => visible !== false),
+    ...Object.entries(layerShaders).flatMap(([id, application]) => application && visibleContent.has(id) ? [application] : []),
+  ].some(({ materialId }) => getShaderMotionCapabilities(materialId).motionModel !== 'static');
 }

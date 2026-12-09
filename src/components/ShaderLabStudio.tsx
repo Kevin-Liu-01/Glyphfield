@@ -43,7 +43,7 @@ import { applyEffectFrameCaptures } from '@/lib/effectFrameDocument';
 import { withCapturedShaderImages, type CapturedShaderImage } from '@/lib/withCapturedShaderImages';
 import { importShaderFrameAssets, normalizeShaderFrameSnapshot, type ShaderFrameSnapshot } from '@/lib/shaderFrameAssets';
 import { applyShaderFrameCaptures, prepareShaderFrameDocumentSource } from '@/lib/shaderFrameDocument';
-import { getShaderMotionCapabilities } from '@/lib/shaderMotionCapabilities';
+import { artboardHasShaderMotion, getShaderMotionCapabilities } from '@/lib/shaderMotionCapabilities';
 import { drawShaderFramePresentation, normalizeShaderFramePresentation, preloadShaderFramePresentation } from '@/lib/shaderFramePresentation';
 import {
   DEFAULT_DESIGN_LAB_FONT_SIZE,
@@ -622,13 +622,17 @@ function designArtboardDisplaySize(dimensions: StudioArtboardDimensions, display
 
 /**
  * Opened projects play their shaders from the saved time, because a pause on
- * its own is an editing state. An artboard that shows a captured shader frame
- * keeps its pause: that PNG is saved with the design, and playing would
- * replace it with newly rendered pixels.
+ * its own is an editing state. An artboard keeps its saved pause in two cases.
+ * When it shows a captured shader frame, that PNG is saved with the design and
+ * playing would replace it with newly rendered pixels. When none of its
+ * visible shaders move, playing would change nothing it shows and would only
+ * make the reopened design differ from the one that was saved.
  */
 function openedArtboardSnapshot(snapshot: DesignArtboardSnapshot): DesignArtboardSnapshot {
-  const paused = snapshot.timeline.paused
-    && holdsCapturedShaderFrame([...snapshot.shaderLayers, ...Object.values(snapshot.layerShaders)]);
+  const paused = snapshot.timeline.paused && (
+    !artboardHasShaderMotion(snapshot)
+    || holdsCapturedShaderFrame([...snapshot.shaderLayers, ...Object.values(snapshot.layerShaders)])
+  );
   return { ...snapshot, timeline: { ...snapshot.timeline, paused } };
 }
 
